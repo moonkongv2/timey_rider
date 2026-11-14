@@ -1,0 +1,89 @@
+00:00 +0: loading /Users/moonkong/dev/timey_rider/integration_test/unified_database_test.dart
+Running Xcode build...                                          
+Xcode build done.                                           24.9s
+00:00 +0: native SQLite completion rollback, repeated callbacks, isolation and reopen
+P2 native VERIFIED ios: {journalMode: delete, synchronous: 2, integrityCheck: ok, sqliteVersion: 3.43.2}; native write rollback, completion100, mode isolation, reopen, linked delete
+00:00 +1: native real SQLITE_FULL rolls back all completion state
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: throws <Instance of 'DatabaseException'> with `SQLite full`: contains 'full'
+  Actual: <Instance of 'Future<StoredOutcome>'>
+   Which: threw SqfliteDatabaseException:<DatabaseException(Error Domain=SqfliteDarwinDatabase
+Code=1 "cannot rollback - no transaction is active" UserInfo={NSLocalizedDescription=cannot rollback
+- no transaction is active}) sql 'ROLLBACK' args []>
+          stack package:sqflite_platform_interface/src/platform_exception.dart 12:7
+wrapDatabaseException
+                ===== asynchronous gap ===========================
+                package:matcher
+expectLater
+                package:flutter_test/src/widget_tester.dart 507:8
+expectLater
+                Users/moonkong/dev/timey_rider/integration_test/unified_database_test.dart 126:13
+main.<fn>
+                ===== asynchronous gap ===========================
+                dart:async
+_CustomZone.registerUnaryCallback
+                Users/moonkong/dev/timey_rider/integration_test/unified_database_test.dart 114:23
+main.<fn>
+                package:flutter_test/src/widget_tester.dart 192:29
+testWidgets.<fn>.<fn>
+                ===== asynchronous gap ===========================
+                dart:async
+_CustomZone.registerUnaryCallback
+                package:flutter_test/src/widget_tester.dart 189:25
+testWidgets.<fn>.<fn>
+                package:flutter_test/src/binding.dart 1952:19
+TestWidgetsFlutterBinding._runTestBody
+                ===== asynchronous gap ===========================
+                dart:async
+_CustomZone.registerUnaryCallback
+                package:flutter_test/src/binding.dart 1941:5
+TestWidgetsFlutterBinding._runTestBody
+                dart:async
+_CustomZone.runBinary
+                package:flutter_test/src/binding.dart 1926:10
+TestWidgetsFlutterBinding._runTest
+                package:flutter_test/src/binding.dart 3059:12
+LiveTestWidgetsFlutterBinding.runTest
+                package:integration_test/integration_test.dart 237:17
+IntegrationTestWidgetsFlutterBinding.runTest
+                package:flutter_test/src/widget_tester.dart 184:24
+testWidgets.<fn>
+                ===== asynchronous gap ===========================
+                package:stream_channel
+_GuaranteeSink.add
+                var/folders/ds/06vs209s6350h_5nr0tjwh2r0000gn/T/flutter_tools.FFK1Yi/flutter_test_listener.yYcdX6/listener.dart
+56:22  main.<fn>
+
+          which has `SQLite full` with value 'databaseexception(error domain=sqflitedarwindatabase
+code=1 "cannot rollback - no transaction is active" userinfo={nslocalizeddescription=cannot rollback
+- no transaction is active}) sql \'rollback\' args []' which does not contain 'full'
+
+When the exception was thrown, this was the stack:
+#0      fail (package:matcher/src/expect/expect.dart:187:31)
+#1      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:155:13)
+<asynchronous suspension>
+<asynchronous suspension>
+#8      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#9      main.<anonymous closure> (file:///Users/moonkong/dev/timey_rider/integration_test/unified_database_test.dart:126:7)
+<asynchronous suspension>
+#10     testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#11     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 7 frames from dart:async and package:stack_trace)
+
+The test description was:
+  native real SQLITE_FULL rolls back all completion state
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:00 +1 -1: native real SQLITE_FULL rolls back all completion state [E]
+  Test failed. See exception logs above.
+  The test description was: native real SQLITE_FULL rolls back all completion state
+  
+00:00 +1 -1: (tearDownAll)
+00:00 +1 -1: Some tests failed.
+
+Failing tests:
+  /Users/moonkong/dev/timey_rider/integration_test/unified_database_test.dart: native real SQLITE_FULL rolls back all completion state

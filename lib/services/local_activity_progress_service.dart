@@ -504,6 +504,58 @@ class LocalActivityProgressService {
     );
   }
 
+  /// Pure existing Daily reward policy, reused by the SQLite transaction adapter.
+  ActivityProgressUpdate applyResultToSnapshot(
+    ActivityProgressSnapshot snapshot,
+    ActivitySessionResult result, {
+    required String vehicleId,
+  }) {
+    final id = result.sessionId;
+    if (id == null || id.trim().isEmpty) {
+      throw ArgumentError('Unified results require a stable session ID.');
+    }
+    final rewards = _selectRewards(result, vehicleId: vehicleId);
+    final entry = ActivityHistoryEntry(
+      id: id,
+      activityId: result.activityId,
+      startedAt: result.startedAt,
+      endedAt: result.endedAt,
+      targetDuration: result.targetDuration,
+      actualDuration: result.actualDuration,
+      completedBeforeEnd: result.completedBeforeEnd,
+      completionStatus: result.completionStatus,
+      rewardIds: rewards.map((reward) => reward.id).toList(),
+      selectedMarkerIds: result.selectedMarkerIds,
+    );
+    final inventory = snapshot.inventory.toList();
+    _addRewardsToInventory(inventory, rewards, result.endedAt);
+    final goals = _fillRewardGoalSlotsIfEligible(
+      goals: snapshot.activeRewardGoals,
+      awardedRewards: rewards,
+      result: result,
+      activitySessionId: id,
+    );
+    return ActivityProgressUpdate(
+      snapshot: ActivityProgressSnapshot(
+        history: [entry, ...snapshot.history],
+        inventory: inventory,
+        activeRewardGoals: goals.activeGoals,
+        earnedRewardGoals: [
+          ...goals.earnedGoals,
+          ...snapshot.earnedRewardGoals,
+        ],
+        usedRewardGoals: snapshot.usedRewardGoals,
+      ),
+      recorded: RecordedActivitySession(
+        entry: entry,
+        awardedRewards: rewards,
+        updatedRewardGoals: goals.updatedGoals,
+        earnedRewardGoals: goals.earnedGoals,
+        inventory: inventory,
+      ),
+    );
+  }
+
   Future<SharedPreferences> _preferences() async {
     final preferences = await SharedPreferences.getInstance();
     await _recoverRecordTransaction(preferences);
@@ -1202,4 +1254,13 @@ class ActivityProgressStorageException implements Exception {
 class DeletedActivitySessionException implements Exception {
   const DeletedActivitySessionException(this.sessionId);
   final String sessionId;
+}
+
+class ActivityProgressUpdate {
+  const ActivityProgressUpdate({
+    required this.snapshot,
+    required this.recorded,
+  });
+  final ActivityProgressSnapshot snapshot;
+  final RecordedActivitySession recorded;
 }

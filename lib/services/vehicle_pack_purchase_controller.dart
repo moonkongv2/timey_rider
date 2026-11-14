@@ -71,12 +71,10 @@ class VehiclePackPurchaseState {
 
 class VehiclePackPurchaseController extends ChangeNotifier {
   VehiclePackPurchaseController({
-    required IapPurchaseClient purchaseClient,
-    required PurchaseEntitlementStore entitlementStore,
+    required this._purchaseClient,
+    required this._entitlementStore,
     DateTime Function()? now,
-  }) : _purchaseClient = purchaseClient,
-       _entitlementStore = entitlementStore,
-       _now = now ?? DateTime.now {
+  }) : _now = now ?? DateTime.now {
     _purchaseSubscription = _purchaseClient.purchaseStream.listen(
       (purchases) {
         _purchaseUpdates = _purchaseUpdates.then(

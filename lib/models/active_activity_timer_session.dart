@@ -52,6 +52,13 @@ class ActiveActivityTimerSession {
     );
   }
 
+  /// Current config encoder shared by the unified storage adapter.
+  static Map<String, Object?> encodeConfig(ActivityTimerConfig config) =>
+      _configToJson(config);
+
+  static ActivityTimerConfig decodeConfig(Map<String, Object?> json) =>
+      _configFromJson(json);
+
   final String sessionId;
   final DateTime startedAt;
   final ActivityTimerConfig config;

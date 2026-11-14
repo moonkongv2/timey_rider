@@ -9,11 +9,10 @@ class ActivityTimerPreset {
     required this.markerMode,
     required this.updatedAt,
     this.markerIds = const [],
-    List<String> selectedMarkerIds = const [],
-    String? customName,
+    List<String> this._selectedMarkerIds = const [],
+    this._customName,
     this.isFavorite = false,
-  }) : _selectedMarkerIds = selectedMarkerIds,
-       _customName = customName;
+  });
 
   factory ActivityTimerPreset.fromJson(Map<String, Object?> json) {
     final activityId = _stringFromJson(json['activityId']);

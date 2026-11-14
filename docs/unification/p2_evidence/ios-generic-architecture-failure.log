@@ -1,0 +1,2 @@
+           [        ] Target debug_unpack_ios failed: Exception: Binary /Users/moonkong/dev/timey_rider/build/ios/Debug-iphonesimulator/Flutter.framework/Flutter does not contain architectures "arm64 x86_64".
+                      Architectures in the fat file: /Users/moonkong/dev/timey_rider/build/ios/Debug-iphonesimulator/Flutter.framework/Flutter are: x86_64 arm64 

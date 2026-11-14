@@ -1,0 +1,740 @@
+00:00 +0: loading /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart
+00:00 +0: /Users/moonkong/dev/timey_rider/test/pending_activity_result_storage_test.dart: pending parser rejects missing or blank session ID: null
+00:00 +1: /Users/moonkong/dev/timey_rider/test/pending_activity_result_storage_test.dart: pending parser rejects missing or blank session ID: 
+00:00 +2: /Users/moonkong/dev/timey_rider/test/pending_activity_result_storage_test.dart: pending parser rejects missing or blank session ID:    
+00:00 +3: /Users/moonkong/dev/timey_rider/test/pending_activity_result_storage_test.dart: conditional choice update and cleanup of A preserve newer pending and active B
+00:00 +4: /Users/moonkong/dev/timey_rider/test/local_recent_timer_service_test.dart: LocalRecentTimerService saves and loads the latest timer preset
+00:00 +5: /Users/moonkong/dev/timey_rider/test/local_recent_timer_service_test.dart: LocalRecentTimerService saves and loads the latest timer preset
+00:00 +6: /Users/moonkong/dev/timey_rider/test/pending_activity_result_storage_test.dart: pending persisted but residual active removal failure is reported and can be retried
+00:00 +7: /Users/moonkong/dev/timey_rider/test/local_recent_timer_service_test.dart: LocalRecentTimerService replaces the saved timer preset
+00:00 +8: /Users/moonkong/dev/timey_rider/test/pending_activity_result_storage_test.dart: completed result survives store recreation and stale timer saves
+00:00 +9: /Users/moonkong/dev/timey_rider/test/local_recent_timer_service_test.dart: LocalRecentTimerService ignores malformed saved data
+00:00 +10: /Users/moonkong/dev/timey_rider/test/local_recent_timer_service_test.dart: LocalRecentTimerService ignores invalid timer preset json
+00:00 +11: /Users/moonkong/dev/timey_rider/test/pending_activity_result_storage_test.dart: concurrent and replayed result awards record sticker and goal once
+00:00 +12: /Users/moonkong/dev/timey_rider/test/pending_activity_result_storage_test.dart: concurrent and replayed result awards record sticker and goal once
+00:00 +13: /Users/moonkong/dev/timey_rider/test/pending_activity_result_storage_test.dart: unfinished multi-key record transaction replays before duplicate result
+00:00 +14: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +15: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +16: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +17: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +18: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +19: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +20: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +21: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +22: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +23: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +24: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +25: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +26: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +27: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +28: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +29: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +30: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +31: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +32: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +33: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +34: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +35: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +36: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +37: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +38: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +39: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +40: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +41: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +42: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +43: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +44: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +45: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +46: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +47: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +48: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +49: /Users/moonkong/dev/timey_rider/test/avatar_setup_purchase_test.dart: Avatar setup does not select locked premium vehicles
+00:00 +50: /Users/moonkong/dev/timey_rider/test/home_screen_test.dart: Home screen shows activity timer actions
+00:01 +51: /Users/moonkong/dev/timey_rider/test/home_screen_test.dart: Home screen shows activity timer actions
+00:01 +52: /Users/moonkong/dev/timey_rider/test/home_screen_test.dart: Home screen shows activity timer actions
+00:01 +53: /Users/moonkong/dev/timey_rider/test/result_screen_media_test.dart: Completed-before-arrival result shows intro video screen
+00:01 +54: /Users/moonkong/dev/timey_rider/test/result_screen_media_test.dart: Completed-before-arrival result shows intro video screen
+00:01 +55: /Users/moonkong/dev/timey_rider/test/result_screen_media_test.dart: Completed-before-arrival result shows intro video screen
+00:01 +56: /Users/moonkong/dev/timey_rider/test/result_screen_media_test.dart: Completed-before-arrival result shows intro video screen
+00:01 +57: /Users/moonkong/dev/timey_rider/test/result_screen_media_test.dart: Completed-before-arrival result shows intro video screen
+00:01 +58: /Users/moonkong/dev/timey_rider/test/result_screen_media_test.dart: Completed-before-arrival result shows intro video screen
+00:01 +59: /Users/moonkong/dev/timey_rider/test/result_screen_media_test.dart: Completed-before-arrival result shows intro video screen
+00:01 +59: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_service_test.dart: Playback failure does not break stop or later restart
+Timer end alarm playback failed: PlatformException(test-playback-failure, null, null, null)
+#0      StandardMethodCodec.decodeEnvelope (package:flutter/src/services/message_codecs.dart:653:7)
+#1      MethodChannel._invokeMethod (package:flutter/src/services/platform_channel.dart:366:18)
+<asynchronous suspension>
+#2      AudioPlayer.play (package:audioplayers/src/audioplayer.dart:206:7)
+<asynchronous suspension>
+#3      AudioplayersTimerAudioService.startTimerEndAlarm.<anonymous closure> (package:timey_rider/services/timer_audio_service.dart:341:9)
+<asynchronous suspension>
+#4      main.<anonymous closure> (file:///Users/moonkong/dev/timey_rider/test/timer_end_alarm_service_test.dart:173:5)
+<asynchronous suspension>
+#5      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#6      Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#7      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+00:01 +60: /Users/moonkong/dev/timey_rider/test/result_screen_media_test.dart: Completed-before-arrival result shows intro video screen
+00:01 +61: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen plays motivation voice after video starts
+00:01 +62: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen plays motivation voice after video starts
+00:01 +63: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen plays motivation voice after video starts
+00:01 +64: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen plays motivation voice after video starts
+00:02 +65: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen plays motivation voice after video starts
+00:02 +66: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen plays motivation voice after video starts
+00:02 +67: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen plays motivation voice after video starts
+00:02 +68: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen plays motivation voice after video starts
+00:02 +69: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen plays motivation voice after video starts
+00:02 +70: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen plays motivation voice after video starts
+00:02 +71: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen plays motivation voice after video starts
+00:02 +72: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen plays motivation voice after video starts
+00:02 +73: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen plays motivation voice after video starts
+00:02 +74: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen plays motivation voice after video starts
+00:02 +75: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen plays motivation voice after video starts
+00:02 +76: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen plays motivation voice after video starts
+00:02 +77: /Users/moonkong/dev/timey_rider/test/home_active_session_test.dart: Home screen opens a saved active timer session
+00:02 +78: /Users/moonkong/dev/timey_rider/test/home_active_session_test.dart: Home screen opens a saved active timer session
+00:02 +79: /Users/moonkong/dev/timey_rider/test/home_active_session_test.dart: Home screen opens a saved active timer session
+00:02 +80: /Users/moonkong/dev/timey_rider/test/home_active_session_test.dart: Home screen opens a saved active timer session
+00:02 +81: /Users/moonkong/dev/timey_rider/test/home_active_session_test.dart: Home screen opens a saved active timer session
+00:03 +82: /Users/moonkong/dev/timey_rider/test/home_active_session_test.dart: Home screen opens a saved active timer session
+00:03 +83: /Users/moonkong/dev/timey_rider/test/home_active_session_test.dart: Home screen opens a saved active timer session
+00:03 +84: /Users/moonkong/dev/timey_rider/test/home_active_session_test.dart: Home screen opens a saved active timer session
+00:03 +85: /Users/moonkong/dev/timey_rider/test/home_active_session_test.dart: Home screen opens a saved active timer session
+00:03 +86: /Users/moonkong/dev/timey_rider/test/home_active_session_test.dart: Home screen opens a saved active timer session
+00:03 +87: /Users/moonkong/dev/timey_rider/test/home_active_session_test.dart: Home screen opens a saved active timer session
+00:03 +88: /Users/moonkong/dev/timey_rider/test/home_active_session_test.dart: Home screen opens a saved active timer session
+00:03 +89: /Users/moonkong/dev/timey_rider/test/home_active_session_test.dart: Home screen opens a saved active timer session
+00:03 +90: /Users/moonkong/dev/timey_rider/test/locale_smoke_test.dart: English locale shows English home copy
+00:03 +91: /Users/moonkong/dev/timey_rider/test/locale_smoke_test.dart: English locale shows English home copy
+00:04 +92: /Users/moonkong/dev/timey_rider/test/locale_smoke_test.dart: English locale shows English home copy
+00:04 +93: /Users/moonkong/dev/timey_rider/test/locale_smoke_test.dart: English locale shows English home copy
+00:04 +94: /Users/moonkong/dev/timey_rider/test/locale_smoke_test.dart: English locale shows English home copy
+00:04 +95: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen uses three-minute motivation cadence for long timer
+00:04 +96: /Users/moonkong/dev/timey_rider/test/timer_builder_test.dart: Timer builder shows all manual marker choices
+00:04 +97: /Users/moonkong/dev/timey_rider/test/timer_builder_test.dart: Timer builder shows all manual marker choices
+00:04 +98: /Users/moonkong/dev/timey_rider/test/timer_builder_test.dart: Timer builder shows all manual marker choices
+00:04 +99: /Users/moonkong/dev/timey_rider/test/timer_builder_test.dart: Timer builder shows all manual marker choices
+00:04 +100: /Users/moonkong/dev/timey_rider/test/timer_builder_test.dart: Timer builder shows all manual marker choices
+00:04 +101: /Users/moonkong/dev/timey_rider/test/timer_builder_test.dart: Timer builder shows all manual marker choices
+00:04 +102: /Users/moonkong/dev/timey_rider/test/timer_builder_test.dart: Timer builder shows all manual marker choices
+00:04 +103: /Users/moonkong/dev/timey_rider/test/timer_builder_test.dart: Timer builder shows all manual marker choices
+00:04 +104: /Users/moonkong/dev/timey_rider/test/timer_builder_test.dart: Timer builder shows all manual marker choices
+00:04 +105: /Users/moonkong/dev/timey_rider/test/timer_builder_test.dart: Timer builder shows all manual marker choices
+00:04 +106: /Users/moonkong/dev/timey_rider/test/timer_builder_test.dart: Timer builder shows all manual marker choices
+00:04 +107: /Users/moonkong/dev/timey_rider/test/timer_builder_test.dart: Timer builder shows all manual marker choices
+00:04 +108: /Users/moonkong/dev/timey_rider/test/timer_builder_test.dart: Timer builder shows all manual marker choices
+00:04 +109: /Users/moonkong/dev/timey_rider/test/timer_builder_test.dart: Timer builder shows all manual marker choices
+00:04 +110: /Users/moonkong/dev/timey_rider/test/result_screen_help_layout_test.dart: Success result screen uses portrait background after intro
+00:05 +111: /Users/moonkong/dev/timey_rider/test/result_screen_help_layout_test.dart: Success result screen uses portrait background after intro
+00:05 +112: /Users/moonkong/dev/timey_rider/test/result_screen_help_layout_test.dart: Success result screen uses portrait background after intro
+00:05 +113: /Users/moonkong/dev/timey_rider/test/home_active_session_test.dart: Starting a new timer with an active session asks first
+00:05 +114: /Users/moonkong/dev/timey_rider/test/home_active_session_test.dart: Starting a new timer with an active session asks first
+00:05 +115: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen closes active motivation video when disabled
+00:05 +116: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen closes active motivation video when disabled
+00:05 +117: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen closes active motivation video when disabled
+00:05 +118: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen closes active motivation video when disabled
+00:05 +119: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen closes active motivation video when disabled
+00:05 +120: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen closes active motivation video when disabled
+00:05 +121: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen closes active motivation video when disabled
+00:05 +122: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen closes active motivation video when disabled
+00:05 +123: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen closes active motivation video when disabled
+00:05 +124: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen closes active motivation video when disabled
+00:05 +125: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen closes active motivation video when disabled
+00:05 +126: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen closes active motivation video when disabled
+00:05 +127: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen closes active motivation video when disabled
+00:05 +128: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen closes active motivation video when disabled
+00:05 +129: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen closes active motivation video when disabled
+00:05 +130: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen closes active motivation video when disabled
+00:05 +131: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen closes active motivation video when disabled
+00:05 +132: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen closes active motivation video when disabled
+00:05 +133: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen closes active motivation video when disabled
+00:05 +134: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen closes active motivation video when disabled
+00:05 +135: /Users/moonkong/dev/timey_rider/test/timer_builder_test.dart: Timer builder automatic marker starts timer
+00:05 +136: /Users/moonkong/dev/timey_rider/test/timer_builder_test.dart: Timer builder automatic marker starts timer
+00:05 +137: /Users/moonkong/dev/timey_rider/test/activity_history_linked_delete_screen_test.dart: real route observer refreshes home history stickers and returned goal after linked delete
+00:05 +138: /Users/moonkong/dev/timey_rider/test/activity_history_linked_delete_screen_test.dart: real route observer refreshes home history stickers and returned goal after linked delete
+00:06 +139: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer motivation settings dismiss keeps pending changes unapplied
+00:06 +140: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer motivation settings dismiss keeps pending changes unapplied
+00:06 +141: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer motivation settings dismiss keeps pending changes unapplied
+00:06 +142: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer motivation settings dismiss keeps pending changes unapplied
+00:06 +143: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer motivation settings dismiss keeps pending changes unapplied
+00:06 +144: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer motivation settings dismiss keeps pending changes unapplied
+00:06 +145: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer motivation settings dismiss keeps pending changes unapplied
+00:06 +146: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer motivation settings dismiss keeps pending changes unapplied
+00:06 +147: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer motivation settings dismiss keeps pending changes unapplied
+00:06 +148: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer motivation settings dismiss keeps pending changes unapplied
+00:06 +149: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer motivation settings dismiss keeps pending changes unapplied
+00:06 +150: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer motivation settings dismiss keeps pending changes unapplied
+00:06 +151: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer motivation settings dismiss keeps pending changes unapplied
+00:06 +152: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer motivation settings dismiss keeps pending changes unapplied
+00:06 +153: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer motivation settings dismiss keeps pending changes unapplied
+00:06 +154: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer motivation settings dismiss keeps pending changes unapplied
+00:06 +155: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer motivation settings dismiss keeps pending changes unapplied
+00:06 +156: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer motivation settings dismiss keeps pending changes unapplied
+00:06 +157: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer motivation settings dismiss keeps pending changes unapplied
+00:06 +158: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer motivation settings dismiss keeps pending changes unapplied
+00:06 +159: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer motivation settings dismiss keeps pending changes unapplied
+00:06 +160: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer motivation settings dismiss keeps pending changes unapplied
+00:06 +161: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer motivation settings dismiss keeps pending changes unapplied
+00:06 +162: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer motivation settings dismiss keeps pending changes unapplied
+00:06 +163: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer motivation settings dismiss keeps pending changes unapplied
+00:06 +164: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer motivation settings dismiss keeps pending changes unapplied
+00:06 +165: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer motivation settings dismiss keeps pending changes unapplied
+00:06 +166: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +167: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +168: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +169: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +170: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +171: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +172: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +173: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +174: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +175: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +176: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +177: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +178: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +179: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +180: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +181: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +182: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +183: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +184: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +184: /Users/moonkong/dev/timey_rider/test/vehicle_pack_purchase_controller_test.dart: offline recovery preserves cached unlocked entitlement
+Unable to recover purchases: Bad state: offline
+00:07 +185: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +186: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +187: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +188: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +189: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +190: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +191: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +192: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +193: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +194: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +195: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +196: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +197: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +198: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves the latest started timer preset
+00:07 +199: /Users/moonkong/dev/timey_rider/test/avatar_setup_guide_test.dart: Custom avatar guide explains phone and AI methods before prompt
+00:08 +200: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen skips motivation videos when disabled
+00:08 +201: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen skips motivation videos when disabled
+00:08 +202: /Users/moonkong/dev/timey_rider/test/vehicle_selection_card_test.dart: Vehicle choices fill available width at 200pt
+00:08 +203: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home screen vehicle sections render confirmed custom avatar
+00:08 +204: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home screen vehicle sections render confirmed custom avatar
+00:08 +205: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home screen vehicle sections render confirmed custom avatar
+00:08 +206: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home screen vehicle sections render confirmed custom avatar
+00:08 +207: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home screen vehicle sections render confirmed custom avatar
+00:08 +208: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home screen vehicle sections render confirmed custom avatar
+00:08 +209: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home screen vehicle sections render confirmed custom avatar
+00:08 +210: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home screen vehicle sections render confirmed custom avatar
+00:08 +211: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home screen vehicle sections render confirmed custom avatar
+00:08 +212: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home screen vehicle sections render confirmed custom avatar
+00:08 +213: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home screen vehicle sections render confirmed custom avatar
+00:08 +214: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home screen vehicle sections render confirmed custom avatar
+00:09 +215: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home screen vehicle sections render confirmed custom avatar
+00:09 +216: /Users/moonkong/dev/timey_rider/test/timer_course_overview_test.dart: TimerScreen course overview scrolls back to vehicle progress
+00:09 +217: /Users/moonkong/dev/timey_rider/test/timer_course_overview_test.dart: TimerScreen course overview scrolls back to vehicle progress
+00:09 +218: /Users/moonkong/dev/timey_rider/test/timer_course_overview_test.dart: TimerScreen course overview scrolls back to vehicle progress
+00:09 +219: /Users/moonkong/dev/timey_rider/test/timer_course_overview_test.dart: TimerScreen course overview scrolls back to vehicle progress
+00:09 +220: /Users/moonkong/dev/timey_rider/test/timer_course_overview_test.dart: TimerScreen course overview scrolls back to vehicle progress
+00:09 +221: /Users/moonkong/dev/timey_rider/test/timer_course_overview_test.dart: TimerScreen course overview scrolls back to vehicle progress
+00:09 +222: /Users/moonkong/dev/timey_rider/test/timer_course_overview_test.dart: TimerScreen course overview scrolls back to vehicle progress
+00:09 +223: /Users/moonkong/dev/timey_rider/test/timer_course_overview_test.dart: TimerScreen course overview scrolls back to vehicle progress
+00:09 +224: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen hides compact landscape motivation entry point when unavailable
+00:09 +225: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen hides compact landscape motivation entry point when unavailable
+00:09 +226: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen hides compact landscape motivation entry point when unavailable
+00:09 +227: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen hides compact landscape motivation entry point when unavailable
+00:09 +228: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen hides compact landscape motivation entry point when unavailable
+00:09 +229: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen hides compact landscape motivation entry point when unavailable
+00:09 +230: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen hides compact landscape motivation entry point when unavailable
+00:09 +231: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen hides compact landscape motivation entry point when unavailable
+00:09 +232: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen hides compact landscape motivation entry point when unavailable
+00:09 +233: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home screen shows saved avatar only on its vehicle choice
+00:09 +234: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home screen shows saved avatar only on its vehicle choice
+00:09 +235: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home screen shows saved avatar only on its vehicle choice
+00:09 +236: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home screen shows saved avatar only on its vehicle choice
+00:09 +237: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home screen shows saved avatar only on its vehicle choice
+00:09 +238: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home screen shows saved avatar only on its vehicle choice
+00:09 +239: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves a named custom timer preset
+00:09 +240: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves a named custom timer preset
+00:09 +241: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves a named custom timer preset
+00:09 +242: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves a named custom timer preset
+00:09 +243: /Users/moonkong/dev/timey_rider/test/timer_builder_preset_test.dart: Timer builder saves a named custom timer preset
+00:09 +244: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen blocks restored motivation-enabled session when unavailable
+00:09 +245: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen blocks restored motivation-enabled session when unavailable
+00:09 +246: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen blocks restored motivation-enabled session when unavailable
+00:09 +247: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen blocks restored motivation-enabled session when unavailable
+00:09 +248: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen blocks restored motivation-enabled session when unavailable
+00:09 +249: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen blocks restored motivation-enabled session when unavailable
+00:09 +250: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen blocks restored motivation-enabled session when unavailable
+00:09 +251: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen blocks restored motivation-enabled session when unavailable
+00:09 +252: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen blocks restored motivation-enabled session when unavailable
+00:09 +253: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen blocks restored motivation-enabled session when unavailable
+00:09 +254: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen blocks restored motivation-enabled session when unavailable
+00:09 +255: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen blocks restored motivation-enabled session when unavailable
+00:09 +256: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen blocks restored motivation-enabled session when unavailable
+00:09 +257: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen blocks restored motivation-enabled session when unavailable
+00:09 +258: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen blocks restored motivation-enabled session when unavailable
+00:09 +259: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen blocks restored motivation-enabled session when unavailable
+00:09 +260: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen blocks restored motivation-enabled session when unavailable
+00:09 +261: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen blocks restored motivation-enabled session when unavailable
+00:09 +262: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen blocks restored motivation-enabled session when unavailable
+00:09 +263: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen blocks restored motivation-enabled session when unavailable
+00:09 +264: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen blocks restored motivation-enabled session when unavailable
+00:09 +265: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen blocks restored motivation-enabled session when unavailable
+00:09 +266: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen blocks restored motivation-enabled session when unavailable
+00:09 +267: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen blocks restored motivation-enabled session when unavailable
+00:09 +268: /Users/moonkong/dev/timey_rider/test/timer_motivation_test.dart: Timer screen blocks restored motivation-enabled session when unavailable
+00:09 +269: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:09 +270: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:09 +271: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:09 +272: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:09 +273: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:09 +274: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:09 +275: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:09 +276: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:09 +277: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:09 +278: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:09 +279: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:09 +280: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +281: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +282: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +283: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +284: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +285: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +286: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +287: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +288: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +289: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +290: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +291: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +292: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +293: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +294: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +295: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +296: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +297: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +298: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +299: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +300: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +301: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +302: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +303: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +304: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +305: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +306: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +307: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +308: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +309: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +310: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +311: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +312: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +313: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +314: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +315: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +316: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +317: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +318: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +319: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +320: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +321: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +322: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +323: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +324: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +325: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +326: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +327: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +328: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +329: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +330: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +331: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +332: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +333: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +334: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +335: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +336: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +337: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +338: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +339: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +340: /Users/moonkong/dev/timey_rider/test/home_avatar_vehicle_test.dart: Home avatar CTA opens avatar setup screen
+00:10 +341: /Users/moonkong/dev/timey_rider/test/timer_course_overview_test.dart: TimerScreen course overview can run again after finishing
+00:10 +342: /Users/moonkong/dev/timey_rider/test/timer_course_overview_test.dart: TimerScreen course overview can run again after finishing
+00:10 +343: /Users/moonkong/dev/timey_rider/test/timer_course_overview_test.dart: TimerScreen course overview can run again after finishing
+00:10 +344: /Users/moonkong/dev/timey_rider/test/timer_course_overview_test.dart: TimerScreen course overview can run again after finishing
+00:10 +345: /Users/moonkong/dev/timey_rider/test/timer_course_overview_test.dart: TimerScreen course overview can run again after finishing
+00:10 +346: /Users/moonkong/dev/timey_rider/test/timer_course_overview_test.dart: TimerScreen course overview can run again after finishing
+00:10 +347: /Users/moonkong/dev/timey_rider/test/timer_course_overview_test.dart: TimerScreen course overview can run again after finishing
+00:10 +348: /Users/moonkong/dev/timey_rider/test/iap_purchase_client_test.dart: Android acknowledgement rejects non-OK billing response
+00:10 +349: /Users/moonkong/dev/timey_rider/test/iap_purchase_client_test.dart: Android acknowledgement rejects non-OK billing response
+00:10 +350: /Users/moonkong/dev/timey_rider/test/iap_purchase_client_test.dart: Android acknowledgement rejects non-OK billing response
+00:10 +351: /Users/moonkong/dev/timey_rider/test/iap_purchase_client_test.dart: Android acknowledgement rejects non-OK billing response
+00:10 +352: /Users/moonkong/dev/timey_rider/test/iap_purchase_client_test.dart: Android acknowledgement rejects non-OK billing response
+00:10 +353: /Users/moonkong/dev/timey_rider/test/iap_purchase_client_test.dart: Android acknowledgement rejects non-OK billing response
+00:10 +354: /Users/moonkong/dev/timey_rider/test/iap_purchase_client_test.dart: Android acknowledgement rejects non-OK billing response
+00:10 +355: /Users/moonkong/dev/timey_rider/test/iap_purchase_client_test.dart: Android acknowledgement rejects non-OK billing response
+00:10 +356: /Users/moonkong/dev/timey_rider/test/iap_purchase_client_test.dart: Android acknowledgement rejects non-OK billing response
+00:10 +357: /Users/moonkong/dev/timey_rider/test/iap_purchase_client_test.dart: Android acknowledgement rejects non-OK billing response
+00:10 +358: /Users/moonkong/dev/timey_rider/test/iap_purchase_client_test.dart: Android acknowledgement rejects non-OK billing response
+00:10 +359: /Users/moonkong/dev/timey_rider/test/iap_purchase_client_test.dart: Android acknowledgement rejects non-OK billing response
+00:10 +360: /Users/moonkong/dev/timey_rider/test/timer_course_overview_test.dart: TimerScreen course overview cancels when exit is canceled
+00:10 +361: /Users/moonkong/dev/timey_rider/test/timer_course_overview_test.dart: TimerScreen course overview cancels when exit is canceled
+00:10 +362: /Users/moonkong/dev/timey_rider/test/timer_course_overview_test.dart: TimerScreen course overview cancels when exit is canceled
+00:10 +363: /Users/moonkong/dev/timey_rider/test/timer_course_overview_test.dart: TimerScreen course overview cancels when exit is canceled
+00:10 +364: /Users/moonkong/dev/timey_rider/test/timer_course_overview_test.dart: TimerScreen course overview cancels when exit is canceled
+00:10 +365: /Users/moonkong/dev/timey_rider/test/timer_course_overview_test.dart: TimerScreen course overview cancels when exit is canceled
+00:10 +366: /Users/moonkong/dev/timey_rider/test/timer_course_overview_test.dart: TimerScreen course overview exit waits for session clear
+00:10 +367: /Users/moonkong/dev/timey_rider/test/timer_course_overview_test.dart: TimerScreen course overview complete reaches result screen
+00:11 +368: /Users/moonkong/dev/timey_rider/test/parent_gate_sheet_test.dart: parent gate shows an error before accepting the answer
+00:11 +369: /Users/moonkong/dev/timey_rider/test/parent_gate_sheet_test.dart: parent gate shows an error before accepting the answer
+00:11 +370: /Users/moonkong/dev/timey_rider/test/parent_gate_sheet_test.dart: parent gate shows an error before accepting the answer
+00:11 +371: /Users/moonkong/dev/timey_rider/test/parent_gate_sheet_test.dart: parent gate shows an error before accepting the answer
+00:11 +372: /Users/moonkong/dev/timey_rider/test/parent_gate_sheet_test.dart: parent gate shows an error before accepting the answer
+00:11 +373: /Users/moonkong/dev/timey_rider/test/parent_gate_sheet_test.dart: parent gate shows an error before accepting the answer
+00:11 +374: /Users/moonkong/dev/timey_rider/test/parent_gate_sheet_test.dart: parent gate shows an error before accepting the answer
+00:11 +375: /Users/moonkong/dev/timey_rider/test/parent_gate_sheet_test.dart: parent gate shows an error before accepting the answer
+00:11 +376: /Users/moonkong/dev/timey_rider/test/parent_gate_sheet_test.dart: parent gate shows an error before accepting the answer
+00:11 +377: /Users/moonkong/dev/timey_rider/test/parent_gate_sheet_test.dart: parent gate shows an error before accepting the answer
+00:11 +378: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U08 repeated open100 preserves empty presets and newly saved settings
+00:11 +379: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U08 repeated open100 preserves empty presets and newly saved settings
+00:12 +380: /Users/moonkong/dev/timey_rider/test/vehicle_pack_info_sheet_test.dart: vehicle pack info sheet continues with guardian flow
+00:12 +381: /Users/moonkong/dev/timey_rider/test/vehicle_pack_info_sheet_test.dart: vehicle pack info sheet continues with guardian flow
+00:12 +382: /Users/moonkong/dev/timey_rider/test/vehicle_pack_info_sheet_test.dart: vehicle pack info sheet continues with guardian flow
+00:12 +383: /Users/moonkong/dev/timey_rider/test/vehicle_pack_info_sheet_test.dart: vehicle pack info sheet continues with guardian flow
+00:12 +384: /Users/moonkong/dev/timey_rider/test/vehicle_pack_info_sheet_test.dart: vehicle pack info sheet continues with guardian flow
+00:12 +385: /Users/moonkong/dev/timey_rider/test/vehicle_pack_info_sheet_test.dart: vehicle pack info sheet continues with guardian flow
+00:12 +386: /Users/moonkong/dev/timey_rider/test/vehicle_pack_info_sheet_test.dart: vehicle pack info sheet continues with guardian flow
+00:12 +387: /Users/moonkong/dev/timey_rider/test/vehicle_pack_info_sheet_test.dart: vehicle pack info sheet continues with guardian flow
+00:12 +388: /Users/moonkong/dev/timey_rider/test/vehicle_pack_info_sheet_test.dart: vehicle pack info sheet continues with guardian flow
+00:12 +389: /Users/moonkong/dev/timey_rider/test/vehicle_pack_info_sheet_test.dart: vehicle pack info sheet continues with guardian flow
+00:12 +390: /Users/moonkong/dev/timey_rider/test/vehicle_pack_info_sheet_test.dart: vehicle pack info sheet continues with guardian flow
+00:12 +391: /Users/moonkong/dev/timey_rider/test/vehicle_pack_info_sheet_test.dart: vehicle pack info sheet continues with guardian flow
+00:12 +392: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: Small phone arrival stays visible: en scale 1.0 arrivalPrimaryButton
+00:12 +393: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: Small phone arrival stays visible: en scale 1.0 arrivalPrimaryButton
+00:12 +394: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: Small phone arrival stays visible: en scale 1.0 arrivalPrimaryButton
+00:12 +395: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: Small phone arrival stays visible: en scale 1.0 arrivalPrimaryButton
+00:12 +396: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: Small phone arrival stays visible: en scale 1.0 arrivalPrimaryButton
+00:13 +397: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: Small phone arrival stays visible: en scale 1.0 arrivalPrimaryButton
+00:13 +398: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: Small phone arrival stays visible: en scale 1.0 arrivalPrimaryButton
+00:13 +399: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: Small phone arrival stays visible: en scale 1.0 arrivalPrimaryButton
+00:13 +399 ~1: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: Small phone arrival stays visible: en scale 1.0 arrivalPrimaryButton
+00:13 +400 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:14 +401 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:14 +402 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:14 +403 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:14 +404 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:14 +405 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:14 +406 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:14 +407 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:14 +408 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:14 +409 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:14 +410 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:14 +411 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:14 +412 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:14 +413 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:14 +414 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:14 +415 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:14 +416 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:14 +417 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:14 +418 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:14 +419 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:14 +420 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:14 +421 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:14 +422 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:14 +423 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:14 +424 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:15 +425 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:15 +426 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:15 +427 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:15 +428 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U17 concurrent profile/entitlement/config updates preserve independent fields
+00:15 +429 ~1: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: brushing arrivalSecondaryButton stops alarm before saving completes
+00:15 +430 ~1: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: brushing arrivalSecondaryButton stops alarm before saving completes
+00:15 +431 ~1: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: brushing arrivalSecondaryButton stops alarm before saving completes
+00:15 +432 ~1: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: brushing arrivalSecondaryButton stops alarm before saving completes
+00:15 +433 ~1: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: brushing arrivalSecondaryButton stops alarm before saving completes
+00:15 +434 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: concurrent start20 admits exactly one active session
+00:15 +435 ~1: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: play arrivalPrimaryButton stops alarm before saving completes
+00:15 +436 ~1: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: play arrivalPrimaryButton stops alarm before saving completes
+00:15 +437 ~1: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: play arrivalPrimaryButton stops alarm before saving completes
+00:15 +438 ~1: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: play arrivalPrimaryButton stops alarm before saving completes
+00:15 +439 ~1: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: play arrivalPrimaryButton stops alarm before saving completes
+00:15 +440 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: existing Daily reward policy fixture completedBeforeEnd/true
+00:15 +441 ~1: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: Save failure and retry do not restart acknowledged alarm
+00:15 +442 ~1: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: Save failure and retry do not restart acknowledged alarm
+00:15 +443 ~1: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: Save failure and retry do not restart acknowledged alarm
+00:15 +444 ~1: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: Save failure and retry do not restart acknowledged alarm
+00:15 +445 ~1: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: Save failure and retry do not restart acknowledged alarm
+Unable to persist completed activity: Bad state: Test save failure
+00:15 +446 ~1: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: Save failure and retry do not restart acknowledged alarm
+Unable to persist completed activity: Bad state: Test save failure
+00:15 +447 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: real SQLITE_FULL rolls back mode/outcome/session and permits retry
+00:15 +448 ~1: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: Completion waits for alarm stop before saving and navigation
+00:15 +449 ~1: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: Completion waits for alarm stop before saving and navigation
+00:15 +450 ~1: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: Completion waits for alarm stop before saving and navigation
+00:15 +451 ~1: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: Completion waits for alarm stop before saving and navigation
+00:15 +452 ~1: /Users/moonkong/dev/timey_rider/test/unified_database_test.dart: U09 future DB fails closed without reset
+error UnifiedDataException: Newer unified schema; refusing reset during open, closing...
+00:15 +453 ~1: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: Lifecycle stops alarm and resumes only while unconfirmed
+00:15 +454 ~1: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: Lifecycle stops alarm and resumes only while unconfirmed
+00:15 +455 ~1: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: Lifecycle stops alarm and resumes only while unconfirmed
+00:15 +456 ~1: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: Lifecycle stops alarm and resumes only while unconfirmed
+00:15 +457 ~1: /Users/moonkong/dev/timey_rider/test/timer_end_alarm_test.dart: Lifecycle stops alarm and resumes only while unconfirmed
+00:16 +458 ~1: /Users/moonkong/dev/timey_rider/test/onboarding_screen_test.dart: Korean onboarding first card shows localized copy
+00:16 +459 ~1: /Users/moonkong/dev/timey_rider/test/onboarding_screen_test.dart: Korean onboarding first card shows localized copy
+00:16 +460 ~1: /Users/moonkong/dev/timey_rider/test/onboarding_screen_test.dart: Korean onboarding first card shows localized copy
+00:16 +461 ~1: /Users/moonkong/dev/timey_rider/test/result_screen_test.dart: Needs-more-time result screen skips the intro video
+00:16 +462 ~1: /Users/moonkong/dev/timey_rider/test/result_screen_test.dart: Needs-more-time result screen skips the intro video
+00:16 +463 ~1: /Users/moonkong/dev/timey_rider/test/result_screen_test.dart: Needs-more-time result screen skips the intro video
+00:16 +464 ~1: /Users/moonkong/dev/timey_rider/test/result_screen_test.dart: Needs-more-time result screen skips the intro video
+00:16 +465 ~1: /Users/moonkong/dev/timey_rider/test/result_screen_test.dart: Needs-more-time result screen skips the intro video
+00:16 +466 ~1: /Users/moonkong/dev/timey_rider/test/result_screen_test.dart: Needs-more-time result screen skips the intro video
+00:16 +467 ~1: /Users/moonkong/dev/timey_rider/test/result_screen_test.dart: Needs-more-time result screen skips the intro video
+00:16 +468 ~1: /Users/moonkong/dev/timey_rider/test/result_screen_test.dart: Needs-more-time result screen skips the intro video
+00:16 +469 ~1: /Users/moonkong/dev/timey_rider/test/result_screen_test.dart: Needs-more-time result screen skips the intro video
+00:16 +470 ~1: /Users/moonkong/dev/timey_rider/test/result_screen_test.dart: Needs-more-time result screen skips the intro video
+00:16 +471 ~1: /Users/moonkong/dev/timey_rider/test/result_screen_test.dart: Needs-more-time result screen skips the intro video
+00:16 +472 ~1: /Users/moonkong/dev/timey_rider/test/result_screen_test.dart: Needs-more-time result screen skips the intro video
+00:16 +473 ~1: /Users/moonkong/dev/timey_rider/test/result_screen_test.dart: Needs-more-time result screen skips the intro video
+00:16 +474 ~1: /Users/moonkong/dev/timey_rider/test/result_screen_test.dart: Needs-more-time result screen skips the intro video
+00:16 +475 ~1: /Users/moonkong/dev/timey_rider/test/result_screen_test.dart: Needs-more-time result screen skips the intro video
+00:16 +476 ~1: /Users/moonkong/dev/timey_rider/test/result_screen_test.dart: Needs-more-time result screen skips the intro video
+00:17 +477 ~1: /Users/moonkong/dev/timey_rider/test/result_screen_test.dart: Needs-more-time result screen skips the intro video
+00:17 +478 ~1: /Users/moonkong/dev/timey_rider/test/result_screen_test.dart: Needs-more-time result screen skips the intro video
+00:17 +479 ~1: /Users/moonkong/dev/timey_rider/test/result_screen_test.dart: Needs-more-time result screen skips the intro video
+00:17 +480 ~1: /Users/moonkong/dev/timey_rider/test/result_screen_test.dart: Needs-more-time result screen skips the intro video
+00:17 +481 ~1: /Users/moonkong/dev/timey_rider/test/result_screen_test.dart: Needs-more-time result screen skips the intro video
+00:17 +482 ~1: /Users/moonkong/dev/timey_rider/test/result_screen_test.dart: Time-ended result skips reward intro and sticker copy
+00:17 +483 ~1: /Users/moonkong/dev/timey_rider/test/result_screen_test.dart: Result screen records after the sticker choice
+00:17 +484 ~1: /Users/moonkong/dev/timey_rider/test/result_screen_test.dart: Result screen records selected vehicle sticker
+00:18 +485 ~1: /Users/moonkong/dev/timey_rider/test/home_vehicle_selection_test.dart: Home screen shows vehicle summary above timer builder
+00:19 +486 ~1: /Users/moonkong/dev/timey_rider/test/home_vehicle_selection_test.dart: Home screen shows vehicle summary above timer builder
+00:19 +487 ~1: /Users/moonkong/dev/timey_rider/test/app_purchase_recovery_test.dart: app queries interrupted purchases on startup and foreground
+00:19 +488 ~1: /Users/moonkong/dev/timey_rider/test/timer_session_audio_test.dart: TimerScreen passes marker ids to road markers
+00:19 +489 ~1: /Users/moonkong/dev/timey_rider/test/timer_session_audio_test.dart: TimerScreen passes marker ids to road markers
+00:19 +490 ~1: /Users/moonkong/dev/timey_rider/test/timer_session_audio_test.dart: TimerScreen passes marker ids to road markers
+00:19 +491 ~1: /Users/moonkong/dev/timey_rider/test/timer_session_audio_test.dart: TimerScreen passes marker ids to road markers
+00:19 +492 ~1: /Users/moonkong/dev/timey_rider/test/timer_session_audio_test.dart: TimerScreen passes marker ids to road markers
+00:19 +493 ~1: /Users/moonkong/dev/timey_rider/test/timer_session_audio_test.dart: TimerScreen passes marker ids to road markers
+00:19 +494 ~1: /Users/moonkong/dev/timey_rider/test/timer_session_audio_test.dart: TimerScreen passes marker ids to road markers
+00:20 +495 ~1: /Users/moonkong/dev/timey_rider/test/timer_session_audio_test.dart: TimerScreen passes marker ids to road markers
+00:20 +496 ~1: /Users/moonkong/dev/timey_rider/test/reward_history_screen_test.dart: Reward goal creation form saves a goal
+00:20 +497 ~1: /Users/moonkong/dev/timey_rider/test/reward_history_screen_test.dart: Reward goal creation form saves a goal
+00:20 +498 ~1: /Users/moonkong/dev/timey_rider/test/reward_history_screen_test.dart: Reward goal creation form saves a goal
+00:20 +499 ~1: /Users/moonkong/dev/timey_rider/test/reward_history_screen_test.dart: Reward goal creation form saves a goal
+00:20 +500 ~1: /Users/moonkong/dev/timey_rider/test/reward_history_screen_test.dart: Reward goal creation form saves a goal
+00:20 +501 ~1: /Users/moonkong/dev/timey_rider/test/reward_history_screen_test.dart: Reward goal creation form saves a goal
+00:20 +502 ~1: /Users/moonkong/dev/timey_rider/test/reward_history_screen_test.dart: Reward goal creation form saves a goal
+00:20 +503 ~1: /Users/moonkong/dev/timey_rider/test/reward_history_screen_test.dart: Reward goal creation form saves a goal
+00:20 +504 ~1: /Users/moonkong/dev/timey_rider/test/timer_session_audio_test.dart: TimerScreen hides road markers when marker mode is off
+00:20 +505 ~1: /Users/moonkong/dev/timey_rider/test/timer_session_audio_test.dart: TimerScreen hides road markers when marker mode is off
+00:20 +506 ~1: /Users/moonkong/dev/timey_rider/test/timer_layout_lifecycle_test.dart: Timer screen keeps vehicle fixed when paused
+00:20 +507 ~1: /Users/moonkong/dev/timey_rider/test/timer_layout_lifecycle_test.dart: Timer screen keeps vehicle fixed when paused
+00:20 +508 ~1: /Users/moonkong/dev/timey_rider/test/timer_layout_lifecycle_test.dart: Timer screen keeps vehicle fixed when paused
+00:20 +509 ~1: /Users/moonkong/dev/timey_rider/test/timer_layout_lifecycle_test.dart: Timer screen keeps vehicle fixed when paused
+00:20 +510 ~1: /Users/moonkong/dev/timey_rider/test/timer_layout_lifecycle_test.dart: Timer screen keeps vehicle fixed when paused
+00:20 +511 ~1: /Users/moonkong/dev/timey_rider/test/timer_layout_lifecycle_test.dart: Timer screen keeps vehicle fixed when paused
+00:20 +512 ~1: /Users/moonkong/dev/timey_rider/test/timer_layout_lifecycle_test.dart: Timer screen keeps vehicle fixed when paused
+00:20 +513 ~1: /Users/moonkong/dev/timey_rider/test/timer_layout_lifecycle_test.dart: Timer screen keeps vehicle fixed when paused
+00:20 +514 ~1: /Users/moonkong/dev/timey_rider/test/timer_layout_lifecycle_test.dart: Timer screen keeps vehicle fixed when paused
+00:20 +515 ~1: /Users/moonkong/dev/timey_rider/test/timer_layout_lifecycle_test.dart: Timer screen keeps vehicle fixed when paused
+00:20 +516 ~1: /Users/moonkong/dev/timey_rider/test/timer_layout_lifecycle_test.dart: Timer screen keeps vehicle fixed when paused
+00:20 +517 ~1: /Users/moonkong/dev/timey_rider/test/timer_layout_lifecycle_test.dart: Timer screen keeps vehicle fixed when paused
+00:20 +518 ~1: /Users/moonkong/dev/timey_rider/test/timer_layout_lifecycle_test.dart: Timer screen keeps vehicle fixed when paused
+00:21 +519 ~1: /Users/moonkong/dev/timey_rider/test/timer_layout_lifecycle_test.dart: Timer screen keeps vehicle fixed when paused
+00:21 +520 ~1: /Users/moonkong/dev/timey_rider/test/timer_layout_lifecycle_test.dart: Timer screen keeps vehicle fixed when paused
+00:21 +521 ~1: /Users/moonkong/dev/timey_rider/test/timer_layout_lifecycle_test.dart: Timer screen keeps vehicle fixed when paused
+00:21 +522 ~1: /Users/moonkong/dev/timey_rider/test/timer_layout_lifecycle_test.dart: Timer screen keeps vehicle fixed when paused
+00:21 +523 ~1: /Users/moonkong/dev/timey_rider/test/timer_layout_lifecycle_test.dart: Timer screen keeps vehicle fixed when paused
+00:21 +524 ~1: /Users/moonkong/dev/timey_rider/test/timer_layout_lifecycle_test.dart: Timer screen keeps vehicle fixed when paused
+00:21 +525 ~1: /Users/moonkong/dev/timey_rider/test/home_vehicle_selection_test.dart: Timer screen applies avatar config for selected vehicle
+00:21 +526 ~1: /Users/moonkong/dev/timey_rider/test/timer_session_audio_test.dart: TimerScreen disables controls until the timer starts
+00:21 +527 ~1: /Users/moonkong/dev/timey_rider/test/timer_layout_lifecycle_test.dart: Timer screen gives the route primary space in landscape
+00:22 +528 ~1: /Users/moonkong/dev/timey_rider/test/timer_layout_lifecycle_test.dart: Timer screen gives the route primary space in landscape
+00:22 +529 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +530 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +531 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +532 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +533 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +534 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +535 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +536 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +537 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +538 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +539 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +540 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +541 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +542 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +543 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +544 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +545 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +546 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +547 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +548 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +549 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +550 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +551 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +552 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +553 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +554 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +555 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +556 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +557 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +558 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +559 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +560 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +561 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +562 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +563 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +564 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:22 +565 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:23 +566 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:23 +567 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:23 +568 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:23 +569 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile
+00:23 +570 ~1: /Users/moonkong/dev/timey_rider/test/pending_activity_result_test.dart: failed completion persistence keeps active session and can retry
+00:23 +571 ~1: /Users/moonkong/dev/timey_rider/test/pending_activity_result_test.dart: failed completion persistence keeps active session and can retry
+00:23 +572 ~1: /Users/moonkong/dev/timey_rider/test/pending_activity_result_test.dart: failed completion persistence keeps active session and can retry
+00:23 +573 ~1: /Users/moonkong/dev/timey_rider/test/pending_activity_result_test.dart: failed completion persistence keeps active session and can retry
+00:23 +574 ~1: /Users/moonkong/dev/timey_rider/test/pending_activity_result_test.dart: failed completion persistence keeps active session and can retry
+Unable to persist completed activity: Bad state: storage unavailable
+00:23 +575 ~1: /Users/moonkong/dev/timey_rider/test/pending_activity_result_test.dart: failed completion persistence keeps active session and can retry
+00:23 +576 ~1: /Users/moonkong/dev/timey_rider/test/pending_activity_result_test.dart: failed completion persistence keeps active session and can retry
+00:23 +577 ~1: /Users/moonkong/dev/timey_rider/test/pending_activity_result_test.dart: failed completion persistence keeps active session and can retry
+00:23 +578 ~1: /Users/moonkong/dev/timey_rider/test/timer_layout_lifecycle_test.dart: Timer motivation settings sheet scrolls in compact landscape
+00:23 +579 ~1: /Users/moonkong/dev/timey_rider/test/timer_layout_lifecycle_test.dart: Timer motivation settings sheet scrolls in compact landscape
+00:23 +580 ~1: /Users/moonkong/dev/timey_rider/test/timer_layout_lifecycle_test.dart: Timer motivation settings sheet scrolls in compact landscape
+00:23 +581 ~1: /Users/moonkong/dev/timey_rider/test/timer_completion_lifecycle_test.dart: TimerScreen resumes ticking from a restored paused session
+00:23 +582 ~1: /Users/moonkong/dev/timey_rider/test/timer_completion_lifecycle_test.dart: TimerScreen resumes ticking from a restored paused session
+00:23 +583 ~1: /Users/moonkong/dev/timey_rider/test/timer_completion_lifecycle_test.dart: TimerScreen resumes ticking from a restored paused session
+00:24 +584 ~1: /Users/moonkong/dev/timey_rider/test/timer_completion_lifecycle_test.dart: TimerScreen resumes ticking from a restored paused session
+00:24 +585 ~1: /Users/moonkong/dev/timey_rider/test/timer_completion_lifecycle_test.dart: TimerScreen resumes ticking from a restored paused session
+00:24 +586 ~1: /Users/moonkong/dev/timey_rider/test/timer_completion_lifecycle_test.dart: TimerScreen resumes ticking from a restored paused session
+00:24 +587 ~1: /Users/moonkong/dev/timey_rider/test/timer_completion_lifecycle_test.dart: TimerScreen resumes ticking from a restored paused session
+00:24 +588 ~1: /Users/moonkong/dev/timey_rider/test/timer_completion_lifecycle_test.dart: TimerScreen resumes ticking from a restored paused session
+00:24 +589 ~1: /Users/moonkong/dev/timey_rider/test/timer_session_audio_test.dart: TimerScreen toggles sound and syncs timer BGM
+00:24 +590 ~1: /Users/moonkong/dev/timey_rider/test/timer_session_audio_test.dart: TimerScreen toggles sound and syncs timer BGM
+00:24 +591 ~1: /Users/moonkong/dev/timey_rider/test/timer_session_audio_test.dart: TimerScreen toggles sound and syncs timer BGM
+00:24 +592 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:24 +593 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:24 +594 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:24 +595 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:24 +596 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:24 +597 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:24 +598 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:24 +599 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:24 +600 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:24 +601 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:24 +602 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:24 +603 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:24 +604 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:24 +605 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:24 +606 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:24 +607 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:24 +608 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:24 +609 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:24 +610 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:24 +611 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:24 +612 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:24 +613 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:24 +614 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:24 +615 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:24 +616 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:24 +617 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:25 +618 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:25 +619 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:25 +620 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:25 +621 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:25 +622 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:25 +623 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:25 +624 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:25 +625 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:25 +626 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:25 +627 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:25 +628 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:25 +629 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:25 +630 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:25 +631 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:25 +632 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:25 +633 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:25 +634 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:25 +635 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:25 +636 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:25 +637 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:25 +638 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:25 +639 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:25 +640 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:26 +641 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:26 +642 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:26 +643 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:26 +644 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:26 +645 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:26 +646 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:26 +647 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:26 +648 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:26 +649 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:26 +650 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:26 +651 ~1: /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: home switching 100 times keeps only selector and one home
+00:27 +652 ~1: /Users/moonkong/dev/timey_rider/test/timer_completion_lifecycle_test.dart: Time-ended activity opens result after arrival acknowledgement
+00:27 +653 ~1: /Users/moonkong/dev/timey_rider/test/timer_completion_lifecycle_test.dart: Time-ended activity opens result after arrival acknowledgement
+00:27 +654 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Remaining time setting can be turned off
+00:27 +655 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Remaining time setting can be turned off
+00:27 +656 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Remaining time setting can be turned off
+00:27 +657 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Remaining time setting can be turned off
+00:27 +658 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Remaining time setting can be turned off
+00:27 +659 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Remaining time setting can be turned off
+00:27 +660 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Remaining time setting can be turned off
+00:27 +661 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Remaining time setting can be turned off
+00:27 +662 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Remaining time setting can be turned off
+00:27 +663 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Remaining time setting can be turned off
+00:27 +664 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Remaining time setting can be turned off
+00:27 +665 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Remaining time setting can be turned off
+00:27 +666 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Remaining time setting can be turned off
+00:27 +667 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Remaining time setting can be turned off
+00:27 +668 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Remaining time setting can be turned off
+00:27 +669 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Remaining time setting can be turned off
+00:27 +670 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Remaining time setting can be turned off
+00:27 +671 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Remaining time setting can be turned off
+00:27 +672 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Remaining time setting can be turned off
+00:27 +673 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Remaining time setting can be turned off
+00:27 +674 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Remaining time setting can be turned off
+00:28 +675 ~1: /Users/moonkong/dev/timey_rider/test/avatar_setup_screen_test.dart: Avatar setup screen shows guide text and prompt copy button
+00:28 +676 ~1: /Users/moonkong/dev/timey_rider/test/avatar_setup_screen_test.dart: Avatar setup screen shows guide text and prompt copy button
+00:28 +677 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Settings screen opens vehicle pack purchase after parent gate
+00:28 +678 ~1: /Users/moonkong/dev/timey_rider/test/avatar_setup_screen_test.dart: English locale shows English avatar setup copy
+00:29 +679 ~1: /Users/moonkong/dev/timey_rider/test/avatar_setup_screen_test.dart: English locale shows English avatar setup copy
+00:29 +680 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Settings screen opens support link after parent gate
+00:29 +681 ~1: /Users/moonkong/dev/timey_rider/test/avatar_setup_screen_test.dart: Avatar setup fire truck prompt includes firefighter guidance
+00:29 +682 ~1: /Users/moonkong/dev/timey_rider/test/avatar_setup_screen_test.dart: Avatar setup fire truck prompt includes firefighter guidance
+00:29 +683 ~1: /Users/moonkong/dev/timey_rider/test/avatar_setup_screen_test.dart: Avatar setup fire truck prompt includes firefighter guidance
+00:29 +684 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Settings screen shows link failure message
+00:29 +685 ~1: /Users/moonkong/dev/timey_rider/test/avatar_setup_screen_test.dart: Avatar setup police car prompt includes police guidance
+00:29 +686 ~1: /Users/moonkong/dev/timey_rider/test/avatar_setup_screen_test.dart: Avatar setup police car prompt includes police guidance
+00:29 +687 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: User guide uses English localization
+00:29 +688 ~1: /Users/moonkong/dev/timey_rider/test/avatar_setup_screen_test.dart: Avatar setup vehicle selection updates prompt and config
+00:29 +689 ~1: /Users/moonkong/dev/timey_rider/test/avatar_setup_screen_test.dart: Avatar setup vehicle selection updates prompt and config
+00:29 +690 ~1: /Users/moonkong/dev/timey_rider/test/avatar_setup_screen_test.dart: Avatar setup vehicle selection updates prompt and config
+00:29 +691 ~1: /Users/moonkong/dev/timey_rider/test/avatar_setup_screen_test.dart: Avatar setup vehicle selection updates prompt and config
+00:29 +692 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Settings screen opens course marker help sheet
+00:29 +693 ~1: /Users/moonkong/dev/timey_rider/test/avatar_setup_screen_test.dart: Avatar setup shows upload button in custom mode
+00:29 +694 ~1: /Users/moonkong/dev/timey_rider/test/avatar_setup_screen_test.dart: Avatar setup shows upload button in custom mode
+00:29 +695 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Settings screen hides motivation section when unavailable
+00:29 +696 ~1: /Users/moonkong/dev/timey_rider/test/avatar_setup_screen_test.dart: Avatar setup picker cancellation does not update config
+00:29 +697 ~1: /Users/moonkong/dev/timey_rider/test/avatar_setup_screen_test.dart: Avatar setup picker cancellation does not update config
+00:29 +698 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Settings screen updates motivation video settings
+00:29 +699 ~1: /Users/moonkong/dev/timey_rider/test/avatar_setup_screen_test.dart: Avatar setup successful upload shows pending preview
+00:29 +700 ~1: /Users/moonkong/dev/timey_rider/test/avatar_setup_screen_test.dart: Avatar setup successful upload shows pending preview
+00:29 +701 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Home settings apply motivation video settings to new timers
+00:30 +702 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Home settings apply motivation video settings to new timers
+00:30 +703 ~1: /Users/moonkong/dev/timey_rider/test/avatar_setup_screen_test.dart: Avatar setup warns when saved custom file is missing
+00:30 +704 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Settings screen keeps vehicle and avatar actions on home
+00:30 +705 ~1: /Users/moonkong/dev/timey_rider/test/avatar_setup_screen_test.dart: Avatar setup size slider updates local adjustment state
+00:30 +706 ~1: /Users/moonkong/dev/timey_rider/test/settings_screen_test.dart: Settings screen hides custom avatar state when active
+00:30 +707 ~1: /Users/moonkong/dev/timey_rider/test/avatar_setup_screen_test.dart: Avatar setup reset button resets adjustment controls
+00:30 +708 ~1: /Users/moonkong/dev/timey_rider/test/avatar_setup_screen_test.dart: Avatar setup confirm saves custom avatar adjustment
+00:30 +709 ~1: /Users/moonkong/dev/timey_rider/test/avatar_setup_screen_test.dart: Avatar setup default image button saves default avatar mode
+00:30 +710 ~1: /Users/moonkong/dev/timey_rider/test/avatar_setup_screen_test.dart: Avatar setup stores custom avatars per vehicle
+00:30 +711 ~1: /Users/moonkong/dev/timey_rider/test/avatar_setup_screen_test.dart: Avatar setup default image clears only selected vehicle avatar
+00:30 +712 ~1: /Users/moonkong/dev/timey_rider/test/avatar_setup_screen_test.dart: Avatar setup default mode save keeps default avatar mode
+00:31 +713 ~1: /Users/moonkong/dev/timey_rider/test/avatar_setup_screen_test.dart: Avatar setup confirm without image is disabled and safe
+00:31 +714 ~1: All tests passed!

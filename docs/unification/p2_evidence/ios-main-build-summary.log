@@ -1,0 +1,15 @@
+Command: flutter build ios --simulator --debug --no-codesign --no-pub --config-only
+Command: xcodebuild -project ios/Runner.xcodeproj -scheme Runner -configuration Debug -sdk iphonesimulator -destination generic/platform=iOS\ Simulator -clonedSourcePackagesDirPath build/ios/SourcePackages -skipPackageUpdates -skipPackagePluginValidation -skipPackageSignatureValidation ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO BUILD_DIR=/Users/moonkong/dev/timey_rider/build/ios build
+
+    builtin-validationUtility /Users/moonkong/dev/timey_rider/build/ios/Debug-iphonesimulator/Runner.app -shallow-bundle -infoplist-subpath Info.plist
+
+PruneExplicitPrecompiledModules /Users/moonkong/Library/Developer/Xcode/DerivedData/Runner-hjlgycqwggypoxgltsuafroiehlt/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/moonkong/Library/Developer/Xcode/DerivedData/Runner-hjlgycqwggypoxgltsuafroiehlt/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/moonkong/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+
+note: Run script build phase 'Run Script' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'Runner' from project 'Runner')
+note: Run script build phase 'Thin Binary' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'Runner' from project 'Runner')
+** BUILD SUCCEEDED **
+

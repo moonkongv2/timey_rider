@@ -482,12 +482,11 @@ class _FakePurchaseEntitlementStore implements PurchaseEntitlementStore {
 class _FakeIapPurchaseClient
     implements IapPurchaseClient, IapPurchaseRecoveryClient {
   _FakeIapPurchaseClient({
-    bool isAvailable = true,
+    this._isAvailable = true,
     this.queryResult,
     this.queryError,
     List<String>? events,
-  }) : _isAvailable = isAvailable,
-       events = events ?? <String>[];
+  }) : events = events ?? <String>[];
 
   final bool _isAvailable;
   final IapProductQueryResult? queryResult;

@@ -1,0 +1,9 @@
+00:00 +0: loading /Users/moonkong/dev/timey_rider/integration_test/unified_database_test.dart
+Running Xcode build...                                          
+Xcode build done.                                           29.6s
+00:00 +0: native SQLite completion rollback, repeated callbacks, isolation and reopen
+P2 native VERIFIED ios: {journalMode: delete, synchronous: 2, integrityCheck: ok, sqliteVersion: 3.43.2}; native write rollback, completion100, mode isolation, reopen, linked delete
+00:00 +1: native real SQLITE_FULL rolls back all completion state
+P2 native VERIFIED ios: SQLITE_FULL rollback and reopen/retry
+00:00 +2: (tearDownAll)
+00:00 +2: All tests passed!

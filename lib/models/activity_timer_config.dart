@@ -69,8 +69,8 @@ class ActivityTimerConfig {
     required this.customAvatarsByVehicle,
     required this.markerMode,
     this.markerIds = const [],
-    List<String> selectedMarkerIds = const [],
-  }) : _selectedMarkerIds = selectedMarkerIds;
+    List<String> this._selectedMarkerIds = const [],
+  });
 
   factory ActivityTimerConfig.defaults() {
     const defaultActivity = ActivityCatalog.defaultActivity;

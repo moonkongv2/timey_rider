@@ -1,0 +1,75 @@
+{
+  "status": "VERIFIED",
+  "sdk": {
+    "flutter": "3.44.1",
+    "dart": "3.12.1",
+    "minimum_flutter": "3.44.1",
+    "minimum_dart": "3.12.1"
+  },
+  "flutter_analyze": "No issues found",
+  "flutter_test": {
+    "passed": 714,
+    "failed": 0,
+    "skipped": 1,
+    "new_database_tests": 38
+  },
+  "p1_preview_opt_in": {
+    "passed": 1,
+    "failed": 0
+  },
+  "native_integration": {
+    "ios": {
+      "passed": 2,
+      "sqlite": "3.43.2"
+    },
+    "android": {
+      "passed": 2,
+      "sqlite": "3.50.6"
+    },
+    "tests": [
+      "native SQL write error rollback",
+      "completion100",
+      "mode isolation",
+      "reopen",
+      "delete replay protection",
+      "real SQLITE_FULL rollback/reopen/retry"
+    ]
+  },
+  "ios_main_build": "arm64 simulator BUILD SUCCEEDED",
+  "android_main_build": "debug APK built",
+  "added_packages": {
+    "flutter_driver": "0.0.0",
+    "fuchsia_remote_debug_protocol": "0.0.0",
+    "integration_test": "0.0.0",
+    "process": "5.0.6",
+    "sqflite": "2.4.6",
+    "sqflite_android": "2.4.6",
+    "sqflite_common": "2.5.17",
+    "sqflite_common_ffi": "2.3.6",
+    "sqflite_darwin": "2.4.6",
+    "sqflite_platform_interface": "2.4.4",
+    "sqlite3": "2.9.4",
+    "sync_http": "0.3.1",
+    "webdriver": "3.2.0"
+  },
+  "changed_existing_packages": {
+    "synchronized": [
+      "3.4.0+1",
+      "3.4.1"
+    ]
+  },
+  "release_aot": {
+    "define": "ENABLE_UNIFICATION_PREVIEW=true",
+    "sha256": "08ecdca94176dd9fbc8beb3d9c01268c29ce93d6defe88c1ed9245fc3ea31906",
+    "bytes": 12568448,
+    "development_markers_present": {
+      "UnificationPreview": false,
+      "FakeModeShellService": false,
+      "ModeSelectionScreen": false,
+      "previewHome_": false,
+      "previewResult_": false,
+      "switchModeButton": false
+    },
+    "production_TimeyRiderApp_present": true
+  }
+}
