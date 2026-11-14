@@ -1,0 +1,42 @@
+00:00 +0: loading /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart
+00:00 +0: W01 selection precedes onboarding and shares fake profile
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _KeyWidgetFinder:<Found 0 widgets with key [<'previewHome_daily'>]: []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart:37:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart line 37
+The test description was:
+  W01 selection precedes onboarding and shares fake profile
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:00 +0 -1: W01 selection precedes onboarding and shares fake profile [E]
+  Test failed. See exception logs above.
+  The test description was: W01 selection precedes onboarding and shares fake profile
+  
+00:00 +0 -1: warm resume preserves result route and navigator identity
+00:00 +1 -1: W02/W09 mealtime result returns to origin home
+00:00 +2 -1: W02/W09 daily result returns to origin home
+00:00 +3 -1: home switching 100 times keeps only selector and one home
+00:02 +4 -1: late home and result callbacks cannot undo a mode switch
+00:02 +5 -1: queued rapid selections resolve to one latest home
+00:02 +6 -1: W09 selector result reconstructs home and system back uses origin
+00:02 +7 -1: app preview never calls production settings or progress
+00:02 +8 -1: existing Daily home exposes only an injected switch callback
+00:02 +9 -1: selector fits Size(390.0, 844.0) with large text
+00:02 +10 -1: selector fits Size(1024.0, 768.0) with large text
+00:02 +11 -1: Some tests failed.
+
+Failing tests:
+  /Users/moonkong/dev/timey_rider/test/unification_navigation_test.dart: W01 selection precedes onboarding and shares fake profile

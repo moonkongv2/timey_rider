@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import 'app.dart';
+import 'config/app_feature_flags.dart';
+import 'models/activity_timer_config.dart';
 import 'services/active_activity_timer_session_store.dart';
 import 'services/iap_purchase_client.dart';
 import 'services/local_activity_progress_service.dart';
@@ -14,6 +16,18 @@ import 'services/vehicle_pack_purchase_controller.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   unawaited(const SystemOrientationService().lockPortrait());
+
+  if (AppFeatureFlags.unificationPreviewAvailable) {
+    runApp(
+      TimeyRiderApp(
+        settingsService: LocalSettingsService(),
+        activityProgressService: LocalActivityProgressService(),
+        initialConfig: ActivityTimerConfig.defaults(),
+        initialHasSeenOnboarding: false,
+      ),
+    );
+    return;
+  }
 
   final settingsService = LocalSettingsService();
   final activityProgressService = LocalActivityProgressService();

@@ -1,0 +1,99 @@
+import 'package:flutter/material.dart';
+
+import '../app_mode.dart';
+
+/// P1 route shell: no timer, session, purchase or persistence ownership.
+class ModeNavigationController {
+  ModeNavigationController({
+    required this.navigator,
+    required this.homeBuilder,
+  });
+
+  final NavigatorState navigator;
+  final Widget Function(AppMode mode, VoidCallback onSwitchMode) homeBuilder;
+  Future<void> _commands = Future.value();
+  int _request = 0;
+  int _homeGeneration = 0;
+  Route<void>? _homeRoute;
+  bool _disposed = false;
+
+  static String homeRoute(AppMode mode) => '/mode/${mode.name}/home';
+
+  Future<void> _enqueue(VoidCallback command) {
+    final request = ++_request;
+    return _commands = _commands.then((_) async {
+      if (_disposed || !navigator.mounted || request != _request) return;
+      command();
+      await WidgetsBinding.instance.endOfFrame;
+    });
+  }
+
+  void _pushHome(AppMode mode) {
+    final generation = ++_homeGeneration;
+    final route = MaterialPageRoute<void>(
+      settings: RouteSettings(name: homeRoute(mode)),
+      builder: (_) => homeBuilder(mode, () {
+        if (!_isCurrentHome(generation)) return;
+        _enqueue(() {
+          if (_isCurrentHome(generation)) _showSelector();
+        });
+      }),
+    );
+    _homeRoute = route;
+    navigator.push<void>(route);
+  }
+
+  bool _isCurrentHome(int generation) =>
+      generation == _homeGeneration && (_homeRoute?.isActive ?? false);
+
+  Future<void> selectMode(AppMode mode) => _enqueue(() {
+    navigator.popUntil((route) => route.isFirst);
+    _pushHome(mode);
+  });
+
+  void _showSelector() {
+    ++_homeGeneration;
+    _homeRoute = null;
+    navigator.popUntil((route) => route.isFirst);
+  }
+
+  Future<void> showSelector() => _enqueue(_showSelector);
+
+  void _returnToHome(AppMode mode) {
+    navigator.popUntil(
+      (route) => route.settings.name == homeRoute(mode) || route.isFirst,
+    );
+    if (navigator.canPop()) return;
+    _pushHome(mode);
+  }
+
+  Future<void> returnToHome(AppMode mode) =>
+      _enqueue(() => _returnToHome(mode));
+
+  /// Also models opening a result from the selector: selector → home → result.
+  Future<void> showResult(
+    AppMode mode,
+    Widget Function(VoidCallback onHome) resultBuilder,
+  ) => _enqueue(() {
+    navigator.popUntil((route) => route.isFirst);
+    _pushHome(mode);
+    final generation = _homeGeneration;
+    navigator.push<void>(
+      MaterialPageRoute(
+        settings: RouteSettings(name: '/mode/${mode.name}/result'),
+        builder: (_) => resultBuilder(() {
+          if (!_isCurrentHome(generation)) return;
+          _enqueue(() {
+            if (_isCurrentHome(generation)) _returnToHome(mode);
+          });
+        }),
+      ),
+    );
+  });
+
+  void dispose() {
+    _disposed = true;
+    ++_request;
+    ++_homeGeneration;
+  }
+}

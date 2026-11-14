@@ -1,0 +1,18 @@
+{
+  "status": "VERIFIED",
+  "command": "flutter assemble --output=/private/tmp/timey-p1-20261114/release-aot -dTargetFile=lib/main.dart -dTargetPlatform=android-arm64 -dBuildMode=release -dDartDefines=RU5BQkxFX1VOSUZJQ0FUSU9OX1BSRVZJRVc9dHJ1ZQ== android_aot_bundle_release_android-arm64",
+  "decoded_define": "ENABLE_UNIFICATION_PREVIEW=true",
+  "output": "arm64-v8a/app.so",
+  "bytes": 12567520,
+  "sha256": "6c8b9063dfec8a985025cec801ea668ac87cb0be704024a447ec5dd92d5e0695",
+  "production_TimeyRiderApp_present": true,
+  "development_marker_present": {
+    "UnificationPreview": false,
+    "FakeModeShellService": false,
+    "ModeSelectionScreen": false,
+    "previewHome_": false,
+    "previewResult_": false,
+    "switchModeButton": false
+  },
+  "scope": "Android release Dart AOT only; no signed APK, installation or store upload"
+}

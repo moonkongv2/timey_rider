@@ -1,0 +1,2 @@
+# Retain P1 verification output despite the root *.log rule.
+!*.log

@@ -1,10 +1,14 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'catalogs/vehicle_catalog.dart';
 import 'catalogs/vehicle_unlock_catalog.dart';
+import 'config/app_feature_flags.dart';
+import 'development/fake_mode_shell_service.dart';
+import 'development/unification_preview.dart';
 import 'l10n/app_texts.dart';
 import 'models/activity_timer_config.dart';
 import 'models/purchase_entitlement.dart';
@@ -31,6 +35,8 @@ class TimeyRiderApp extends StatefulWidget {
     this.initialPurchaseEntitlement = const PurchaseEntitlement.locked(),
     this.disposePurchaseController = false,
     this.showSplashOnStart = true,
+    this.enableUnificationPreview = AppFeatureFlags.unificationPreviewAvailable,
+    this.previewService,
   });
 
   final LocalSettingsService settingsService;
@@ -42,6 +48,8 @@ class TimeyRiderApp extends StatefulWidget {
   final PurchaseEntitlement initialPurchaseEntitlement;
   final bool disposePurchaseController;
   final bool showSplashOnStart;
+  final bool enableUnificationPreview;
+  final FakeModeShellService? previewService;
 
   @override
   State<TimeyRiderApp> createState() => _TimeyRiderAppState();
@@ -58,11 +66,16 @@ class _TimeyRiderAppState extends State<TimeyRiderApp>
   late bool _hasSeenOnboarding = widget.initialHasSeenOnboarding;
   VehiclePackPurchaseController? _purchaseController;
 
+  bool get _usingUnificationPreview =>
+      !kReleaseMode && widget.enableUnificationPreview;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _purchaseController = widget.purchaseController;
+    _purchaseController = _usingUnificationPreview
+        ? null
+        : widget.purchaseController;
     _purchaseController?.addListener(_handlePurchaseStateChanged);
     unawaited(_purchaseController?.recoverPurchases());
   }
@@ -70,7 +83,8 @@ class _TimeyRiderAppState extends State<TimeyRiderApp>
   @override
   void didUpdateWidget(covariant TimeyRiderApp oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.purchaseController != widget.purchaseController) {
+    if (!_usingUnificationPreview &&
+        oldWidget.purchaseController != widget.purchaseController) {
       oldWidget.purchaseController?.removeListener(_handlePurchaseStateChanged);
       _purchaseController = widget.purchaseController;
       _purchaseController?.addListener(_handlePurchaseStateChanged);
@@ -164,6 +178,8 @@ class _TimeyRiderAppState extends State<TimeyRiderApp>
       theme: AppTheme.light(),
       home: _showSplash
           ? SplashScreen(onFinished: _finishSplash)
+          : _usingUnificationPreview
+          ? UnificationPreview(service: widget.previewService)
           : !_hasSeenOnboarding
           ? OnboardingScreen(onFinished: _finishOnboarding)
           : _hasChildName

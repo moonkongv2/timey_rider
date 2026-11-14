@@ -3,10 +3,13 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter/services.dart';
 
 import '../catalogs/activity_catalog.dart';
+import '../app_mode.dart';
+import '../shared/widgets/mode_home_header.dart';
 import '../catalogs/activity_marker_catalog.dart';
 import '../catalogs/vehicle_catalog.dart';
 import '../catalogs/vehicle_unlock_catalog.dart';
@@ -73,6 +76,7 @@ class HomeScreen extends StatefulWidget {
     this.avatarImageBuilder,
     this.motivationMediaAvailable = AppFeatureFlags.motivationMediaAvailable,
     this.now,
+    this.onSwitchMode,
   });
 
   final ActivityTimerConfig config;
@@ -90,6 +94,7 @@ class HomeScreen extends StatefulWidget {
   avatarImageBuilder;
   final bool motivationMediaAvailable;
   final DateTime Function()? now;
+  final VoidCallback? onSwitchMode;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -653,6 +658,11 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
             AppSpacing.xxl,
           ),
           children: [
+            if (!kReleaseMode && widget.onSwitchMode != null)
+              ModeHomeHeader(
+                mode: AppMode.daily,
+                onSwitchMode: widget.onSwitchMode!,
+              ),
             Row(
               children: [
                 Expanded(
