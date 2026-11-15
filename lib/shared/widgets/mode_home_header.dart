@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../app_mode.dart';
+import '../profile/shared_app_scope.dart';
+import '../../services/vehicle_pack_purchase_controller.dart';
 
 /// Callers own navigation; a home never searches for the root route itself.
 class ModeHomeHeader extends StatelessWidget {
@@ -26,7 +28,12 @@ class ModeHomeHeader extends StatelessWidget {
       Text(title(mode), style: Theme.of(context).textTheme.headlineSmall),
       TextButton.icon(
         key: const ValueKey('switchModeButton'),
-        onPressed: onSwitchMode,
+        onPressed:
+            SharedAppScope.maybeOf(context)?.isReady == true &&
+                SharedAppScope.read(context)!.purchases.state.status ==
+                    VehiclePackPurchaseStatus.purchaseInProgress
+            ? null
+            : onSwitchMode,
         icon: const Icon(Icons.swap_horiz),
         label: const Text('모드 변경'),
       ),

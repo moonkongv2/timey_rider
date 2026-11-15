@@ -38,35 +38,38 @@ class LocalPurchaseEntitlementStore implements PurchaseEntitlementStore {
   @override
   Future<void> save(PurchaseEntitlement entitlement) async {
     final preferences = await SharedPreferences.getInstance();
-    await preferences.setBool(
-      _vehiclePackUnlockedKey,
-      entitlement.vehiclePackUnlocked,
-    );
-
     if (!entitlement.vehiclePackUnlocked) {
-      await preferences.remove(_vehiclePackUpdatedAtKey);
-      await preferences.remove(_vehiclePackSourceKey);
+      _requireWrite(await preferences.setBool(_vehiclePackUnlockedKey, false));
+      _requireWrite(await preferences.remove(_vehiclePackUpdatedAtKey));
+      _requireWrite(await preferences.remove(_vehiclePackSourceKey));
       return;
     }
-
     final updatedAt = entitlement.updatedAt;
     if (updatedAt == null) {
-      await preferences.remove(_vehiclePackUpdatedAtKey);
+      _requireWrite(await preferences.remove(_vehiclePackUpdatedAtKey));
     } else {
-      await preferences.setString(
-        _vehiclePackUpdatedAtKey,
-        updatedAt.toIso8601String(),
+      _requireWrite(
+        await preferences.setString(
+          _vehiclePackUpdatedAtKey,
+          updatedAt.toIso8601String(),
+        ),
       );
     }
-
     if (entitlement.source == PurchaseEntitlementSource.none) {
-      await preferences.remove(_vehiclePackSourceKey);
+      _requireWrite(await preferences.remove(_vehiclePackSourceKey));
     } else {
-      await preferences.setString(
-        _vehiclePackSourceKey,
-        entitlement.source.name,
+      _requireWrite(
+        await preferences.setString(
+          _vehiclePackSourceKey,
+          entitlement.source.name,
+        ),
       );
     }
+    _requireWrite(await preferences.setBool(_vehiclePackUnlockedKey, true));
+  }
+
+  void _requireWrite(bool success) {
+    if (!success) throw StateError('Unable to persist purchase entitlement');
   }
 
   DateTime? _dateTimeFromPreference(Object? value) {

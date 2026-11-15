@@ -1,0 +1,5037 @@
+{
+  "command": "flutter test --no-pub --reporter json",
+  "summary": {
+    "passed": 1004,
+    "failed": 0,
+    "skipped": 1,
+    "duration_ms": 38034
+  },
+  "raw_sha256": "69c3bcbae7b56807a71f8997747f92fd27eaeea731deaf1d5326655f4b3835ff",
+  "tests": [
+    {
+      "name": "Every catalog vehicle defines an avatar slot",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Catalog vehicles define the expected course kind",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Catalog vehicles use success result videos or the motorcycle fallback",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "LocalRecentTimerService saves and loads the latest timer preset",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "LocalRecentTimerService replaces the saved timer preset",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "LocalRecentTimerService ignores malformed saved data",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "LocalRecentTimerService ignores invalid timer preset json",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "LocalRecentTimerService clears the saved timer preset",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "LocalSavedTimerPresetService seeds default presets on first load",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "LocalSavedTimerPresetService does not recreate deleted defaults",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "LocalSavedTimerPresetService clear resets default seeding",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "LocalSavedTimerPresetService does not seed over present empty storage",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "LocalSavedTimerPresetService saves and loads presets",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "LocalSavedTimerPresetService moves duplicate presets to the top",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "LocalSavedTimerPresetService keeps custom presets with different names",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "LocalSavedTimerPresetService caps saved presets",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "LocalSavedTimerPresetService removes a preset by index",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "LocalSavedTimerPresetService toggles favorite presets",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "LocalSavedTimerPresetService limits home favorite presets",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "LocalSavedTimerPresetService keeps favorite state when saving duplicate",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "LocalSavedTimerPresetService ignores malformed saved data",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "pending parser rejects missing or blank session ID: null",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "pending parser rejects missing or blank session ID: ",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "pending parser rejects missing or blank session ID:    ",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "conditional choice update and cleanup of A preserve newer pending and active B",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "conditional update persists choice without recreating absent pending or removing active",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "pending persisted but residual active removal failure is reported and can be retried",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "completed result survives store recreation and stale timer saves",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "concurrent and replayed result awards record sticker and goal once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "unfinished multi-key record transaction replays before duplicate result",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "markerIdsForActivity returns brushing markers",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "automaticSelectionIds for reading keeps activity marker order",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "autoSelectionIdsForActivity only returns activity markers",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "brushing markers use process labels and friendly emoji",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "reading finish marker does not duplicate the common flag emoji",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "course marker emoji avoid stars and check marks",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "cleanup markers use put-away labels",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "play markers include toy choices and shared markers",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "meal markers use direct food and utensil emoji",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "autoSelectionIdsForActivity falls back to common markers only",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "courseSlotCountForDuration clamps between min and max",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "courseSlotsFor falls back to generic markers when ids are empty",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Activity marker catalog has non-empty unique ids",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Activity marker automatic selection returns valid ids",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Activity marker course slots returns exactly 30 markers",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Activity marker course slot count scales with duration",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Activity marker course slots only uses selected ids",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Activity marker course slots fall back for invalid selected ids",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Activity marker course slots avoids 3 consecutive identical ids when possible",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Motivation media availability defaults to false for launch builds",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Avatar setup does not select locked premium vehicles",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Avatar setup selects locked vehicle after successful purchase",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Home screen shows activity timer actions",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "load returns locked entitlement by default",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "save and load preserves unlocked vehicle pack entitlement",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "load treats malformed values as locked or local cache fallback",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "load treats wrong unlocked value type as locked",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "saving locked entitlement clears metadata",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "purchase entitlement keys do not affect local settings keys",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Completed-before-arrival result shows intro video screen",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Alarm uses loop/mediaPlayer once and stops before disposal",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Pending start is cancelled by stop",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Pending start is cancelled by dispose",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Rapid start-stop-start finishes playing, final stop finishes stopped",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ResultScreen plays cheering only after success intro starts",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "BGM stops before alarm playback starts",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ResultScreen suppresses cheering when sound is disabled",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Playback failure does not break stop or later restart",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Initial app UI does not show legacy domain copy",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ResultScreen stops cheering on app lifecycle pause",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ResultScreen plays sticker collect when awarded sticker lands",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Completed-after-arrival result also shows intro video screen",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen plays motivation voice after video starts",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Normalizes a small image into square image bytes",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Invalid image bytes return null instead of throwing",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Home screen opens a saved active timer session",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Saves a picked image as normalized local avatar file",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Falls back to copying original bytes when decoding fails",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Falls back to system temp when app documents directory fails",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Home screen can cancel a saved active timer session",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Home active timer remaining time updates every second",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Home active timer tick does not reload progress snapshot",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "deleted pending choice=null has no selection or media and clears matching residual timer",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "deleted pending choice=false has no selection or media and clears matching residual timer",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Home paused active timer resume card does not tick",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen uses three-minute motivation cadence for long timer",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "deleted pending choice=true has no selection or media and clears matching residual timer",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Home screen shows finished copy for arrived active sessions",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Home screen clears stale active timer sessions",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "deletion after preflight wins at final record and suppresses media",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "English locale shows English home copy",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Home screen resumes finished active sessions at the finish",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "cleanup retry deleteBetween=false never records progress twice",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "cleanup retry deleteBetween=true never records progress twice",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen custom motivation interval ignores percent milestones",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "English locale shows English timer progress copy",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Paused timer shows paused status copy",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "dialog linked policy fits ko Size(320.0, 568.0) enlarged text and cancel is unchanged",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Starting a new timer with an active session asks first",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "dialog linked policy fits ko Size(568.0, 320.0) enlarged text and cancel is unchanged",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Unsupported locale falls back to English",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "dialog linked policy fits en Size(320.0, 568.0) enlarged text and cancel is unchanged",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "free vehicles are motorcycle and supercar",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "premium vehicles require the vehicle pack while locked",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "vehicle pack entitlement unlocks premium vehicles",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "unknown vehicle ids are not treated as unlocked",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "purchase entitlement behaves as a value object",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "dialog linked policy fits en Size(568.0, 320.0) enlarged text and cancel is unchanged",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "dialog linked policy fits ja Size(320.0, 568.0) enlarged text and cancel is unchanged",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "dialog linked policy fits ja Size(568.0, 320.0) enlarged text and cancel is unchanged",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "dialog linked policy fits es Size(320.0, 568.0) enlarged text and cancel is unchanged",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen closes active motivation video when disabled",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "dialog linked policy fits es Size(568.0, 320.0) enlarged text and cancel is unchanged",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "dialog linked policy fits pt-BR Size(320.0, 568.0) enlarged text and cancel is unchanged",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer builder shows all manual marker choices",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "dialog linked policy fits pt-BR Size(568.0, 320.0) enlarged text and cancel is unchanged",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "linked confirmation removes awarded inventory",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer builder can switch to manual marker mode",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "option hidden for record without stickers or unused slots",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "corrupt journal exposes retry on every progress screen",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "dialog resets choice on reopen; dismiss and double tap do not delete",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer builder opens course marker help sheet",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "real route observer refreshes home history stickers and returned goal after linked delete",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "disposed result cannot start media after delayed recording completes",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer motivation settings dismiss keeps pending changes unapplied",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer builder auto marker starts timer without manual choices",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ActivityTimerPreset serializes timer settings",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ActivityTimerPreset parses timer settings from json",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ActivityTimerPreset stores an optional custom name",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ActivityTimerPreset limits custom name length",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ActivityTimerPreset stores optional home favorite state",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ActivityTimerPreset copyWith updates settings immutably",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ActivityTimerPreset rejects invalid required json fields",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer builder automatic marker starts timer",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Starting timer builder opens timer screen",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Local settings saves and loads onboarding completion",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Local settings treats existing child name as seen onboarding",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Local settings treats missing child name as unseen onboarding",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Local settings keeps explicit onboarding preference",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Local settings saves and loads avatar settings",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Local settings saves and loads motivation video settings",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Local settings saves and loads marker mode",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Local settings falls back for invalid marker mode",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Local settings falls back for invalid motivation video interval",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Local settings saves and loads vehicle avatar maps",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Custom avatar image path can be cleared to null",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Existing child name and vehicle settings load without avatar keys",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Existing custom avatar settings infer vehicle id when missing",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Malformed vehicle avatar map falls back to legacy avatar keys",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Selecting timer builder markers opens timer with selected markers",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen restarts custom motivation interval from change time",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Dismissing the timer builder does not open timer screen",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "unseen onboarding starts on OnboardingScreen",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer builder shows MVP activities and default durations",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Success result screen uses portrait background after intro",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer builder does not overwrite default duration",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Default presentation uses default image mode without an image path",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "fromConfig returns custom presentation for a vehicle avatar",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "fromConfig returns default presentation without a vehicle avatar",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Completed result help explains sticker reward",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Incomplete result help explains record without sticker",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "completing onboarding routes to child name setup",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer motivation settings do not overwrite default activity duration",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "seen onboarding with default config skips to child name setup",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen skips motivation videos when disabled",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "English completed result help shows coaching sections",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "seen onboarding with child name skips to home",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "English incomplete result help frames incomplete as guidance",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Failed result screen uses selected rider image in landscape",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen hides portrait motivation entry point when unavailable",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Success result keeps actions visible in compact landscape",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Landscape sticker fits Size(852.0, 393.0) at 1.0x with goals false",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Landscape sticker fits Size(852.0, 393.0) at 1.3x with goals true",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer builder saves the latest started timer preset",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen hides landscape motivation entry point when unavailable",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Landscape sticker fits Size(568.0, 320.0) at 1.0x with goals false",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Landscape sticker fits Size(568.0, 320.0) at 1.3x with goals true",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Result screen allows landscape until disposed",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Result intro video contains in landscape and covers in portrait",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "iOS queries and purchases the correct product",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "iOS recognizes purchased entitlement",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "iOS recognizes restored entitlement",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "iOS ignores the other platform product",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "android queries and purchases the correct product",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "android recognizes purchased entitlement",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "android recognizes restored entitlement",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "android ignores the other platform product",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "failed acknowledgement is retried without losing entitlement",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "recovery keeps pending locked then delivers completed transaction",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "offline recovery preserves cached unlocked entitlement",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "purchased vehicle pack saves entitlement before completing",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "restored vehicle pack saves restore entitlement",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "pending purchase does not unlock vehicle pack",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "error purchase does not unlock vehicle pack",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "canceled purchase keeps current entitlement locked",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen hides compact landscape motivation entry point when unavailable",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer builder applies a saved recent timer preset",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen blocks motivation cue and audio when unavailable",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle choices fill available width at 200pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle choices fill available width at 240pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle choices fill available width at 280pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer builder saves a reusable timer preset",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle choices fill available width at 295pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle choices fill available width at 296pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle choices fill available width at 320pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen blocks restored motivation-enabled session when unavailable",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle choices fill available width at 375pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle choices fill available width at 430pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer builder shows the saved timer preset limit",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle choices fill available width at 480pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle choices fill available width at 768pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle choices fill available width at 812pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle choices fill available width at 1024pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer builder toggles saved timer home favorites",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle choices adapt when the same screen rotates",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Custom avatar guide explains phone and AI methods before prompt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer builder shows the home favorite limit message",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Home shows favorite saved timer presets for quick start",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Avatar setup guide can be reopened from visible help actions",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer builder saves a named custom timer preset",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Motivation milestone selection keeps the first crossed milestone",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Motivation schedule switches to three-minute cadence after 30 minutes",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Motivation schedule can be disabled from config",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Custom motivation interval ignores percent milestones",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Custom motivation interval longer than timer duration never plays",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timed motivation schedule can restart from an elapsed offset",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Motivation video interval requires at least 10 seconds",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Home screen vehicle sections render confirmed custom avatar",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer builder can save a custom timer as Other without a name",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Home screen falls back to default avatar state when file is missing",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Alarm uses loop/mediaPlayer once and stops before disposal",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Pending start is cancelled by stop",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Pending start is cancelled by dispose",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer builder applies and deletes a saved timer preset",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Rapid start-stop-start finishes playing, final stop finishes stopped",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "BGM stops before alarm playback starts",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Playback failure does not break stop or later restart",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Alarm preserves constructor source and volume injection",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen course overview scrolls back to vehicle progress",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Home screen shows saved avatar only on its vehicle choice",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen course overview button follows duration threshold",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen hides course overview during startup preview",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen course overview cancels on pause",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen course overview cancels before complete dialog",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle widget falls back to emoji for missing assets",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Home avatar CTA opens avatar setup screen",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Default presentation uses default image mode without an image path",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "fromConfig returns custom presentation for a vehicle avatar",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "fromConfig returns default presentation without a vehicle avatar",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen course overview cancels on arrival",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen course overview keeps BGM playing",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen course overview fits compact landscape controls",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen course overview can run again after finishing",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen course overview cancels when exit is canceled",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "restore without purchase updates finishes as not found",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "unknown product purchase update is ignored",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "duplicate purchase update is completed once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "loadVehiclePackProduct handles unavailable store",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "loadVehiclePackProduct handles missing product details",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "loadVehiclePackProduct handles query errors",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "buyVehiclePack records purchase start through client",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen course overview exit waits for session clear",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen course overview complete reaches result screen",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "crossing one ingredient marker reports one callback",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "initial mount beyond markers does not replay old markers",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Settings screen opens Korean parent guide",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "remount at advanced progress does not replay markers",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "User guide uses English localization",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "jumping across multiple markers reports only the highest index",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "User guide shows key Korean guide copy",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "real Meal home/history/stickers/goals share one Navigator; Daily fake still works",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle rows are centered in regular mode at 200pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle rows are centered in regular mode at 240pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle rows are centered in regular mode at 280pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Motivation milestone selection keeps the first crossed milestone",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Motivation schedule switches to three-minute cadence after 30 minutes",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Motivation schedule can be disabled from config",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Custom motivation interval ignores percent milestones",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Custom motivation interval longer than timer duration never plays",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timed motivation schedule can restart from an elapsed offset",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Motivation video interval requires at least 10 seconds",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle rows are centered in regular mode at 320pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Reward catalog generates one sticker for every vehicle",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Reward catalog finds generated vehicle stickers safely",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle rows are centered in regular mode at 375pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle rows are centered in regular mode at 376pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen plays motivation voice after video starts",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle rows are centered in regular mode at 390pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle rows are centered in regular mode at 430pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle rows are centered in regular mode at 768pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle rows are centered in regular mode at 812pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle rows are centered in regular mode at 1024pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle rows are centered in compact mode at 200pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle rows are centered in compact mode at 240pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle rows are centered in compact mode at 280pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle rows are centered in compact mode at 320pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle rows are centered in compact mode at 375pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "rapid course taps open one picker and allow retry after dismissal",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle rows are centered in compact mode at 376pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle rows are centered in compact mode at 390pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle rows are centered in compact mode at 430pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle rows are centered in compact mode at 768pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle rows are centered in compact mode at 812pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle rows are centered in compact mode at 1024pt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "failed course lookup releases guard for retry",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle choices fill the card after rotation (compact=false)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle choices fill the card after rotation (compact=true)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "pending course lookup tolerates disposed home",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle selection card supports compact layout",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen uses three-minute motivation cadence for long timer",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle selection card separates locked vehicle taps",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Starting a course opens the ingredient picker first",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Meal ingredient picker help opens ingredient help text",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen custom motivation interval ignores percent milestones",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Course ingredient off starts timer without picker",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "confirmed completion recovers once and result home keeps selector below",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Course ingredient random starts timer without picker",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Tapping random start opens timer screen",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "MotivationCueController activates at a valid milestone",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "MotivationCueController ignores invalid or disabled milestones",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "MotivationCueController respects the minimum interval",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "MotivationCueController clears the active cue when finished",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "MotivationCueController resets state when video settings change",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "MotivationCueController restored state can be snapshotted",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Selecting carrot and egg opens timer with selected ingredients",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen closes active motivation video when disabled",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "MealTimerPolicy uses a 5 minute minimum when short timers are not enabled",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "MealTimerPolicy keeps the maximum at 60 minutes",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "MealTimerPolicy normalizes minutes in the default range",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "MealTimerPolicy allows short timers only outside release mode",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Dismissing the ingredient picker does not open timer screen",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Alternate courses exclude the selected default duration",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Quick courses do not overwrite default meal duration",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "48h-old unconfirmed Meal remains resumable without a reward",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer motivation settings do not overwrite default meal duration",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "roadCourseNeedsCameraPreview is false when course fits viewport",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "roadCourseNeedsCameraPreview is true for long portrait courses",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "roadCourseNeedsCameraPreview is true for long landscape courses",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer motivation settings dismiss keeps pending changes unapplied",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadCourseGeometry keeps five minutes as the current route",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadCourseGeometry keeps landscape baseline at five rows",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadCourseGeometry scales long route path metrics by duration",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadCourseGeometry camera follows long courses toward the finish",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Default config uses default avatar image settings",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "MealTimerConfig copyWith preserves and updates course ingredient ids",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "MealTimerConfig copyWith updates motivation video settings",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "MealTimerConfig copyWith updates course ingredient mode",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen restarts custom motivation interval from change time",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen skips motivation videos when disabled",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RecordedMealSession sticker type count ignores unknown rewards",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Meal ingredient catalog has non-empty unique ids",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Meal ingredient image asset paths point to existing files",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Meal ingredient random selection returns valid ids",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Meal ingredient course slots returns exactly 30 ingredients",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Meal ingredient course slot count scales with duration",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Meal ingredient course slots only uses selected ids",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Meal ingredient course slots fall back for invalid selected ids",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Meal ingredient course slots avoids 3 consecutive identical ids when possible",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "GoalStarPulse has a stronger pulse and respects reduced motion",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadPainter roadStrokeWidthForSize stays within expected clamps",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadCourseVisualStyle maps course kinds to distinct palettes",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadPainter uses course-specific flow patterns",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadPainter rail track scales with road width",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadPainter renders the sky course clouds safely",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadPainter renders the water course waves safely",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadPainter renders the rail course track safely",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadPainter renders the field course details safely",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadPainter repaints for progress or lane dash phase changes",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Composite preview renders vehicle image in default mode",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Composite preview ignores missing custom path without crashing",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Composite preview renders custom avatar image when file exists",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Small English phone keeps road behind expiry dialog: true",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Small English phone keeps road behind expiry dialog: false",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Unlocked reward sticker uses the original image colors",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Unframed reward sticker renders artwork without the sticker frame",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Locked reward sticker silhouettes the image only",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Expiry rings before 900ms modal and never restarts on ticks",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Automatic response true silences then records existing status",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Arrival dialog copy uses the selected vehicle label",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer arrival dialog copy uses the configured vehicle",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Automatic response false silences then records existing status",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Automatic response null silences then records existing status",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Delayed stop preserves response time before storing result",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Manual dialog expiring then true preserves semantics and deferred prompt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "MealTimerController normalizes below-minimum configured duration",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "MealTimerController restores a running session from wall-clock time",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "MealTimerController restores over-duration running sessions as arrived",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "MealTimerController restores paused sessions at the paused timestamp",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "MealTimerController restarts ticking after restored paused sessions resume",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "MealTimerController refreshes running sessions from wall-clock time",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "MealTimerController keeps restored arrived sessions at the finish",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Manual dialog expiring then false preserves semantics and deferred prompt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "failed onboarding save keeps the page retryable",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "First-run onboarding text bundles include four slides",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "First-run onboarding text bundles include expected first titles",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Manual dialog expiring then null preserves semantics and deferred prompt",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "First-run onboarding screen shows and advances Korean slides",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Background expiry defers sound and modal until resume",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Backgrounding in 900ms delay cancels stale modal reservation",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "First-run onboarding complete button completes once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen does not apply avatar saved for another vehicle",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Initially inactive timer waits for resume",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "First-run onboarding skip button completes once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Restored expired session shows prompt without old alarm",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen applies avatar config for selected vehicle",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Sound toggle and parent config synchronize unconfirmed alarm",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen passes course ingredient ids to road ingredients",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "timer BGM starts after preview and not on repeated ticks",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen hides road ingredients when course mode is off",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Save failure retries without another alarm or duplicate sticker",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen passes configured duration to the road course",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "sound disabled prevents timer BGM start",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Pending voice finishing after response cannot start alarm",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Meal policy completedBeforeArrival, original elapsed and automatic sticker",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Meal policy completedAtArrival, original elapsed and automatic sticker",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Meal policy completedAfterArrival, original elapsed and automatic sticker",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Meal policy notCompleted, original elapsed and automatic sticker",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "timer pause pauses BGM and resume resumes existing BGM",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Manual cancel before expiry leaves future alarm enabled",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "failed completion retains result and retry awards only once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Early completion remains silent with original result timing",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "restored running session starts BGM and restored paused does not",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Paused restored timer rings only after resume and new expiry",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "100 concurrent duplicate callbacks return one canonical result and reward",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "app lifecycle pauses and resumes timer BGM when still running",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerCompletionFlowController decides incomplete result recording",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Exit response false cancels stale expiry prompt and controls alarm",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerCompletionFlowController returns completion statuses",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerCompletionFlowController decides finish drive from result",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerCompletionFlowController keeps manual selected ingredients",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerCompletionFlowController clears non-manual selected ingredients",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "failure at completionProgress rolls back every write; retry once after reopening",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "failure at completionOutcome rolls back every write; retry once after reopening",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "failure at completionSession rolls back every write; retry once after reopening",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Exit response true cancels stale expiry prompt and controls alarm",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "arrival stops timer BGM",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Meal done before arrival does not immediately push result",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "two goals, atomic redemption, linked deletion preserves used goals and isolates Daily",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Late voice after background does not resurrect alarm",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "history-only deletion retains sticker, later callback cannot recreate history",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "completion/deletion race ends deleted without resurrection or double subtraction",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "running/paused/arrived and 48h-old sessions reopen with same ownership and runtime settings",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Late voice after mute does not resurrect alarm",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "confirmed exit waits for active session clear before leaving",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "foreign mode and newer same-mode session cannot be overwritten or cleared",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "same raw ID in Daily and Meal has independent outcomes and reward links",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Late voice after dispose does not resurrect alarm",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "settings and onboarding survive reopening with no shared/Daily writes",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "mismatched result is rejected; active intent stays available for correct retry",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "malformed new Meal payload is reported and never replaced with defaults",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "course marker crossing plays one marker SFX",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Rider guide bottom sheet renders guide content",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "course marker crossing does not play SFX when sound is disabled",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Fast finish drive animates display progress to finish",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "timer sound toggle stops and restarts BGM while running",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "timer sound toggle persists active session sound setting",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "course overview keeps running BGM active",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "timer audio catalog paths are registered exact runtime assets",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "result audio catalog paths are registered exact runtime assets",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "timer audio metadata points at catalog runtime assets",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "5-minute-plus timer plays course loading audio during startup preview",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Fast finish drive plays short SFX for medium finish duration",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerLifecycleController allows and restores orientations",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerLifecycleController skips portrait lock after handoff",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerLifecycleController applies screen awake only on changes",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerLifecycleController disables old screen awake service",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerLifecycleController disables screen awake on dispose",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "course loading audio stops before timer BGM starts",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "premium saved vehicle falls back while entitlement is locked",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "saving fallback config preserves current premium vehicle",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "unlocked entitlement reuses saved premium vehicle",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "saving explicit unlocked vehicle selection is not rewritten",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ready/go beep plays once before timer start",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "road fits a road viewport of Size(350.0, 348.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "roadWithVideo fits a road viewport of Size(350.0, 348.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "videoLayer fits a road viewport of Size(350.0, 348.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "road fits a road viewport of Size(351.0, 350.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "roadWithVideo fits a road viewport of Size(351.0, 350.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "videoLayer fits a road viewport of Size(351.0, 350.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "road fits a road viewport of Size(352.0, 350.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "delete linked=false is idempotent and blocks stale result after restart",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "delete linked=true is idempotent and blocks stale result after restart",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "uses actual award for completedBeforeEnd/null",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "uses actual award for completedBeforeEnd/false",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "uses actual award for completedBeforeEnd/true",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "uses actual award for completedAtEnd/null",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "uses actual award for completedAtEnd/false",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "uses actual award for completedAtEnd/true",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "uses actual award for completedAfterEnd/null",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "roadWithVideo fits a road viewport of Size(352.0, 350.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "uses actual award for completedAfterEnd/false",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "uses actual award for completedAfterEnd/true",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "uses actual award for timeEnded/null",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "uses actual award for timeEnded/false",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "uses actual award for timeEnded/true",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "uses actual award for needsMoreTime/null",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "uses actual award for needsMoreTime/false",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "uses actual award for needsMoreTime/true",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "videoLayer fits a road viewport of Size(352.0, 350.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "uses actual award for canceled/null",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "uses actual award for canceled/false",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "uses actual award for canceled/true",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "raw history-only deletion preserves corrupt and legacy reward data",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "sound disabled prevents preview audio and BGM",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "duplicate or unidentifiable history aborts both deletes without writes",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "road fits a road viewport of Size(362.0, 360.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "unknown duplicate reward IDs subtract frequency; unused boards return in order, used bytes stay",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "full excess slots survive deletion, editing, completion and use",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "no rewardIds still removes linked slots and migrates legacy earned by status",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "invalid reward filledSlots aborts linked deletion and leaves queue usable",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "roadWithVideo fits a road viewport of Size(362.0, 360.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "invalid reward status aborts linked deletion and leaves queue usable",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "invalid reward status aborts linked deletion and leaves queue usable",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "invalid reward requiredStickerCount aborts linked deletion and leaves queue usable",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "invalid reward earnedAt aborts linked deletion and leaves queue usable",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "bad deleted IDs bad block changes but permit snapshot reads",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "restored running/paused sessions do not play preview audio",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "bad deleted IDs [] block changes but permit snapshot reads",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "bad deleted IDs [ , good] block changes but permit snapshot reads",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "journal validates every field before first write and retains original",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "old partial journal preserves unrelated legacy rewards and tombstones",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "videoLayer fits a road viewport of Size(362.0, 360.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "recover activityRecordTransaction / throw=false exactly once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "recover activityRecordTransaction / throw=true exactly once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "recover deletedActivitySessionIds / throw=false exactly once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "recover deletedActivitySessionIds / throw=true exactly once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "recover activityHistory / throw=false exactly once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "recover activityHistory / throw=true exactly once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "road fits a road viewport of Size(350.0, 460.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "recover activityRewardInventory / throw=false exactly once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "recover activityRewardInventory / throw=true exactly once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "recover activityActiveRewardGoals / throw=false exactly once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "recover activityActiveRewardGoals / throw=true exactly once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "recover activityEarnedRewardGoals / throw=false exactly once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "recover activityEarnedRewardGoals / throw=true exactly once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "recover mealHistory / throw=false exactly once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "roadWithVideo fits a road viewport of Size(350.0, 460.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "recover mealHistory / throw=true exactly once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "recover rewardInventory / throw=false exactly once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "recover rewardInventory / throw=true exactly once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "recover activeRewardGoal / throw=false exactly once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "recover activeRewardGoal / throw=true exactly once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "recover activeRewardGoals / throw=false exactly once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "videoLayer fits a road viewport of Size(350.0, 460.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ActivityCatalog.findById returns matching activity",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "recover activeRewardGoals / throw=true exactly once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ActivityCatalog.findById falls back to default activity",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ActivityDefinition.labelForLanguage returns localized label",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "recover earnedRewardGoals / throw=false exactly once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "play and meal activities define default marker ids",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "activityCompletionStatusFromJson returns known status values",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "recover earnedRewardGoals / throw=true exactly once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "activityCompletionStatusFromJson maps legacy status values",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "recover finishJournal / throw=false exactly once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "activityCompletionStatusFromJson falls back for incomplete activity",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "5-minute-or-shorter timers skip course loading but still play beep",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "activityCompletionStatusFromJson falls back for early completion",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "activityCompletionStatusFromJson falls back for late completion",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "recover finishJournal / throw=true exactly once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "failure after disk write survives reload without double subtraction",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ActivitySessionResult activityCompleted follows completion status",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Activity completion status helpers separate completion and stickers",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Fast finish drive chooses long SFX and skips near-finish SFX",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "queue serializes in-flight completion and deletion across service instances",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ActivitySessionResult copyWith updates selected marker ids",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "road fits a road viewport of Size(700.0, 350.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "10000 deleted IDs remain intact in mock storage",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "used source activityUsedRewardGoals empty=false respects fallback priority and raw preservation",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "roadWithVideo fits a road viewport of Size(700.0, 350.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "used source activityUsedRewardGoals empty=true respects fallback priority and raw preservation",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "used source usedRewardGoals empty=false respects fallback priority and raw preservation",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "used source usedRewardGoals empty=true respects fallback priority and raw preservation",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "used source redeemedRewardGoals empty=false respects fallback priority and raw preservation",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "used source redeemedRewardGoals empty=true respects fallback priority and raw preservation",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "reward use migration recovers usedRewardGoals after failure at activityEarnedRewardGoals",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "reward use migration recovers usedRewardGoals after failure at activityUsedRewardGoals",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "reward use migration recovers usedRewardGoals after failure at usedRewardGoals",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "reward use migration recovers usedRewardGoals after failure at journalRemoval",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "videoLayer fits a road viewport of Size(700.0, 350.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "reward use migration recovers redeemedRewardGoals after failure at activityEarnedRewardGoals",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "reward use migration recovers redeemedRewardGoals after failure at activityUsedRewardGoals",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "reward use migration recovers redeemedRewardGoals after failure at redeemedRewardGoals",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "reward use migration recovers redeemedRewardGoals after failure at journalRemoval",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "invalid selected used source blocks reward use without normalizing data",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "empty new active/earned lists override hidden legacy lists",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "unsupported single legacy status used is preserved on failed linked delete",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "unsupported single legacy status redeemed is preserved on failed linked delete",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "unsupported single legacy status archived is preserved on failed linked delete",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "unsupported single legacy status unknown is preserved on failed linked delete",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "duplicate inventory and goal IDs block linked delete before journal creation",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "serializes deletion then edit against current lossless data",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "serializes deletion then cancel against current lossless data",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "serializes deletion then clear against current lossless data",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "serializes deletion then use against current lossless data",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "serializes deletion then create against current lossless data",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "later completion refuses corrupt inventory rather than overwriting it",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Motivation asset catalog has vehicle video files",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Motivation asset catalog falls back for missing vehicle videos",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Motivation video selection can pick a vehicle candidate by index",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Motivation asset catalog has locale voice files",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Motivation voice selection follows sound and locale settings",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Road view shows winding route markers and vehicle",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Road view anchors finish star near the route endpoint",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Road view passes each vehicle course kind to the road painter",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Road view keeps vehicle inside portrait bounds at route ends",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Road view applies portrait road anchor offset for long vehicles",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Fast finish drive sound disabled skips finish SFX",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadView with 30 ingredients renders 30 ingredient markers",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadView keeps dense ingredient markers clear of finish star",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadView at progress 1 hides ingredient markers",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadView keeps long-course vehicle inside viewport",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Controls are disabled during fast finish drive",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadView keeps long-course ingredient markers in the road layer",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Road view renders custom avatar overlay from local file",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Android acknowledgement rejects non-OK billing response",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Android query preserves pending transactions and reports errors",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "fake client returns configured availability and products",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "fake client records purchase, restore, and complete calls",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "fake client emits purchase stream updates",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "query result can represent product lookup failures",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Road view ignores missing custom avatar file safely",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Road view limits motivation video to 16:9 in landscape",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadView keeps motivation video fixed while long road scrolls",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadVehicleLayer keeps long-course vehicle inside viewport",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Motivation video can render as a separate road layer",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Completing after arrival opens result without fast finish",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ownership explicitly distinguishes initial loading, cache error, not-owned and owned",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "delivery preparation failure releases its processing key for the next callback",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "native restore Future timeout preserves an owned pack and finishes with an error",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "legacy Timey false native write at purchase.vehiclePackSource is never acknowledged as a purchase",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "legacy Timey false native write at purchase.vehiclePackUnlocked is never acknowledged as a purchase",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer records directly selected ingredients on completion",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer awards sticker for the configured vehicle on completion",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "parent gate shows an error before accepting the answer",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "two-table schema, clean defaults and original preferences ignored",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "parent gate cancel returns false",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "one initialization and one store stream for both mode projections",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer hands orientation control to result screen",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "stale mode drafts merge field changes without losing another name or vehicle edit",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "mode settings plus profile rollback together at shared write; retry persists once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ActivityTimerController restores a running session from wall-clock time",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ActivityTimerController restores over-duration running sessions as arrived",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ActivityTimerController restores paused sessions at the paused timestamp",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "flushed avatar uses relative metadata and resolves after database reopen and sandbox-root move",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ActivityTimerController restarts ticking after restored paused sessions resume",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ActivityTimerController refreshes running sessions from wall-clock time",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ActivityTimerController keeps restored arrived sessions at the finish",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ActivityTimerController completes before end with activity result",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ActivityTimerController completes after end by default",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "missing or outside avatar cannot be committed; DB failure retains prior profile and new file for retry",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "U08 repeated open100 preserves empty presets and newly saved settings",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "U03/U04 fixed mode facades isolate all state and allow same raw ID",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Mealtime settings and onboarding writes leave Daily/shared unchanged",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "mealtime active and recoverable outcome retain avatar when shared profile changes",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "daily active and recoverable outcome retain avatar when shared profile changes",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "profile and purchase writes preserve each other and both reward wallets",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "cache failure never unlocks or acknowledges; recovery delivers after retry",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "U05 completion100 callbacks returns original outcome and awards once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ack failure keeps durable ownership; duplicate callback retries ack without re-delivery",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "U09 rollback after completionProgress and retry",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "delivery before native ack is requested does not suppress a later required ack",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "U09 rollback after completionOutcome and retry",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "U09 rollback after completionSession and retry",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "U06 delete linked=true is atomic, idempotent and blocks replay",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "U06 delete linked=false is atomic, idempotent and blocks replay",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "late restore events are awaited with one native request and remain valid after timeout",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Reward catalog uses vehicle stickers",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "U06 concurrent repeated deletion/completion never resurrects rewards",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "restore error/empty query/stream error never revoke owned cache",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "product load/buy are single-flight; pending and pending-stream errors prevent repurchase",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "U07 goals2, completion fills both, atomic earned→used and linked deletion",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "stable goal create ID deduplicates retry",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "U17 concurrent profile/entitlement/config updates preserve independent fields",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "empty restore times out explicitly and later success updates both projections",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "settings/profile transaction rollback after configDaily",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "settings/profile transaction rollback after configShared",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Documents failure reports an initialization error without temp fallback or a second store listener",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "U18 preset max5/favorite3/concurrent saves and empty reopen",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "U10/U11 paused48h preserved and stale clear cannot remove replacement",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "concurrent start20 admits exactly one active session",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "U15 cancel+start rollback retains old active",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "U16 unconfirmed pending cannot award, choice survives reopen",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "confirmed pending intent is immutable and old timers survive48h reopen",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "entitlement write failure rolls back cache and leaves profile intact",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "avatar flush failure leaves profile untouched; missing saved files retain metadata and warn",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "existing Daily reward policy fixture completedBeforeEnd/true",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "existing Daily reward policy fixture completedBeforeEnd/false",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "existing Daily reward policy fixture timeEnded/true",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "existing Daily reward policy fixture timeEnded/false",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "mealtime stale runtime draft cannot revert newer profile, avatar or settings",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "existing Daily reward policy fixture needsMoreTime/true",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "existing Daily reward policy fixture needsMoreTime/false",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Reward sticker image falls back for missing assets",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Reward sticker image keeps framed outer sizes",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "daily stale runtime draft cannot revert newer profile, avatar or settings",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "real SQLITE_FULL rolls back mode/outcome/session and permits retry",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "shared optimistic revision rejects stale profile without losing entitlement",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Locked reward sticker image renders as a silhouette",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "U09 malformed DB fails closed without reset",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "U09 missing DB fails closed without reset",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "U09 future DB fails closed without reset",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "U09 typed DB fails closed without reset",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "U09 enum DB fails closed without reset",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "U09 avatar DB fails closed without reset",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "opt-in main opens preview before production bootstrap and preserves local data",
+      "result": "success",
+      "skipped": true
+    },
+    {
+      "name": "vehicle pack info sheet continues with guardian flow",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "vehicle pack info sheet can be dismissed",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Result sticker album uses bounded three-column landscape grid",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Result sticker album keeps two-column portrait grid",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Sticker collection shows localized vehicle sticker names",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Result outcome helpers separate positive and rewardable statuses",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Arrival dialog copy uses the selected vehicle label",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer arrival dialog copy uses the configured vehicle",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Avatar prompt catalog returns prompts for every vehicle",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Avatar prompt catalog includes vehicle-specific Korean guidance",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "actual Daily and Meal homes observe one persistent profile and purchase owner across navigation",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "U09 preset DB fails closed without reset",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadCourseGeometry keeps five minutes as the current route",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadCourseGeometry keeps landscape baseline at five rows",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadCourseGeometry scales long route path metrics by duration",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadCourseGeometry camera follows long courses toward the finish",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadPainter roadStrokeWidthForSize stays within expected clamps",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadCourseVisualStyle maps course kinds to distinct palettes",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadPainter uses course-specific flow patterns",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadPainter rail track scales with road width",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadPainter renders the sky course clouds safely",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadPainter renders the water course waves safely",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadPainter renders the rail course track safely",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadPainter renders the field course details safely",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadPainter repaints for progress or lane dash phase changes",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Composite preview renders vehicle image in default mode",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Composite preview ignores missing custom path without crashing",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Composite preview renders custom avatar image when file exists",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Small phone arrival stays visible: en scale 1.0 arrivalPrimaryButton",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Small phone arrival stays visible: en scale 1.0 arrivalSecondaryButton",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Small phone arrival stays visible: en scale 1.3 arrivalPrimaryButton",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Korean onboarding first card shows localized copy",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Small phone arrival stays visible: en scale 1.3 arrivalSecondaryButton",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "mealtime avatar route commits before success and stays retryable after DB failure",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Next button advances to the second onboarding card",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Small phone arrival stays visible: ko scale 1.0 arrivalPrimaryButton",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Final onboarding CTA calls onFinished once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Small phone arrival stays visible: ko scale 1.0 arrivalSecondaryButton",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "optimized assets load while preserved originals stay outside bundle",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Skip button calls onFinished once",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "English onboarding first card shows localized copy",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Small phone arrival stays visible: ko scale 1.3 arrivalPrimaryButton",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Small phone arrival stays visible: ko scale 1.3 arrivalSecondaryButton",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Alarm starts at zero before panel, without repeated starts",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "brushing arrivalPrimaryButton stops alarm before saving completes",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "vehicle pack purchase sheet loads product and starts purchase",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "brushing arrivalSecondaryButton stops alarm before saving completes",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "vehicle pack purchase sheet restores purchases",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "vehicle pack purchase sheet disables actions while pending",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "play arrivalPrimaryButton stops alarm before saving completes",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "vehicle pack purchase sheet retries product loading and buys",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "vehicle pack purchase sheet shows success after purchase update",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Save failure and retry do not restart acknowledged alarm",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Completion waits for alarm stop before saving and navigation",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Needs-more-time result screen skips the intro video",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Time-ended result skips reward intro and sticker copy",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Lifecycle stops alarm and resumes only while unconfirmed",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Result screen records after the sticker choice",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer expiring in background rings on return only",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Result screen records selected vehicle sticker",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Initially inactive screen does not start an expired alarm",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "daily avatar route commits before success and stays retryable after DB failure",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "app queries interrupted purchases on startup and foreground",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Exit cancellation resumes alarm and exit confirmation stops it",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Arrival removes motivation video and cancels delayed voice",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Confirm while voice is loading prevents late alarm start",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Restored already expired timer stays silent after return",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Sound toggle and parent config both synchronize pending alarm",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Default config uses default avatar image settings",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ActivityTimerConfig copyWith preserves and updates marker ids",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ActivityTimerConfig copyWith updates motivation video settings",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "ActivityTimerConfig copyWith updates marker mode",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Early completion dialog expires then explicit true stops alarm",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "native-purchase status blocks mode switch while pending purchase allows it without a second buy",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Early completion dialog expires then explicit false stops alarm",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Active activity timer session store saves and loads a running session",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Active activity timer session store saves and loads a paused session",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Active activity timer session copyWith can clear nullable fields",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Active activity timer session store ignores malformed data",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Active activity timer session store reads legacy session key",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Active activity timer session store clears saved data",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Home screen shows vehicle summary above timer builder",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle selection card renders custom avatars on saved choices",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "shared profile edits and mode homes retain an old Daily session snapshot",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Home screen shows reward goal CTA",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle selection card limits custom avatar size in selected preview",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle selection card shows locked choices",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle selection card sends locked taps to locked callback only",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Home activity history summary opens activity history screen",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Home activity history summary shows incomplete status",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Selected vehicle on home is saved to preferences",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen passes marker ids to road markers",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Home vehicle picker does not select locked premium vehicles",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle selection updates even without parent rebuild",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Reward goal creation form saves a goal",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen hides road markers when marker mode is off",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Earned reward use flow asks for confirmation",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Activity history screen shows empty state",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Activity history screen lists saved activity records",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Activity history screen deletes a record after confirmation",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Child name can be changed in settings",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Activity history delete dialog can be canceled",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Activity history screen shows directly selected markers",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Activity history screen shows needs-more-time records",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "W01 selection precedes onboarding and shares fake profile",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "warm resume preserves result route and navigator identity",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Empty child name in settings shows validation message",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Vehicle widget falls back to emoji for missing assets",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen passes configured duration to the road course",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "W02/W09 mealtime result returns to origin home",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen keeps vehicle fixed when paused",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen cancels preview safely when disposed",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "W02/W09 daily result returns to origin home",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Fast activity awards the selected vehicle sticker",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Incomplete activity awards no vehicle sticker",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Completing same vehicle increments vehicle sticker inventory",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Completing different vehicles creates separate inventory items",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Completed overtime activity awards the selected vehicle sticker",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Activity with disabled rewards does not award stickers",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Missing selected vehicle sticker does not award stickers",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Time-ended activity does not award stickers",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Time-ended activity can award stickers by parent choice",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Play time ended does not award stickers",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Brushing completed at end awards one sticker",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Incomplete activity does not award stickers",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Arrival-completed activity records at-arrival status",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Activity history stores directly selected marker ids",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Local activity progress skips malformed history items",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Local activity progress skips malformed inventory items",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Deleting activity history removes only the saved record",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Deleting missing activity history entry leaves records unchanged",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Completed activity fills exactly one active reward goal slot",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Completed activity fills all active reward goals",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Parent-skipped completed activity does not fill reward goals",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Parent-awarded time-ended activity fills reward goals",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Only two active reward goals can be created",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Legacy single reward goal storage loads into list storage shape",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Legacy history key loads with completion status fallback",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Fast activity fills only one reward goal slot",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Incomplete activity does not fill a reward goal slot",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Reward goal becomes earned when required count is reached",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Using an earned goal moves it to used history",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Active reward goal can be updated",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Reducing required count to filled count makes reward goal earned",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Active reward goal can be canceled",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Existing sticker inventory counts still increase",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen does not apply avatar saved for another vehicle",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen gives the route primary space in landscape",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen saves an active session when started",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen applies avatar config for selected vehicle",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen disables controls until the timer starts",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen starts timer BGM after preview finishes",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen keeps long landscape course viewport fixed",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen does not start timer BGM when sound is disabled",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen places controls inside compact landscape course action slot",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen does not repeatedly start BGM while running",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen short startup skips course loading but plays ready beep",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen sound toggle stops course loading during startup",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen lifecycle pauses and resumes course loading preview",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer motivation settings sheet scrolls in compact landscape",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "failed completion persistence keeps active session and can retry",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen lifecycle does not replay ready beep",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "failed pending cleanup retries without awarding another record",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "road fits a road viewport of Size(350.0, 348.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "roadWithVideo fits a road viewport of Size(350.0, 348.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "videoLayer fits a road viewport of Size(350.0, 348.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "road fits a road viewport of Size(351.0, 350.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "roadWithVideo fits a road viewport of Size(351.0, 350.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "videoLayer fits a road viewport of Size(351.0, 350.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen restores arrived sessions at the finish until acknowledged",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "home restores unresolved sticker choice and clears only after recording",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "road fits a road viewport of Size(352.0, 350.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "roadWithVideo fits a road viewport of Size(352.0, 350.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "videoLayer fits a road viewport of Size(352.0, 350.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "road fits a road viewport of Size(362.0, 360.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen pauses and resumes timer BGM with controls",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "roadWithVideo fits a road viewport of Size(362.0, 360.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "videoLayer fits a road viewport of Size(362.0, 360.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen allows landscape only while mounted",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "road fits a road viewport of Size(350.0, 460.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "roadWithVideo fits a road viewport of Size(350.0, 460.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "videoLayer fits a road viewport of Size(350.0, 460.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "road fits a road viewport of Size(700.0, 350.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "roadWithVideo fits a road viewport of Size(700.0, 350.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "videoLayer fits a road viewport of Size(700.0, 350.0)",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Road view shows winding route markers and vehicle",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen syncs timer BGM with app lifecycle",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Road view anchors finish star near the route endpoint",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen resumes ticking from a restored paused session",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "GoalStarPulse has a stronger pulse and respects reduced motion",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen keeps screen awake only when setting is enabled",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Road view passes each vehicle course kind to the road painter",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Road view keeps vehicle inside portrait bounds at route ends",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer audio and result audio asset catalogs have playable files",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer audio playable validation ignores non-audio evidence files",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer audio playable validation ignores dot store files",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen toggles sound and syncs timer BGM",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer audio pubspec entries include only runtime files",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer audio metadata points at catalog runtime paths",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Road view applies portrait road anchor offset for long vehicles",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen restored sessions sync timer BGM by state",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen stops injected timer audio service on dispose",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadView with 30 markers renders 30 activity markers",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadView marker callback ignores initially cleared markers",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen leaves wakelock untouched when setting is disabled",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen stops timer BGM when timer arrives",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadView marker callback emits highest marker on large jump",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadView marker callback does not replay after remount",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadView keeps dense activity markers clear of finish star",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadView at progress 1 hides activity markers",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer screen asks before leaving with the back button",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen refreshes elapsed time when app resumes",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen stops timer BGM on manual completion",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen plays marker SFX when a course marker is passed",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadView keeps long-course vehicle inside viewport",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen does not play marker SFX when sound is disabled",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "home switching 100 times keeps only selector and one home",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer exit waits for active session clear before returning home",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "late home and result callbacks cannot undo a mode switch",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadView keeps long-course activity markers in the road layer",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Road view renders custom avatar overlay from local file",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Activity done before arrival does not immediately push result",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "system back to selector invalidates old route callbacks",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "queued rapid selections resolve to one latest home",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Road view ignores missing custom avatar file safely",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "W09 selector result reconstructs home and system back uses origin",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Fast finish drive animates display progress to finish",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "app preview never calls production settings or progress",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Road view limits motivation video to 16:9 in landscape",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen skips finish-drive SFX under threshold",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "existing Daily home exposes only an injected switch callback",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen plays short finish-drive SFX by threshold",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "selector fits Size(390.0, 844.0) with large text",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "selector fits Size(1024.0, 768.0) with large text",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen plays long finish-drive SFX by threshold",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadView keeps motivation video fixed while long road scrolls",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen updates active session when paused and resumed",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RoadVehicleLayer keeps long-course vehicle inside viewport",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen suppresses finish audio when sound is disabled",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Motivation video can render as a separate road layer",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen stops finish-drive SFX on lifecycle pause",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Controls are disabled during fast finish drive",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Completing after arrival opens result without fast finish",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "RecordedActivitySession sticker type count ignores unknown rewards",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "supportedLocales includes Japanese, Spanish, and Brazilian Portuguese",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "AppTexts.forLocale routes supported and fallback locales",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Common locked label is localized",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Spanish and Portuguese child name setup copy is localized",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Settings copy is localized for Korean Spanish Portuguese and Japanese",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Marker and activity history help copy is localized",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Result help copy is localized for Spanish Portuguese and Japanese",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "User guide copy is localized for Spanish Portuguese and Japanese",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "VehicleDefinition.labelForLanguage returns new locale labels",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "AvatarPromptCatalog returns localized prompts with vehicle concepts",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen clears active session after completion",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Live arrival waits for route acknowledgement before completion dialog",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Time-ended activity opens result after arrival acknowledgement",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer records directly selected markers on completion",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Avatar setup screen shows guide text and prompt copy button",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "TimerScreen restores progress from an active session",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "English locale shows English avatar setup copy",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Remaining time setting can be turned off",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Timer hands orientation control to result screen",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Settings screen opens Korean parent guide",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Avatar setup fire truck prompt includes firefighter guidance",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Settings screen opens vehicle pack purchase after parent gate",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Avatar setup police car prompt includes police guidance",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Settings screen restores vehicle pack after parent gate",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Settings screen opens support link after parent gate",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Avatar setup vehicle selection updates prompt and config",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Settings screen opens privacy link after parent gate",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Settings screen blocks privacy link when parent gate fails",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Settings screen shows link failure message",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Avatar setup shows upload button in custom mode",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Settings screen shows unlocked vehicle pack state",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "User guide uses English localization",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "User guide hides motivation section when unavailable",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Avatar setup picker cancellation does not update config",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "User guide shows motivation section when available",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "User guide shows key Korean guide copy",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Settings screen opens course marker help sheet",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Avatar setup successful upload shows pending preview",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Settings screen updates course marker mode",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Settings screen hides motivation section when unavailable",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Avatar setup initializes from custom config",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Settings screen shows motivation section when available",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Avatar setup warns when saved custom file is missing",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Settings screen updates motivation video settings",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Settings screen opens motivation video help sheet",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Avatar setup size slider updates local adjustment state",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Avatar setup reset button resets adjustment controls",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Home settings apply motivation video settings to new timers",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Avatar setup confirm saves custom avatar adjustment",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Settings screen keeps vehicle and avatar actions on home",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Settings screen hides custom avatar state when active",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Avatar setup default image button saves default avatar mode",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Avatar setup stores custom avatars per vehicle",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Avatar setup default image clears only selected vehicle avatar",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Avatar setup default mode save keeps default avatar mode",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "name": "Avatar setup confirm without image is disabled and safe",
+      "result": "success",
+      "skipped": false
+    }
+  ]
+}

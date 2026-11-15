@@ -1,0 +1,48 @@
+{
+  "policy": "Readable log copies normalize CR/trailing whitespace only; iOS main is an explicitly filtered summary. Original logs remain under /private/tmp/timey-p4.",
+  "logs": [
+    {
+      "source": "/private/tmp/timey-p4/analyze-final.log",
+      "file": "docs/unification/p4_evidence/analyze.log",
+      "raw_sha256": "8c980a7e5e2490a8e9afd5226e90e37de9398f80450aee76548674454a97f720",
+      "readable_sha256": "3a8ffb9b3c770d3665cd80c5f19951eff51afd9c67e1223eb204992762b60498"
+    },
+    {
+      "source": "/private/tmp/timey-p4/ios-integration-accepted.log",
+      "file": "docs/unification/p4_evidence/ios-integration.log",
+      "raw_sha256": "5ce514a69b707fae41e03ea7e9fccaf832ebbc58ec3b18e90574253a9a7f7b21",
+      "readable_sha256": "9faf54afd006a82e2babc126904e75eadd9b7edf83f90987d294f76388c4e422"
+    },
+    {
+      "source": "/private/tmp/timey-p4/android-integration-accepted.log",
+      "file": "docs/unification/p4_evidence/android-integration.log",
+      "raw_sha256": "5e757d1caf8cb05add4dea4b055d89bcc214fe743a8b49f9c4ffa134a366be88",
+      "readable_sha256": "72925db908bf5bb9aaa7ec9e39c8c90e7a8252c6b0b9570e15af164d7cc65cf9"
+    },
+    {
+      "source": "/private/tmp/timey-p4/android-main-build-accepted.log",
+      "file": "docs/unification/p4_evidence/android-main-build.log",
+      "raw_sha256": "5ff43156605778f58a469f213588261b25b9b3e74245132774285fb72721887a",
+      "readable_sha256": "1975499c5943abcb2caac5b99e305cd24fd30670f630db70f3f1c771da8bc86f"
+    },
+    {
+      "source": "/private/tmp/timey-p4/p1-bootstrap-final.log",
+      "file": "docs/unification/p4_evidence/p1-bootstrap.log",
+      "raw_sha256": "7b14ce795356dec25fa9e00de63114bc42160181ec55099d39ff0749a9401b56",
+      "readable_sha256": "7b14ce795356dec25fa9e00de63114bc42160181ec55099d39ff0749a9401b56"
+    },
+    {
+      "source": "/private/tmp/timey-p4/restore-ui-final.log",
+      "file": "docs/unification/p4_evidence/restore-ui.log",
+      "raw_sha256": "012f731f1a55bcab83e0818703794cacfd8e6238e13dd3cda60adb18efb98945",
+      "readable_sha256": "012f731f1a55bcab83e0818703794cacfd8e6238e13dd3cda60adb18efb98945"
+    },
+    {
+      "source": "/private/tmp/timey-p4/ios-main-build-accepted.log",
+      "file": "docs/unification/p4_evidence/ios-main-build-summary.log",
+      "raw_sha256": "3488ddde694cd3466ece9bd74b6cc148e09ea64c2e8db0062ca9cbe6111adb17",
+      "readable_sha256": "de8094e0e2209a0a1808ec6c5f0dbf688d5f3affdcf0405f7b42a5a560d7c7af",
+      "filter": "command, selected settings, warnings/errors and build status"
+    }
+  ]
+}

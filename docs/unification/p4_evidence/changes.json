@@ -1,0 +1,197 @@
+{
+  "basis": "P4 starting working-tree hashes, including uncommitted P3; not a diff against HEAD",
+  "files": [
+    {
+      "path": "lib/app.dart",
+      "kind": "modified",
+      "before_sha256": "31231f83806451e3dbaa663a82161a204ce328c93530bb0a34f5923bcc2e1d72",
+      "after_sha256": "6df9b3faf57f5116add7bdf9b9b2f4f3c3c83b21ffaf414f221716bd7b221ba7"
+    },
+    {
+      "path": "lib/development/unification_preview.dart",
+      "kind": "modified",
+      "before_sha256": "e6f169505731f2269695cc978f270bc930af916c28f3df13b60aa497070e43d7",
+      "after_sha256": "9a492535ea49d2fdf024b2cf8bf8b54a36f3eb560413f8b538c93e8288f207ed"
+    },
+    {
+      "path": "lib/features/mealtime/mealtime_access.dart",
+      "kind": "modified",
+      "before_sha256": "a65e65ca187834b76a2a156f219ee8771790b851ae37e22ddfaf7b1cfb2d139e",
+      "after_sha256": "a8a5f6fef722b3190c3ffac2e50938e9871a439bb738b9c370093e163131613a"
+    },
+    {
+      "path": "lib/features/mealtime/mealtime_home.dart",
+      "kind": "modified",
+      "before_sha256": "b3b1b02645e76491bb2f3d163e3946919cb9b47f68ec081c847b0c494d2e4fa0",
+      "after_sha256": "282eb51fa545ef56f44ba66d566c28d42e11538667248457b52ab95bdb6bd04e"
+    },
+    {
+      "path": "lib/features/mealtime/screens/avatar_setup_screen.dart",
+      "kind": "modified",
+      "before_sha256": "69999ad5c45596f1a728dd49126109cf4fa1f974de8159127958bd7a97ecc8c5",
+      "after_sha256": "9b07884b9ccaaf721abcc4a026407d9a2264f2cb52352c6b0b4b19e0f8006cd1"
+    },
+    {
+      "path": "lib/features/mealtime/screens/home_screen.dart",
+      "kind": "modified",
+      "before_sha256": "0753e81841c9eefb130c24490584fdbbc87eae7f57e67ae254cdccb8cd80f94b",
+      "after_sha256": "883daa0a39287dade7a25c186f292aaf2ad830218383139eb4e6525c1d1459d5"
+    },
+    {
+      "path": "lib/features/mealtime/screens/settings_screen.dart",
+      "kind": "modified",
+      "before_sha256": "417f171e3477f444eebb505df75219cdee52a15783366f969ab1f39990502a4a",
+      "after_sha256": "6b60c640cc82d2a0432b650e71531f06cb777c51bdec3760d65a43fecef1129f"
+    },
+    {
+      "path": "lib/features/mealtime/services/active_meal_timer_session_store.dart",
+      "kind": "modified",
+      "before_sha256": "03610b9022ee5ea76580f8dfcad70d5ce7c37fdd2e3211750b166f5e80f35712",
+      "after_sha256": "7c64491565cc55b9f06cf0940a092620c6d07c8debc9607836685a1f9554ba76"
+    },
+    {
+      "path": "lib/features/mealtime/services/local_meal_progress_service.dart",
+      "kind": "modified",
+      "before_sha256": "18403c376ab927cde1e7222f777bc01427b3fab680b7b619d1aaa01f2c3b0be3",
+      "after_sha256": "e502ac3cdc24887d6f10243358ea4a0cacff9deaf47056efb005b42f8fb09a6d"
+    },
+    {
+      "path": "lib/screens/avatar_setup_screen.dart",
+      "kind": "modified",
+      "before_sha256": "75fb94065d0055ea74dbd61ff936f19255cfc47268c60353c396c2a7538e606e",
+      "after_sha256": "8cb128829bb9b348582531cb36f17e2ca8696c6693d6de56e617689209f7cc94"
+    },
+    {
+      "path": "lib/screens/home_screen.dart",
+      "kind": "modified",
+      "before_sha256": "01e4fed04cd8780a74c600826a5e9572e876093aabc55001d46a4db760ea3839",
+      "after_sha256": "b2b35e98115d00988f1d421d0c997ac03126f28ec89b07811a8b96f9f303ee22"
+    },
+    {
+      "path": "lib/screens/settings_screen.dart",
+      "kind": "modified",
+      "before_sha256": "96d40f5c4d271c3bbe68e45a83fcb8f8cc5db844fa5ebb7d5b7e4e0ddedb7a09",
+      "after_sha256": "1db007825f09952d6689874f76bf9186f4ad95dacce95a542d055c25edb32f7a"
+    },
+    {
+      "path": "lib/services/local_purchase_entitlement_store.dart",
+      "kind": "modified",
+      "before_sha256": "7928925370432110500a6466280f3928263d176f9a760f15563a38af4d4df3d4",
+      "after_sha256": "bb3824735fda13e538b785e5d4a5c2ea0e020d3b16da5391f805c536302e77e2"
+    },
+    {
+      "path": "lib/services/vehicle_pack_purchase_controller.dart",
+      "kind": "modified",
+      "before_sha256": "c14f345b1d0fb96d744b95036087c086a14f8971e8a1570bc4c22cb6dc159f93",
+      "after_sha256": "433c30a1c9cb0a009b2df6fc5724775d4237ed843be6350a02889e3721005bab"
+    },
+    {
+      "path": "lib/shared/storage/local_state_database.dart",
+      "kind": "modified",
+      "before_sha256": "18cc4e914366f3dcf32ea996f7305db923adb5dd880d635fc43c7c5c66f7d08c",
+      "after_sha256": "aefa66552e0e55f558d6264d83a01e738593f033d6a9b915e4f47c6041ac63e0"
+    },
+    {
+      "path": "lib/shared/storage/sqlite_daily_services.dart",
+      "kind": "modified",
+      "before_sha256": "252931d994b92b5310db7ced9a3a01c3ab0c1c4d1cf42e3b0fe3464b7d8eb392",
+      "after_sha256": "c9f495e2e6658af014974bdb3f2a1665ee015668187d3991d7f0ddf6cbf0414f"
+    },
+    {
+      "path": "lib/shared/widgets/mode_home_header.dart",
+      "kind": "modified",
+      "before_sha256": "38d37024bdf197da09df90bb89e16b118786643624f8303aeeab738ed47a44ad",
+      "after_sha256": "312d6ea9fe30c5fef3336f030570c9dd7d90ffe67a5e941be3efcd0ef26dde79"
+    },
+    {
+      "path": "lib/widgets/purchase/vehicle_pack_purchase_sheet.dart",
+      "kind": "modified",
+      "before_sha256": "8632752a3491cb25bb4b59362b3f584625d6a70b4f3dc92f08f6b0be70d140f4",
+      "after_sha256": "21084e051be35a107d9cb521828958bba4d4286ac0c2c71fb34247c1ac7fddac"
+    },
+    {
+      "path": "test/settings_screen_test.dart",
+      "kind": "modified",
+      "before_sha256": "e2ae5338f140c95c101336435d742ed7fc70c73f04a323a5099bb208dcae66e4",
+      "after_sha256": "3624b086d218598cae0be2a8eaaf574a42b7cc8879ba752a9c4597fcaabcc95b"
+    },
+    {
+      "path": "test/vehicle_pack_purchase_sheet_test.dart",
+      "kind": "modified",
+      "before_sha256": "f7e068b9a84623af11a4f8d2762fb34e06898b4140e17089cc1cf2d48bb9794a",
+      "after_sha256": "398ed2954217667ff9f83f27d8dd12d9448cd332c67aeae487b3a53fa3fe90f8"
+    },
+    {
+      "path": "docs/unification/P4_IMPLEMENTATION_REPORT_KO.md",
+      "kind": "added",
+      "before_sha256": null,
+      "after_sha256": "73a01a81a3d442682eea8ade8762d2d71aac6507f3517867bbf9fb13f76712ce"
+    },
+    {
+      "path": "integration_test/shared_profile_purchase_test.dart",
+      "kind": "added",
+      "before_sha256": null,
+      "after_sha256": "25ef65199a9c26f838491a82299566f549e6c369808b1a6213d6e63d64b30648"
+    },
+    {
+      "path": "lib/shared/profile/shared_app_controller.dart",
+      "kind": "added",
+      "before_sha256": null,
+      "after_sha256": "aa40ee587b3e6ac3437b11910947402085e2b614f1325926f6e8b16e869db620"
+    },
+    {
+      "path": "lib/shared/profile/shared_app_scope.dart",
+      "kind": "added",
+      "before_sha256": null,
+      "after_sha256": "61e9cef6e379950493f94adc21b792452d69e3e598d689c0cc7d8d12f28cc4b5"
+    },
+    {
+      "path": "lib/shared/profile/shared_mode_home.dart",
+      "kind": "added",
+      "before_sha256": null,
+      "after_sha256": "e33e7e5e01d315aaf4d21d1292f83b1c75883bbe289ec64c580575a8adcb424f"
+    },
+    {
+      "path": "lib/shared/profile/shared_purchase_status.dart",
+      "kind": "added",
+      "before_sha256": null,
+      "after_sha256": "82bbb84f1e258c5aa64e2b5843f86c11f79cf1e2ee0b3e959d51881722e32c13"
+    },
+    {
+      "path": "lib/shared/profile/unified_avatar_image_service.dart",
+      "kind": "added",
+      "before_sha256": null,
+      "after_sha256": "990cd95cafa7abb144df8c5fa56a759f5be11fd10e397da95e8d154e51079d56"
+    },
+    {
+      "path": "test/shared/purchase_integrity_test.dart",
+      "kind": "added",
+      "before_sha256": null,
+      "after_sha256": "ae49ff65dfd11fefc58c4c5a6fcca28c1623a9f1d1627eb214136dd77ebfb421"
+    },
+    {
+      "path": "test/shared/shared_modes_widget_test.dart",
+      "kind": "added",
+      "before_sha256": null,
+      "after_sha256": "aa1ae4744361a879b2e19017b0fd0a7147dcf448e18aaa853f336b6e7880e76c"
+    },
+    {
+      "path": "test/shared/shared_profile_purchase_test.dart",
+      "kind": "added",
+      "before_sha256": null,
+      "after_sha256": "92aea9cf1fcfcd2b81c2f2f9e4ada8081734c61aedd59ce4af7314be633f0f44"
+    },
+    {
+      "path": "test/support/shared_app_test_fakes.dart",
+      "kind": "added",
+      "before_sha256": null,
+      "after_sha256": "2000dca91a4c5eea0609a205e1a0bac8557fb47f62b94f0fc7e5438e56274664"
+    },
+    {
+      "path": "test/support/shared_profile_purchase_scenarios.dart",
+      "kind": "added",
+      "before_sha256": null,
+      "after_sha256": "50ed47d41e1a5c1a85cb4f15b8ebe343f83b377942333d9d56485112c1582c67"
+    }
+  ]
+}

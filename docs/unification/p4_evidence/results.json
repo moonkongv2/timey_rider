@@ -1,0 +1,46 @@
+{
+  "status": "VERIFIED",
+  "base_head": "7b06e0ff18cfee43ca3d8d3c54f07677aa6c9dcc",
+  "analyze": "No issues found",
+  "tests": {
+    "passed": 1004,
+    "failed": 0,
+    "skipped": 1,
+    "duration_ms": 38034
+  },
+  "p4_additional_cases": 29,
+  "native_cases": {
+    "iOS": 19,
+    "Android": 19,
+    "command": "flutter test --no-pub integration_test/shared_profile_purchase_test.dart -d <device>",
+    "IAP_input": "controlled fake client; NOT actual StoreKit/Play Billing verification",
+    "devices": [
+      "iPhone 16 Pro / iOS18.6 Simulator / D574D0B6-FD2D-4168-A54E-F731A7488097",
+      "Timey_P2 isolated AVD / Android17 API37 arm64 / emulator-5556"
+    ]
+  },
+  "p1_opt_in_bootstrap": {
+    "passed": 1
+  },
+  "builds": {
+    "iOS": {
+      "status": "VERIFIED",
+      "command": "flutter build ios --simulator --debug --no-codesign --no-pub --config-only; xcodebuild -project ios/Runner.xcodeproj -scheme Runner -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -clonedSourcePackagesDirPath build/ios/SourcePackages -skipPackageUpdates -skipPackagePluginValidation -skipPackageSignatureValidation ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO BUILD_DIR=/Users/moonkong/dev/timey_rider/build/ios build"
+    },
+    "Android": {
+      "status": "VERIFIED",
+      "command": "flutter build apk --debug --no-pub"
+    }
+  },
+  "release_guard": "VERIFIED",
+  "not_run": [
+    "physical device/manual QA",
+    "actual StoreKit/sandbox/TestFlight purchase/restore",
+    "Play license tester purchase/restore",
+    "minimum supported OS",
+    "process kill/power failure",
+    "future unified update",
+    "release signing or store upload"
+  ],
+  "no_commit_push": true
+}

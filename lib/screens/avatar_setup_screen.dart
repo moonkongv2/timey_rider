@@ -1,3 +1,6 @@
+import 'dart:async';
+import '../shared/profile/shared_app_scope.dart';
+import '../models/active_activity_timer_session.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -117,9 +120,40 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
     }
   }
 
-  void _updateConfig(ActivityTimerConfig config) {
-    setState(() => _config = config);
-    widget.onConfigChanged(config);
+  Future<bool> _updateConfig(ActivityTimerConfig config) async {
+    final shared = SharedAppScope.read(context);
+    if (shared != null) {
+      try {
+        await shared.saveProfile(
+          ActiveActivityTimerSession.encodeConfig(config),
+          baseline: ActiveActivityTimerSession.encodeConfig(_config),
+        );
+      } catch (_) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                AppTexts.of(context).avatarSetup.avatarSaveFailureMessage,
+              ),
+            ),
+          );
+        }
+        return false;
+      }
+      if (!mounted) return false;
+    }
+    setState(() {
+      _config = config;
+      _avatarMode = _avatarModeForConfig(config);
+      _pendingAvatarImagePath = null;
+      final avatar = _avatarConfigForVehicle(config);
+      _avatarScale = avatar.scale;
+      _avatarOffsetX = avatar.offsetX;
+      _avatarOffsetY = avatar.offsetY;
+      _avatarRotationDegrees = avatar.rotationDegrees;
+    });
+    if (shared == null) widget.onConfigChanged(config);
+    return true;
   }
 
   AvatarImageMode _avatarModeForConfig(ActivityTimerConfig config) {
@@ -215,6 +249,10 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
   }
 
   Future<void> _pickAvatarImage() async {
+    final imageService =
+        widget.avatarImageService ??
+        SharedAppScope.read(context)?.avatars ??
+        const LocalAvatarImageService();
     setState(() => _isUploadingAvatar = true);
     try {
       final pickedFile =
@@ -224,9 +262,7 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
         return;
       }
 
-      final savedPath =
-          await (widget.avatarImageService ?? const LocalAvatarImageService())
-              .savePickedAvatarImage(pickedFile);
+      final savedPath = await imageService.savePickedAvatarImage(pickedFile);
       if (!mounted) {
         return;
       }
@@ -263,7 +299,7 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
     });
   }
 
-  void _confirmCustomAvatar() {
+  Future<void> _confirmCustomAvatar() async {
     final selectedPath = _selectedAvatarImagePath;
     if (selectedPath == null) {
       return;
@@ -279,7 +315,7 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
             rotationDegrees: _avatarRotationDegrees,
           );
     setState(() => _avatarMode = AvatarImageMode.custom);
-    _updateConfig(
+    if (!await _updateConfig(
       _config.copyWith(
         avatarMode: AvatarImageMode.custom,
         customAvatarImagePath: selectedPath,
@@ -290,7 +326,10 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
         avatarRotationDegrees: _avatarRotationDegrees,
         customAvatarsByVehicle: nextAvatarsByVehicle,
       ),
-    );
+    )) {
+      return;
+    }
+    if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(AppTexts.of(context).avatarSetup.avatarSavedMessage),
@@ -298,12 +337,12 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
     );
   }
 
-  void _useDefaultAvatarImage() {
+  Future<void> _useDefaultAvatarImage() async {
     final nextAvatarsByVehicle = Map<String, VehicleAvatarConfig>.from(
       _config.customAvatarsByVehicle,
     )..remove(_config.vehicleId);
     setState(() => _avatarMode = AvatarImageMode.defaultImage);
-    _updateConfig(
+    if (!await _updateConfig(
       _config.copyWith(
         avatarMode: nextAvatarsByVehicle.isEmpty
             ? AvatarImageMode.defaultImage
@@ -316,7 +355,10 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
         avatarRotationDegrees: 0.0,
         customAvatarsByVehicle: nextAvatarsByVehicle,
       ),
-    );
+    )) {
+      return;
+    }
+    if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
@@ -332,6 +374,10 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
     }
 
     final nextConfig = _config.copyWith(vehicleId: vehicleId);
+    if (SharedAppScope.read(context) != null) {
+      unawaited(_updateConfig(nextConfig));
+      return;
+    }
     final nextAvatarConfig = _avatarConfigForVehicle(nextConfig);
     final nextAvatarMode = _avatarMode == AvatarImageMode.custom
         ? AvatarImageMode.custom
@@ -345,7 +391,11 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
       _avatarOffsetY = nextAvatarConfig.offsetY;
       _avatarRotationDegrees = nextAvatarConfig.rotationDegrees;
     });
-    widget.onConfigChanged(nextConfig);
+    if (SharedAppScope.read(context) != null) {
+      unawaited(_updateConfig(nextConfig));
+    } else {
+      widget.onConfigChanged(nextConfig);
+    }
   }
 
   Future<void> _handleLockedVehiclePressed(String vehicleId) async {

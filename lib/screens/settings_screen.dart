@@ -1,3 +1,6 @@
+import '../shared/profile/shared_app_scope.dart';
+import '../app_mode.dart';
+import '../models/active_activity_timer_session.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -143,12 +146,32 @@ class _SettingsScreenState extends State<SettingsScreen> {
     setState(() {});
   }
 
-  void _update(ActivityTimerConfig config) {
+  Future<void> _update(ActivityTimerConfig config) async {
+    final shared = SharedAppScope.read(context);
+    if (shared != null) {
+      try {
+        await shared.saveModeConfig(
+          AppMode.daily,
+          ActiveActivityTimerSession.encodeConfig(config),
+          baseline: ActiveActivityTimerSession.encodeConfig(_config),
+        );
+      } catch (_) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(AppTexts.of(context).common.saveFailureMessage),
+            ),
+          );
+        }
+        return;
+      }
+      if (!mounted) return;
+    }
     setState(() => _config = config);
-    widget.onConfigChanged(config);
+    if (shared == null) widget.onConfigChanged(config);
   }
 
-  void _saveChildName() {
+  Future<void> _saveChildName() async {
     final texts = AppTexts.of(context);
     final childName = _childNameController.text.trim();
     if (childName.isEmpty) {
@@ -157,7 +180,29 @@ class _SettingsScreenState extends State<SettingsScreen> {
       );
       return;
     }
-    _update(_config.copyWith(childName: childName));
+    final next = _config.copyWith(childName: childName);
+    final shared = SharedAppScope.read(context);
+    if (shared != null) {
+      try {
+        await shared.saveProfile(
+          {'childName': childName},
+          baseline: {'childName': _config.childName},
+        );
+      } catch (_) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(AppTexts.of(context).common.saveFailureMessage),
+            ),
+          );
+        }
+        return;
+      }
+      if (!mounted) return;
+      setState(() => _config = next);
+    } else {
+      _update(next);
+    }
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(texts.settings.childNameSavedMessage)),
     );

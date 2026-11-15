@@ -56,6 +56,9 @@ void main() {
     await tester.pump();
 
     expect(client.restoreCount, 1);
+    expect(controller.state.status, VehiclePackPurchaseStatus.restoring);
+    await tester.pump(controller.restoreEventTimeout);
+    await tester.pump();
     expect(find.text('복원할 차량팩 구매 내역을 찾지 못했어요.'), findsOneWidget);
   });
 

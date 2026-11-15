@@ -226,6 +226,12 @@ void main() {
     expect(parentGateCallCount, 1);
     expect(purchaseClient.restoreCallCount, 1);
     expect(purchaseSheetCallCount, 0);
+    expect(
+      purchaseController.state.status,
+      VehiclePackPurchaseStatus.restoring,
+    );
+    await tester.pump(purchaseController.restoreEventTimeout);
+    await tester.pump();
     expect(find.text('복원할 차량팩 구매 내역을 찾지 못했어요.'), findsOneWidget);
   });
 
@@ -518,9 +524,7 @@ void main() {
     expect(find.text('Parent Guide'), findsWidgets);
     expect(find.textContaining('parents and other caregivers'), findsOneWidget);
     expect(
-      find.text(
-        'Review activity missions, course markers, and sticker rules.',
-      ),
+      find.text('Review activity missions, course markers, and sticker rules.'),
       findsOneWidget,
     );
     expect(find.text('What is Timey Rider?'), findsOneWidget);

@@ -1,0 +1,9 @@
+{
+  "versions": {
+    "flutter-version.log": "Flutter 3.44.1 • channel stable • https://github.com/flutter/flutter.git\nFramework • revision 924134a44c (6 months ago) • 2026-05-29 12:13:22 -0400\nEngine • hash 39b1f7043775b9578bbb26a1676e79c4e31c8b5e (revision c416acfeb8) (5 months ago) • 2026-05-27 20:19:31.000Z\nTools • Dart 3.12.1 • DevTools 2.57.0\n",
+    "xcode-version.log": "Xcode 27.2\nBuild version 27B52\n"
+  },
+  "dependency_change_in_p4": false,
+  "pubspec_sha256": "b01439abadd7cc1ab9796a3dcc600dfc36a72ea9c444665c83ea36e0936772a9",
+  "lock_sha256": "6fe0d9dc8fa8dbc573bc5229d7cc7cf55eff7a24aec3b79f5d5f0a6a0d71b33d"
+}

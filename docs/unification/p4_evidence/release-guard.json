@@ -1,0 +1,13 @@
+{
+  "command": "flutter assemble --output=/private/tmp/timey-p4/release-aot -dTargetFile=lib/main.dart -dTargetPlatform=android-arm64 -dBuildMode=release -dDartDefines=RU5BQkxFX1VOSUZJQ0FUSU9OX1BSRVZJRVc9dHJ1ZQ== android_aot_bundle_release_android-arm64",
+  "exit_code": 0,
+  "sha256": "716318247148cd531b3165ba6f0cf0b1c35078834258e788e57381077f91606e",
+  "markers": {
+    "TimeyRiderApp": true,
+    "UnificationPreview": false,
+    "SharedModeHome": false,
+    "MealtimeHome": false,
+    "modeSelectionScreen": false,
+    "sharedPurchaseStatus": false
+  }
+}

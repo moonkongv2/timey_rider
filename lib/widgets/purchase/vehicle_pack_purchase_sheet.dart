@@ -114,7 +114,7 @@ class _VehiclePackPurchaseSheetState extends State<VehiclePackPurchaseSheet> {
   }
 
   bool get _canBuy {
-    return !_isBusy && !_purchaseState.vehiclePackUnlocked;
+    return !_isBusy && !_purchaseState.vehiclePackUnlocked && !widget.controller.hasUnresolvedPurchase;
   }
 
   bool get _canRestore {
@@ -124,6 +124,9 @@ class _VehiclePackPurchaseSheetState extends State<VehiclePackPurchaseSheet> {
   String _statusMessage(BuildContext context) {
     final texts = AppTexts.of(context).purchase;
     if (_purchaseState.vehiclePackUnlocked) {
+      if (_purchaseState.error != null) {
+        return '${texts.vehiclePackPurchasedMessage}\n${texts.vehiclePackErrorMessage}';
+      }
       return switch (_purchaseState.status) {
         VehiclePackPurchaseStatus.restored => texts.vehiclePackRestoredMessage,
         _ => texts.vehiclePackPurchasedMessage,
@@ -272,7 +275,8 @@ class _VehiclePackPurchaseSheetState extends State<VehiclePackPurchaseSheet> {
                 ),
               const SizedBox(height: AppSpacing.sm),
               TextButton(
-                onPressed: _isBusy ? null : () => Navigator.of(context).pop(),
+                onPressed: _isBusy && _purchaseState.status != VehiclePackPurchaseStatus.pending
+                    ? null : () => Navigator.of(context).pop(),
                 child: Text(texts.common.cancel),
               ),
             ],
