@@ -1,0 +1,776 @@
+[
+  {
+    "file": "lib/features/mealtime/catalogs/avatar_prompt_catalog.dart",
+    "reference": "../jy_yamyam/lib/catalogs/avatar_prompt_catalog.dart",
+    "sha256": "c89ab6e6540787ea7aa756e5ace1f918c112a1e36e103bef3e0e45b235204945",
+    "reference_sha256": "766e167be239461a6640e7500b4dc8eb9d80b81c1137efeaaeb7af2e6c12f220"
+  },
+  {
+    "file": "lib/features/mealtime/catalogs/meal_course_catalog.dart",
+    "reference": "../jy_yamyam/lib/catalogs/meal_course_catalog.dart",
+    "sha256": "e72a22c89d5f7c34639915e038dae34d81715fcc792705f3572fc6c80fd8a2c4",
+    "reference_sha256": "e72a22c89d5f7c34639915e038dae34d81715fcc792705f3572fc6c80fd8a2c4"
+  },
+  {
+    "file": "lib/features/mealtime/catalogs/meal_ingredient_catalog.dart",
+    "reference": "../jy_yamyam/lib/catalogs/meal_ingredient_catalog.dart",
+    "sha256": "cd12993315a0525856a8d149a604cb2ef92a4d5d2dacb43cdb659971df8fd79a",
+    "reference_sha256": "5bd2147476edb094d8deb975489c19bd1e0131eca3457990b1c3cba0fbb0457b"
+  },
+  {
+    "file": "lib/features/mealtime/catalogs/result_audio_asset_catalog.dart",
+    "reference": "../jy_yamyam/lib/catalogs/result_audio_asset_catalog.dart",
+    "sha256": "79130f2e8176b9663223aca4e7b1c98671489bea4c39482201460ff789add2b0",
+    "reference_sha256": "79130f2e8176b9663223aca4e7b1c98671489bea4c39482201460ff789add2b0"
+  },
+  {
+    "file": "lib/features/mealtime/catalogs/timer_audio_asset_catalog.dart",
+    "reference": "../jy_yamyam/lib/catalogs/timer_audio_asset_catalog.dart",
+    "sha256": "6300f1ca017e6201e2526674fa972d5898cc988336b1f2d7b6d8e2b0e66b2903",
+    "reference_sha256": "6300f1ca017e6201e2526674fa972d5898cc988336b1f2d7b6d8e2b0e66b2903"
+  },
+  {
+    "file": "lib/features/mealtime/catalogs/vehicle_unlock_catalog.dart",
+    "reference": "../jy_yamyam/lib/catalogs/vehicle_unlock_catalog.dart",
+    "sha256": "9587cfe594799c49bcd040de79aaa13ad08ee296e8e99970bb6abaefee0d9892",
+    "reference_sha256": "ebbdb2747eb4fbe288971052f4cb15c731fbf1551cf9b243387590e8d214d85e"
+  },
+  {
+    "file": "lib/features/mealtime/config/app_feature_flags.dart",
+    "reference": "../jy_yamyam/lib/config/app_feature_flags.dart",
+    "sha256": "207684438e88d500c92ddd807180916ccc47ca59ccbe14b94604f5755a2f5676",
+    "reference_sha256": "207684438e88d500c92ddd807180916ccc47ca59ccbe14b94604f5755a2f5676"
+  },
+  {
+    "file": "lib/features/mealtime/config/meal_timer_policy.dart",
+    "reference": "../jy_yamyam/lib/config/meal_timer_policy.dart",
+    "sha256": "6d81507475b7bd8faa7ba3756ff833c16ac579131ac38d5c49f753e7178daf70",
+    "reference_sha256": "6d81507475b7bd8faa7ba3756ff833c16ac579131ac38d5c49f753e7178daf70"
+  },
+  {
+    "file": "lib/features/mealtime/constants/child_name_limits.dart",
+    "reference": "../jy_yamyam/lib/constants/child_name_limits.dart",
+    "sha256": "60df75b2450baddd3f5c12f239812f352ac0356425f9d5ee4ff5fdad731f8e2f",
+    "reference_sha256": "60df75b2450baddd3f5c12f239812f352ac0356425f9d5ee4ff5fdad731f8e2f"
+  },
+  {
+    "file": "lib/features/mealtime/constants/legal_support_links.dart",
+    "reference": "../jy_yamyam/lib/constants/legal_support_links.dart",
+    "sha256": "6e49e2bb708ca77ed79df553565d3c9f82d2ff4c799627899c9e70cbedd439d6",
+    "reference_sha256": "b831902f21029648ea95c51ef698e44f3556062cda82fd7ea07088cb15b5de53"
+  },
+  {
+    "file": "lib/features/mealtime/controllers/meal_timer_controller.dart",
+    "reference": "../jy_yamyam/lib/controllers/meal_timer_controller.dart",
+    "sha256": "ad35ddc332a2024f197c95311187e84824d500ba27772409cedf656a160202d8",
+    "reference_sha256": "ad35ddc332a2024f197c95311187e84824d500ba27772409cedf656a160202d8"
+  },
+  {
+    "file": "lib/features/mealtime/controllers/motivation_cue_controller.dart",
+    "reference": "../jy_yamyam/lib/controllers/motivation_cue_controller.dart",
+    "sha256": "760f8e9f00381dbe8d9647ebda72a342ee699000eb422ad830531cb41eea04ce",
+    "reference_sha256": "f44ad4ef59fc74d5df52196a03fa3d0548edd4e4501aedc272e05c2adcfb3d37"
+  },
+  {
+    "file": "lib/features/mealtime/controllers/timer_active_session_controller.dart",
+    "reference": "../jy_yamyam/lib/controllers/timer_active_session_controller.dart",
+    "sha256": "b8540032acf3fd1ce14302ab91d943d70b991d968c64046dbe4bf9b88fcb82e9",
+    "reference_sha256": "3d2d7c1cc74b80e8924fa48dd7719f4daaa37da0b29c3cb1624ce18ba33d54c0"
+  },
+  {
+    "file": "lib/features/mealtime/controllers/timer_completion_flow_controller.dart",
+    "reference": "../jy_yamyam/lib/controllers/timer_completion_flow_controller.dart",
+    "sha256": "6c44feab493323c5121fa530eedd00b8e206d6d99c6290dc06cc2249da76cc7c",
+    "reference_sha256": "6c44feab493323c5121fa530eedd00b8e206d6d99c6290dc06cc2249da76cc7c"
+  },
+  {
+    "file": "lib/features/mealtime/controllers/timer_lifecycle_controller.dart",
+    "reference": "../jy_yamyam/lib/controllers/timer_lifecycle_controller.dart",
+    "sha256": "93431419b7e8717bffb8e53b9825bd2a02f0e4a2066839c43899264ffc75ae51",
+    "reference_sha256": "94b0726c5b3bd689a92db2c4868901d5b38ecec7ae907995ac718bbbcd99a006"
+  },
+  {
+    "file": "lib/features/mealtime/domain/meal_completion_validation.dart",
+    "reference": null,
+    "sha256": "c1beae880066a842c2af5250073da111d7f7bc301035fea9a721826d9b71df47",
+    "reference_sha256": null
+  },
+  {
+    "file": "lib/features/mealtime/domain/meal_progress_policy.dart",
+    "reference": null,
+    "sha256": "3a5e7d9755921d1a1f595848c269b86300d628021c04d8e4e5900bee45b77640",
+    "reference_sha256": null
+  },
+  {
+    "file": "lib/features/mealtime/l10n/app_texts.dart",
+    "reference": "../jy_yamyam/lib/l10n/app_texts.dart",
+    "sha256": "768f5c8a231306ee0008303914a13aad9def49c625e8fd0e13f0f66939775757",
+    "reference_sha256": "768f5c8a231306ee0008303914a13aad9def49c625e8fd0e13f0f66939775757"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/en/avatar_setup.dart",
+    "reference": "../jy_yamyam/lib/l10n/en/avatar_setup.dart",
+    "sha256": "897c7872a38fcceccd036427386fb23445a0c81a3e242f635a8d1e5575a3eb2c",
+    "reference_sha256": "897c7872a38fcceccd036427386fb23445a0c81a3e242f635a8d1e5575a3eb2c"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/en/common.dart",
+    "reference": "../jy_yamyam/lib/l10n/en/common.dart",
+    "sha256": "3d3305f1027623cf4a876c01636b98ce4a3cea4bf068693366e766682b4a6620",
+    "reference_sha256": "d6de4ba776d189eaaf957e643e4732ec7c8e648823659ad51ea6bcb74b1889dc"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/en/first_run_onboarding.dart",
+    "reference": "../jy_yamyam/lib/l10n/en/first_run_onboarding.dart",
+    "sha256": "6a6afea6602d861afefb48fe0841798c56be0ba4495fd90eb66e2d6840c6ed8a",
+    "reference_sha256": "6a6afea6602d861afefb48fe0841798c56be0ba4495fd90eb66e2d6840c6ed8a"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/en/home.dart",
+    "reference": "../jy_yamyam/lib/l10n/en/home.dart",
+    "sha256": "726be3512daff7415b6a81ad0a0a66ceae5cfa1e4528c3b48df9b6a3823fe84a",
+    "reference_sha256": "726be3512daff7415b6a81ad0a0a66ceae5cfa1e4528c3b48df9b6a3823fe84a"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/en/meal_history.dart",
+    "reference": "../jy_yamyam/lib/l10n/en/meal_history.dart",
+    "sha256": "1dd64bc7f102defe69e15c429b3b7e365d1a1ba1d233fec88621c4d369a12ceb",
+    "reference_sha256": "1dd64bc7f102defe69e15c429b3b7e365d1a1ba1d233fec88621c4d369a12ceb"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/en/meal_ingredient.dart",
+    "reference": "../jy_yamyam/lib/l10n/en/meal_ingredient.dart",
+    "sha256": "877885b14460695078dd3159f743a8762b1908b46b6bd6cbef9a4f2941f78aad",
+    "reference_sha256": "877885b14460695078dd3159f743a8762b1908b46b6bd6cbef9a4f2941f78aad"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/en/purchases.dart",
+    "reference": "../jy_yamyam/lib/l10n/en/purchases.dart",
+    "sha256": "57bc2d3ba8386d87a25458a320d9d5150f576f2545d673859601f0a094902fb6",
+    "reference_sha256": "57bc2d3ba8386d87a25458a320d9d5150f576f2545d673859601f0a094902fb6"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/en/result.dart",
+    "reference": "../jy_yamyam/lib/l10n/en/result.dart",
+    "sha256": "695897ef1eca7e436cd7cbdebc9a74eb53e9eebccf06ec07ff26365d7fffa06e",
+    "reference_sha256": "695897ef1eca7e436cd7cbdebc9a74eb53e9eebccf06ec07ff26365d7fffa06e"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/en/rewards.dart",
+    "reference": "../jy_yamyam/lib/l10n/en/rewards.dart",
+    "sha256": "5abea88713cb7de7850f97eb9e1ee093930404279ef448aa7fcb52f5f704bb36",
+    "reference_sha256": "5abea88713cb7de7850f97eb9e1ee093930404279ef448aa7fcb52f5f704bb36"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/en/settings.dart",
+    "reference": "../jy_yamyam/lib/l10n/en/settings.dart",
+    "sha256": "6aef688a8b14290752678fbf90b3c6defbdf7df574e783bfc6bafbc9ef97a759",
+    "reference_sha256": "6aef688a8b14290752678fbf90b3c6defbdf7df574e783bfc6bafbc9ef97a759"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/en/timer.dart",
+    "reference": "../jy_yamyam/lib/l10n/en/timer.dart",
+    "sha256": "5f476ff02b309fa201f2715f3218666b367c8f47752f02544894fe416fa7c6c8",
+    "reference_sha256": "5f476ff02b309fa201f2715f3218666b367c8f47752f02544894fe416fa7c6c8"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/en/user_guide.dart",
+    "reference": "../jy_yamyam/lib/l10n/en/user_guide.dart",
+    "sha256": "1aa90c79747b62cdcdc6084e7170d4eec67cb76874ee5f183eb4388d251e878c",
+    "reference_sha256": "1aa90c79747b62cdcdc6084e7170d4eec67cb76874ee5f183eb4388d251e878c"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/es/avatar_setup.dart",
+    "reference": "../jy_yamyam/lib/l10n/es/avatar_setup.dart",
+    "sha256": "91c3b3cc16282c40211678cdd132f0df8b259ea18804c533d038601f3b48ebca",
+    "reference_sha256": "91c3b3cc16282c40211678cdd132f0df8b259ea18804c533d038601f3b48ebca"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/es/common.dart",
+    "reference": "../jy_yamyam/lib/l10n/es/common.dart",
+    "sha256": "2c821562923c74a283221ede42bf551f1b548baeb6267c4990944c21c041ee1a",
+    "reference_sha256": "482dc09d8e3e8995d8e075fab00b99f3314cd8cd8255fcfc4337531d2abd14e1"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/es/first_run_onboarding.dart",
+    "reference": "../jy_yamyam/lib/l10n/es/first_run_onboarding.dart",
+    "sha256": "837cadb3d95b6e4206c58737e824c43f5abe733f279dd5798602af9146e46e63",
+    "reference_sha256": "837cadb3d95b6e4206c58737e824c43f5abe733f279dd5798602af9146e46e63"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/es/home.dart",
+    "reference": "../jy_yamyam/lib/l10n/es/home.dart",
+    "sha256": "b8eef131cd0a563927761543de40991f9a40a6e9596bb8bf9976b13c1336c936",
+    "reference_sha256": "b8eef131cd0a563927761543de40991f9a40a6e9596bb8bf9976b13c1336c936"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/es/meal_history.dart",
+    "reference": "../jy_yamyam/lib/l10n/es/meal_history.dart",
+    "sha256": "bf229e9717c883d9f28b605ef677437d7e7164801bb7223118bf3ba699d516cb",
+    "reference_sha256": "bf229e9717c883d9f28b605ef677437d7e7164801bb7223118bf3ba699d516cb"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/es/meal_ingredient.dart",
+    "reference": "../jy_yamyam/lib/l10n/es/meal_ingredient.dart",
+    "sha256": "09c8d79be0f045ee88a13d8ba30dc3906e3228b2418c98139b192f146bbafd23",
+    "reference_sha256": "09c8d79be0f045ee88a13d8ba30dc3906e3228b2418c98139b192f146bbafd23"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/es/purchases.dart",
+    "reference": "../jy_yamyam/lib/l10n/es/purchases.dart",
+    "sha256": "e59b430098383e2b201c5de25ba55e5e76a4a46eb990fab3bb2e7b3e75f281f7",
+    "reference_sha256": "e59b430098383e2b201c5de25ba55e5e76a4a46eb990fab3bb2e7b3e75f281f7"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/es/result.dart",
+    "reference": "../jy_yamyam/lib/l10n/es/result.dart",
+    "sha256": "7571cb6be68cda71a1be02fcbaf3ce1eba1cd15c196a16f5d638c9d409967d1a",
+    "reference_sha256": "7571cb6be68cda71a1be02fcbaf3ce1eba1cd15c196a16f5d638c9d409967d1a"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/es/rewards.dart",
+    "reference": "../jy_yamyam/lib/l10n/es/rewards.dart",
+    "sha256": "c6c714c853c6cc6ee4d3af56f94e9c3fb1e9f450e5fc031df80fc4e6aaa1e5fd",
+    "reference_sha256": "c6c714c853c6cc6ee4d3af56f94e9c3fb1e9f450e5fc031df80fc4e6aaa1e5fd"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/es/settings.dart",
+    "reference": "../jy_yamyam/lib/l10n/es/settings.dart",
+    "sha256": "88832fa1af960d416165fcc7bf4db60774d9b4be3e154f17f9801f2c7351d151",
+    "reference_sha256": "88832fa1af960d416165fcc7bf4db60774d9b4be3e154f17f9801f2c7351d151"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/es/timer.dart",
+    "reference": "../jy_yamyam/lib/l10n/es/timer.dart",
+    "sha256": "d70b239c6c8653bbe9f492cfbe5fe35c91ef1a28df6c04276e0ad15bc96af107",
+    "reference_sha256": "d70b239c6c8653bbe9f492cfbe5fe35c91ef1a28df6c04276e0ad15bc96af107"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/es/user_guide.dart",
+    "reference": "../jy_yamyam/lib/l10n/es/user_guide.dart",
+    "sha256": "fa60903eb609548c1199ef7b9c88e51836159e1ce338844e6fa3bb5d044c116b",
+    "reference_sha256": "fa60903eb609548c1199ef7b9c88e51836159e1ce338844e6fa3bb5d044c116b"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/ja/avatar_setup.dart",
+    "reference": "../jy_yamyam/lib/l10n/ja/avatar_setup.dart",
+    "sha256": "6099786f4dc1df38d62ca08d9336aa26880e4d878b45b06c5eb23ea93b83de18",
+    "reference_sha256": "6099786f4dc1df38d62ca08d9336aa26880e4d878b45b06c5eb23ea93b83de18"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/ja/common.dart",
+    "reference": "../jy_yamyam/lib/l10n/ja/common.dart",
+    "sha256": "19001ded505e23889849887b73dddcbcabfb754644ed650444e8816c5a35545f",
+    "reference_sha256": "f005ca385550e5a6fbde7eb02072e437ded94b7a75c6923763184aa247fbeddd"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/ja/first_run_onboarding.dart",
+    "reference": "../jy_yamyam/lib/l10n/ja/first_run_onboarding.dart",
+    "sha256": "5c31503dfc2ee85937c67f7eb26077344a06e6c2bb8395ae81ebce0cd63beb0f",
+    "reference_sha256": "5c31503dfc2ee85937c67f7eb26077344a06e6c2bb8395ae81ebce0cd63beb0f"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/ja/home.dart",
+    "reference": "../jy_yamyam/lib/l10n/ja/home.dart",
+    "sha256": "fd4240734c6ffd66c9901960b8fb5c5a8369076c9cc047e387a87292ce3113bb",
+    "reference_sha256": "fd4240734c6ffd66c9901960b8fb5c5a8369076c9cc047e387a87292ce3113bb"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/ja/meal_history.dart",
+    "reference": "../jy_yamyam/lib/l10n/ja/meal_history.dart",
+    "sha256": "e2f37d507681bdc7d95ee814304e761f86e5048a9e7dd1deb0e63c637ae05a7d",
+    "reference_sha256": "e2f37d507681bdc7d95ee814304e761f86e5048a9e7dd1deb0e63c637ae05a7d"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/ja/meal_ingredient.dart",
+    "reference": "../jy_yamyam/lib/l10n/ja/meal_ingredient.dart",
+    "sha256": "558eaae63b3d0e64e2d102fa667d67da9b1ebd4ad5391c354f0e896d867f749f",
+    "reference_sha256": "558eaae63b3d0e64e2d102fa667d67da9b1ebd4ad5391c354f0e896d867f749f"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/ja/purchases.dart",
+    "reference": "../jy_yamyam/lib/l10n/ja/purchases.dart",
+    "sha256": "92e9abb8463054957b97bd437177002d4955c598b4e16b23df61b365a6229c44",
+    "reference_sha256": "92e9abb8463054957b97bd437177002d4955c598b4e16b23df61b365a6229c44"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/ja/result.dart",
+    "reference": "../jy_yamyam/lib/l10n/ja/result.dart",
+    "sha256": "7d7aca8f21440687574059b89c1d92bf77cd6a8f4402ff57ddd390a505e1f43d",
+    "reference_sha256": "7d7aca8f21440687574059b89c1d92bf77cd6a8f4402ff57ddd390a505e1f43d"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/ja/rewards.dart",
+    "reference": "../jy_yamyam/lib/l10n/ja/rewards.dart",
+    "sha256": "5010a8363d179429c5a6ca523a1556919221dffa9f68560f5d61a7ea572adc51",
+    "reference_sha256": "5010a8363d179429c5a6ca523a1556919221dffa9f68560f5d61a7ea572adc51"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/ja/settings.dart",
+    "reference": "../jy_yamyam/lib/l10n/ja/settings.dart",
+    "sha256": "e8aabfe7caad1c38ff894b4df98b0a727239ca1b3fbad5b370e49ac295c5fff5",
+    "reference_sha256": "e8aabfe7caad1c38ff894b4df98b0a727239ca1b3fbad5b370e49ac295c5fff5"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/ja/timer.dart",
+    "reference": "../jy_yamyam/lib/l10n/ja/timer.dart",
+    "sha256": "8299b5e6d04afdbeafbc1e6ac7ff040d4a5cea76706bfff29379fee432ddf347",
+    "reference_sha256": "8299b5e6d04afdbeafbc1e6ac7ff040d4a5cea76706bfff29379fee432ddf347"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/ja/user_guide.dart",
+    "reference": "../jy_yamyam/lib/l10n/ja/user_guide.dart",
+    "sha256": "3ee1a92480643dcc02b949a437816ba11d59b22146c9ef8113162960a02503e2",
+    "reference_sha256": "3ee1a92480643dcc02b949a437816ba11d59b22146c9ef8113162960a02503e2"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/ko/avatar_setup.dart",
+    "reference": "../jy_yamyam/lib/l10n/ko/avatar_setup.dart",
+    "sha256": "f32998123f649d8eee3d70f067c83ec57940d0db72ca3802eddce4d05e92b8d8",
+    "reference_sha256": "f32998123f649d8eee3d70f067c83ec57940d0db72ca3802eddce4d05e92b8d8"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/ko/common.dart",
+    "reference": "../jy_yamyam/lib/l10n/ko/common.dart",
+    "sha256": "46f32a332604394c3e80e60aeacff5ebbf5737f1c8da1bf4266cddbdd6cfea4a",
+    "reference_sha256": "74c4932015ac0d13dd3a847c492283c2a4715116a958f0c1bbc6d301ee02fc6e"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/ko/first_run_onboarding.dart",
+    "reference": "../jy_yamyam/lib/l10n/ko/first_run_onboarding.dart",
+    "sha256": "52dc6b9a1e4642784b74a3f8921a16bb951e9cae0e23a787bf798359195593f2",
+    "reference_sha256": "52dc6b9a1e4642784b74a3f8921a16bb951e9cae0e23a787bf798359195593f2"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/ko/home.dart",
+    "reference": "../jy_yamyam/lib/l10n/ko/home.dart",
+    "sha256": "db9672f741adc1bb10511cdcb1116fc405d4abbf8cf8b705595f53ef239a25d3",
+    "reference_sha256": "db9672f741adc1bb10511cdcb1116fc405d4abbf8cf8b705595f53ef239a25d3"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/ko/meal_history.dart",
+    "reference": "../jy_yamyam/lib/l10n/ko/meal_history.dart",
+    "sha256": "d9812da8c2f1cb2f05afcd33c2212493baedc382ffd208583c61e137b76beeb7",
+    "reference_sha256": "d9812da8c2f1cb2f05afcd33c2212493baedc382ffd208583c61e137b76beeb7"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/ko/meal_ingredient.dart",
+    "reference": "../jy_yamyam/lib/l10n/ko/meal_ingredient.dart",
+    "sha256": "184e1986e47bd7656f8e55c1af06d67bbd60e8666f59a37d315d7a447e2f003d",
+    "reference_sha256": "184e1986e47bd7656f8e55c1af06d67bbd60e8666f59a37d315d7a447e2f003d"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/ko/purchases.dart",
+    "reference": "../jy_yamyam/lib/l10n/ko/purchases.dart",
+    "sha256": "64fcc1218dff82d3dde529d58b2bd5e6154c5f5b7935840f3f6cb09237926185",
+    "reference_sha256": "64fcc1218dff82d3dde529d58b2bd5e6154c5f5b7935840f3f6cb09237926185"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/ko/result.dart",
+    "reference": "../jy_yamyam/lib/l10n/ko/result.dart",
+    "sha256": "dadfdc126b0d4f96b9274776806dba6690aa40d9aa7289004c5b951f18e25dc7",
+    "reference_sha256": "dadfdc126b0d4f96b9274776806dba6690aa40d9aa7289004c5b951f18e25dc7"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/ko/rewards.dart",
+    "reference": "../jy_yamyam/lib/l10n/ko/rewards.dart",
+    "sha256": "3da5f69df6693c5aa3a6ed3f2e5a28736ccb61ebad738d584499b685f71100a9",
+    "reference_sha256": "3da5f69df6693c5aa3a6ed3f2e5a28736ccb61ebad738d584499b685f71100a9"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/ko/settings.dart",
+    "reference": "../jy_yamyam/lib/l10n/ko/settings.dart",
+    "sha256": "8c06954eff8331d25332cb2303c6676d5ff8be639780e78af3641350522d8916",
+    "reference_sha256": "8c06954eff8331d25332cb2303c6676d5ff8be639780e78af3641350522d8916"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/ko/timer.dart",
+    "reference": "../jy_yamyam/lib/l10n/ko/timer.dart",
+    "sha256": "45726bcd1dc4db829cf807882d626ce9dfb9fb35ecc9e1e5f97e0cdb6957862e",
+    "reference_sha256": "45726bcd1dc4db829cf807882d626ce9dfb9fb35ecc9e1e5f97e0cdb6957862e"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/ko/user_guide.dart",
+    "reference": "../jy_yamyam/lib/l10n/ko/user_guide.dart",
+    "sha256": "dc9ade9c2f7d8a00bdd27a3023644f47cb33cb15fb6fd2638eb0bb15f033c6a9",
+    "reference_sha256": "dc9ade9c2f7d8a00bdd27a3023644f47cb33cb15fb6fd2638eb0bb15f033c6a9"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/pt_BR/avatar_setup.dart",
+    "reference": "../jy_yamyam/lib/l10n/pt_BR/avatar_setup.dart",
+    "sha256": "bccd461befd322fe6c84162581050ef2eae22c92366665e3961dec0d7e280301",
+    "reference_sha256": "bccd461befd322fe6c84162581050ef2eae22c92366665e3961dec0d7e280301"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/pt_BR/common.dart",
+    "reference": "../jy_yamyam/lib/l10n/pt_BR/common.dart",
+    "sha256": "0ff4d0579b55b9a592cf1d8cd4a72c06ae91d347ea4b0ae8702d9388aa4ce294",
+    "reference_sha256": "9c298aef27f29703d6fa08ab2571b2ea9bcb0fb58ebb4fa973ca9971b37daa8b"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/pt_BR/first_run_onboarding.dart",
+    "reference": "../jy_yamyam/lib/l10n/pt_BR/first_run_onboarding.dart",
+    "sha256": "479de23f473e190b0bba1e2aa57e0383076ebb8c74a08b5bbc1c3d26a4c8b61a",
+    "reference_sha256": "479de23f473e190b0bba1e2aa57e0383076ebb8c74a08b5bbc1c3d26a4c8b61a"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/pt_BR/home.dart",
+    "reference": "../jy_yamyam/lib/l10n/pt_BR/home.dart",
+    "sha256": "2dcf9ff67cfd4b7cba8f0e682254ad1a08ef00bd2d3fca37608db8c5f997aae8",
+    "reference_sha256": "2dcf9ff67cfd4b7cba8f0e682254ad1a08ef00bd2d3fca37608db8c5f997aae8"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/pt_BR/meal_history.dart",
+    "reference": "../jy_yamyam/lib/l10n/pt_BR/meal_history.dart",
+    "sha256": "dacea4035c1d1f06bbce079aec591c03d5bf29230698c992ad975f2a1f165790",
+    "reference_sha256": "dacea4035c1d1f06bbce079aec591c03d5bf29230698c992ad975f2a1f165790"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/pt_BR/meal_ingredient.dart",
+    "reference": "../jy_yamyam/lib/l10n/pt_BR/meal_ingredient.dart",
+    "sha256": "fcc7a2d029fc560c197fb9c671a4c57c03475cbf027c375e86900f052cf3a7fb",
+    "reference_sha256": "fcc7a2d029fc560c197fb9c671a4c57c03475cbf027c375e86900f052cf3a7fb"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/pt_BR/purchases.dart",
+    "reference": "../jy_yamyam/lib/l10n/pt_BR/purchases.dart",
+    "sha256": "1357879e1ed60f72bfcee7e054e8f2e9b35732a5e576905a10692e5a5c3be20b",
+    "reference_sha256": "1357879e1ed60f72bfcee7e054e8f2e9b35732a5e576905a10692e5a5c3be20b"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/pt_BR/result.dart",
+    "reference": "../jy_yamyam/lib/l10n/pt_BR/result.dart",
+    "sha256": "0c284d195cc5419fd3552cdbc15efb1faddf763b9ddec063fd3466adf59fea72",
+    "reference_sha256": "0c284d195cc5419fd3552cdbc15efb1faddf763b9ddec063fd3466adf59fea72"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/pt_BR/rewards.dart",
+    "reference": "../jy_yamyam/lib/l10n/pt_BR/rewards.dart",
+    "sha256": "7253ec986226f9bc355887022af2c27d7a60a422de3e04ec071458fdf8ee8fb2",
+    "reference_sha256": "7253ec986226f9bc355887022af2c27d7a60a422de3e04ec071458fdf8ee8fb2"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/pt_BR/settings.dart",
+    "reference": "../jy_yamyam/lib/l10n/pt_BR/settings.dart",
+    "sha256": "f6a78d586f93373eba6af238e3d5302f6646e875fc2c9574f1e03f215ab66b51",
+    "reference_sha256": "f6a78d586f93373eba6af238e3d5302f6646e875fc2c9574f1e03f215ab66b51"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/pt_BR/timer.dart",
+    "reference": "../jy_yamyam/lib/l10n/pt_BR/timer.dart",
+    "sha256": "5ef1794d5ba05294aa4ce286e0ea5bb1f028c7eab29f656e50c3a83d4c7d59d9",
+    "reference_sha256": "5ef1794d5ba05294aa4ce286e0ea5bb1f028c7eab29f656e50c3a83d4c7d59d9"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/pt_BR/user_guide.dart",
+    "reference": "../jy_yamyam/lib/l10n/pt_BR/user_guide.dart",
+    "sha256": "f435561603dee8d2f5d406e100ba2f202f736dd28462272ea8279d1425daabfd",
+    "reference_sha256": "f435561603dee8d2f5d406e100ba2f202f736dd28462272ea8279d1425daabfd"
+  },
+  {
+    "file": "lib/features/mealtime/l10n/recovery_texts.dart",
+    "reference": null,
+    "sha256": "2adba7c9277be97321517f05669583a31dc7d16ea8389e67c310849d5ab8819d",
+    "reference_sha256": null
+  },
+  {
+    "file": "lib/features/mealtime/l10n/text_sets.dart",
+    "reference": "../jy_yamyam/lib/l10n/text_sets.dart",
+    "sha256": "76c0e74a0b961fd74c6de3652f7b09f1096eb79d81c814f3276027c163992404",
+    "reference_sha256": "76c0e74a0b961fd74c6de3652f7b09f1096eb79d81c814f3276027c163992404"
+  },
+  {
+    "file": "lib/features/mealtime/mealtime_access.dart",
+    "reference": null,
+    "sha256": "a65e65ca187834b76a2a156f219ee8771790b851ae37e22ddfaf7b1cfb2d139e",
+    "reference_sha256": null
+  },
+  {
+    "file": "lib/features/mealtime/mealtime_home.dart",
+    "reference": null,
+    "sha256": "b3b1b02645e76491bb2f3d163e3946919cb9b47f68ec081c847b0c494d2e4fa0",
+    "reference_sha256": null
+  },
+  {
+    "file": "lib/features/mealtime/models/active_meal_timer_session.dart",
+    "reference": "../jy_yamyam/lib/models/active_meal_timer_session.dart",
+    "sha256": "18e4e574cb1cdfd042d368594a2c53dd1191b0ee28727c38d9e383a7abe4dd46",
+    "reference_sha256": "f02a8d6cc9dd53d9c524fc16fa604ff86607229ddc1c6992cfa6b7dbe12b8010"
+  },
+  {
+    "file": "lib/features/mealtime/models/meal_completion_status.dart",
+    "reference": "../jy_yamyam/lib/models/meal_completion_status.dart",
+    "sha256": "ddc65983b792453bf0493870dd994ab79546a8c0bb45be0669e144493e4137ba",
+    "reference_sha256": "ddc65983b792453bf0493870dd994ab79546a8c0bb45be0669e144493e4137ba"
+  },
+  {
+    "file": "lib/features/mealtime/models/meal_history_entry.dart",
+    "reference": "../jy_yamyam/lib/models/meal_history_entry.dart",
+    "sha256": "326e0541e9cef325cf79ad7b1412f41ef1e7345b9fe2bbe68ba7082d0ccafc41",
+    "reference_sha256": "326e0541e9cef325cf79ad7b1412f41ef1e7345b9fe2bbe68ba7082d0ccafc41"
+  },
+  {
+    "file": "lib/features/mealtime/models/meal_ingredient.dart",
+    "reference": "../jy_yamyam/lib/models/meal_ingredient.dart",
+    "sha256": "acc36b197a28e0e9f0f04e7284bea97a9446bc589a46e2f69c4ff22b6f62450e",
+    "reference_sha256": "acc36b197a28e0e9f0f04e7284bea97a9446bc589a46e2f69c4ff22b6f62450e"
+  },
+  {
+    "file": "lib/features/mealtime/models/meal_progress_snapshot.dart",
+    "reference": "../jy_yamyam/lib/models/meal_progress_snapshot.dart",
+    "sha256": "69c7aed09c76c2895e817f81ae9e1d786d24d0d9f0db2353a9ae7226ab988197",
+    "reference_sha256": "69c7aed09c76c2895e817f81ae9e1d786d24d0d9f0db2353a9ae7226ab988197"
+  },
+  {
+    "file": "lib/features/mealtime/models/meal_session_result.dart",
+    "reference": "../jy_yamyam/lib/models/meal_session_result.dart",
+    "sha256": "7c53db5a168d7e49a048bfabf22935a1c724f506aecd83cf1872d30c9201559b",
+    "reference_sha256": "7c53db5a168d7e49a048bfabf22935a1c724f506aecd83cf1872d30c9201559b"
+  },
+  {
+    "file": "lib/features/mealtime/models/meal_timer_config.dart",
+    "reference": "../jy_yamyam/lib/models/meal_timer_config.dart",
+    "sha256": "f40a1a58d884753c0c99cddb3579322ffacf8de6d813a2173e593cc149e708e5",
+    "reference_sha256": "67f7aff0175d4f0e35e6986b03daa59d733268079b0bad3f23c703b1a429c193"
+  },
+  {
+    "file": "lib/features/mealtime/models/reward_goal.dart",
+    "reference": "../jy_yamyam/lib/models/reward_goal.dart",
+    "sha256": "acaa1f7802e23b24a6339bba3ee219641981832c06c78b41b3f9676c68c7c27d",
+    "reference_sha256": "acaa1f7802e23b24a6339bba3ee219641981832c06c78b41b3f9676c68c7c27d"
+  },
+  {
+    "file": "lib/features/mealtime/models/reward_item.dart",
+    "reference": "../jy_yamyam/lib/models/reward_item.dart",
+    "sha256": "4b13221fb1b9731779f1397ea64ce304c3d83bc34cd89235e3f09e8f932c68bd",
+    "reference_sha256": "fd522f8a4c9335b34618e884cc75fffee4162c50d3b319326d8d54b95035d071"
+  },
+  {
+    "file": "lib/features/mealtime/models/vehicle_avatar_presentation.dart",
+    "reference": "../jy_yamyam/lib/models/vehicle_avatar_presentation.dart",
+    "sha256": "e15a26b9d765254383ac47c31419e35e80502ed664344080a24b6603813210e9",
+    "reference_sha256": "e15a26b9d765254383ac47c31419e35e80502ed664344080a24b6603813210e9"
+  },
+  {
+    "file": "lib/features/mealtime/screens/avatar_setup_screen.dart",
+    "reference": "../jy_yamyam/lib/screens/avatar_setup_screen.dart",
+    "sha256": "69999ad5c45596f1a728dd49126109cf4fa1f974de8159127958bd7a97ecc8c5",
+    "reference_sha256": "5a1e10394cc0ae64a3cd43995aeae382c4000c907b301f88577e6bb96d7ffedc"
+  },
+  {
+    "file": "lib/features/mealtime/screens/child_name_setup_screen.dart",
+    "reference": "../jy_yamyam/lib/screens/child_name_setup_screen.dart",
+    "sha256": "b60383887c62222b0df2aee383572e1d0cc74a8c1009d3473fd8b9b2b7c04c84",
+    "reference_sha256": "639d99a348579fed1453457dd5b5e3f05873777f6d16c5766ff44b2c99bdba7e"
+  },
+  {
+    "file": "lib/features/mealtime/screens/first_run_onboarding_screen.dart",
+    "reference": "../jy_yamyam/lib/screens/first_run_onboarding_screen.dart",
+    "sha256": "091ff580d534e1e36eb69ab8ee5844f6ea64b786e7cfc968ebd2f3ba7ba4dba0",
+    "reference_sha256": "d78f4c902a43006bbabe3586c9142abd75eff3395ae07d2bdc82aa468eeab6ab"
+  },
+  {
+    "file": "lib/features/mealtime/screens/home_screen.dart",
+    "reference": "../jy_yamyam/lib/screens/home_screen.dart",
+    "sha256": "0753e81841c9eefb130c24490584fdbbc87eae7f57e67ae254cdccb8cd80f94b",
+    "reference_sha256": "0d3edfa1aea2c428a3b213795283067b854f90c1a0cbe76e0f9d865eb070f005"
+  },
+  {
+    "file": "lib/features/mealtime/screens/meal_history_screen.dart",
+    "reference": "../jy_yamyam/lib/screens/meal_history_screen.dart",
+    "sha256": "32b88e71d9b62fd793f2f9a54aafb82bbbfd24cb8d9a6ac4a5ed2914e2d342cc",
+    "reference_sha256": "0dabc1744211fdcb5c359c0cfff69e6dd89d1d02b442c864362065a761b8b1e9"
+  },
+  {
+    "file": "lib/features/mealtime/screens/result_screen.dart",
+    "reference": "../jy_yamyam/lib/screens/result_screen.dart",
+    "sha256": "85e943377ec7cf0e22c64cfe1fc573333c8fb4fed9ad7a7e4c9cdb15a0a42317",
+    "reference_sha256": "63d01494bb743d34260c78f141a3771a24a8980e82512ff984cb2d3e42f88619"
+  },
+  {
+    "file": "lib/features/mealtime/screens/reward_goal_screen.dart",
+    "reference": "../jy_yamyam/lib/screens/reward_goal_screen.dart",
+    "sha256": "e606ceb74e4c49df921af3d3af1cf80960679d6a078b18557779e2f276d2f0de",
+    "reference_sha256": "d2ffd87d165f250956cd9100baf07cd65e92d372ef940906aef2a0b44efc6ef4"
+  },
+  {
+    "file": "lib/features/mealtime/screens/settings_screen.dart",
+    "reference": "../jy_yamyam/lib/screens/settings_screen.dart",
+    "sha256": "417f171e3477f444eebb505df75219cdee52a15783366f969ab1f39990502a4a",
+    "reference_sha256": "61264357223b49d32f06927e9262eacc151f184b6c36b6f194bde5922b9a0666"
+  },
+  {
+    "file": "lib/features/mealtime/screens/sticker_collection_screen.dart",
+    "reference": "../jy_yamyam/lib/screens/sticker_collection_screen.dart",
+    "sha256": "8413b10d8149b1a149a9f90e3ced5bb9651bf8ae06de6dd5af019a0a2cfc55f1",
+    "reference_sha256": "f770c577ff8c79019259b1fc9c8278be616ea89f124a855bd68572b38288806b"
+  },
+  {
+    "file": "lib/features/mealtime/screens/timer_screen.dart",
+    "reference": "../jy_yamyam/lib/screens/timer_screen.dart",
+    "sha256": "f4a720502cf82c8192f03c3860c5fd08ced194e2c3fe32af15e05b5f465da778",
+    "reference_sha256": "493ef65711399132131613c05c87e9f04289e435666301236a35bd10103dd567"
+  },
+  {
+    "file": "lib/features/mealtime/screens/user_guide_screen.dart",
+    "reference": "../jy_yamyam/lib/screens/user_guide_screen.dart",
+    "sha256": "8e8f445ef016fd599cdec553a86d98fd1b319c9fae5d19a73b9d6d667d8ab264",
+    "reference_sha256": "6dd73789b3c1fadb6d3f7bb8550092ad92cb404c39203d2dbad6cd515ac6d438"
+  },
+  {
+    "file": "lib/features/mealtime/services/active_meal_timer_session_store.dart",
+    "reference": "../jy_yamyam/lib/services/active_meal_timer_session_store.dart",
+    "sha256": "03610b9022ee5ea76580f8dfcad70d5ce7c37fdd2e3211750b166f5e80f35712",
+    "reference_sha256": "00cfd24418750ce60ef0be8856858587b45334a6fda392c7d95b47e8b5fec732"
+  },
+  {
+    "file": "lib/features/mealtime/services/app_version_service.dart",
+    "reference": "../jy_yamyam/lib/services/app_version_service.dart",
+    "sha256": "aa38c8cb499be281c0a6ffcfbb6e151227ab310deaf685af834f5c3221f1fbb5",
+    "reference_sha256": "aa38c8cb499be281c0a6ffcfbb6e151227ab310deaf685af834f5c3221f1fbb5"
+  },
+  {
+    "file": "lib/features/mealtime/services/external_link_launcher.dart",
+    "reference": "../jy_yamyam/lib/services/external_link_launcher.dart",
+    "sha256": "a0f737cd07f33e82a966a37f3a4b7cc8709af9e87c9f9e1052e26aeaa5318b89",
+    "reference_sha256": "a0f737cd07f33e82a966a37f3a4b7cc8709af9e87c9f9e1052e26aeaa5318b89"
+  },
+  {
+    "file": "lib/features/mealtime/services/local_meal_progress_service.dart",
+    "reference": "../jy_yamyam/lib/services/local_meal_progress_service.dart",
+    "sha256": "18403c376ab927cde1e7222f777bc01427b3fab680b7b619d1aaa01f2c3b0be3",
+    "reference_sha256": "03223df91c1b9b6f5a36c8828478d3bded5ed7fa6d33af290e318f7890e88d14"
+  },
+  {
+    "file": "lib/features/mealtime/services/local_settings_service.dart",
+    "reference": "../jy_yamyam/lib/services/local_settings_service.dart",
+    "sha256": "4ec1f4aa06426761c3fec944bf2dba8cee91064838797f4ce2ca1ca26c03a7c8",
+    "reference_sha256": "fd85b89ec7d84a42106537a4a5f17ebe08045270c477fe64a4ac8d6f808d649d"
+  },
+  {
+    "file": "lib/features/mealtime/services/motivation_audio_service.dart",
+    "reference": "../jy_yamyam/lib/services/motivation_audio_service.dart",
+    "sha256": "9250b2d53be05d58f34d8500ae31acd3e4b3caac45a9a7bc713e9acbe373793d",
+    "reference_sha256": "9250b2d53be05d58f34d8500ae31acd3e4b3caac45a9a7bc713e9acbe373793d"
+  },
+  {
+    "file": "lib/features/mealtime/services/orientation_service.dart",
+    "reference": "../jy_yamyam/lib/services/orientation_service.dart",
+    "sha256": "f0c64e90404e92bc0abfb37c41fc6442c110bfc7b775075c5b62677c015b9391",
+    "reference_sha256": "f0c64e90404e92bc0abfb37c41fc6442c110bfc7b775075c5b62677c015b9391"
+  },
+  {
+    "file": "lib/features/mealtime/services/result_audio_service.dart",
+    "reference": "../jy_yamyam/lib/services/result_audio_service.dart",
+    "sha256": "dc279bf30bc08e28b570a89b8e5d57f8651f8674eb554cd0eb17f8c448b77171",
+    "reference_sha256": "fafb0ae9158ef3cdcbf09662b41b728daa1ee758ad5afd8af6ceaebd02175f5c"
+  },
+  {
+    "file": "lib/features/mealtime/services/timer_audio_service.dart",
+    "reference": "../jy_yamyam/lib/services/timer_audio_service.dart",
+    "sha256": "4789dba1196547577f044c80cf8801f28dd9083336ab76771658c1b5189832d7",
+    "reference_sha256": "d02845d256c1daceebe65560bbc0bda288f8f75456be056ef3f508e25be89592"
+  },
+  {
+    "file": "lib/features/mealtime/utils/motivation_video_schedule.dart",
+    "reference": "../jy_yamyam/lib/utils/motivation_video_schedule.dart",
+    "sha256": "478a2842f1df48fb843e297b136434e804a0c31c3327c276cf4c3b7a1569171f",
+    "reference_sha256": "478a2842f1df48fb843e297b136434e804a0c31c3327c276cf4c3b7a1569171f"
+  },
+  {
+    "file": "lib/features/mealtime/utils/vehicle_entitlement_config.dart",
+    "reference": "../jy_yamyam/lib/utils/vehicle_entitlement_config.dart",
+    "sha256": "ff7f7833f1e6787809259718c059918b3689b8ddd149bcc6a5fc343f7f383cc8",
+    "reference_sha256": "702daabc78bbd6db6c8415d9250d1d82375fea3f8e1e6b1045b4a92024b85b86"
+  },
+  {
+    "file": "lib/features/mealtime/widgets/avatar/avatar_composite_preview.dart",
+    "reference": "../jy_yamyam/lib/widgets/avatar/avatar_composite_preview.dart",
+    "sha256": "4f01e14bed386c4d152e9c40c8176c5c9e88de0e7f5969d8db42450e30997c77",
+    "reference_sha256": "a936114ee14f53493400ba13a9c13e565eefe60e4bfeaee3026bc8f394f2f987"
+  },
+  {
+    "file": "lib/features/mealtime/widgets/avatar/rider_guide_bottom_sheet.dart",
+    "reference": "../jy_yamyam/lib/widgets/avatar/rider_guide_bottom_sheet.dart",
+    "sha256": "61f088b3efd9187942dbc3ec0567b0788b97c540200da0439129fec63c24157f",
+    "reference_sha256": "2570d3dbb2c09bc5a8be24ca46bbd53377bdf442234cd39a01cff7b542e0c8b8"
+  },
+  {
+    "file": "lib/features/mealtime/widgets/flying_sticker_animation.dart",
+    "reference": "../jy_yamyam/lib/widgets/flying_sticker_animation.dart",
+    "sha256": "928efa97b86c00b43f7dab9f3bad06804ee38f323d97e242af67169a2b561ba9",
+    "reference_sha256": "1779819218a29c2b384dcff8f83d0eebd9ca246f6914ce5361a107e47666904f"
+  },
+  {
+    "file": "lib/features/mealtime/widgets/goal_star_pulse.dart",
+    "reference": "../jy_yamyam/lib/widgets/goal_star_pulse.dart",
+    "sha256": "bc883e0c9068fd5b027bc9adea3c7a92ab2074fb0e5eb5428767fc4adf5e89f9",
+    "reference_sha256": "bc883e0c9068fd5b027bc9adea3c7a92ab2074fb0e5eb5428767fc4adf5e89f9"
+  },
+  {
+    "file": "lib/features/mealtime/widgets/meal_ingredient_picker_sheet.dart",
+    "reference": "../jy_yamyam/lib/widgets/meal_ingredient_picker_sheet.dart",
+    "sha256": "a4882351cee72b13d137280a6a1f73895d63ae3c37c9f7109228c7879a59b8bb",
+    "reference_sha256": "a3e87336960384aa47420baec1bb51818226997feebe7737f547a32739c5c445"
+  },
+  {
+    "file": "lib/features/mealtime/widgets/purchases/guardian_gate_sheet.dart",
+    "reference": "../jy_yamyam/lib/widgets/purchases/guardian_gate_sheet.dart",
+    "sha256": "f3e5dbb2bde653b71c811c6b12c5227676d180e6f6f8259e199d7fcd37b9a8a4",
+    "reference_sha256": "01c2fa89235f3f5733742f195bd4bc4f941a3170b4d65b5a90b573483bbd834a"
+  },
+  {
+    "file": "lib/features/mealtime/widgets/result_sticker_album_button.dart",
+    "reference": "../jy_yamyam/lib/widgets/result_sticker_album_button.dart",
+    "sha256": "d54f593e315d4be3494d7913aa85f08783906e8256fc81205d6ffaa1bd242608",
+    "reference_sha256": "3e6103c7b632c69f7309dfd738fb120d0728f32c31e15247d41e5ee91743e240"
+  },
+  {
+    "file": "lib/features/mealtime/widgets/result_sticker_album_sheet.dart",
+    "reference": "../jy_yamyam/lib/widgets/result_sticker_album_sheet.dart",
+    "sha256": "eae63f54d035b80b898a150b358a7a56ccaa1556d4fb09a416e003fe3b0ae922",
+    "reference_sha256": "f03a7136d02c8076454501d99d6ec9c2d751a5edb7bcbb4ddf9711926f697470"
+  },
+  {
+    "file": "lib/features/mealtime/widgets/reward_sticker_image.dart",
+    "reference": "../jy_yamyam/lib/widgets/reward_sticker_image.dart",
+    "sha256": "55b2434d5bcae283607f45b11084d185efa9e7b68bb1f62062d1238d46cef809",
+    "reference_sha256": "06b03f5b636aa9c0d472a4c2929a423ca24cfab91f9c3ee2110fb24c812c3ddb"
+  },
+  {
+    "file": "lib/features/mealtime/widgets/road_painter.dart",
+    "reference": "../jy_yamyam/lib/widgets/road_painter.dart",
+    "sha256": "4a607d5e03cce823a382d59fee667e2e18a71cd697a4d3f91723f67041be4d34",
+    "reference_sha256": "39adb1e4141b232b82a93c57ae814f953e91990fb885f9bae8b173dedb375350"
+  },
+  {
+    "file": "lib/features/mealtime/widgets/road_view.dart",
+    "reference": "../jy_yamyam/lib/widgets/road_view.dart",
+    "sha256": "9ce3e144d3721945e82db959846b76c27d84787a98c4e25000dccddba628c654",
+    "reference_sha256": "b2a27472f452ccaa69a1af9d3fb7cdaf79a3be9b3d7a8b605f8a3eb7288c1e62"
+  },
+  {
+    "file": "lib/features/mealtime/widgets/sticker_fountain_animation.dart",
+    "reference": "../jy_yamyam/lib/widgets/sticker_fountain_animation.dart",
+    "sha256": "4052e432a3ee47a43fe330a0c882f6bd62ffc0f4b201cb8bf23aa75ff05d74b0",
+    "reference_sha256": "4052e432a3ee47a43fe330a0c882f6bd62ffc0f4b201cb8bf23aa75ff05d74b0"
+  },
+  {
+    "file": "lib/features/mealtime/widgets/timer_control_bar.dart",
+    "reference": "../jy_yamyam/lib/widgets/timer_control_bar.dart",
+    "sha256": "b3b9a54d6d253d68ab62747136f022691a89e4f04bea9441cf3310a122966776",
+    "reference_sha256": "29acecd940ec77431a29f36f81b38bf771840e0acc97edf7a1dacfa05477742b"
+  },
+  {
+    "file": "lib/features/mealtime/widgets/vehicle_selection_card.dart",
+    "reference": "../jy_yamyam/lib/widgets/vehicle_selection_card.dart",
+    "sha256": "8702f3553587e497df27943fc876c869532f7683f7745cc8bed11133611f280a",
+    "reference_sha256": "274061ec0bf6dbd5f3e4df6fdd5259caa94c3ce14e633f7c7bc3aa2207007991"
+  },
+  {
+    "file": "lib/features/mealtime/widgets/vehicle_widget.dart",
+    "reference": "../jy_yamyam/lib/widgets/vehicle_widget.dart",
+    "sha256": "a116fd958a6f115ea409d05f79fcdac169ee47faf4318bb7832aa385cefdfdd7",
+    "reference_sha256": "31123b9a5b13590796b12ca094bb083aba18757549e10cedb97b1abe361c6fcf"
+  }
+]

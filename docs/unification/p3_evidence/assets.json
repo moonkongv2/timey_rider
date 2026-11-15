@@ -1,0 +1,44 @@
+[
+  {
+    "file": "assets/mealtime/images/ingredient_markers.webp",
+    "reference": "../jy_yamyam/assets/images/ingredient_markers.webp",
+    "bytes": 186510,
+    "identical": true,
+    "sha256": "071b1e6dcd607f2f2e90a837a3d721efb05adabfefc3ce5973b67c86ea078270"
+  },
+  {
+    "file": "assets/mealtime/images/ingredients/egg.webp",
+    "reference": "../jy_yamyam/assets/images/ingredients/egg.webp",
+    "bytes": 712054,
+    "identical": true,
+    "sha256": "748765ceef5d7e530fa9608290e1fb5168f19782d1de826045cf4966446a54d3"
+  },
+  {
+    "file": "assets/mealtime/images/ingredients/footprints.webp",
+    "reference": "../jy_yamyam/assets/images/ingredients/footprints.webp",
+    "bytes": 30002,
+    "identical": true,
+    "sha256": "233e56eb43c12ad93f38eeca5e8572664dd061914619e7ab70de24b0bc8af366"
+  },
+  {
+    "file": "assets/mealtime/images/ingredients/radish.webp",
+    "reference": "../jy_yamyam/assets/images/ingredients/radish.webp",
+    "bytes": 78030,
+    "identical": true,
+    "sha256": "e6e3cd9c8f539b8d245a23c867659f56c010b0276451d19d7ad3847c58b2a3ab"
+  },
+  {
+    "file": "assets/mealtime/images/ingredients/seaweed.webp",
+    "reference": "../jy_yamyam/assets/images/ingredients/seaweed.webp",
+    "bytes": 581716,
+    "identical": true,
+    "sha256": "a568990002b772a6f2a04d8363ef27446ca7aa938b067e7de2e66bb67f0f7462"
+  },
+  {
+    "file": "assets/mealtime/images/ingredients/tofu.webp",
+    "reference": "../jy_yamyam/assets/images/ingredients/tofu.webp",
+    "bytes": 313326,
+    "identical": true,
+    "sha256": "6e2b6aa9070a70eb3012ec91534aaf350bf87cc9885746ef333e05a735b936e9"
+  }
+]

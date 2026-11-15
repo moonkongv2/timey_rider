@@ -1,0 +1,40 @@
+{
+  "policy": "Readable copies normalize CR and trailing whitespace only; original execution logs remain under /private/tmp/timey-p3. iOS main is an explicitly filtered build summary.",
+  "logs": [
+    {
+      "file": "docs/unification/p3_evidence/analyze-final.log",
+      "before_normalization_sha256": "842a8ceaf1a42bf152720e50cf5557e70d4b570c81b44fac5ab6c0cd96009777",
+      "normalized_sha256": "47ead23730e54de382481b184aaaf58222a0b65e19b1a40a802ea0e32e9ac98b"
+    },
+    {
+      "file": "docs/unification/p3_evidence/android-integration-final.log",
+      "before_normalization_sha256": "1a41d75bf150caca907ef8040371b1632a3180aef1c3621b63be5264ddd1d81c",
+      "normalized_sha256": "049ad49cc8d2ac7ff734d5f2744a2056a7eeca26f72b9491f26faadec197ed58"
+    },
+    {
+      "file": "docs/unification/p3_evidence/android-main-build.log",
+      "before_normalization_sha256": "53c623f6285798a9be9a2f5dd79cbb3cbae096846c5baddbc4b3550a05eca15e",
+      "normalized_sha256": "61fd18c8f9523c531ca3d854eb3faae146a970b1dc4fe97f6712aab2b82e74ca"
+    },
+    {
+      "file": "docs/unification/p3_evidence/ios-integration-final.log",
+      "before_normalization_sha256": "2fb8b41b2595d0f4b2577dc7fb426a99a007230ad0a1d631772d7ab80fb7781d",
+      "normalized_sha256": "20d1a065abcb9c2acbe42c37763edb581d13edd979fb30a18e14aff51d390f0f"
+    },
+    {
+      "file": "docs/unification/p3_evidence/ios-main-build-summary.log",
+      "before_normalization_sha256": "13e79900ddc7582ae909e7a441a592b2436dcb34fd2e3068fdcdaf45dcc389f1",
+      "normalized_sha256": "13e79900ddc7582ae909e7a441a592b2436dcb34fd2e3068fdcdaf45dcc389f1"
+    },
+    {
+      "file": "docs/unification/p3_evidence/p1-bootstrap-final.log",
+      "before_normalization_sha256": "7b14ce795356dec25fa9e00de63114bc42160181ec55099d39ff0749a9401b56",
+      "normalized_sha256": "7b14ce795356dec25fa9e00de63114bc42160181ec55099d39ff0749a9401b56"
+    },
+    {
+      "file": "docs/unification/p3_evidence/p1-navigation-final.log",
+      "before_normalization_sha256": "6c2908a3667f8fdc0fb6c3e9ff646e7709b11ef73f55cac3f1d4f93d3c1b6a86",
+      "normalized_sha256": "6c2908a3667f8fdc0fb6c3e9ff646e7709b11ef73f55cac3f1d4f93d3c1b6a86"
+    }
+  ]
+}

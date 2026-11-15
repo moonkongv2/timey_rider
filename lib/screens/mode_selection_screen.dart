@@ -42,7 +42,7 @@ class ModeSelectionScreen extends StatelessWidget {
               ),
             ),
           const SizedBox(height: AppSpacing.lg),
-          const Text('개발용 미리보기 · 실제 타이머와 저장 기능은 연결되지 않았어요.'),
+          const Text('개발용 미리보기 · 통합 기능을 검증 중이에요.'),
         ],
       ),
     ),

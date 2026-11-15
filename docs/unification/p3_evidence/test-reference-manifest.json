@@ -1,0 +1,218 @@
+[
+  {
+    "file": "test/features/mealtime/avatar_composite_preview_test.dart",
+    "reference": "../jy_yamyam/test/avatar_composite_preview_test.dart",
+    "sha256": "28622286ce96f738e24b102301707d84ad4513c1ef8ba1670b2ad42b1433ebc0",
+    "reference_sha256": "858aa70e0961e87a69b6ab0a6233e308ba370dd5dcab235f4cfc7900c6843a45"
+  },
+  {
+    "file": "test/features/mealtime/first_run_onboarding_screen_test.dart",
+    "reference": "../jy_yamyam/test/first_run_onboarding_screen_test.dart",
+    "sha256": "ac74d97490807666638f8c02d9c0d162fda2390575c70f8c7ad3f61618d81261",
+    "reference_sha256": "7bfdd80df513ea65722d719f7706007ad7e0517773fdd35027f819d2c54b7385"
+  },
+  {
+    "file": "test/features/mealtime/helpers/meal_result_fixture.dart",
+    "reference": "../jy_yamyam/test/helpers/meal_result_fixture.dart",
+    "sha256": "5ea8c4f3d754f91642b465647b534183d0c8b241a14cb6b1bfa618d17b029703",
+    "reference_sha256": "5feed2d1034d3fcace95e10bacc396c7c96b65604ee6a22b49e346f9442f272e"
+  },
+  {
+    "file": "test/features/mealtime/helpers/meal_test_services.dart",
+    "reference": null,
+    "sha256": "1c43ef06b5a6e3752a5f1bd788e8669a604bad0862ac1d732e9581b7df8f3637",
+    "reference_sha256": null
+  },
+  {
+    "file": "test/features/mealtime/helpers/test_image_fixture.dart",
+    "reference": "../jy_yamyam/test/helpers/test_image_fixture.dart",
+    "sha256": "53304ef4caa9de513dde076b0b52f87d5403be3a1e7296bbb5c70281f597f21a",
+    "reference_sha256": "53304ef4caa9de513dde076b0b52f87d5403be3a1e7296bbb5c70281f597f21a"
+  },
+  {
+    "file": "test/features/mealtime/helpers/timer_screen_test_harness.dart",
+    "reference": "../jy_yamyam/test/helpers/timer_screen_test_harness.dart",
+    "sha256": "bc8033869401db3d20ce8b644a88ea83512a54c9677a5c9f6d8ecc74705534db",
+    "reference_sha256": "bc8033869401db3d20ce8b644a88ea83512a54c9677a5c9f6d8ecc74705534db"
+  },
+  {
+    "file": "test/features/mealtime/home_course_start_test.dart",
+    "reference": "../jy_yamyam/test/home_course_start_test.dart",
+    "sha256": "c863b0532256b1a75b2a8ae0b817276133be858727ac8d104ae2f33a5ff5e461",
+    "reference_sha256": "0d209b4b3a267279049bf0511e5bafebd4c4fb82ca182d7b2a74b25c1f16f289"
+  },
+  {
+    "file": "test/features/mealtime/meal_ingredient_catalog_test.dart",
+    "reference": "../jy_yamyam/test/meal_ingredient_catalog_test.dart",
+    "sha256": "b11364094cfac1387cdf041f7e696f10ded919edc8160eca5acb16065a4d2929",
+    "reference_sha256": "4b6ebffc7d209ceac1899f0e615364892a0bcf12dbf3caa29b417ea6fafb82c9"
+  },
+  {
+    "file": "test/features/mealtime/meal_progress_snapshot_test.dart",
+    "reference": "../jy_yamyam/test/meal_progress_snapshot_test.dart",
+    "sha256": "75c044fb6a590e16da96cf4c727200cde03bfa84a427abf7d928a9b4620ccc87",
+    "reference_sha256": "d02489742e3daa8fc79252447bb8c98120dbef22d3f5023783a1e28837410dbe"
+  },
+  {
+    "file": "test/features/mealtime/meal_timer_config_test.dart",
+    "reference": "../jy_yamyam/test/meal_timer_config_test.dart",
+    "sha256": "2a632a61b5b2c6a921a0526b6e0d1c124fa7e1de1193ba15f0402c1c2f01b2e1",
+    "reference_sha256": "70716c9cb572a51d113462225b3a461fdb6554eadbd7a321aa9e784092e8dc9e"
+  },
+  {
+    "file": "test/features/mealtime/meal_timer_controller_test.dart",
+    "reference": "../jy_yamyam/test/meal_timer_controller_test.dart",
+    "sha256": "9ba019e140b9a287a7a1225d5a48cf1c8c4dfa05bc65fb12d95c5327da064655",
+    "reference_sha256": "ce7798bfc66bd41b8390df252eaa50e2965a472e7f4d6491d40260a335b0f1dd"
+  },
+  {
+    "file": "test/features/mealtime/meal_timer_policy_test.dart",
+    "reference": "../jy_yamyam/test/meal_timer_policy_test.dart",
+    "sha256": "3ab47cf8c5a8ef5683cfac377abdca5579d20c6ade1e326b6ce1a973d6a2421d",
+    "reference_sha256": "b59e9b65cfc1425969350790c8088fc6ba00545a99d3e8ae3d13c400782c1a13"
+  },
+  {
+    "file": "test/features/mealtime/mealtime_navigation_test.dart",
+    "reference": null,
+    "sha256": "3fcde4f1d0a400fc45488fa08e3dbab1b32dfc8db1f40c14a718c7c9a041cec4",
+    "reference_sha256": null
+  },
+  {
+    "file": "test/features/mealtime/motivation_cue_controller_test.dart",
+    "reference": "../jy_yamyam/test/motivation_cue_controller_test.dart",
+    "sha256": "278fe7f939382ee65bf59bcf71969e5999759fe70daa366de0b08fc2d65b5ffc",
+    "reference_sha256": "186b047ee543eaa2c5f62627307be915d0ea512b9d24f988edee72ffa5b30745"
+  },
+  {
+    "file": "test/features/mealtime/motivation_video_schedule_test.dart",
+    "reference": "../jy_yamyam/test/motivation_video_schedule_test.dart",
+    "sha256": "3c2fcb00ea167820dfcfe1a9c2ababfd0f9d8206f308261a0f0568124f0e1dc2",
+    "reference_sha256": "cff4a44672175e320020855219c411cd192f2fd2854af9136c168b99ac8f4624"
+  },
+  {
+    "file": "test/features/mealtime/reward_catalog_test.dart",
+    "reference": "../jy_yamyam/test/reward_catalog_test.dart",
+    "sha256": "79c9c47880d67d66f1c90cd05ff1625ca9255bf44cd408d724265015b8363279",
+    "reference_sha256": "3e0af8fcde03a4d033be9364e12d5ca62a1f53b4d7e41393eb715b543318aafd"
+  },
+  {
+    "file": "test/features/mealtime/reward_sticker_image_test.dart",
+    "reference": "../jy_yamyam/test/reward_sticker_image_test.dart",
+    "sha256": "a54a2e5d4e5fda5c313b7c30f1c4253f30d2de5b5c8f5e298cb81c1fdae7c0e9",
+    "reference_sha256": "76396da7ffdce6227b9cd812a2db1d099a06cd20abc093f9c3ec438bd8aa931b"
+  },
+  {
+    "file": "test/features/mealtime/rider_guide_bottom_sheet_test.dart",
+    "reference": "../jy_yamyam/test/rider_guide_bottom_sheet_test.dart",
+    "sha256": "5d71eec78f0f56079c1173397f8132c6aca102a1f3cf178d76ed19532f4e09e5",
+    "reference_sha256": "41a244a70bdf5e8f6661384f92688a4ca6d0ca4db036c4c2f49e2621c2e13496"
+  },
+  {
+    "file": "test/features/mealtime/road_course_geometry_test.dart",
+    "reference": "../jy_yamyam/test/road_course_geometry_test.dart",
+    "sha256": "0bb2a833beeac3b56bc17005eb41987ee88ce6a9eab3fdf2d15417e80657c7c7",
+    "reference_sha256": "c44fd26fc9a125a4b7fc25104c6241abc81abe383e5cc77ca2c53d8a609579b4"
+  },
+  {
+    "file": "test/features/mealtime/road_painter_test.dart",
+    "reference": "../jy_yamyam/test/road_painter_test.dart",
+    "sha256": "1a771fbeb2d3c7cf2f5a99f67edaf1e5ae854c987ff9aa45a4d8c84ef68c88d1",
+    "reference_sha256": "ca48e8ef59311c81f9e346f0f90bd1936d23e901002f1a106d9d4c0c6f521809"
+  },
+  {
+    "file": "test/features/mealtime/road_view_marker_crossing_test.dart",
+    "reference": "../jy_yamyam/test/road_view_marker_crossing_test.dart",
+    "sha256": "ff2ab3cf02e148add9cf0a7d303996a96d79dc03c3c56e85866cfac5144d6aed",
+    "reference_sha256": "6c259ca0573cc384a0c7001bf8f31a9cdba2e017c22cef13d25217c25ebe6448"
+  },
+  {
+    "file": "test/features/mealtime/road_view_test.dart",
+    "reference": "../jy_yamyam/test/road_view_test.dart",
+    "sha256": "21c1892a2b2b2382c1884a3ecffc5fa587bb045fc4673d7fbb72aba6a05b8645",
+    "reference_sha256": "1c89485bf48ff9887b8b409bf400b9e64a9fbf87adf1070b7173044a88c851f7"
+  },
+  {
+    "file": "test/features/mealtime/sqlite_mealtime_test.dart",
+    "reference": null,
+    "sha256": "97d74d646eca72b6afde0aebff71398140605dfd6fcf7217642d5aa58ab65acd",
+    "reference_sha256": null
+  },
+  {
+    "file": "test/features/mealtime/timer_audio_asset_catalog_test.dart",
+    "reference": "../jy_yamyam/test/timer_audio_asset_catalog_test.dart",
+    "sha256": "800bc8175a92d7ab91201126ddb2ea2e7e22bb88c294e021b667fb7c9fb9c162",
+    "reference_sha256": "f9ca87eb9919ad8c7b32bd91d27903840ad2e14d1c6e8bd02fa72900548460b3"
+  },
+  {
+    "file": "test/features/mealtime/timer_audio_lifecycle_test.dart",
+    "reference": "../jy_yamyam/test/timer_audio_lifecycle_test.dart",
+    "sha256": "2d5608feaa78ba14f1698e9a505dd04d3c4a4899f256d719331290a7b634e72d",
+    "reference_sha256": "96fd147f163896c2934f586e32b5ecc62676a811a6916d7f98ff2218f2f87b30"
+  },
+  {
+    "file": "test/features/mealtime/timer_completion_flow_controller_test.dart",
+    "reference": "../jy_yamyam/test/timer_completion_flow_controller_test.dart",
+    "sha256": "51b0302928566b9b79b40f0f248bf72b9baf65a33e0bc25673012f9cf40b9ef7",
+    "reference_sha256": "48574653d8a982def07200f788371c641f0b3c553590dccdefc2fbab7e8f30a1"
+  },
+  {
+    "file": "test/features/mealtime/timer_end_alarm_service_test.dart",
+    "reference": "../jy_yamyam/test/timer_end_alarm_service_test.dart",
+    "sha256": "0c706588101132cce452ed442f2f5285db3fdd4ff394a9cee3081c333daef114",
+    "reference_sha256": "7c1710d839618c995014c7eb09e7934625709fd990a6503bce62bf72e0784403"
+  },
+  {
+    "file": "test/features/mealtime/timer_end_alarm_test.dart",
+    "reference": "../jy_yamyam/test/timer_end_alarm_test.dart",
+    "sha256": "3b428a07c0573d8c97909f3624a25c1edb0dca30a6c8b655da1357ccfce39988",
+    "reference_sha256": "0d26b519ee06a5c5c6d72813e4cdf2ca1cff3c6bd76b8e039cca5816496d6a60"
+  },
+  {
+    "file": "test/features/mealtime/timer_lifecycle_controller_test.dart",
+    "reference": "../jy_yamyam/test/timer_lifecycle_controller_test.dart",
+    "sha256": "55ec9f69795028432335c23cc0b7f2b671482f880553840f9237f6433736503e",
+    "reference_sha256": "06fa1d55a4df2f833306d43c56421e3803170c81ba5bf85aae1d9354aeab67c1"
+  },
+  {
+    "file": "test/features/mealtime/timer_screen_completion_test.dart",
+    "reference": "../jy_yamyam/test/timer_screen_completion_test.dart",
+    "sha256": "ba03dff8a8ae4f8279f1420519e40c5a1d0f071b844d17ad15e41b511ca8643c",
+    "reference_sha256": "6e7b67a18e2308f47f7a97f3fc8eaef40c011caf73e0bfefc48370d807c0d090"
+  },
+  {
+    "file": "test/features/mealtime/timer_screen_configuration_test.dart",
+    "reference": "../jy_yamyam/test/timer_screen_configuration_test.dart",
+    "sha256": "84a57a9a3ddce5c59b3302eb51c733207fdab3c72956087f8d5f3df3f90044d6",
+    "reference_sha256": "dc0f5513719cccf8266bb75527f53739d218699e1ee3f333dcaa76b29d526caf"
+  },
+  {
+    "file": "test/features/mealtime/timer_screen_motivation_test.dart",
+    "reference": "../jy_yamyam/test/timer_screen_motivation_test.dart",
+    "sha256": "a6b9bdddece8924b16314abe55c761e024e18b3a93d2bc69ef66b34c94884e8d",
+    "reference_sha256": "a09118136aa8a14e073bee64eb53a41e19cdde3773d756667c9b6983ffc1cda1"
+  },
+  {
+    "file": "test/features/mealtime/user_guide_screen_test.dart",
+    "reference": "../jy_yamyam/test/user_guide_screen_test.dart",
+    "sha256": "794e9e6d43e3adbeeb17baceb0662e5d61690fe074c03f474c6b77c818dbde46",
+    "reference_sha256": "60e76799e3cd604439db93c67db645030c8f6949cdac4c7483297e7dad335f9f"
+  },
+  {
+    "file": "test/features/mealtime/vehicle_avatar_presentation_test.dart",
+    "reference": "../jy_yamyam/test/vehicle_avatar_presentation_test.dart",
+    "sha256": "61fb4df5aa714c1102e7c966cdecfe0725ba6a80d3acb1034b5b0dd9af83f7fb",
+    "reference_sha256": "ecd9d9fc5a54813da2a68d0f15926b61644696311309149f4e64b84c82761397"
+  },
+  {
+    "file": "test/features/mealtime/vehicle_selection_card_test.dart",
+    "reference": "../jy_yamyam/test/vehicle_selection_card_test.dart",
+    "sha256": "cb1b7c420b95f82a67c3b335bf7402838a62a7527a2c0447a2507389a02e38b1",
+    "reference_sha256": "c32aaa88f6d7e5038da1fc3fbd9f7e38f8dfb9ef450c20c6143824c8e5f883be"
+  },
+  {
+    "file": "test/features/mealtime/vehicle_widget_test.dart",
+    "reference": "../jy_yamyam/test/vehicle_widget_test.dart",
+    "sha256": "cc47dd57c37a98607b59a3aa3b4100f07c1a5d6f26bcc4e02b46a9b630a39988",
+    "reference_sha256": "c96f6e0a2f67d9fb6b2f05203b01e536ac838898af343a9471b31ba912fbf24c"
+  }
+]
