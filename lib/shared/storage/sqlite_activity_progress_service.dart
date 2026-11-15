@@ -237,25 +237,25 @@ class SqliteActivityProgressService extends LocalActivityProgressService {
         );
       },
     );
-    final data = outcome.result!;
-    return RecordedActivitySession(
-      entry: ActivityHistoryEntry.fromJson(
-        Map<String, Object?>.from(data['entry'] as Map),
-      ),
-      awardedRewards: (data['awardedRewardIds'] as List)
-          .map((id) => RewardCatalog.findById(id as String)!)
-          .toList(),
-      updatedRewardGoals: _decode(
-        data['updatedRewardGoals'],
-        RewardGoal.fromJson,
-      ),
-      earnedRewardGoals: _decode(
-        data['earnedRewardGoals'],
-        RewardGoal.fromJson,
-      ),
-      inventory: _decode(data['inventory'], RewardInventoryItem.fromJson),
-    );
+    return decodeRecordedDaily(outcome.result!);
   }
+}
+
+RecordedActivitySession decodeRecordedDaily(JsonMap data) {
+  return RecordedActivitySession(
+    entry: ActivityHistoryEntry.fromJson(
+      Map<String, Object?>.from(data['entry'] as Map),
+    ),
+    awardedRewards: (data['awardedRewardIds'] as List)
+        .map((id) => RewardCatalog.findById(id as String)!)
+        .toList(),
+    updatedRewardGoals: _decode(
+      data['updatedRewardGoals'],
+      RewardGoal.fromJson,
+    ),
+    earnedRewardGoals: _decode(data['earnedRewardGoals'], RewardGoal.fromJson),
+    inventory: _decode(data['inventory'], RewardInventoryItem.fromJson),
+  );
 }
 
 List<T> _decode<T>(Object? list, T Function(JsonMap) decode) => (list as List)

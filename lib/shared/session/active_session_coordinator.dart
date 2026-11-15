@@ -1,0 +1,481 @@
+import 'presentation_lease.dart';
+import 'dart:async';
+import 'package:flutter/foundation.dart';
+import '../../app_mode.dart';
+import '../../controllers/activity_timer_controller.dart';
+import '../../features/mealtime/controllers/meal_timer_controller.dart';
+import '../../features/mealtime/models/active_meal_timer_session.dart';
+import '../../features/mealtime/services/active_meal_timer_session_store.dart';
+import '../../features/mealtime/services/local_meal_progress_service.dart';
+import '../../models/active_activity_timer_session.dart';
+import '../../services/timer_audio_service.dart';
+import '../profile/unified_avatar_image_service.dart';
+import '../storage/local_state_database.dart';
+import '../storage/sqlite_daily_services.dart';
+import '../storage/storage_models.dart';
+
+/// One root owner, one durable slot, one mode-specific calculation controller.
+/// Screens borrow a generation-checked handle. No screen owns session lifetime.
+class ActiveSessionCoordinator extends ChangeNotifier {
+  ActiveSessionCoordinator(
+    this.database, {
+    this.avatars,
+    DateTime Function()? now,
+    TimerAudioService? audio,
+  }) : now = now ?? DateTime.now {
+    _audio = audio;
+  }
+  final presentation = PresentationLeaseOwner();
+  final LocalStateDatabase database;
+  final UnifiedAvatarImageService? avatars;
+  final DateTime Function() now;
+  TimerAudioService? _audio;
+  TimerAudioService get _alarmAudio =>
+      _audio ??= AudioplayersTimerAudioService();
+  Future<void> _commands = Future.value();
+  SessionSnapshot _snapshot = const SessionSnapshot(0, null);
+  UnifiedSessionHandle? _handle;
+  Timer? _deadline;
+  bool _disposed = false;
+  bool _closingRequested = false;
+  bool _foreground = true;
+  bool _alarmPlaying = false;
+  bool _reloading = false;
+  bool _arrivalQueued = false;
+  Future<void> _audioCommands = Future.value();
+  Object? error;
+  List<StoredOutcome> outcomes = [];
+  UnifiedSessionHandle? get handle => _handle;
+  SessionEnvelope? get active => _snapshot.active;
+  int get revision => _snapshot.revision;
+  bool get isTimerVisible => _handle?._visible ?? false;
+  bool get pending => active?.pendingResult != null;
+  Future<void> get pendingCommands => _commands;
+
+  Future<T> command<T>(Future<T> Function() operation) {
+    if (_closingRequested) {
+      return Future.error(StateError('Session owner closing'));
+    }
+    final next = _commands.then((_) async {
+      if (_disposed) throw StateError('Session owner disposed');
+      try {
+        final result = await operation();
+        error = null;
+        await _reload();
+        return result;
+      } catch (failure) {
+        error = failure;
+        await _reload(restore: true);
+        rethrow;
+      }
+    });
+    _commands = next.then<void>((_) {}, onError: (Object _, StackTrace __) {});
+    return next;
+  }
+
+  Future<void> initialize() => command(() async {
+    await _recoverConfirmed();
+  });
+
+  Future<void> _recoverConfirmed() async {
+    final session = (await database.loadSession()).active;
+    if (session?.pendingResult?['confirmed'] != true) return;
+    if (session!.key.mode == AppMode.mealtime) {
+      final meal = decodeMealSession(session, avatarImages: avatars);
+      await LocalMealProgressService(database, avatars).recordMealResult(
+        meal.pendingCompletion!,
+        vehicleId: meal.config.vehicleId,
+      );
+    } else {
+      final pending = await SqliteActiveActivityTimerSessionStore(
+        database,
+        avatarImages: avatars,
+      ).loadPendingResult();
+      await SqliteDailyServices(
+        database,
+        avatarImages: avatars,
+      ).progress.recordActivityResult(
+        pending!.result,
+        vehicleId: pending.session.config.vehicleId,
+      );
+    }
+  }
+
+  Future<void> retryRecovery() => command(_recoverConfirmed);
+
+  Future<void> _reload({bool restore = false}) async {
+    _reloading = true;
+    _snapshot = await database.loadSession();
+    outcomes = [
+      ...await database.mealtime.unacknowledgedOutcomes(),
+      ...await database.daily.unacknowledgedOutcomes(),
+    ];
+    final session = active;
+    if (_handle?.key != session?.key) {
+      _handle?._retire();
+      _handle = session == null ? null : UnifiedSessionHandle._(this, session);
+    } else if (restore && session != null && !pending) {
+      _handle?._restore(session);
+    }
+    _reloading = false;
+    _schedule();
+    _syncAlarm();
+    if (error == null) _changed();
+    if (!_disposed) notifyListeners();
+  }
+
+  /// Optional replacement identity must come from the conflict dialog's snapshot.
+  /// A competing start or a confirmed result invalidates it atomically.
+  Future<UnifiedSessionHandle> prepare(
+    AppMode mode,
+    JsonMap config, {
+    SessionKey? replacing,
+    int? expectedRevision,
+  }) => command(() async {
+    if (mode == AppMode.daily && config['activityId'] == 'meal') {
+      throw ArgumentError('Meal belongs to Mealtime');
+    }
+    await (mode == AppMode.daily ? database.daily : database.mealtime).load();
+    final current = await database.loadSession();
+    final time = now();
+    final session = SessionEnvelope(
+      key: SessionKey(mode, newUnifiedId()),
+      phase: SessionPhase.paused,
+      config: avatars?.encodeProfilePaths(config) ?? config,
+      startedAt: time,
+      pausedAt: time,
+      motivationState: const {'preparing': true},
+    );
+    if (replacing != null) {
+      await database.replaceActiveSession(
+        replacing,
+        session,
+        expectedRevision: expectedRevision ?? -1,
+      );
+    } else {
+      await database.startSession(session, expectedRevision: current.revision);
+    }
+    await _reload();
+    return _handle!;
+  });
+
+  Future<void> begin(UnifiedSessionHandle handle, int generation) =>
+      command(() async {
+        _check(handle, generation);
+        final time = now();
+        final current = await database.loadSession();
+        await database.beginPreparedSession(
+          handle.key,
+          expectedRevision: current.revision,
+          startedAt: time,
+        );
+        handle.daily?.start(startedAt: time);
+        handle.meal?.start(startedAt: time);
+      });
+
+  void _check(UnifiedSessionHandle handle, int generation) {
+    if (_handle != handle ||
+        generation != handle._generation ||
+        !handle._visible) {
+      throw const StorageConflict('Stale timer presentation');
+    }
+  }
+
+  Future<T> fromCurrentView<T>(
+    UnifiedSessionHandle handle,
+    int generation,
+    Future<T> Function() operation,
+  ) async {
+    _check(handle, generation);
+    return operation();
+  }
+
+  Future<T> fromView<T>(
+    UnifiedSessionHandle handle,
+    int generation,
+    Future<T> Function() operation,
+  ) => command(() async {
+    _check(handle, generation);
+    return operation();
+  });
+
+  Future<void> cancel(SessionKey key, {required int expectedRevision}) =>
+      command(
+        () => database.cancelSession(key, expectedRevision: expectedRevision),
+      );
+
+  Future<void> acknowledge(StoredOutcome outcome) => command(
+    () =>
+        (outcome.key.mode == AppMode.daily ? database.daily : database.mealtime)
+            .acknowledge(outcome.key.sessionId, now()),
+  );
+
+  Future<void> acknowledgeAlarm({SessionKey? expectedKey}) {
+    final key = expectedKey ?? active?.key;
+    return command(() async {
+      final current = await database.loadSession();
+      final arrived =
+          _handle?.daily?.hasArrived ?? _handle?.meal?.hasArrived ?? false;
+      if (key == null || current.active?.key != key || !arrived) return;
+      final json = current.active!.toJson()..['alarmAcknowledged'] = true;
+      await database.updateSession(
+        SessionEnvelope.fromJson(json),
+        expectedRevision: current.revision,
+      );
+    });
+  }
+
+  void setForeground(bool value) {
+    _foreground = value;
+    _handle?._setTicker();
+    _syncAlarm();
+    if (value) refreshFromClock();
+  }
+
+  void refreshFromClock() {
+    _handle?.daily?.refreshFromClock();
+    _handle?.meal?.refreshFromClock();
+    _schedule();
+  }
+
+  void presentationChanged() {
+    if (!_disposed) notifyListeners();
+  }
+
+  void _changed() {
+    if (_disposed ||
+        _closingRequested ||
+        _reloading ||
+        pending ||
+        active == null) {
+      return;
+    }
+    final arrived =
+        _handle?.daily?.hasArrived ?? _handle?.meal?.hasArrived ?? false;
+    if (arrived && !_arrivalQueued && active!.phase == SessionPhase.running) {
+      _arrivalQueued = true;
+      final key = _handle?.key;
+      // Only the arrival transition writes. Frame ticks never write SQLite.
+      unawaited(
+        command(() async {
+          final current = await database.loadSession();
+          if (current.active?.key != key ||
+              current.active?.phase != SessionPhase.running) {
+            return;
+          }
+          final json = current.active!.toJson()
+            ..['phase'] = SessionPhase.arrived.name;
+          await database.updateSession(
+            SessionEnvelope.fromJson(json),
+            expectedRevision: current.revision,
+          );
+        }).catchError((Object _) {}).whenComplete(() {
+          _arrivalQueued = false;
+        }),
+      );
+    }
+    _schedule();
+  }
+
+  void _schedule() {
+    _deadline?.cancel();
+    final h = _handle;
+    if (h == null || pending || h.preparing) return;
+    final paused = h.daily?.isPaused ?? h.meal!.isPaused;
+    final remaining = h.daily?.remaining ?? h.meal!.remaining;
+    if (!paused && remaining > Duration.zero) {
+      _deadline = Timer(remaining, refreshFromClock);
+    }
+  }
+
+  Future<void> presentationAudio(
+    PresentationLease lease,
+    Future<void> Function(TimerAudioService) operation, {
+    bool requiresForeground = false,
+  }) {
+    final next = _audioCommands.then((_) async {
+      if (lease.isCurrent &&
+          !_disposed &&
+          (!requiresForeground || _foreground)) {
+        await operation(_alarmAudio);
+      }
+    });
+    _audioCommands = next.catchError((Object failure) {
+      error = failure;
+    });
+    return next;
+  }
+
+  Future<void> stopPresentationAudio(PresentationLease lease) =>
+      presentationAudio(lease, (audio) async {
+        await audio.stopAll();
+        if (_alarmPlaying) await audio.startTimerEndAlarm();
+      });
+  Future<void> releasePresentation(PresentationLease lease) async {
+    await stopPresentationAudio(lease);
+    await lease.release();
+  }
+
+  void _syncAlarm() {
+    final s = active;
+    final shouldPlay =
+        _foreground &&
+        s?.phase == SessionPhase.arrived &&
+        s?.pendingResult == null &&
+        s?.alarmAcknowledged == false &&
+        ((s?.motivationState['runtimeSettings'] as Map?)?['soundEnabled'] ??
+                s?.config['soundEnabled']) ==
+            true;
+    if (_alarmPlaying == shouldPlay) return;
+    _alarmPlaying = shouldPlay;
+    _audioCommands = _audioCommands
+        .then(
+          (_) => shouldPlay
+              ? _alarmAudio.startTimerEndAlarm()
+              : (_audio?.stopTimerEndAlarm() ?? Future<void>.value()),
+        )
+        .catchError((Object failure) {
+          error = failure;
+        });
+  }
+
+  Future<void>? _closing;
+  Future<void> close() => _closing ??= _close();
+  Future<void> _close() async {
+    _closingRequested = true;
+    _deadline?.cancel();
+    _handle?.daily?.setPresentationActive(false);
+    _handle?.meal?.setPresentationActive(false);
+    await _commands;
+    dispose();
+    await _audioCommands;
+    await _audio?.stopTimerEndAlarm();
+    await _audio?.dispose();
+    await presentation.pendingCommands;
+  }
+
+  @override
+  void dispose() {
+    if (_disposed) return;
+    _disposed = true;
+    _deadline?.cancel();
+    _handle?._dispose();
+    _handle = null;
+    super.dispose();
+  }
+}
+
+class UnifiedSessionHandle {
+  UnifiedSessionHandle._(this.owner, SessionEnvelope session)
+    : key = session.key {
+    if (key.mode == AppMode.daily) {
+      daily = session.motivationState['preparing'] == true
+          ? ActivityTimerController(
+              config: dailySnapshot(session).config,
+              now: owner.now,
+            )
+          : ActivityTimerController.fromSession(
+              session: dailySnapshot(session),
+              now: owner.now,
+            );
+      daily!.addListener(owner._changed);
+    } else {
+      final mealSession = decodeMealSession(
+        session,
+        avatarImages: owner.avatars,
+      );
+      meal = session.motivationState['preparing'] == true
+          ? MealTimerController(config: mealSession.config, now: owner.now)
+          : MealTimerController.fromSession(
+              session: mealSession,
+              now: owner.now,
+            );
+      meal!.addListener(owner._changed);
+    }
+    _setTicker();
+  }
+  final ActiveSessionCoordinator owner;
+  final SessionKey key;
+  ActivityTimerController? daily;
+  MealTimerController? meal;
+  int _generation = 0;
+  bool _visible = false;
+  bool _retired = false;
+  bool _released = false;
+  bool get preparing => owner.active?.motivationState['preparing'] == true;
+  int attach() {
+    _visible = true;
+    ++_generation;
+    _setTicker();
+    return _generation;
+  }
+
+  void detach(int generation) {
+    if (_generation != generation) return;
+    _visible = false;
+    _setTicker();
+    if (_retired) _dispose();
+    scheduleMicrotask(() {
+      owner.presentationChanged();
+    });
+  }
+
+  void _setTicker() {
+    daily?.setPresentationActive(
+      _visible && !_retired && owner._foreground && !owner.pending,
+    );
+    meal?.setPresentationActive(
+      _visible && !_retired && owner._foreground && !owner.pending,
+    );
+  }
+
+  ActiveActivityTimerSession dailySnapshot([SessionEnvelope? value]) {
+    final s = value ?? owner.active!;
+    return ActiveActivityTimerSession.fromJson({
+      'sessionId': key.sessionId,
+      'startedAt': s.startedAt.toIso8601String(),
+      'config': {
+        ...(owner.avatars?.resolveProfilePaths(s.config) ?? s.config),
+        ...?s.motivationState['runtimeSettings'] as Map?,
+      },
+      'state': s.phase == SessionPhase.paused
+          ? 'paused'
+          : s.phase == SessionPhase.running
+          ? 'running'
+          : 'arrived',
+      'pausedAt': s.pausedAt?.toIso8601String(),
+      'totalPausedDurationMs': s.totalPausedDurationMs,
+      ...s.motivationState,
+    });
+  }
+
+  ActiveMealTimerSession mealSnapshot() =>
+      decodeMealSession(owner.active!, avatarImages: owner.avatars);
+  void _restore(SessionEnvelope session) {
+    if (preparing) return;
+    daily?.restoreSession(dailySnapshot(session));
+    meal?.restoreSession(
+      decodeMealSession(session, avatarImages: owner.avatars),
+    );
+    _setTicker();
+  }
+
+  void _retire() {
+    _retired = true;
+    daily?.removeListener(owner._changed);
+    meal?.removeListener(owner._changed);
+    _setTicker();
+    if (!_visible) _dispose();
+  }
+
+  void _dispose() {
+    if (_released) return;
+    _released = true;
+    daily?.removeListener(owner._changed);
+    meal?.removeListener(owner._changed);
+    // A completed screen may remain until the route transition finishes. Its
+    // borrowed listener is detached by the screen, never by ChangeNotifier.dispose.
+    daily?.dispose();
+    meal?.dispose();
+  }
+}

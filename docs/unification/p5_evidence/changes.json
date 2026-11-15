@@ -1,0 +1,52 @@
+{
+  "base_head": "7b06e0ff18cfee43ca3d8d3c54f07677aa6c9dcc",
+  "starting_git_status": " M lib/app.dart\n M lib/development/unification_preview.dart\n M lib/screens/avatar_setup_screen.dart\n M lib/screens/home_screen.dart\n M lib/screens/mode_selection_screen.dart\n M lib/screens/settings_screen.dart\n M lib/services/local_purchase_entitlement_store.dart\n M lib/services/vehicle_pack_purchase_controller.dart\n M lib/shared/storage/local_state_database.dart\n M lib/shared/storage/sqlite_daily_services.dart\n M lib/shared/widgets/mode_home_header.dart\n M lib/widgets/purchase/vehicle_pack_purchase_sheet.dart\n M pubspec.yaml\n M test/settings_screen_test.dart\n M test/vehicle_pack_purchase_sheet_test.dart\n?? assets/mealtime/\n?? docs/unification/P3_IMPLEMENTATION_REPORT_KO.md\n?? docs/unification/P4_IMPLEMENTATION_REPORT_KO.md\n?? docs/unification/p3_evidence/\n?? docs/unification/p4_evidence/\n?? integration_test/mealtime_database_test.dart\n?? integration_test/shared_profile_purchase_test.dart\n?? lib/features/\n?? lib/shared/profile/\n?? test/features/\n?? test/shared/\n?? test/support/mealtime_database_scenarios.dart\n?? test/support/shared_app_test_fakes.dart\n?? test/support/shared_profile_purchase_scenarios.dart\n",
+  "ending_git_status": " M lib/app.dart\n M lib/controllers/activity_timer_controller.dart\n M lib/development/unification_preview.dart\n M lib/navigation/app_route_observer.dart\n M lib/navigation/mode_navigation_controller.dart\n M lib/screens/avatar_setup_screen.dart\n M lib/screens/home_screen.dart\n M lib/screens/mode_selection_screen.dart\n M lib/screens/result_screen.dart\n M lib/screens/settings_screen.dart\n M lib/screens/timer_screen.dart\n M lib/services/local_purchase_entitlement_store.dart\n M lib/services/vehicle_pack_purchase_controller.dart\n M lib/shared/storage/local_state_database.dart\n M lib/shared/storage/sqlite_activity_progress_service.dart\n M lib/shared/storage/sqlite_daily_services.dart\n M lib/shared/widgets/mode_home_header.dart\n M lib/widgets/purchase/vehicle_pack_purchase_sheet.dart\n M pubspec.yaml\n M test/settings_screen_test.dart\n M test/vehicle_pack_purchase_sheet_test.dart\n?? assets/mealtime/\n?? docs/unification/P3_IMPLEMENTATION_REPORT_KO.md\n?? docs/unification/P4_IMPLEMENTATION_REPORT_KO.md\n?? docs/unification/P5_IMPLEMENTATION_REPORT_KO.md\n?? docs/unification/p3_evidence/\n?? docs/unification/p4_evidence/\n?? docs/unification/p5_evidence/\n?? integration_test/global_session_process_recovery_test.dart\n?? integration_test/global_session_test.dart\n?? integration_test/mealtime_database_test.dart\n?? integration_test/shared_profile_purchase_test.dart\n?? lib/features/\n?? lib/navigation/unified_mode_shell.dart\n?? lib/shared/profile/\n?? lib/shared/session/\n?? test/features/\n?? test/shared/\n?? test/support/global_session_scenarios.dart\n?? test/support/mealtime_database_scenarios.dart\n?? test/support/shared_app_test_fakes.dart\n?? test/support/shared_profile_purchase_scenarios.dart\n",
+  "modified_dart": [
+    "lib/app.dart",
+    "lib/controllers/activity_timer_controller.dart",
+    "lib/development/unification_preview.dart",
+    "lib/features/mealtime/controllers/meal_timer_controller.dart",
+    "lib/features/mealtime/mealtime_home.dart",
+    "lib/features/mealtime/screens/home_screen.dart",
+    "lib/features/mealtime/screens/result_screen.dart",
+    "lib/features/mealtime/screens/timer_screen.dart",
+    "lib/features/mealtime/services/local_meal_progress_service.dart",
+    "lib/navigation/app_route_observer.dart",
+    "lib/navigation/mode_navigation_controller.dart",
+    "lib/screens/home_screen.dart",
+    "lib/screens/result_screen.dart",
+    "lib/screens/timer_screen.dart",
+    "lib/shared/profile/shared_app_controller.dart",
+    "lib/shared/profile/shared_app_scope.dart",
+    "lib/shared/profile/shared_mode_home.dart",
+    "lib/shared/storage/local_state_database.dart",
+    "lib/shared/storage/sqlite_activity_progress_service.dart",
+    "lib/shared/storage/sqlite_daily_services.dart"
+  ],
+  "added_dart": [
+    "integration_test/global_session_process_recovery_test.dart",
+    "integration_test/global_session_test.dart",
+    "lib/navigation/unified_mode_shell.dart",
+    "lib/shared/session/active_session_coordinator.dart",
+    "lib/shared/session/coordinated_services.dart",
+    "lib/shared/session/presentation_lease.dart",
+    "lib/shared/session/session_audio_lease.dart",
+    "lib/shared/session/session_navigation.dart",
+    "lib/shared/session/session_texts.dart",
+    "test/shared/global_session_test.dart",
+    "test/shared/global_session_widget_test.dart",
+    "test/shared/presentation_lease_test.dart",
+    "test/support/global_session_scenarios.dart"
+  ],
+  "generated_modified": [
+    "ios/Flutter/Generated.xcconfig",
+    "ios/Flutter/ephemeral/flutter_native_integration.env",
+    "ios/Flutter/flutter_export_environment.sh"
+  ],
+  "intentional_docs": [
+    "docs/unification/P5_IMPLEMENTATION_REPORT_KO.md",
+    "docs/unification/p5_evidence/"
+  ],
+  "staged_diff": ""
+}

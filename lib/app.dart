@@ -1,3 +1,5 @@
+import 'navigation/unified_mode_shell.dart';
+import 'shared/session/session_navigation.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -22,6 +24,14 @@ import 'services/local_activity_progress_service.dart';
 import 'services/local_settings_service.dart';
 import 'services/vehicle_pack_purchase_controller.dart';
 import 'theme/app_theme.dart';
+import 'package:path_provider/path_provider.dart';
+import 'features/mealtime/mealtime_access.dart';
+import 'shared/profile/shared_app_controller.dart';
+import 'shared/profile/shared_app_scope.dart';
+import 'shared/storage/local_state_database.dart';
+import 'widgets/purchase/parent_gate_sheet.dart';
+import 'widgets/purchase/vehicle_pack_info_sheet.dart';
+import 'widgets/purchase/vehicle_pack_purchase_sheet.dart';
 
 class TimeyRiderApp extends StatefulWidget {
   const TimeyRiderApp({
@@ -37,6 +47,7 @@ class TimeyRiderApp extends StatefulWidget {
     this.showSplashOnStart = true,
     this.enableUnificationPreview = AppFeatureFlags.unificationPreviewAvailable,
     this.previewService,
+    this.sharedController,
   });
 
   final LocalSettingsService settingsService;
@@ -50,6 +61,7 @@ class TimeyRiderApp extends StatefulWidget {
   final bool showSplashOnStart;
   final bool enableUnificationPreview;
   final FakeModeShellService? previewService;
+  final SharedAppController? sharedController;
 
   @override
   State<TimeyRiderApp> createState() => _TimeyRiderAppState();
@@ -65,14 +77,39 @@ class _TimeyRiderAppState extends State<TimeyRiderApp>
   late bool _showSplash = widget.showSplashOnStart;
   late bool _hasSeenOnboarding = widget.initialHasSeenOnboarding;
   VehiclePackPurchaseController? _purchaseController;
+  SharedAppController? _sharedController;
+  final _navigatorKey = GlobalKey<NavigatorState>();
 
   bool get _usingUnificationPreview =>
       !kReleaseMode && widget.enableUnificationPreview;
+  bool get _usingSharedPreview =>
+      _usingUnificationPreview &&
+      (widget.sharedController != null ||
+          (widget.previewService == null &&
+              AppFeatureFlags.unificationPreviewAvailable));
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    if (_usingSharedPreview) {
+      assert(
+        widget.purchaseController == null,
+        'The unified root owns the only purchase controller.',
+      );
+      _sharedController =
+          widget.sharedController ??
+          SharedAppController(
+            openDatabase: LocalStateDatabase.open,
+            documentsDirectory: getApplicationDocumentsDirectory,
+            ownsDatabase: true,
+          );
+      _sharedController!.setForeground(
+        WidgetsBinding.instance.lifecycleState == null ||
+            WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed,
+      );
+      unawaited(_sharedController!.initialize().catchError((Object _) {}));
+    }
     _purchaseController = _usingUnificationPreview
         ? null
         : widget.purchaseController;
@@ -98,8 +135,13 @@ class _TimeyRiderAppState extends State<TimeyRiderApp>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    _sharedController?.setForeground(state == AppLifecycleState.resumed);
     if (state == AppLifecycleState.resumed) {
       unawaited(_purchaseController?.recoverPurchases());
+      final shared = _sharedController;
+      if (shared?.isReady ?? false) {
+        unawaited(shared!.purchases.recoverPurchases());
+      }
     }
   }
 
@@ -107,6 +149,7 @@ class _TimeyRiderAppState extends State<TimeyRiderApp>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _purchaseController?.removeListener(_handlePurchaseStateChanged);
+    if (widget.sharedController == null) _sharedController?.dispose();
     if (widget.disposePurchaseController) {
       _purchaseController?.dispose();
     }
@@ -162,10 +205,64 @@ class _TimeyRiderAppState extends State<TimeyRiderApp>
     );
   }
 
+  Future<void> _sharedPurchase(String vehicleId) async {
+    final shared = _sharedController!;
+    final context = _navigatorKey.currentState?.overlay?.context;
+    if (context == null || !shared.isReady) return;
+    if (!await showVehiclePackInfoSheet(context, vehicleId: vehicleId) ||
+        !context.mounted) {
+      return;
+    }
+    if (!await showParentGateSheet(context) || !context.mounted) return;
+    await showVehiclePackPurchaseSheet(
+      context,
+      controller: shared.purchases,
+      vehicleId: vehicleId,
+    );
+  }
+
+  Future<void> _sharedRestore() async {
+    final shared = _sharedController!;
+    final context = _navigatorKey.currentState?.overlay?.context;
+    if (context == null || !shared.isReady) return;
+    if (await showParentGateSheet(context)) {
+      await shared.purchases.restoreVehiclePack();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final effectiveConfig = _effectiveConfig;
     return MaterialApp(
+      navigatorKey: _navigatorKey,
+      builder: _sharedController == null
+          ? null
+          : (context, child) => AnimatedBuilder(
+              animation: _sharedController!,
+              child: child,
+              builder: (context, navigator) {
+                final shared = _sharedController!;
+                return SharedAppScope(
+                  controller: shared,
+                  child: MealtimeAccess(
+                    entitlement: shared.isReady
+                        ? shared.purchases.state.entitlement
+                        : const PurchaseEntitlement.locked(),
+                    purchaseState: shared.isReady
+                        ? shared.purchases.state
+                        : null,
+                    onPurchase: shared.isReady ? _sharedPurchase : null,
+                    onRestore: shared.isReady ? _sharedRestore : null,
+                    child: GlobalSessionBanner(
+                      app: shared,
+                      contextForNavigation: () =>
+                          _navigatorKey.currentState?.overlay?.context,
+                      child: navigator!,
+                    ),
+                  ),
+                );
+              },
+            ),
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => AppTexts.of(context).common.appTitle,
       supportedLocales: AppTexts.supportedLocales,
@@ -179,7 +276,9 @@ class _TimeyRiderAppState extends State<TimeyRiderApp>
       home: _showSplash
           ? SplashScreen(onFinished: _finishSplash)
           : _usingUnificationPreview
-          ? UnificationPreview(service: widget.previewService)
+          ? _usingSharedPreview
+                ? const UnifiedModeShell()
+                : UnificationPreview(service: widget.previewService)
           : !_hasSeenOnboarding
           ? OnboardingScreen(onFinished: _finishOnboarding)
           : _hasChildName

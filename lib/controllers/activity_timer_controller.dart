@@ -27,6 +27,23 @@ class ActivityTimerController extends ChangeNotifier {
   final DateTime Function() _now;
 
   Timer? _ticker;
+  bool _presentationActive = true;
+
+  /// The root clock keeps time while an off-screen controller has no frame ticker.
+  void setPresentationActive(bool value) {
+    _presentationActive = value;
+    if (!value) {
+      _ticker?.cancel();
+    } else if (_state == ActivityTimerState.running) {
+      _startTicker();
+    }
+  }
+
+  void restoreSession(ActiveActivityTimerSession session) {
+    _restoreFromSession(session);
+    notifyListeners();
+  }
+
   DateTime? _startedAt;
   DateTime? _pausedAt;
   Duration _totalPausedDuration = Duration.zero;
@@ -55,8 +72,8 @@ class ActivityTimerController extends ChangeNotifier {
   bool get isPaused => _state == ActivityTimerState.paused;
   bool get hasArrived => progress >= 1;
 
-  void start() {
-    _startedAt = _now();
+  void start({DateTime? startedAt}) {
+    _startedAt = startedAt ?? _now();
     _pausedAt = null;
     _totalPausedDuration = Duration.zero;
     _elapsed = Duration.zero;
@@ -80,7 +97,7 @@ class ActivityTimerController extends ChangeNotifier {
     if (_state != ActivityTimerState.paused || _pausedAt == null) {
       return;
     }
-    _totalPausedDuration += _now().difference(_pausedAt!);
+    _totalPausedDuration += _nonNegativeDuration(_now().difference(_pausedAt!));
     _pausedAt = null;
     _state = hasArrived
         ? ActivityTimerState.arrived
@@ -129,6 +146,7 @@ class ActivityTimerController extends ChangeNotifier {
 
   void _startTicker() {
     _ticker?.cancel();
+    if (!_presentationActive) return;
     _ticker = Timer.periodic(_tickerInterval, (_) {
       if (_state == ActivityTimerState.running ||
           _state == ActivityTimerState.arrived) {

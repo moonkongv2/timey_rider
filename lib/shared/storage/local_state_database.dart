@@ -294,6 +294,30 @@ class LocalStateDatabase {
     onTransactionStage?.call('session');
   });
 
+  /// P5: a reserved intro is paused durably; only this one transition may set
+  /// the actual start time. Normal updates keep configuration/time immutable.
+  Future<void> beginPreparedSession(
+    SessionKey key, {
+    required int expectedRevision,
+    required DateTime startedAt,
+  }) => _database.transaction((txn) async {
+    final row = await _read(txn, 'session');
+    _expectSession(row, key, expectedRevision);
+    final current = _active(row)!;
+    if (current.phase != SessionPhase.paused ||
+        current.motivationState['preparing'] != true ||
+        current.pendingResult != null) {
+      throw const StorageConflict('Session is not preparing');
+    }
+    final json = current.toJson();
+    json['startedAt'] = startedAt.toIso8601String();
+    json['pausedAt'] = null;
+    json['phase'] = SessionPhase.running.name;
+    (json['motivationState'] as Map).remove('preparing');
+    await _write(txn, 'session', row, {'active': json});
+    onTransactionStage?.call('beginPrepared');
+  });
+
   Future<void> cancelSession(SessionKey key, {required int expectedRevision}) =>
       _database.transaction((txn) async {
         final previous = await _outcome(txn, key);
@@ -582,6 +606,13 @@ class SharedStateStore {
       });
   Future<void> saveProfile(JsonMap profile, {int? expectedRevision}) =>
       _save('profile', copyJson(profile), expectedRevision: expectedRevision);
+  Future<void> patchProfile(JsonMap changes) =>
+      _owner._database.transaction((txn) async {
+        final row = await _owner._read(txn, 'shared');
+        row.payload['profile'] = _mergeProfile(row.payload['profile'], changes);
+        await _owner._write(txn, 'shared', row, row.payload);
+        _owner.onTransactionStage?.call('shared');
+      });
   Future<void> saveEntitlement(JsonMap entitlement) =>
       _save('entitlement', copyJson(entitlement));
   Future<void> saveOnboarding(bool value) => _save('onboarding', value);
@@ -596,23 +627,58 @@ class SharedStateStore {
         };
       });
 
-  Future<void> saveDailyConfig(JsonMap config) =>
-      _owner._database.transaction((txn) async {
-        final daily = await _owner._read(txn, 'daily');
-        final shared = await _owner._read(txn, 'shared');
-        daily.payload['settings'] = {
-          for (final e in config.entries)
-            if (!profileFields.contains(e.key)) e.key: e.value,
-        };
-        shared.payload['profile'] = {
-          for (final e in config.entries)
-            if (profileFields.contains(e.key)) e.key: e.value,
-        };
-        await _owner._write(txn, 'daily', daily, daily.payload);
-        _owner.onTransactionStage?.call('configDaily');
-        await _owner._write(txn, 'shared', shared, shared.payload);
-        _owner.onTransactionStage?.call('configShared');
-      });
+  Future<void> saveDailyConfig(JsonMap config, {JsonMap? profileChanges}) =>
+      _saveModeConfig(AppMode.daily, config, profileChanges);
+  Future<void> saveMealtimeConfig(JsonMap config, {JsonMap? profileChanges}) =>
+      _saveModeConfig(AppMode.mealtime, config, profileChanges);
+
+  Future<void> _saveModeConfig(
+    AppMode mode,
+    JsonMap config,
+    JsonMap? profileChanges,
+  ) => _owner._database.transaction((txn) async {
+    final row = await _owner._read(txn, mode.name);
+    final shared = await _owner._read(txn, 'shared');
+    row.payload['settings'] = {
+      for (final e in config.entries)
+        if (!profileFields.contains(e.key)) e.key: e.value,
+    };
+    shared.payload['profile'] = profileChanges == null
+        ? {
+            for (final e in config.entries)
+              if (profileFields.contains(e.key)) e.key: e.value,
+          }
+        : _mergeProfile(shared.payload['profile'], profileChanges);
+    await _owner._write(txn, mode.name, row, row.payload);
+    _owner.onTransactionStage?.call(
+      mode == AppMode.daily ? 'configDaily' : 'configMealtime',
+    );
+    await _owner._write(txn, 'shared', shared, shared.payload);
+    _owner.onTransactionStage?.call('configShared');
+  });
+}
+
+JsonMap _mergeProfile(Object? current, JsonMap changes) {
+  if (changes.keys.any((key) => !profileFields.contains(key))) {
+    throw const StorageConflict('Only shared profile fields can be patched');
+  }
+  final next = copyJson(Map<String, Object?>.from(current as Map));
+  for (final entry in changes.entries) {
+    if (entry.key == 'customAvatarsByVehicle') {
+      final avatars = Map<String, Object?>.from(next[entry.key] as Map);
+      for (final change in (entry.value as Map).entries) {
+        if (change.value == null) {
+          avatars.remove(change.key);
+        } else {
+          avatars[change.key as String] = change.value;
+        }
+      }
+      next[entry.key] = avatars;
+    } else {
+      next[entry.key] = entry.value;
+    }
+  }
+  return next;
 }
 
 Map<String, JsonMap> _defaults() {

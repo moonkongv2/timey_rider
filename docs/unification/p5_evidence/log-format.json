@@ -1,0 +1,93 @@
+[
+  {
+    "file": "analyze.log",
+    "raw_path": "/private/tmp/timey-p5/final-analyze.log",
+    "raw_sha256": "083a165b0025f630e7c38a6786a1d273fe6eea3a09d3f47c693ed0a0307f8b01",
+    "stored_sha256": "ed6d0db953f178bc9154e099d7878255cef8b588a84d624e5f95c34a2c985b45",
+    "format": "CR→LF, trailing whitespace removed"
+  },
+  {
+    "file": "bootstrap.log",
+    "raw_path": "/private/tmp/timey-p5/bootstrap.log",
+    "raw_sha256": "7b14ce795356dec25fa9e00de63114bc42160181ec55099d39ff0749a9401b56",
+    "stored_sha256": "7b14ce795356dec25fa9e00de63114bc42160181ec55099d39ff0749a9401b56",
+    "format": "CR→LF, trailing whitespace removed"
+  },
+  {
+    "file": "ios-sessions.log",
+    "raw_path": "/private/tmp/timey-p5/ios-integration-verified.log",
+    "raw_sha256": "88860395a33ce6a9753ab9d4eb14a0fcb42df60a45b787b34d3a54f86b682218",
+    "stored_sha256": "439a195bd221418a9326371dc02af5504f8540ecc322a8d35754b786de1ed2f0",
+    "format": "CR→LF, trailing whitespace removed"
+  },
+  {
+    "file": "android-sessions.log",
+    "raw_path": "/private/tmp/timey-p5/android-session-verified.log",
+    "raw_sha256": "83085df0fd7a5a709d938e956805cba16216ef0f77b49bb63104ce85e7a1e9ae",
+    "stored_sha256": "043f718438c9df45ad8c85e514fde85ba07dd7780d9d7fdb85089538e9b46090",
+    "format": "CR→LF, trailing whitespace removed"
+  },
+  {
+    "file": "ios-process-write.log",
+    "raw_path": "/private/tmp/timey-p5/ios-process-write.log",
+    "raw_sha256": "d222aeb2bdc56b86bb87b6bda6dc3ba05f550e17b422a86e41452e2f0b1c33b0",
+    "stored_sha256": "1ed611a143d34497ddea1deacbd83c6e2ecbc386b4ed0ce220b738ec493fb559",
+    "format": "CR→LF, trailing whitespace removed"
+  },
+  {
+    "file": "ios-process-read.log",
+    "raw_path": "/private/tmp/timey-p5/ios-process-read.log",
+    "raw_sha256": "0e3d8655781f1862abc6292aaced5f266cfef78870056f5aee6a26e60544a8f7",
+    "stored_sha256": "3d24526f963c8db6aab42040a87e87552304a0f0c8193ecbd4a0706f4c780273",
+    "format": "CR→LF, trailing whitespace removed"
+  },
+  {
+    "file": "android-process-write.log",
+    "raw_path": "/private/tmp/timey-p5/android-process-write-verified.log",
+    "raw_sha256": "40aa3fdd53a2d2bc794cb47f2a8a86cd31e35e8ab19548c353ac2be3cd30317f",
+    "stored_sha256": "9e65deea35e24f42579d4d08137f9312efaaa997ce8328dd048b57c91feaeecc",
+    "format": "CR→LF, trailing whitespace removed"
+  },
+  {
+    "file": "android-process-read.log",
+    "raw_path": "/private/tmp/timey-p5/android-process-read-verified.log",
+    "raw_sha256": "47a76a528850891f7295f459f121a98554027a6dbc27401f75ec717184e94266",
+    "stored_sha256": "5a78a03a14c3c46cab373d4b0e2b1619ce0ababbda50d4f82640b1464c9a4ac7",
+    "format": "CR→LF, trailing whitespace removed"
+  },
+  {
+    "file": "android-process-first-read-failed.log",
+    "raw_path": "/private/tmp/timey-p5/android-process-read.log",
+    "raw_sha256": "6b0ad4b3ffef5807561b064fa866b9f6082086c2bab63bde95eaa02759f59030",
+    "stored_sha256": "73288ae421295d29ede0eb6f9d8f48f37375e22d8e5f2861805f535939fd5f29",
+    "format": "CR→LF, trailing whitespace removed"
+  },
+  {
+    "file": "android-process-files-after-stop.log",
+    "raw_path": "/private/tmp/timey-p5/android-process-files-after-stop.log",
+    "raw_sha256": "1f8b792f0d8d81130769c141269d1523266acd3c36e77fe26b40c7b8501f15d5",
+    "stored_sha256": "1f8b792f0d8d81130769c141269d1523266acd3c36e77fe26b40c7b8501f15d5",
+    "format": "CR→LF, trailing whitespace removed"
+  },
+  {
+    "file": "android-main-build.log",
+    "raw_path": "/private/tmp/timey-p5/android-main-build-final.log",
+    "raw_sha256": "b4bd2d46e77f494a32312f9e0e8f89fc2ed81951df8bc55da66a1d43866a13e1",
+    "stored_sha256": "7e57011e037b5c2892b343356147f290a31dec05669db5ef31160d739fd94e0b",
+    "format": "CR→LF, trailing whitespace removed"
+  },
+  {
+    "file": "ios-main-config.log",
+    "raw_path": "/private/tmp/timey-p5/ios-main-config-final.log",
+    "raw_sha256": "ca16254b4d5ce18988f69dd3eacfe7c70576b484e1ee930dd0b40826a19582b9",
+    "stored_sha256": "ca16254b4d5ce18988f69dd3eacfe7c70576b484e1ee930dd0b40826a19582b9",
+    "format": "CR→LF, trailing whitespace removed"
+  },
+  {
+    "file": "ios-main-build-summary.log",
+    "raw_path": "/private/tmp/timey-p5/ios-main-build-final.log",
+    "raw_sha256": "f4ae28cb5cb88e0daf9dc1af1ccccc4fe03244a5a6ac0631168ba5afa7bd4651",
+    "stored_sha256": "1c94a617f46c8a8add65580b92b6dc6de369739715a28b623f8aec7a17691532",
+    "format": "native build summary; full log retained at raw_path"
+  }
+]

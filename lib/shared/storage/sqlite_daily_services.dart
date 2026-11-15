@@ -15,15 +15,20 @@ import '../../services/local_settings_service.dart';
 import 'local_state_database.dart';
 import 'sqlite_activity_progress_service.dart';
 import 'storage_models.dart';
+import '../profile/unified_avatar_image_service.dart';
 
 /// Injectable Daily services for real screens. Does not depend on preview code
 /// and does not activate itself in the existing application bootstrap.
 class SqliteDailyServices {
-  SqliteDailyServices(this.database);
+  SqliteDailyServices(this.database, {this.avatarImages});
   final LocalStateDatabase database;
+  final UnifiedAvatarImageService? avatarImages;
   late final settings = SqliteSettingsService(database.shared);
   late final progress = SqliteActivityProgressService(database);
-  late final activeSessions = SqliteActiveActivityTimerSessionStore(database);
+  late final activeSessions = SqliteActiveActivityTimerSessionStore(
+    database,
+    avatarImages: avatarImages,
+  );
   late final savedPresets = SqliteSavedTimerPresetService(database.daily);
   late final recentTimer = SqliteRecentTimerService(database.daily);
   late final entitlement = SqlitePurchaseEntitlementStore(database.shared);
@@ -73,6 +78,9 @@ class SqliteRecentTimerService extends LocalRecentTimerService {
   final ModeStateStore store;
   @override
   Future<void> save(ActivityTimerPreset preset) => store.editPresets((p) {
+    if (preset.activityId == 'meal') {
+      throw ArgumentError('Meal belongs to Mealtime');
+    }
     p['recent'] = preset.toJson();
   });
   @override
@@ -111,6 +119,9 @@ class SqliteSavedTimerPresetService extends LocalSavedTimerPresetService {
   @override
   Future<List<ActivityTimerPreset>> save(ActivityTimerPreset preset) =>
       store.editPresets((p) {
+        if (preset.activityId == 'meal') {
+          throw ArgumentError('Meal belongs to Mealtime');
+        }
         final existing = _decode(p['saved']);
         final matching = existing.where((e) => _matches(e, preset));
         final next = !preset.isFavorite && matching.any((e) => e.isFavorite)
@@ -159,8 +170,9 @@ class SqliteSavedTimerPresetService extends LocalSavedTimerPresetService {
 
 class SqliteActiveActivityTimerSessionStore
     extends ActiveActivityTimerSessionStore {
-  SqliteActiveActivityTimerSessionStore(this.database);
+  SqliteActiveActivityTimerSessionStore(this.database, {this.avatarImages});
   final LocalStateDatabase database;
+  final UnifiedAvatarImageService? avatarImages;
   SessionSnapshot? _observed;
 
   Future<SessionSnapshot> _load() async {
@@ -173,7 +185,17 @@ class SqliteActiveActivityTimerSessionStore
       ActiveActivityTimerSession.fromJson({
         'sessionId': session.key.sessionId,
         'startedAt': session.startedAt.toIso8601String(),
-        'config': session.config,
+        'config':
+            avatarImages?.resolveProfilePaths({
+              ...session.config,
+              ...?session.motivationState['runtimeSettings']
+                  as Map<String, Object?>?,
+            }) ??
+            {
+              ...session.config,
+              ...?session.motivationState['runtimeSettings']
+                  as Map<String, Object?>?,
+            },
         'state': session.phase == SessionPhase.paused
             ? 'paused'
             : session.phase == SessionPhase.running
@@ -194,7 +216,11 @@ class SqliteActiveActivityTimerSessionStore
     return SessionEnvelope(
       key: SessionKey(AppMode.daily, session.sessionId),
       phase: phase ?? SessionPhase.values.byName(session.state.name),
-      config: ActiveActivityTimerSession.encodeConfig(session.config),
+      config:
+          avatarImages?.encodeProfilePaths(
+            ActiveActivityTimerSession.encodeConfig(session.config),
+          ) ??
+          ActiveActivityTimerSession.encodeConfig(session.config),
       startedAt: session.startedAt,
       pausedAt: session.pausedAt,
       totalPausedDurationMs: session.totalPausedDuration.inMilliseconds,
@@ -219,10 +245,38 @@ class SqliteActiveActivityTimerSessionStore
     final observed = _observed;
     final current = await database.loadSession();
     final revision = expectedRevision ?? observed?.revision ?? current.revision;
-    final value = _encode(
+    var value = _encode(
       session,
       alarmAcknowledged: current.active?.alarmAcknowledged ?? false,
     );
+    if (current.active?.key == value.key) {
+      final original = current.active!;
+      final runtime = <String, Object?>{};
+      for (final entry in value.config.entries) {
+        if (const {
+          'soundEnabled',
+          'showRemainingTime',
+          'motivationVideoEnabled',
+          'motivationVideoUseCustomInterval',
+          'motivationVideoIntervalMs',
+          'keepScreenAwake',
+        }.contains(entry.key)) {
+          runtime[entry.key] = entry.value;
+        } else if (!sameJson(original.config[entry.key], entry.value)) {
+          throw const StorageConflict(
+            'Daily session configuration is immutable',
+          );
+        }
+      }
+      value = SessionEnvelope.fromJson({
+        ...value.toJson(),
+        'config': original.config,
+        'motivationState': {
+          ...value.motivationState,
+          'runtimeSettings': runtime,
+        },
+      });
+    }
     if (current.active == null) {
       await database.startSession(value, expectedRevision: revision);
     } else {
@@ -258,6 +312,28 @@ class SqliteActiveActivityTimerSessionStore
     await _load();
   }
 
+  JsonMap _encodePending(PendingActivityResult value) {
+    final result = value.toJson();
+    if (avatarImages != null) {
+      final session = result['session'] as Map;
+      session['config'] = avatarImages!.encodeProfilePaths(
+        Map<String, Object?>.from(session['config'] as Map),
+      );
+    }
+    return result;
+  }
+
+  PendingActivityResult _decodePending(JsonMap value) {
+    final result = copyJson(value);
+    if (avatarImages != null) {
+      final session = result['session'] as Map;
+      session['config'] = avatarImages!.resolveProfilePaths(
+        Map<String, Object?>.from(session['config'] as Map),
+      );
+    }
+    return PendingActivityResult.fromJson(result);
+  }
+
   @override
   Future<void> savePendingResult(PendingActivityResult result) async {
     final current = await database.loadSession();
@@ -266,21 +342,24 @@ class SqliteActiveActivityTimerSessionStore
       throw const StorageConflict('Pending identity mismatch');
     }
     await database.updateSession(
-      _encode(
-        result.session,
-        phase:
-            result.result.receiveSticker != null ||
-                !result.result.activityCompleted
-            ? SessionPhase.committing
-            : SessionPhase.awaitingStickerChoice,
-        alarmAcknowledged: current.active!.alarmAcknowledged,
-        pendingResult: {
-          'confirmed':
+      SessionEnvelope.fromJson({
+        ..._encode(
+          result.session,
+          phase:
               result.result.receiveSticker != null ||
-              !result.result.activityCompleted,
-          'daily': result.toJson(),
-        },
-      ),
+                  !result.result.activityCompleted
+              ? SessionPhase.committing
+              : SessionPhase.awaitingStickerChoice,
+          alarmAcknowledged: current.active!.alarmAcknowledged,
+          pendingResult: {
+            'confirmed':
+                result.result.receiveSticker != null ||
+                !result.result.activityCompleted,
+            'daily': _encodePending(result),
+          },
+        ).toJson(),
+        'config': current.active!.config,
+      }),
       expectedRevision: _observed?.revision ?? current.revision,
     );
     await _load();
@@ -292,7 +371,7 @@ class SqliteActiveActivityTimerSessionStore
     if (active?.key.mode != AppMode.daily || active?.pendingResult == null) {
       return null;
     }
-    return PendingActivityResult.fromJson(
+    return _decodePending(
       Map<String, Object?>.from(active!.pendingResult!['daily'] as Map),
     );
   }
@@ -327,7 +406,7 @@ class SqliteActiveActivityTimerSessionStore
         pendingResult: {
           'confirmed':
               result.receiveSticker != null || !result.activityCompleted,
-          'daily': revised.toJson(),
+          'daily': _encodePending(revised),
         },
         alarmAcknowledged: active.alarmAcknowledged,
       ),

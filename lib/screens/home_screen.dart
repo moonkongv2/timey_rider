@@ -1,3 +1,5 @@
+import '../shared/session/session_navigation.dart';
+import '../shared/profile/shared_app_scope.dart';
 import '../widgets/activity_progress_error.dart';
 import 'dart:async';
 import 'dart:io';
@@ -77,6 +79,7 @@ class HomeScreen extends StatefulWidget {
     this.motivationMediaAvailable = AppFeatureFlags.motivationMediaAvailable,
     this.now,
     this.onSwitchMode,
+    this.expireStaleSessions = true,
   });
 
   final ActivityTimerConfig config;
@@ -95,6 +98,7 @@ class HomeScreen extends StatefulWidget {
   final bool motivationMediaAvailable;
   final DateTime Function()? now;
   final VoidCallback? onSwitchMode;
+  final bool expireStaleSessions;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -158,7 +162,9 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
 
   Future<ActiveActivityTimerSession?> _loadActiveSession() async {
     var session = await widget.activeSessionStore.load();
-    if (session != null && _isStaleActiveSession(session, now: _now())) {
+    if (widget.expireStaleSessions &&
+        session != null &&
+        _isStaleActiveSession(session, now: _now())) {
       await widget.activeSessionStore.clear();
       session = null;
     }
@@ -169,7 +175,12 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
     final savedPresets = await widget.savedTimerPresetService.load();
     return List.unmodifiable(
       savedPresets
-          .where((preset) => preset.isFavorite)
+          .where(
+            (preset) =>
+                preset.isFavorite &&
+                (SharedAppScope.read(context) == null ||
+                    preset.activityId != 'meal'),
+          )
           .take(LocalSavedTimerPresetService.maxFavoritePresets),
     );
   }
@@ -204,12 +215,32 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
     _refreshHomeData(isRouteVisible: true);
   }
 
-  void _updateConfig(ActivityTimerConfig config) {
+  Future<void> _updateConfig(ActivityTimerConfig config) async {
+    final shared = SharedAppScope.read(context);
+    if (shared != null) {
+      try {
+        await shared.saveModeConfig(
+          AppMode.daily,
+          ActiveActivityTimerSession.encodeConfig(config),
+          baseline: ActiveActivityTimerSession.encodeConfig(_config),
+        );
+      } catch (_) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(AppTexts.of(context).common.saveFailureMessage),
+            ),
+          );
+        }
+        return;
+      }
+      if (!mounted) return;
+    }
     setState(() {
       _config = config;
     });
     _syncSelectedVehicleCustomAvatarExists();
-    widget.onConfigChanged(config);
+    if (shared == null) widget.onConfigChanged(config);
   }
 
   String? _selectedVehicleCustomAvatarPathForConfig(
@@ -297,7 +328,10 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
     required ActivityMarkerMode markerMode,
     required _ActivityMarkerSelection activityMarkerSelection,
   }) async {
-    final shouldStartNewTimer = await _resolveActiveSessionBeforeNewTimer();
+    if (SharedAppScope.read(context) != null && activity.id == 'meal') return;
+    final shouldStartNewTimer =
+        SharedAppScope.read(context) != null ||
+        await _resolveActiveSessionBeforeNewTimer();
     if (!mounted || !shouldStartNewTimer) {
       return;
     }
@@ -323,6 +357,15 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
       return;
     }
 
+    if (SharedAppScope.read(context) != null) {
+      await startUnifiedTimer(
+        context,
+        AppMode.daily,
+        ActiveActivityTimerSession.encodeConfig(config),
+      );
+      if (mounted) _refreshHomeData();
+      return;
+    }
     await Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => TimerScreen(
@@ -352,6 +395,7 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
   }
 
   Future<bool> _recoverPendingResult() async {
+    if (SharedAppScope.read(context) != null) return false;
     if (_recoveringResult) return true;
     _recoveringResult = true;
     try {
@@ -429,6 +473,12 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
   }
 
   Future<void> _resumeActiveTimer(ActiveActivityTimerSession session) async {
+    final shared = SharedAppScope.read(context);
+    if (shared != null) {
+      final key = shared.sessions.active?.key;
+      if (key != null) await reviewUnifiedSession(context, key);
+      return;
+    }
     await Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => TimerScreen(
@@ -490,7 +540,11 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
       isScrollControlled: true,
       backgroundColor: AppColors.transparent,
       builder: (_) => _TimerBuilderSheet(
-        recentPreset: recentPreset,
+        recentPreset:
+            SharedAppScope.read(context) != null &&
+                recentPreset?.activityId == 'meal'
+            ? null
+            : recentPreset,
         savedPresets: savedPresets,
         savedTimerPresetService: widget.savedTimerPresetService,
         now: _now,
@@ -1803,6 +1857,9 @@ class _TimerBuilderSheetState extends State<_TimerBuilderSheet> {
   }
 
   void _applyPreset(ActivityTimerPreset preset) {
+    if (SharedAppScope.read(context) != null && preset.activityId == 'meal') {
+      return;
+    }
     final activity = ActivityCatalog.findById(preset.activityId);
     final startSettings = _startSettingsForPreset(preset);
 
@@ -1954,6 +2011,10 @@ class _TimerBuilderSheetState extends State<_TimerBuilderSheet> {
   }
 
   void _start() {
+    if (SharedAppScope.read(context) != null &&
+        _selectedActivity.id == 'meal') {
+      return;
+    }
     if (_markerMode == ActivityMarkerMode.manual &&
         _selectedMarkerIds.isEmpty) {
       return;
@@ -2004,6 +2065,11 @@ class _TimerBuilderSheetState extends State<_TimerBuilderSheet> {
     final isSavedPresetListFull =
         _savedPresets.length >= LocalSavedTimerPresetService.maxSavedPresets;
     final savedPresetCards = _savedPresets.indexed
+        .where(
+          (entry) =>
+              SharedAppScope.read(context) == null ||
+              entry.$2.activityId != 'meal',
+        )
         .map((entry) {
           final index = entry.$1;
           final preset = entry.$2;
@@ -2171,7 +2237,11 @@ class _TimerBuilderSheetState extends State<_TimerBuilderSheet> {
                       spacing: AppSpacing.sm,
                       runSpacing: AppSpacing.sm,
                       children: [
-                        for (final activity in ActivityCatalog.all)
+                        for (final activity in ActivityCatalog.all.where(
+                          (activity) =>
+                              SharedAppScope.maybeOf(context) == null ||
+                              activity.id != 'meal',
+                        ))
                           _TimerBuilderActivityChip(
                             activity: activity,
                             label: activity.labelForLanguage(languageCode),

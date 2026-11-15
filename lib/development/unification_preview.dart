@@ -11,9 +11,12 @@ import 'fake_mode_shell_service.dart';
 
 /// Development-only P1 harness inside the existing app's single Navigator.
 class UnificationPreview extends StatefulWidget {
-  const UnificationPreview({super.key, this.service});
+  const UnificationPreview({super.key, this.service, this.mealtimeBuilder});
 
   final FakeModeShellService? service;
+
+  /// Test/custom host injection keeps P1's fake flow independent of storage.
+  final Widget Function(VoidCallback onSwitchMode)? mealtimeBuilder;
 
   @override
   State<UnificationPreview> createState() => _UnificationPreviewState();
@@ -24,7 +27,6 @@ class _UnificationPreviewState extends State<UnificationPreview> {
       widget.service ?? FakeModeShellService();
   late final bool _ownsService = widget.service == null;
   ModeNavigationController? _navigation;
-
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -33,6 +35,9 @@ class _UnificationPreviewState extends State<UnificationPreview> {
       homeBuilder: (mode, onSwitchMode) => AnimatedBuilder(
         animation: _service,
         builder: (context, _) {
+          if (mode == AppMode.mealtime && widget.mealtimeBuilder != null) {
+            return widget.mealtimeBuilder!.call(onSwitchMode);
+          }
           if (!_service.hasSeenOnboarding) {
             return OnboardingScreen(onFinished: _service.finishOnboarding);
           }

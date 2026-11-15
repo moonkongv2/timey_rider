@@ -1,0 +1,63 @@
+{
+  "status": "VERIFIED",
+  "phase": "P5 only",
+  "head": "7b06e0ff18cfee43ca3d8d3c54f07677aa6c9dcc",
+  "analyze": "No issues found",
+  "full_tests": {
+    "passed": 1037,
+    "failed": 0,
+    "skipped": 1,
+    "duration_ms": 41670,
+    "command": "flutter test --no-pub --reporter json",
+    "raw_log": "/private/tmp/timey-p5/full-final-verified.jsonl",
+    "raw_sha256": "2ae06f3cb4e6e36e7954b57fae4f320e28cb4437dc0bc7a181f9eba506753ea8"
+  },
+  "final_presentation_tests": {
+    "passed": 11,
+    "failed": 0,
+    "command": "flutter test --no-pub test/shared/global_session_widget_test.dart test/shared/presentation_lease_test.dart --reporter json",
+    "raw_sha256": "3492422d7b17d7a1a182d04533b15c0b17fcd2d5ff34c717ade63266b0da98d9"
+  },
+  "bootstrap_opt_in": {
+    "passed": 1,
+    "command": "flutter test --no-pub --dart-define=ENABLE_UNIFICATION_PREVIEW=true test/unification_preview_bootstrap_test.dart"
+  },
+  "new_p5_cases": {
+    "coordinator_sqlite": 22,
+    "real_widget_navigation": 9,
+    "presentation_lease": 2
+  },
+  "native_sqlite": {
+    "iOS": 22,
+    "Android": 22,
+    "commands": [
+      "flutter test --no-pub integration_test/global_session_test.dart -d D574D0B6-FD2D-4168-A54E-F731A7488097",
+      "flutter test --no-pub --no-uninstall integration_test/global_session_test.dart -d emulator-5556"
+    ]
+  },
+  "native_process_restart": {
+    "iOS": {
+      "verified_cases": 5,
+      "read_test_passed": 1
+    },
+    "Android": {
+      "verified_cases": 5,
+      "read_test_passed": 1
+    }
+  },
+  "main_native_builds": {
+    "android": "flutter build apk --debug --no-pub --dart-define=ENABLE_UNIFICATION_PREVIEW=true",
+    "ios_config": "flutter build ios --simulator --debug --no-codesign --no-pub --config-only --dart-define=ENABLE_UNIFICATION_PREVIEW=true",
+    "ios_build": "xcodebuild -project ios/Runner.xcodeproj -scheme Runner -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -clonedSourcePackagesDirPath build/ios/SourcePackages -skipPackageUpdates -skipPackagePluginValidation -skipPackageSignatureValidation ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO BUILD_DIR=/Users/moonkong/dev/timey_rider/build/ios build",
+    "android_apk_sha256": "bef42357886957958941d48ce57314fdfe9c9e0e1f588b3aff710383636e9aab",
+    "iOS_status": "BUILD SUCCEEDED"
+  },
+  "release_guard": "VERIFIED; see release-guard.json",
+  "not_run": [
+    "physical device manual flows",
+    "real StoreKit/Play Billing",
+    "physical power loss",
+    "P6/P7 work"
+  ],
+  "assessment": "P5 implementation and automated verification complete; P6 development may begin; public release gate remains off."
+}

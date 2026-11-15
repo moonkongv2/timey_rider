@@ -1,0 +1,42 @@
+{
+  "recorded_at": "2026-11-15T10:26:37.916882+09:00",
+  "timey_branch": "main",
+  "timey_head": "7b06e0ff18cfee43ca3d8d3c54f07677aa6c9dcc",
+  "yamyam_branch": "fix/road-viewport-sizing",
+  "yamyam_head": "254feea3c4e33dea179dc86db838dcff94eafab1",
+  "flutter": {
+    "frameworkVersion": "3.44.1",
+    "channel": "stable",
+    "repositoryUrl": "https://github.com/flutter/flutter.git",
+    "frameworkRevision": "924134a44c189315be2148659913dda1671cbe99",
+    "frameworkCommitDate": "2026-05-29 12:13:22 -0400",
+    "engineRevision": "c416acfeb8126e097f758c664aaa3da929e27da0",
+    "engineCommitDate": "2026-05-27 20:19:31.000Z",
+    "engineContentHash": "39b1f7043775b9578bbb26a1676e79c4e31c8b5e",
+    "engineBuildDate": "2026-05-28 05:50:43.210",
+    "dartSdkVersion": "3.12.1",
+    "devToolsVersion": "2.57.0",
+    "flutterVersion": "3.44.1",
+    "flutterRoot": "/opt/homebrew/share/flutter"
+  },
+  "xcode": "Xcode 27.2\nBuild version 27B52",
+  "android_api": "37",
+  "dependencies": {
+    "sqflite": "2.4.6",
+    "sqflite_android": "2.4.6",
+    "sqflite_darwin": "2.4.6",
+    "sqflite_common": "2.5.17",
+    "sqflite_platform_interface": "2.4.4",
+    "sqflite_common_ffi": "2.3.6",
+    "sqlite3": "2.9.4",
+    "in_app_purchase": "3.2.3",
+    "in_app_purchase_android": "0.4.0+10",
+    "in_app_purchase_storekit": "0.4.8+1"
+  },
+  "pubspec_version": "1.0.0+2",
+  "devices": [
+    "D574D0B6-FD2D-4168-A54E-F731A7488097 / iPhone 16 Pro / iOS18.6 simulator",
+    "emulator-5556 / isolated Timey_P2 AVD / Android17 API37 arm64"
+  ],
+  "physical_device": false
+}

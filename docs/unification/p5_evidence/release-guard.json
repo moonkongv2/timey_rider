@@ -1,0 +1,18 @@
+{
+  "status": "VERIFIED",
+  "command": "flutter assemble --output=/private/tmp/timey-p5/release-aot-final -dTargetFile=lib/main.dart -dTargetPlatform=android-arm64 -dBuildMode=release -dDartDefines=RU5BQkxFX1VOSUZJQ0FUSU9OX1BSRVZJRVc9dHJ1ZQ== android_aot_bundle_release_android-arm64",
+  "artifact": "/private/tmp/timey-p5/release-aot-final/arm64-v8a/app.so",
+  "sha256": "9831ef0fe07356350a6ff97226b6374840b909972dafeff7a7734a1b4cff1b88",
+  "preview_requested": true,
+  "markers": {
+    "TimeyRiderApp": true,
+    "UnifiedModeShell": false,
+    "UnificationPreview": false,
+    "SharedModeHome": false,
+    "MealtimeHome": false,
+    "modeSelectionScreen": false,
+    "globalSessionBanner": false,
+    "sessionReplace": false
+  },
+  "note": "marker 검사는 release entry tree shaking 증거다. 실기기 release UI/스토어 검증 증거는 아니다."
+}

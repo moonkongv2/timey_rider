@@ -1,4 +1,15 @@
 import 'package:flutter/material.dart';
 
-final RouteObserver<PageRoute<dynamic>> appRouteObserver =
-    RouteObserver<PageRoute<dynamic>>();
+class AppRouteObserver extends RouteObserver<PageRoute<dynamic>> {
+  final currentRoute = ValueNotifier<Route<dynamic>?>(null);
+  @override
+  void didChangeTop(Route<dynamic> topRoute, Route<dynamic>? previousTopRoute) {
+    super.didChangeTop(topRoute, previousTopRoute);
+    // Navigator notifications can occur during build. Publish after that frame.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      currentRoute.value = topRoute;
+    });
+  }
+}
+
+final appRouteObserver = AppRouteObserver();

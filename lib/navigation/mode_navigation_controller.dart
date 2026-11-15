@@ -2,14 +2,16 @@ import 'package:flutter/material.dart';
 
 import '../app_mode.dart';
 
-/// P1 route shell: no timer, session, purchase or persistence ownership.
+/// Shared origin-mode routes. Session and purchase lifetimes remain at root.
 class ModeNavigationController {
   ModeNavigationController({
     required this.navigator,
     required this.homeBuilder,
+    this.canNavigate,
   });
 
   final NavigatorState navigator;
+  final bool Function()? canNavigate;
   final Widget Function(AppMode mode, VoidCallback onSwitchMode) homeBuilder;
   Future<void> _commands = Future.value();
   int _request = 0;
@@ -22,7 +24,12 @@ class ModeNavigationController {
   Future<void> _enqueue(VoidCallback command) {
     final request = ++_request;
     return _commands = _commands.then((_) async {
-      if (_disposed || !navigator.mounted || request != _request) return;
+      if (_disposed ||
+          !navigator.mounted ||
+          request != _request ||
+          canNavigate?.call() == false) {
+        return;
+      }
       command();
       await WidgetsBinding.instance.endOfFrame;
     });
@@ -90,6 +97,19 @@ class ModeNavigationController {
       ),
     );
   });
+
+  /// All real timers use the same origin-home contract as recovered results.
+  Future<void> showTimer(AppMode mode, Widget Function() builder) =>
+      _enqueue(() {
+        navigator.popUntil((route) => route.isFirst);
+        _pushHome(mode);
+        navigator.push<void>(
+          MaterialPageRoute(
+            settings: RouteSettings(name: '/mode/${mode.name}/timer'),
+            builder: (_) => builder(),
+          ),
+        );
+      });
 
   void dispose() {
     _disposed = true;

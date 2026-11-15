@@ -1,3 +1,8 @@
+import '../shared/storage/storage_models.dart';
+import '../models/active_activity_timer_session.dart';
+import '../shared/profile/shared_app_scope.dart';
+import '../shared/session/session_navigation.dart';
+import '../app_mode.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -124,8 +129,10 @@ class ResultScreen extends StatefulWidget {
     this.orientationService = const SystemOrientationService(),
     this.resultAudioService,
     this.activeSessionStore = const ActiveActivityTimerSessionStore(),
+    this.recordedSession,
   });
 
+  final RecordedActivitySession? recordedSession;
   final ActivitySessionResult result;
   final ActivityTimerConfig config;
   final LocalActivityProgressService activityProgressService;
@@ -205,6 +212,12 @@ class _ResultScreenState extends State<ResultScreen>
         if (!mounted || generation != _operationGeneration) return;
         _deleted = true;
         await _cleanDeletedResult();
+        return;
+      }
+      if (widget.recordedSession != null) {
+        _savedRecord = widget.recordedSession;
+        setState(() => _checking = false);
+        _recordResult(widget.result);
         return;
       }
       final snapshot = await widget.activityProgressService.loadSnapshot();
@@ -312,7 +325,9 @@ class _ResultScreenState extends State<ResultScreen>
     ActivitySessionResult result,
   ) async {
     // A cleanup retry never writes progress again, but deletion always wins.
-    if (await widget.activityProgressService.isActivitySessionDeleted(_entryId)) {
+    if (await widget.activityProgressService.isActivitySessionDeleted(
+      _entryId,
+    )) {
       throw DeletedActivitySessionException(_entryId);
     }
     final sessionId = result.sessionId;
@@ -335,7 +350,9 @@ class _ResultScreenState extends State<ResultScreen>
     if (sessionId != null) {
       await widget.activeSessionStore.clearPendingResult(sessionId);
     }
-    if (await widget.activityProgressService.isActivitySessionDeleted(_entryId)) {
+    if (await widget.activityProgressService.isActivitySessionDeleted(
+      _entryId,
+    )) {
       throw DeletedActivitySessionException(_entryId);
     }
     return _savedRecord!;
@@ -453,6 +470,25 @@ class _ResultScreenState extends State<ResultScreen>
       return;
     }
     if (!context.mounted) return;
+    if (SharedAppScope.read(context) != null) {
+      final app = SharedAppScope.read(context)!;
+      final id = widget.result.sessionId;
+      try {
+        if (id != null) {
+          await acknowledgeUnifiedResult(app, SessionKey(AppMode.daily, id));
+        }
+      } catch (_) {
+        if (context.mounted) showSessionSaveFailure(context);
+        return;
+      }
+      if (!context.mounted) return;
+      await startUnifiedTimer(
+        context,
+        AppMode.daily,
+        ActiveActivityTimerSession.encodeConfig(widget.config),
+      );
+      return;
+    }
     _handoffOrientation = true;
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
@@ -467,7 +503,22 @@ class _ResultScreenState extends State<ResultScreen>
     );
   }
 
-  void _goHome(BuildContext context) {
+  void _goHome(BuildContext context) async {
+    final shared = SharedAppScope.read(context);
+    if (shared != null) {
+      try {
+        final id = widget.result.sessionId;
+        if (id != null) {
+          await shared.sessions.command(
+            () => shared.database.daily.acknowledge(id, DateTime.now()),
+          );
+        }
+        if (context.mounted) await returnToSessionHome(context, AppMode.daily);
+      } catch (_) {
+        if (context.mounted) showSessionSaveFailure(context);
+      }
+      return;
+    }
     Navigator.of(context).popUntil((route) => route.isFirst);
   }
 

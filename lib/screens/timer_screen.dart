@@ -1,3 +1,8 @@
+import '../shared/session/session_audio_lease.dart';
+import '../shared/session/active_session_coordinator.dart';
+import '../shared/session/coordinated_services.dart';
+import '../shared/session/presentation_lease.dart';
+import '../shared/session/session_navigation.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -177,6 +182,7 @@ class TimerScreen extends StatefulWidget {
     this.motivationMediaAvailable = AppFeatureFlags.motivationMediaAvailable,
     this.restoredSession,
     this.now,
+    this.sessionHandle,
   });
 
   final ActivityTimerConfig config;
@@ -189,6 +195,7 @@ class TimerScreen extends StatefulWidget {
   final TimerAudioService? timerAudioService;
   final bool motivationMediaAvailable;
   final ActiveActivityTimerSession? restoredSession;
+  final UnifiedSessionHandle? sessionHandle;
   final DateTime Function()? now;
 
   @override
@@ -215,6 +222,15 @@ enum _CoursePreviewMode { none, startup, overview }
 
 class _TimerScreenState extends State<TimerScreen>
     with WidgetsBindingObserver, TickerProviderStateMixin {
+  ActiveActivityTimerSessionStore? _coordinatedStore;
+  ActiveActivityTimerSessionStore get _activeSessionStore =>
+      _coordinatedStore ?? widget.activeSessionStore;
+  int? _sessionGeneration;
+  PresentationLease? _presentationLease;
+  OrientationService get _orientationService =>
+      _presentationLease ?? widget.orientationService;
+  ScreenAwakeService get _screenAwakeService =>
+      _presentationLease ?? widget.screenAwakeService;
   late final ActivityTimerController _controller;
   late final AnimationController _finishDriveController;
   AnimationController? _previewController;
@@ -298,16 +314,33 @@ class _TimerScreenState extends State<TimerScreen>
             ? AudioplayersMotivationAudioService()
             : const NoopMotivationAudioService());
     _ownsMotivationAudioService = widget.motivationAudioService == null;
+    final handle = widget.sessionHandle;
+    if (handle != null) {
+      _sessionGeneration = handle.attach();
+      _presentationLease = handle.owner.presentation.acquire();
+      _coordinatedStore = CoordinatedDailyStore(
+        handle.owner,
+        handle: handle,
+        generation: _sessionGeneration,
+      );
+    }
     _timerAudioService =
-        widget.timerAudioService ?? AudioplayersTimerAudioService();
-    _ownsTimerAudioService = widget.timerAudioService == null;
+        widget.timerAudioService ??
+        (widget.sessionHandle == null
+            ? AudioplayersTimerAudioService()
+            : SessionAudioLease(
+                widget.sessionHandle!.owner,
+                _presentationLease!,
+              ));
+    _ownsTimerAudioService =
+        widget.timerAudioService == null && widget.sessionHandle == null;
     final restoredSession = widget.restoredSession;
     if (restoredSession == null) {
-      _controller = ActivityTimerController(
-        config: widget.config,
-        now: widget.now,
-      );
-      _activeSessionId = _createActiveSessionId();
+      _controller =
+          widget.sessionHandle?.daily ??
+          ActivityTimerController(config: widget.config, now: widget.now);
+      _activeSessionId =
+          widget.sessionHandle?.key.sessionId ?? _createActiveSessionId();
       _startPreviewSequence();
     } else {
       _timerConfig = restoredSession.config;
@@ -318,10 +351,12 @@ class _TimerScreenState extends State<TimerScreen>
       _motivationScheduleStartedAt =
           restoredSession.motivationScheduleStartedAt;
       _activeSessionId = restoredSession.sessionId;
-      _controller = ActivityTimerController.fromSession(
-        session: restoredSession,
-        now: widget.now,
-      );
+      _controller =
+          widget.sessionHandle?.daily ??
+          ActivityTimerController.fromSession(
+            session: restoredSession,
+            now: widget.now,
+          );
       if (_controller.state == ActivityTimerState.arrived) {
         _arrivalPromptShown = true;
         _arrivalPanelVisible = true;
@@ -332,7 +367,7 @@ class _TimerScreenState extends State<TimerScreen>
     _finishDriveController = AnimationController(vsync: this)
       ..addStatusListener(_handleFinishDriveStatusChanged);
     unawaited(_persistActiveSession());
-    unawaited(widget.orientationService.allowTimerOrientations());
+    unawaited(_orientationService.allowTimerOrientations());
     _applyScreenAwakeSetting();
     _syncTimerBgm();
   }
@@ -391,7 +426,24 @@ class _TimerScreenState extends State<TimerScreen>
         _coursePreviewMode = _CoursePreviewMode.none;
         _previewMessageState = _PreviewMessageState.none;
       });
-      _controller.start();
+      if (widget.sessionHandle == null) {
+        _controller.start();
+      } else {
+        try {
+          await widget.sessionHandle!.owner.begin(
+            widget.sessionHandle!,
+            _sessionGeneration!,
+          );
+        } catch (_) {
+          if (mounted) {
+            showSessionSaveFailure(
+              context,
+              onRetry: () => unawaited(_startPreviewSequence()),
+            );
+          }
+          return;
+        }
+      }
       _syncTimerBgm();
       unawaited(_persistActiveSession());
     } on TickerCanceled {
@@ -621,7 +673,7 @@ class _TimerScreenState extends State<TimerScreen>
         unawaited(_stopReadyStartBeepAudio());
       }
     }
-    if (oldWidget.screenAwakeService != widget.screenAwakeService &&
+    if (oldWidget.screenAwakeService != _screenAwakeService &&
         _screenAwakeEnabled) {
       unawaited(oldWidget.screenAwakeService.setEnabled(false));
       _screenAwakeEnabled = false;
@@ -644,16 +696,26 @@ class _TimerScreenState extends State<TimerScreen>
     unawaited(_disposeMotivationAudioService());
     unawaited(_disposeTimerAudioService());
     if (!_handoffOrientation) {
-      unawaited(widget.orientationService.lockPortrait());
+      unawaited(_orientationService.lockPortrait());
     }
     if (_screenAwakeEnabled) {
-      unawaited(widget.screenAwakeService.setEnabled(false));
+      unawaited(_screenAwakeService.setEnabled(false));
     }
     _previewController?.dispose();
     _finishDriveController
       ..removeStatusListener(_handleFinishDriveStatusChanged)
       ..dispose();
-    _controller.dispose();
+    _controller.removeListener(_handleTimerChanged);
+    if (widget.sessionHandle == null) {
+      _controller.dispose();
+    } else {
+      widget.sessionHandle!.detach(_sessionGeneration!);
+      unawaited(
+        widget.sessionHandle!.owner
+            .releasePresentation(_presentationLease!)
+            .catchError((Object _) {}),
+      );
+    }
     super.dispose();
   }
 
@@ -699,6 +761,7 @@ class _TimerScreenState extends State<TimerScreen>
   }
 
   void _syncTimerEndAlarm() {
+    if (widget.sessionHandle != null) return;
     final shouldPlay =
         _timerEndAlarmPending &&
         _controller.state == ActivityTimerState.arrived &&
@@ -731,6 +794,13 @@ class _TimerScreenState extends State<TimerScreen>
   }
 
   void _acknowledgeTimerEndAlarm() {
+    if (widget.sessionHandle != null) {
+      unawaited(
+        widget.sessionHandle!.owner
+            .acknowledgeAlarm(expectedKey: widget.sessionHandle!.key)
+            .catchError((Object _) {}),
+      );
+    }
     _timerEndAlarmPending = false;
     _syncTimerEndAlarm();
   }
@@ -793,7 +863,7 @@ class _TimerScreenState extends State<TimerScreen>
       return;
     }
     _screenAwakeEnabled = shouldKeepAwake;
-    unawaited(widget.screenAwakeService.setEnabled(shouldKeepAwake));
+    unawaited(_screenAwakeService.setEnabled(shouldKeepAwake));
   }
 
   void _handleTimerChanged() {
@@ -1054,6 +1124,13 @@ class _TimerScreenState extends State<TimerScreen>
   }
 
   Future<void> _confirmExit() async {
+    if (widget.sessionHandle != null) {
+      await _persistActiveSession();
+      if (mounted) {
+        await returnToSessionHome(context, widget.sessionHandle!.key.mode);
+      }
+      return;
+    }
     if (_exitPromptShown || _allowExit || _isFinishDriving || !mounted) {
       return;
     }
@@ -1347,7 +1424,7 @@ class _TimerScreenState extends State<TimerScreen>
   Future<bool> _persistCompletedResult(ActivitySessionResult result) async {
     _completionAwaitingPersistence = result;
     try {
-      await widget.activeSessionStore.savePendingResult(
+      await _activeSessionStore.savePendingResult(
         PendingActivityResult(
           session: ActiveActivityTimerSession(
             sessionId: _activeSessionId,
@@ -1381,6 +1458,10 @@ class _TimerScreenState extends State<TimerScreen>
   }
 
   void _openResult(ActivitySessionResult result) {
+    if (widget.sessionHandle != null) {
+      unawaited(reviewUnifiedSession(context, widget.sessionHandle!.key));
+      return;
+    }
     _acknowledgeTimerEndAlarm();
     final recordableResult = _resultWithSelectedMarkers(
       result,
@@ -1390,11 +1471,11 @@ class _TimerScreenState extends State<TimerScreen>
       MaterialPageRoute(
         builder: (_) => ResultScreen(
           result: recordableResult,
-          activeSessionStore: widget.activeSessionStore,
+          activeSessionStore: _activeSessionStore,
           config: _timerConfig,
           activityProgressService: widget.activityProgressService,
           onConfigChanged: widget.onConfigChanged,
-          orientationService: widget.orientationService,
+          orientationService: _orientationService,
         ),
       ),
     );
@@ -1447,8 +1528,11 @@ class _TimerScreenState extends State<TimerScreen>
     }
 
     try {
-      await widget.activeSessionStore.save(session);
+      await _activeSessionStore.save(session);
     } catch (error, stackTrace) {
+      if (widget.sessionHandle != null && mounted) {
+        showSessionSaveFailure(context);
+      }
       debugPrint('Unable to save active activity timer session: $error');
       debugPrintStack(stackTrace: stackTrace);
     }
@@ -1456,7 +1540,7 @@ class _TimerScreenState extends State<TimerScreen>
 
   Future<void> _clearActiveSession() async {
     try {
-      await widget.activeSessionStore.clear();
+      await _activeSessionStore.clear();
     } catch (error, stackTrace) {
       debugPrint('Unable to clear active activity timer session: $error');
       debugPrintStack(stackTrace: stackTrace);

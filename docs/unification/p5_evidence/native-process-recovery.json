@@ -1,0 +1,60 @@
+{
+  "runs": [
+    {
+      "platform": "iOS",
+      "status": "VERIFIED",
+      "run_id": "ios_20261115a",
+      "write_command": "flutter test --no-pub integration_test/global_session_process_recovery_test.dart -d <device> --dart-define=P5_PROCESS_PROBE_PHASE=write --dart-define=P5_PROCESS_PROBE_ID=ios_20261115a",
+      "write_log_raw_sha256": "d222aeb2bdc56b86bb87b6bda6dc3ba05f550e17b422a86e41452e2f0b1c33b0",
+      "host_stop": "xcrun simctl terminate D574D0B6-FD2D-4168-A54E-F731A7488097 com.timeyrider.app",
+      "write_exit": 79,
+      "write_exit_expected": true,
+      "read_command": "flutter test --no-pub integration_test/global_session_process_recovery_test.dart -d <device> --dart-define=P5_PROCESS_PROBE_PHASE=read --dart-define=P5_PROCESS_PROBE_ID=ios_20261115a",
+      "read_exit": 0,
+      "read_log_raw_sha256": "0e3d8655781f1862abc6292aaced5f266cfef78870056f5aee6a26e60544a8f7",
+      "preserved_session_ids": {
+        "running_daily": "48ffd6cf429ae6bdfdc932599be4d466",
+        "paused_meal": "e56cf9d0245cef58e85a48e1b3d66f4a",
+        "choice_daily": "54a1010e2695a5595a8deff9e41e4fef",
+        "confirmed_meal": "d2da8894196d31f594d400f8f45544be",
+        "committed_daily": "5a03b14b932531cf76ba3f5b7743e8ce"
+      },
+      "cases": 5
+    },
+    {
+      "platform": "Android",
+      "status": "VERIFIED",
+      "run_id": "android_20261115b",
+      "write_command": "flutter test --no-pub --no-uninstall integration_test/global_session_process_recovery_test.dart -d <device> --dart-define=P5_PROCESS_PROBE_PHASE=write --dart-define=P5_PROCESS_PROBE_ID=android_20261115b",
+      "write_log_raw_sha256": "40aa3fdd53a2d2bc794cb47f2a8a86cd31e35e8ab19548c353ac2be3cd30317f",
+      "host_stop": "adb -s emulator-5556 shell am force-stop com.timeyrider.app",
+      "write_exit": 79,
+      "write_exit_expected": true,
+      "read_command": "flutter test --no-pub --no-uninstall integration_test/global_session_process_recovery_test.dart -d <device> --dart-define=P5_PROCESS_PROBE_PHASE=read --dart-define=P5_PROCESS_PROBE_ID=android_20261115b",
+      "read_exit": 0,
+      "read_log_raw_sha256": "47a76a528850891f7295f459f121a98554027a6dbc27401f75ec717184e94266",
+      "preserved_session_ids": {
+        "running_daily": "5f09b971c9e7a2f1512501bc00c565ff",
+        "paused_meal": "487b825cbacbd4670c00651651349a6f",
+        "choice_daily": "53633f97da2f94c8475f774025f38553",
+        "confirmed_meal": "f0f42fd4dc6b3b95d8baf758b75cf335",
+        "committed_daily": "e18772680c139daeb100010e320fb171"
+      },
+      "cases": 5
+    }
+  ],
+  "boundary": "live process terminated while five isolated committed SQLite connections remain open; new process reads the same application files",
+  "clock": "fake clock +48h",
+  "not_run": [
+    "physical power loss",
+    "crash during an in-flight native SQLite commit",
+    "real-device lock/background audio",
+    "real StoreKit/Play Billing"
+  ],
+  "failed_harness_attempt": {
+    "platform": "Android",
+    "run_id": "android_20261115a",
+    "status": "FAILED then resolved",
+    "cause": "Flutter test defaults uninstall=true; runner teardown removed the application and fixture. Repeated with --no-uninstall, checked run-as file existence, then read succeeded."
+  }
+}
