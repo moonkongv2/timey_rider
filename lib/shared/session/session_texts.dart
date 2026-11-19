@@ -73,4 +73,12 @@ class SessionTexts {
     'Não foi possível salvar. Tente novamente.',
     'No se pudo guardar. Inténtalo de nuevo.',
   );
+  String get wait => text(
+    '잠시만 기다려 주세요.',
+    'Please wait a moment.',
+    '少々お待ちください。',
+    'Aguarde um instante.',
+    'Espera un momento.',
+  );
+  String get home => text('홈으로', 'Home', 'ホームへ', 'Início', 'Inicio');
 }

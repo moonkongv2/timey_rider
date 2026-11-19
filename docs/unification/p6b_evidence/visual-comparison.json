@@ -1,0 +1,105 @@
+{
+  "scope": "P6-b Flutter implementation versus approved P6-a r1 geometry; not a pixel-identical or P6-d acceptance claim",
+  "comparisons": [
+    {
+      "capture": "entry-390",
+      "proposal": "entry-ko-390",
+      "logo_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      },
+      "entry_action_delta": {
+        "meal": {
+          "x": -1.0,
+          "y": 2.90625,
+          "width": 2.0,
+          "height": 0.0,
+          "bottom": 2.90625
+        },
+        "daily": {
+          "x": -1.0,
+          "y": 0.90625,
+          "width": 2.0,
+          "height": 0.0,
+          "bottom": 0.90625
+        }
+      }
+    },
+    {
+      "capture": "meal-s1-b2-390",
+      "proposal": "meal-s1-b2-ko-390",
+      "logo_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      },
+      "switcher_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      }
+    },
+    {
+      "capture": "daily-s1-390",
+      "proposal": "daily-s1-b1-ko-390",
+      "logo_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      },
+      "switcher_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      }
+    },
+    {
+      "capture": "entry-ipad",
+      "proposal": "entry-ipad-portrait",
+      "logo_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      },
+      "entry_action_delta": {
+        "meal": {
+          "x": -1.0,
+          "y": 0.0,
+          "width": 2.0,
+          "height": 0.0,
+          "bottom": 0.0
+        },
+        "daily": {
+          "x": -1.0,
+          "y": 0.0,
+          "width": 2.0,
+          "height": 0.0,
+          "bottom": 0.0
+        }
+      }
+    },
+    {
+      "capture": "meal-s1-b2-ipad",
+      "proposal": "meal-s1-ipad",
+      "logo_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      },
+      "switcher_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      }
+    }
+  ]
+}

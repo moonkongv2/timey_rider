@@ -1,0 +1,4 @@
+Command: xcodebuild -project ios/Runner.xcodeproj -scheme Runner -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -clonedSourcePackagesDirPath build/ios/SourcePackages -skipPackageUpdates -skipPackagePluginValidation -skipPackageSignatureValidation ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO BUILD_DIR=$PROJECT/build/ios build
+Target: lib/main.dart, ENABLE_UNIFICATION_PREVIEW=true; local simulator; no signing/upload
+2026-11-15 23:31:33.928 appintentsmetadataprocessor[55482:24029727] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+** BUILD SUCCEEDED **

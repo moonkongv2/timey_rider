@@ -112,13 +112,18 @@ void main() {
     final observer = _StackObserver();
     await _pumpPreview(tester, observer: observer);
     final selectorRoute = observer.routes.single;
+    await _select(tester, AppMode.daily);
     for (var i = 0; i < 100; i++) {
-      final mode = AppMode.values[i % 2];
-      await _select(tester, mode);
-      expect(observer.routes.length, 2);
-      expect(find.byType(ModeHomeHeader), findsOneWidget);
       await _switch(tester);
-      expect(observer.routes, [selectorRoute]);
+      expect(observer.routes.length, 2);
+      expect(observer.routes.first, same(selectorRoute));
+      expect(find.byType(ModeHomeHeader), findsOneWidget);
+      expect(find.byKey(const ValueKey('modeSelectionScreen')), findsNothing);
+      final mode = i.isEven ? AppMode.mealtime : AppMode.daily;
+      expect(find.byKey(ValueKey('previewHome_${mode.name}')), findsOneWidget);
+      final homeRoute = observer.routes.last;
+      await _select(tester, mode);
+      expect(observer.routes.last, same(homeRoute));
     }
   });
 
@@ -172,9 +177,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(observer.routes.length, 1);
     expect(find.byKey(const ValueKey('modeSelectionScreen')), findsOneWidget);
-    tester
-        .widget<ListTile>(find.byKey(const ValueKey('selectMode_mealtime')))
-        .onTap!();
+    await tester.tap(find.byKey(const ValueKey('selectMode_mealtime')));
     oldHome();
     oldSwitch();
     await tester.pumpAndSettle();
@@ -301,7 +304,21 @@ void main() {
 }
 
 Future<void> _select(WidgetTester tester, AppMode mode) async {
-  await tester.tap(find.byKey(ValueKey('selectMode_${mode.name}')));
+  final header = find.byType(ModeHomeHeader);
+  if (header.evaluate().isNotEmpty) {
+    final button = find.descendant(
+      of: find.byKey(ValueKey('modeSegment_${mode.name}')),
+      matching: find.byType(TextButton),
+    );
+    await tester.ensureVisible(button);
+    await tester.pumpAndSettle();
+    await tester.tap(button);
+  } else {
+    final action = find.byKey(ValueKey('modeEntryAction_${mode.name}'));
+    await tester.ensureVisible(action);
+    await tester.pumpAndSettle();
+    await tester.tap(action);
+  }
   await tester.pumpAndSettle();
 }
 

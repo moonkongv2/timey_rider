@@ -1,0 +1,97 @@
+{
+  "base_head": "6e0736887244db55b869f02f428cc7f69bb0555c",
+  "baseline_file_count": 989,
+  "changed_existing_files": [
+    "lib/features/mealtime/screens/home_screen.dart",
+    "lib/features/mealtime/screens/timer_screen.dart",
+    "lib/navigation/mode_navigation_controller.dart",
+    "lib/navigation/unified_mode_shell.dart",
+    "lib/screens/home_screen.dart",
+    "lib/screens/mode_selection_screen.dart",
+    "lib/screens/timer_screen.dart",
+    "lib/shared/session/active_session_coordinator.dart",
+    "lib/shared/session/session_navigation.dart",
+    "lib/shared/session/session_texts.dart",
+    "lib/shared/widgets/mode_home_header.dart",
+    "test/features/mealtime/mealtime_navigation_test.dart",
+    "test/shared/global_session_widget_test.dart",
+    "test/shared/shared_modes_widget_test.dart",
+    "test/unification_navigation_test.dart"
+  ],
+  "new_implementation_files": [
+    "lib/shared/widgets/mode_brand_header.dart",
+    "lib/shared/widgets/timer_home_button.dart",
+    "integration_test/p6b_visual_capture_test.dart"
+  ],
+  "hashes": {
+    "lib/features/mealtime/screens/home_screen.dart": "21811d37c15bc076f256580b4a1ea74b3c6cbfb791232013e06d5ddee6becfae",
+    "lib/features/mealtime/screens/timer_screen.dart": "454d0ac9fe4743b19fa1b8d8b58b2837fc983c4144c40873b72033ac99ae6980",
+    "lib/navigation/mode_navigation_controller.dart": "d89b274e4578e11d7b7e08742c756cb6c4773d45e18cdf24e6fd8df2d4eccfd9",
+    "lib/navigation/unified_mode_shell.dart": "536ef662b9856966f7f97f4d243314c9eaed974870dd48867927620f126afd78",
+    "lib/screens/home_screen.dart": "60cd6e1bc2099bf6689e86dd954024efedb7db00d36dfbc3a13730ab62ac7db9",
+    "lib/screens/mode_selection_screen.dart": "01393468cf5afc1482e62e00b98f26a407abda468aa786209c8bedeeec9caa47",
+    "lib/screens/timer_screen.dart": "32f98988e9bf68854c5140edd84e2c620341a91f9b8d29d6122a6be380fa15f3",
+    "lib/shared/session/active_session_coordinator.dart": "6944f91d862c041e35978b7f299c403a92e61a96c5760f0389a1ea52d9ab8ffd",
+    "lib/shared/session/session_navigation.dart": "401bfdbfd62c87835d3086583ddf2e4695898bd8804fdd41493deabc21b2f827",
+    "lib/shared/session/session_texts.dart": "0ca74349853b0ec0eb66337cc0a309cdcd075931cd3fb216c5bf825c813a5540",
+    "lib/shared/widgets/mode_home_header.dart": "f7700ab08df45fd6b22a4c035a58d0fd76177227277800d6791f454864ece2c0",
+    "test/features/mealtime/mealtime_navigation_test.dart": "1150873c6b1702f9f34b064df4056d2d47343d8491bb32582b89013059f85bf9",
+    "test/shared/global_session_widget_test.dart": "6d91c6bbab9487aa80370dcc3d9a6457ee35b73cb4107a3e6393777da9e2e410",
+    "test/shared/shared_modes_widget_test.dart": "d771c346518d3ff7b9b0283e0de0c302f0cfb94f1ba510db12aed109370546cb",
+    "test/unification_navigation_test.dart": "a72a72984aa1d493b6122da2b8c596b8d6cfd4937ff7ab13898beb6dc5405c6e",
+    "lib/shared/widgets/mode_brand_header.dart": "48398da522ef5fe6c3dc21afae7c9caf07c214997926200982245b25cbb6725c",
+    "lib/shared/widgets/timer_home_button.dart": "3427f5e4fefd8f66738c3b3e290056bf0e1657a14eaa098c95e4c7acf243ddb2",
+    "integration_test/p6b_visual_capture_test.dart": "0f687739ddf7619c210e57abc088450ba512889bf882f19b5a46d0af19487718"
+  },
+  "preservation": {
+    "release_gate": {
+      "checked": 3,
+      "changed": [],
+      "unchanged": true
+    },
+    "versions_dependencies": {
+      "checked": 2,
+      "changed": [],
+      "unchanged": true
+    },
+    "platform_configuration": {
+      "checked": 81,
+      "changed": [],
+      "unchanged": true
+    },
+    "assets": {
+      "checked": 241,
+      "changed": [],
+      "unchanged": true
+    },
+    "sqlite_storage": {
+      "checked": 4,
+      "changed": [],
+      "unchanged": true
+    },
+    "purchase": {
+      "checked": 20,
+      "changed": [],
+      "unchanged": true
+    },
+    "approved_p6a": {
+      "checked": 64,
+      "changed": [],
+      "unchanged": true
+    },
+    "preexisting_planning_docs": {
+      "checked": 15,
+      "changed": [],
+      "unchanged": true,
+      "note": "Excludes P6 plan, whose current-status section is updated by P6-b; other preexisting planning documents unchanged."
+    }
+  },
+  "documentation_changes": [
+    "docs/unification/P6_UX_IMPLEMENTATION_PLAN_KO.md",
+    "docs/unification/P6B_IMPLEMENTATION_REPORT_KO.md"
+  ],
+  "documentation_hashes": {
+    "docs/unification/P6_UX_IMPLEMENTATION_PLAN_KO.md": "8176506a7fe7b7e76ffeccac3e73de2ad40b73b64006e1ad4f3f371910ee5ab5",
+    "docs/unification/P6B_IMPLEMENTATION_REPORT_KO.md": "479aafeb0702fcd1529758056293fe16159f1b465b2de31a7d38ad7a9a98a7e2"
+  }
+}

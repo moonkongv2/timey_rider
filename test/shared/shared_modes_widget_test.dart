@@ -128,8 +128,6 @@ void main() {
 
   Future<void> switchTo(WidgetTester tester, AppMode mode) async {
     await tester.tap(find.byKey(const ValueKey('switchModeButton')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(ValueKey('selectMode_${mode.name}')));
     await settleShared(
       tester,
       () => find

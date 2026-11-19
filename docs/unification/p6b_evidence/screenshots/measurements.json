@@ -1,0 +1,207 @@
+{
+  "entry-390": {
+    "width": 390.0,
+    "height": 844.0,
+    "unifiedHomeLogo": {
+      "x": 20.0,
+      "y": 55.0,
+      "width": 126.0,
+      "height": 86.0,
+      "bottom": 141.0
+    },
+    "modeEntryAction_mealtime": {
+      "x": 36.0,
+      "y": 417.0,
+      "width": 318.0,
+      "height": 48.0,
+      "bottom": 465.0
+    },
+    "modeEntryAction_daily": {
+      "x": 36.0,
+      "y": 635.0,
+      "width": 318.0,
+      "height": 48.0,
+      "bottom": 683.0
+    }
+  },
+  "meal-s1-b2-390": {
+    "width": 390.0,
+    "height": 844.0,
+    "unifiedHomeLogo": {
+      "x": 20.0,
+      "y": 55.0,
+      "width": 126.0,
+      "height": 86.0,
+      "bottom": 141.0
+    },
+    "modeSegmentedControl": {
+      "x": 20.0,
+      "y": 157.0,
+      "width": 350.0,
+      "height": 58.0,
+      "bottom": 215.0
+    },
+    "mealtimeSubBrand": {
+      "x": 20.0,
+      "y": 274.0,
+      "width": 102.558837890625,
+      "height": 25.0,
+      "bottom": 299.0
+    }
+  },
+  "daily-s1-390": {
+    "width": 390.0,
+    "height": 844.0,
+    "unifiedHomeLogo": {
+      "x": 20.0,
+      "y": 55.0,
+      "width": 126.0,
+      "height": 86.0,
+      "bottom": 141.0
+    },
+    "modeSegmentedControl": {
+      "x": 20.0,
+      "y": 157.0,
+      "width": 350.0,
+      "height": 58.0,
+      "bottom": 215.0
+    }
+  },
+  "entry-320": {
+    "width": 320.0,
+    "height": 568.0,
+    "unifiedHomeLogo": {
+      "x": 16.0,
+      "y": 28.0,
+      "width": 126.0,
+      "height": 86.0,
+      "bottom": 114.0
+    },
+    "modeEntryAction_mealtime": {
+      "x": 32.0,
+      "y": 390.0,
+      "width": 256.0,
+      "height": 48.0,
+      "bottom": 438.0
+    },
+    "modeEntryAction_daily": {
+      "x": 32.0,
+      "y": 608.0,
+      "width": 256.0,
+      "height": 48.0,
+      "bottom": 656.0
+    }
+  },
+  "entry-ipad": {
+    "width": 834.0,
+    "height": 1194.0,
+    "unifiedHomeLogo": {
+      "x": 57.0,
+      "y": 44.0,
+      "width": 126.0,
+      "height": 86.0,
+      "bottom": 130.0
+    },
+    "modeEntryAction_mealtime": {
+      "x": 81.0,
+      "y": 627.0,
+      "width": 300.0,
+      "height": 56.0,
+      "bottom": 683.0
+    },
+    "modeEntryAction_daily": {
+      "x": 453.0,
+      "y": 627.0,
+      "width": 300.0,
+      "height": 56.0,
+      "bottom": 683.0
+    }
+  },
+  "meal-s1-b2-ipad": {
+    "width": 834.0,
+    "height": 1194.0,
+    "unifiedHomeLogo": {
+      "x": 57.0,
+      "y": 44.0,
+      "width": 126.0,
+      "height": 86.0,
+      "bottom": 130.0
+    },
+    "modeSegmentedControl": {
+      "x": 57.0,
+      "y": 154.0,
+      "width": 520.0,
+      "height": 58.0,
+      "bottom": 212.0
+    },
+    "mealtimeSubBrand": {
+      "x": 57.0,
+      "y": 284.0,
+      "width": 102.558837890625,
+      "height": 25.0,
+      "bottom": 309.0
+    }
+  },
+  "daily-s1-ipad": {
+    "width": 834.0,
+    "height": 1194.0,
+    "unifiedHomeLogo": {
+      "x": 57.0,
+      "y": 44.0,
+      "width": 126.0,
+      "height": 86.0,
+      "bottom": 130.0
+    },
+    "modeSegmentedControl": {
+      "x": 57.0,
+      "y": 154.0,
+      "width": 520.0,
+      "height": 58.0,
+      "bottom": 212.0
+    }
+  },
+  "mealtime-timer-portrait": {
+    "width": 390.0,
+    "height": 844.0,
+    "timerHomeButton": {
+      "x": 0.0,
+      "y": 47.0,
+      "width": 112.0,
+      "height": 56.0,
+      "bottom": 103.0
+    }
+  },
+  "mealtime-timer-landscape": {
+    "width": 844.0,
+    "height": 390.0,
+    "timerHomeButton": {
+      "x": 12.0,
+      "y": 4.0,
+      "width": 92.33000183105469,
+      "height": 48.0,
+      "bottom": 52.0
+    }
+  },
+  "daily-timer-portrait": {
+    "width": 390.0,
+    "height": 844.0,
+    "timerHomeButton": {
+      "x": 0.0,
+      "y": 47.0,
+      "width": 112.0,
+      "height": 56.0,
+      "bottom": 103.0
+    }
+  },
+  "daily-timer-landscape": {
+    "width": 844.0,
+    "height": 390.0,
+    "timerHomeButton": {
+      "x": 12.0,
+      "y": 4.0,
+      "width": 92.33000183105469,
+      "height": 48.0,
+      "bottom": 52.0
+    }
+  }
+}

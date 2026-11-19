@@ -703,177 +703,199 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
     return Scaffold(
       backgroundColor: AppColors.cream,
       body: SafeArea(
-        child: ListView(
-          scrollCacheExtent: const ScrollCacheExtent.pixels(1200),
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.xl,
-            AppSpacing.xxl,
-            AppSpacing.xl,
-            AppSpacing.xxl,
-          ),
-          children: [
-            if (!kReleaseMode && widget.onSwitchMode != null)
-              ModeHomeHeader(
-                mode: AppMode.daily,
-                onSwitchMode: widget.onSwitchMode!,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final unified = widget.onSwitchMode != null;
+            final inset = unified && constraints.maxWidth > 760
+                ? (constraints.maxWidth - 720) / 2
+                : unified && constraints.maxWidth < 360
+                ? AppSpacing.lg
+                : AppSpacing.xl;
+            return ListView(
+              scrollCacheExtent: const ScrollCacheExtent.pixels(1200),
+              padding: EdgeInsets.fromLTRB(
+                inset,
+                unified
+                    ? (constraints.maxWidth >= 760 ? 20 : AppSpacing.sm)
+                    : AppSpacing.xxl,
+                inset,
+                AppSpacing.xxl,
               ),
-            Row(
               children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [_HomeLogo(semanticLabel: texts.common.appTitle)],
+                if (widget.onSwitchMode != null && !kReleaseMode)
+                  ModeHomeHeader(
+                    mode: AppMode.daily,
+                    onSwitchMode: widget.onSwitchMode!,
+                    onSettings: _openSettings,
+                  )
+                else
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _HomeLogo(semanticLabel: texts.common.appTitle),
+                          ],
+                        ),
+                      ),
+                      IconButton.filledTonal(
+                        onPressed: _openSettings,
+                        icon: SizedBox(
+                          width: 34,
+                          height: 34,
+                          child: Transform.scale(
+                            scale: 1.42,
+                            child: Image.asset(
+                              _settingsIconAssetPath,
+                              fit: BoxFit.contain,
+                              cacheWidth: 96,
+                            ),
+                          ),
+                        ),
+                        tooltip: texts.common.settings,
+                        style: IconButton.styleFrom(
+                          backgroundColor: AppColors.white,
+                          foregroundColor: AppColors.brown700,
+                          fixedSize: const Size(48, 48),
+                          shape: const CircleBorder(),
+                          shadowColor: AppColors.brown700.withValues(
+                            alpha: 0.14,
+                          ),
+                          elevation: 5,
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-                IconButton.filledTonal(
-                  onPressed: _openSettings,
-                  icon: SizedBox(
-                    width: 34,
-                    height: 34,
-                    child: Transform.scale(
-                      scale: 1.42,
-                      child: Image.asset(
-                        _settingsIconAssetPath,
-                        fit: BoxFit.contain,
-                        cacheWidth: 96,
+                const SizedBox(height: AppSpacing.lg),
+                Column(
+                  children: [
+                    FutureBuilder<ActiveActivityTimerSession?>(
+                      future: _activeSessionFuture,
+                      builder: (context, snapshot) {
+                        final activeSession = snapshot.data;
+                        if (activeSession == null) {
+                          return const SizedBox.shrink();
+                        }
+
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: AppSpacing.xl),
+                          child: _ActiveTimerResumeCardContainer(
+                            session: activeSession,
+                            now: _now,
+                            isRouteVisible: _isRouteVisible,
+                            onPressed: () => _resumeActiveTimer(activeSession),
+                            onCancel: _cancelActiveTimer,
+                          ),
+                        );
+                      },
+                    ),
+                    VehicleSelectionCard(
+                      title: texts.home.todayVehicleTitle,
+                      selectedVehicleId: _config.vehicleId,
+                      onVehicleSelected: (vehicleId) {
+                        _updateConfig(_config.copyWith(vehicleId: vehicleId));
+                      },
+                      avatar: selectedVehicleAvatar,
+                      avatarForVehicle: _config.avatarPresentationForVehicle,
+                      avatarImageBuilder: widget.avatarImageBuilder,
+                      lockedVehicleLabel: texts.common.locked,
+                      showSelectedPreview: true,
+                      showChoices: false,
+                      actionLabel: texts.home.vehicleChangeButton,
+                      actionButtonKey: const ValueKey(
+                        'vehiclePickerOpenButton',
+                      ),
+                      onActionPressed: _openVehiclePicker,
+                      footer: _AvatarInlineCta(
+                        stateText: avatarStateText,
+                        description: texts.home.avatarCtaSubtitle,
+                        buttonLabel: isUsingCustomAvatar
+                            ? texts.home.avatarCtaEditButton
+                            : texts.home.avatarCtaButton,
+                        semanticLabel: isUsingCustomAvatar
+                            ? texts.home.avatarCtaEditSemantics
+                            : texts.home.avatarCtaCreateSemantics,
+                        onPressed: _openAvatarSetup,
                       ),
                     ),
-                  ),
-                  tooltip: texts.common.settings,
-                  style: IconButton.styleFrom(
-                    backgroundColor: AppColors.white,
-                    foregroundColor: AppColors.brown700,
-                    fixedSize: const Size(48, 48),
-                    shape: const CircleBorder(),
-                    shadowColor: AppColors.brown700.withValues(alpha: 0.14),
-                    elevation: 5,
-                  ),
+                    const SizedBox(height: AppSpacing.xl),
+                    FutureBuilder<List<ActivityTimerPreset>>(
+                      future: _favoriteTimerPresetsFuture,
+                      builder: (context, snapshot) {
+                        return _TimerBuilderSection(
+                          title: texts.home.activityQuickStartTitle,
+                          subtitle: texts.home.timerBuilderSubtitle,
+                          buttonLabel: texts.home.timerBuilderButton,
+                          favoriteTitle:
+                              texts.home.timerBuilderSavedPresetTitle,
+                          favoritePresets: snapshot.data ?? const [],
+                          onPressed: _openTimerBuilder,
+                          onFavoritePressed: _startFavoriteTimerPreset,
+                        );
+                      },
+                    ),
+                  ],
                 ),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            Column(
-              children: [
-                FutureBuilder<ActiveActivityTimerSession?>(
-                  future: _activeSessionFuture,
+                const SizedBox(height: AppSpacing.xxl),
+                FutureBuilder<ActivityProgressSnapshot>(
+                  future: _progressSnapshotFuture,
                   builder: (context, snapshot) {
-                    final activeSession = snapshot.data;
-                    if (activeSession == null) {
-                      return const SizedBox.shrink();
+                    if (snapshot.hasError) {
+                      return ActivityProgressError(
+                        error: snapshot.error,
+                        onRetry: () => setState(() {
+                          _progressSnapshotFuture = widget
+                              .activityProgressService
+                              .loadSnapshot();
+                        }),
+                      );
                     }
-
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: AppSpacing.xl),
-                      child: _ActiveTimerResumeCardContainer(
-                        session: activeSession,
-                        now: _now,
-                        isRouteVisible: _isRouteVisible,
-                        onPressed: () => _resumeActiveTimer(activeSession),
-                        onCancel: _cancelActiveTimer,
-                      ),
-                    );
-                  },
-                ),
-                VehicleSelectionCard(
-                  title: texts.home.todayVehicleTitle,
-                  selectedVehicleId: _config.vehicleId,
-                  onVehicleSelected: (vehicleId) {
-                    _updateConfig(_config.copyWith(vehicleId: vehicleId));
-                  },
-                  avatar: selectedVehicleAvatar,
-                  avatarForVehicle: _config.avatarPresentationForVehicle,
-                  avatarImageBuilder: widget.avatarImageBuilder,
-                  lockedVehicleLabel: texts.common.locked,
-                  showSelectedPreview: true,
-                  showChoices: false,
-                  actionLabel: texts.home.vehicleChangeButton,
-                  actionButtonKey: const ValueKey('vehiclePickerOpenButton'),
-                  onActionPressed: _openVehiclePicker,
-                  footer: _AvatarInlineCta(
-                    stateText: avatarStateText,
-                    description: texts.home.avatarCtaSubtitle,
-                    buttonLabel: isUsingCustomAvatar
-                        ? texts.home.avatarCtaEditButton
-                        : texts.home.avatarCtaButton,
-                    semanticLabel: isUsingCustomAvatar
-                        ? texts.home.avatarCtaEditSemantics
-                        : texts.home.avatarCtaCreateSemantics,
-                    onPressed: _openAvatarSetup,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.xl),
-                FutureBuilder<List<ActivityTimerPreset>>(
-                  future: _favoriteTimerPresetsFuture,
-                  builder: (context, snapshot) {
-                    return _TimerBuilderSection(
-                      title: texts.home.activityQuickStartTitle,
-                      subtitle: texts.home.timerBuilderSubtitle,
-                      buttonLabel: texts.home.timerBuilderButton,
-                      favoriteTitle: texts.home.timerBuilderSavedPresetTitle,
-                      favoritePresets: snapshot.data ?? const [],
-                      onPressed: _openTimerBuilder,
-                      onFavoritePressed: _startFavoriteTimerPreset,
+                    if (!snapshot.hasData) {
+                      return const Center(child: CircularProgressIndicator());
+                    }
+                    return _ProgressSummary(
+                      childName: childName,
+                      snapshot: snapshot.data,
+                      onOpenActivityHistory: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => ActivityHistoryScreen(
+                              activityProgressService:
+                                  widget.activityProgressService,
+                            ),
+                          ),
+                        );
+                      },
+                      onOpenRewardGoal: () async {
+                        await Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => RewardGoalScreen(
+                              activityProgressService:
+                                  widget.activityProgressService,
+                            ),
+                          ),
+                        );
+                        if (context.mounted) {
+                          _refreshHomeData();
+                        }
+                      },
+                      onOpenStickers: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => StickerCollectionScreen(
+                              activityProgressService:
+                                  widget.activityProgressService,
+                            ),
+                          ),
+                        );
+                      },
                     );
                   },
                 ),
               ],
-            ),
-            const SizedBox(height: AppSpacing.xxl),
-            FutureBuilder<ActivityProgressSnapshot>(
-              future: _progressSnapshotFuture,
-              builder: (context, snapshot) {
-                if (snapshot.hasError) {
-                  return ActivityProgressError(
-                    error: snapshot.error,
-                    onRetry: () => setState(() {
-                      _progressSnapshotFuture = widget.activityProgressService
-                          .loadSnapshot();
-                    }),
-                  );
-                }
-                if (!snapshot.hasData) {
-                  return const Center(child: CircularProgressIndicator());
-                }
-                return _ProgressSummary(
-                  childName: childName,
-                  snapshot: snapshot.data,
-                  onOpenActivityHistory: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => ActivityHistoryScreen(
-                          activityProgressService:
-                              widget.activityProgressService,
-                        ),
-                      ),
-                    );
-                  },
-                  onOpenRewardGoal: () async {
-                    await Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => RewardGoalScreen(
-                          activityProgressService:
-                              widget.activityProgressService,
-                        ),
-                      ),
-                    );
-                    if (context.mounted) {
-                      _refreshHomeData();
-                    }
-                  },
-                  onOpenStickers: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => StickerCollectionScreen(
-                          activityProgressService:
-                              widget.activityProgressService,
-                        ),
-                      ),
-                    );
-                  },
-                );
-              },
-            ),
-          ],
+            );
+          },
         ),
       ),
     );

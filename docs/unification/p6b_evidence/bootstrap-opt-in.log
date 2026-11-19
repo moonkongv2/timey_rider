@@ -1,0 +1,3 @@
+00:00 +0: loading /Users/moonkong/dev/timey_rider/test/unification_preview_bootstrap_test.dart
+00:00 +0: opt-in main opens preview before production bootstrap and preserves local data
+00:00 +1: All tests passed!

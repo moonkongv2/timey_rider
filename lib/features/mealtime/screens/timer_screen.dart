@@ -1,3 +1,5 @@
+import '../../../shared/session/session_texts.dart';
+import '../../../shared/widgets/timer_home_button.dart';
 import '../../../shared/session/session_audio_lease.dart';
 import '../../../app_mode.dart';
 import '../../../shared/session/active_session_coordinator.dart';
@@ -269,6 +271,7 @@ class _TimerScreenState extends State<TimerScreen>
   Future<void> _arrivalAudioStopped = Future.value();
   Future<void>? _timerEndAlarmStopped;
   bool _exitPromptShown = false;
+  bool _exitInFlight = false;
   bool _allowExit = false;
   late final MotivationCueController _motivationCueController;
   Timer? _motivationVoiceTimer;
@@ -979,10 +982,63 @@ class _TimerScreenState extends State<TimerScreen>
   }
 
   Future<void> _confirmExit() async {
-    if (widget.sessionHandle != null) {
-      await _persistActiveSession();
-      if (mounted) {
-        await returnToSessionHome(context, widget.sessionHandle!.key.mode);
+    if (!mounted) return;
+    final handle = widget.sessionHandle;
+    if (handle != null) {
+      final route = ModalRoute.of(context);
+      final generation = _sessionGeneration!;
+      bool isCurrent() =>
+          mounted &&
+          route?.isCurrent == true &&
+          handle.isCurrentView(generation);
+      if (_exitInFlight || !isCurrent()) return;
+      setState(() => _exitInFlight = true);
+      try {
+        final saved = await _persistActiveSession(forExit: true);
+        if (!mounted || !isCurrent()) return;
+        if (saved == TimerSessionSaveResult.busy) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(SessionTexts(context).wait)));
+          return;
+        }
+        if (saved == TimerSessionSaveResult.failed ||
+            !await handle.owner.isPresentationDurableForExit(
+              handle,
+              generation,
+              requireResult:
+                  _isFinishDriving ||
+                  _pendingCompletionSession != null ||
+                  _controller.state == MealTimerState.completed,
+            )) {
+          if (mounted && isCurrent()) {
+            showSessionSaveFailure(
+              context,
+              onRetry: () {
+                if (isCurrent()) unawaited(_confirmExit());
+              },
+            );
+          }
+          return;
+        }
+        if (mounted && isCurrent()) {
+          await returnToSessionHome(
+            context,
+            handle.key.mode,
+            isCurrent: isCurrent,
+          );
+        }
+      } catch (_) {
+        if (mounted && isCurrent()) {
+          showSessionSaveFailure(
+            context,
+            onRetry: () {
+              if (isCurrent()) unawaited(_confirmExit());
+            },
+          );
+        }
+      } finally {
+        if (mounted) setState(() => _exitInFlight = false);
       }
       return;
     }
@@ -1367,15 +1423,26 @@ class _TimerScreenState extends State<TimerScreen>
   }
 
   bool _sessionSaveFailed = false;
-  Future<void> _persistActiveSession() async {
-    if (_isCompleting || _pendingCompletionSession != null) return;
+  Future<TimerSessionSaveResult> _persistActiveSession({
+    bool forExit = false,
+  }) async {
+    final handle = widget.sessionHandle;
+    if (_isCompleting || (forExit && handle?.preparing == true)) {
+      return TimerSessionSaveResult.busy;
+    }
+    if (_pendingCompletionSession != null ||
+        (handle?.owner.pending == true && handle?.owner.handle == handle) ||
+        _activeSessionController.snapshot() == null) {
+      return TimerSessionSaveResult.noSnapshot;
+    }
     try {
       await _activeSessionController.persist();
       if (mounted && _sessionSaveFailed) {
         setState(() => _sessionSaveFailed = false);
       }
+      return TimerSessionSaveResult.saved;
     } catch (error) {
-      if (!mounted) return;
+      if (forExit || !mounted) return TimerSessionSaveResult.failed;
       if (widget.sessionHandle == null) _controller.pause();
       setState(() => _sessionSaveFailed = true);
       unawaited(_stopAllTimerAudio());
@@ -1390,6 +1457,7 @@ class _TimerScreenState extends State<TimerScreen>
           ),
         ),
       );
+      return TimerSessionSaveResult.failed;
     }
   }
 
@@ -1702,6 +1770,15 @@ class _TimerScreenState extends State<TimerScreen>
             appBar: isScreenLandscape
                 ? null
                 : AppBar(
+                    leading: widget.sessionHandle == null
+                        ? null
+                        : TimerHomeButton(
+                            onPressed: _confirmExit,
+                            busy: _exitInFlight,
+                          ),
+                    leadingWidth: widget.sessionHandle == null
+                        ? null
+                        : TimerHomeButton.preferredWidth(context),
                     title: Text(texts.timer.courseTitle),
                     backgroundColor: AppColors.cream,
                     foregroundColor: AppColors.brown900,
@@ -1876,6 +1953,12 @@ class _TimerScreenState extends State<TimerScreen>
                       vehicleLayer: landscapeVehicleLayer,
                       motivationVideoLayer: landscapeMotivationVideoLayer,
                       onBack: _confirmExit,
+                      homeControl: widget.sessionHandle == null
+                          ? null
+                          : TimerHomeButton(
+                              onPressed: _confirmExit,
+                              busy: _exitInFlight,
+                            ),
                       onMotivationSettings: onMotivationSettings,
                       onSoundToggle: _toggleSoundEnabled,
                       soundToggleIcon: soundToggleIcon,
@@ -1967,6 +2050,7 @@ class _LandscapeTimerLayout extends StatelessWidget {
     required this.vehicleLayer,
     required this.motivationVideoLayer,
     required this.onBack,
+    this.homeControl,
     required this.onMotivationSettings,
     required this.onSoundToggle,
     required this.soundToggleIcon,
@@ -1984,6 +2068,7 @@ class _LandscapeTimerLayout extends StatelessWidget {
   final Widget? vehicleLayer;
   final Widget? motivationVideoLayer;
   final VoidCallback onBack;
+  final Widget? homeControl;
   final VoidCallback? onMotivationSettings;
   final VoidCallback onSoundToggle;
   final IconData soundToggleIcon;
@@ -2016,6 +2101,7 @@ class _LandscapeTimerLayout extends StatelessWidget {
             vehicleLayer: vehicleLayer,
             motivationVideoLayer: motivationVideoLayer,
             onBack: onBack,
+            showBack: homeControl == null,
             onMotivationSettings: onMotivationSettings,
             onSoundToggle: onSoundToggle,
             soundToggleIcon: soundToggleIcon,
@@ -2026,23 +2112,33 @@ class _LandscapeTimerLayout extends StatelessWidget {
             compactControls: isCompactLandscape ? compactControls : null,
           );
 
+          final Widget content;
           if (isCompactLandscape) {
-            return Center(child: courseCanvas);
+            content = Center(child: courseCanvas);
+          } else {
+            content = SingleChildScrollView(
+              child: Column(
+                children: [
+                  SizedBox(
+                    width: double.infinity,
+                    height: courseViewportHeight,
+                    child: Center(child: courseCanvas),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  controls,
+                  const SizedBox(height: AppSpacing.md),
+                ],
+              ),
+            );
           }
-
-          return SingleChildScrollView(
-            child: Column(
-              children: [
-                SizedBox(
-                  width: double.infinity,
-                  height: courseViewportHeight,
-                  child: Center(child: courseCanvas),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                controls,
-                const SizedBox(height: AppSpacing.md),
-              ],
-            ),
+          if (homeControl == null) return content;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              homeControl!,
+              const SizedBox(height: AppSpacing.xs),
+              Expanded(child: content),
+            ],
           );
         },
       ),
@@ -2201,6 +2297,7 @@ class _LandscapeCourseCanvas extends StatelessWidget {
     required this.vehicleLayer,
     required this.motivationVideoLayer,
     required this.onBack,
+    this.showBack = true,
     required this.onMotivationSettings,
     required this.onSoundToggle,
     required this.soundToggleIcon,
@@ -2217,6 +2314,7 @@ class _LandscapeCourseCanvas extends StatelessWidget {
   final Widget? vehicleLayer;
   final Widget? motivationVideoLayer;
   final VoidCallback onBack;
+  final bool showBack;
   final VoidCallback? onMotivationSettings;
   final VoidCallback onSoundToggle;
   final IconData soundToggleIcon;
@@ -2272,11 +2370,14 @@ class _LandscapeCourseCanvas extends StatelessWidget {
               top: AppSpacing.md,
               child: Row(
                 children: [
-                  _LandscapeIconButton(
-                    label: MaterialLocalizations.of(context).backButtonTooltip,
-                    icon: Icons.arrow_back_rounded,
-                    onPressed: onBack,
-                  ),
+                  if (showBack)
+                    _LandscapeIconButton(
+                      label: MaterialLocalizations.of(
+                        context,
+                      ).backButtonTooltip,
+                      icon: Icons.arrow_back_rounded,
+                      onPressed: onBack,
+                    ),
                   if (compactControls == null) ...[
                     const SizedBox(width: AppSpacing.sm),
                     _LandscapeIconButton(

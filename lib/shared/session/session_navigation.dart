@@ -21,6 +21,8 @@ import '../storage/storage_models.dart';
 import 'coordinated_services.dart';
 import 'session_texts.dart';
 
+enum TimerSessionSaveResult { saved, noSnapshot, busy, failed }
+
 void showSessionSaveFailure(BuildContext context, {VoidCallback? onRetry}) =>
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -34,8 +36,14 @@ void showSessionSaveFailure(BuildContext context, {VoidCallback? onRetry}) =>
       ),
     );
 
-Future<void> returnToSessionHome(BuildContext context, AppMode mode) async {
-  await SharedAppScope.of(context).navigation!.returnToHome(mode);
+Future<void> returnToSessionHome(
+  BuildContext context,
+  AppMode mode, {
+  bool Function()? isCurrent,
+}) async {
+  await SharedAppScope.of(
+    context,
+  ).navigation!.returnToHome(mode, isCurrent: isCurrent);
 }
 
 Future<bool> startUnifiedTimer(

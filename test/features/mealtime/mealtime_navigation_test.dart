@@ -125,9 +125,7 @@ void main() {
       }
       await tester.tap(find.byKey(const ValueKey('switchModeButton')));
       await tester.pumpAndSettle();
-      expect(find.byKey(const ValueKey('modeSelectionScreen')), findsOneWidget);
-      await tester.tap(find.byKey(const ValueKey('selectMode_daily')));
-      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('modeSelectionScreen')), findsNothing);
       expect(find.byKey(const ValueKey('previewHome_daily')), findsOneWidget);
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpAndSettle();
@@ -162,7 +160,7 @@ void main() {
       });
       await tester.tap(find.byKey(const ValueKey('switchModeButton')));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('selectMode_mealtime')));
+      await tester.tap(find.byKey(const ValueKey('switchModeButton')));
       await flushStorage(tester);
       await waitForStorageWidget(
         tester,
@@ -208,7 +206,7 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('switchModeButton')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('selectMode_mealtime')));
+    await tester.tap(find.byKey(const ValueKey('switchModeButton')));
     await waitForStorageWidget(tester, find.text('진행 중인 식사 타이머'));
     await tester.runAsync(() async {
       expect((await progress.activeSessions.load())!.sessionId, 'old-running');

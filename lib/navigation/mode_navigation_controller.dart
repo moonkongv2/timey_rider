@@ -40,9 +40,17 @@ class ModeNavigationController {
     final route = MaterialPageRoute<void>(
       settings: RouteSettings(name: homeRoute(mode)),
       builder: (_) => homeBuilder(mode, () {
-        if (!_isCurrentHome(generation)) return;
+        if (!_isCurrentHome(generation) || _homeRoute?.isCurrent != true) {
+          return;
+        }
         _enqueue(() {
-          if (_isCurrentHome(generation)) _showSelector();
+          if (!_isCurrentHome(generation) || _homeRoute?.isCurrent != true) {
+            return;
+          }
+          navigator.popUntil((route) => route.isFirst);
+          _pushHome(
+            mode == AppMode.mealtime ? AppMode.daily : AppMode.mealtime,
+          );
         });
       }),
     );
@@ -54,6 +62,10 @@ class ModeNavigationController {
       generation == _homeGeneration && (_homeRoute?.isActive ?? false);
 
   Future<void> selectMode(AppMode mode) => _enqueue(() {
+    if (_homeRoute?.isCurrent == true &&
+        _homeRoute?.settings.name == homeRoute(mode)) {
+      return;
+    }
     navigator.popUntil((route) => route.isFirst);
     _pushHome(mode);
   });
@@ -74,8 +86,11 @@ class ModeNavigationController {
     _pushHome(mode);
   }
 
-  Future<void> returnToHome(AppMode mode) =>
-      _enqueue(() => _returnToHome(mode));
+  Future<void> returnToHome(AppMode mode, {bool Function()? isCurrent}) =>
+      _enqueue(() {
+        if (isCurrent?.call() == false) return;
+        _returnToHome(mode);
+      });
 
   /// Also models opening a result from the selector: selector → home → result.
   Future<void> showResult(

@@ -173,6 +173,26 @@ class ActiveSessionCoordinator extends ChangeNotifier {
         handle.meal?.start(startedAt: time);
       });
 
+  /// A timer may leave only after its own view's session or result is durable.
+  /// Queue behind completion writes; never replace pending intent with a timer
+  /// snapshot or acknowledge a result merely because its screen was closed.
+  Future<bool> isPresentationDurableForExit(
+    UnifiedSessionHandle handle,
+    int generation, {
+    bool requireResult = false,
+  }) => command(() async {
+    if (!handle.isCurrentView(generation)) return false;
+    final session = (await database.loadSession()).active;
+    if (session?.key == handle.key && _handle == handle) {
+      return !requireResult || session!.pendingResult != null;
+    }
+    final store = handle.key.mode == AppMode.daily
+        ? database.daily
+        : database.mealtime;
+    return (await store.outcome(handle.key.sessionId))?.status ==
+        OutcomeStatus.completed;
+  });
+
   void _check(UnifiedSessionHandle handle, int generation) {
     if (_handle != handle ||
         generation != handle._generation ||
@@ -403,6 +423,8 @@ class UnifiedSessionHandle {
   bool _retired = false;
   bool _released = false;
   bool get preparing => owner.active?.motivationState['preparing'] == true;
+  bool isCurrentView(int generation) =>
+      _visible && !_released && generation == _generation;
   int attach() {
     _visible = true;
     ++_generation;

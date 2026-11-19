@@ -1,8 +1,10 @@
 # P6 공용 진입·모드 탐색 UX 및 현지화 구현 계획
 
-개정: 2026-11-15. **P6 전체 범위 및 r1 기반 S1+B2 선택 승인 / 현재 여백 유지 / 타이머 `홈으로` 글자 표시 / 구현 전**.
-제품 소유자가 시안을 검토하고 `S1, B2, 지금 정도 여백 좋음, 홈으로 글자도 보이게`를 선택했다. [시안 갤러리](p6a_proposals/index.html)·[비교/측정/안전 보고서](p6a_proposals/REPORT_KO.md), 현재 상태는 §9를 따른다. **디자인 선택 기록 완료, P6-b/c/d 미착수**다.
-기존 selector와 주황색 텍스트·화살표 `모드 변경`은 기능 프로토타입이다. 이 문서는 기존 selector 경유 2탭 전환 결정을 대체한다. P5 기능 검증·범위 승인·아키텍처 비교는 시각 디자인 승인이 아니다. 세 화면·S1/S2·B1/B2 비교 후 실제 제품 소유자의 선택을 기록했다. P6-a에서는 production 코드·번역·구매/세션 동작을 변경하지 않았다.
+개정: 2026-11-15. **r1 기반 S1+B2 / 현재 여백 / 타이머 `홈으로` 글자 표시 승인 후 P6-b 구현 완료. P6-c/d 미착수, release gate 유지**.
+제품 소유자가 시안을 검토하고 `S1, B2, 지금 정도 여백 좋음, 홈으로 글자도 보이게`를 선택하고 이후 P6-b만 구현하도록 지시했다. [시안 갤러리](p6a_proposals/index.html)·[비교/측정/안전 보고서](p6a_proposals/REPORT_KO.md), 선택 기록은 §9, 현재 구현·검증 범위는 §10과 [P6-b 구현 보고서](P6B_IMPLEMENTATION_REPORT_KO.md)를 따른다.
+P6 이전 선택 화면과 주황색 텍스트·화살표 `모드 변경` 컨트롤은 동작 검증용 프로토타입이었다. P5 기능 검증은 시각 디자인 승인을 뜻하지 않는다. 이 문서는 [02의 P6](02_MIGRATION_PLAN_KO.md)와 [04의 선택·전환 설계](04_UX_NAVIGATION_KO.md)를 구체화하며, 기존 segmented control 미채택·selector 경유 2탭 전환 결정을 대체한다.
+
+계획 개정 후 P6-a에서 정적 시안과 비교 자료를 제작했다. P6-a 당시에는 production UI 코드·자산·번역을 구현하지 않았다. **전체 범위 승인, 구조 비교, 이전 agy 계획 리뷰의 지적 없음은 시각 디자인 승인이 아니다.** 세 화면의 시안과 브랜딩 비교 후 제품 소유자의 선택·구현 지시를 기록하고 P6-b를 수행했다. 시안 제작/제출 자체를 승인으로 기록하지 않는다.
 
 ## 1. 검토 결과와 범위
 
@@ -157,7 +159,7 @@ P6-a는 문구/아키텍처 표로 끝내지 않는다. **초기 mode 선택 화
 | 단계 | 작업 | 완료 산출물/게이트 |
 |---|---|---|
 | P6-a 구체적 시각 제안·검토 | §2.4 세 화면의 실제 크기 시안·양 홈 S1/S2 비교·dropdown 평가·B1/B2 브랜드 비교·현재 타이머 탐색 확인/최소안 | **r1 제안 제출·검토 및 S1+B2/현재 여백/`홈으로` 글자 표시 선택 기록 완료**, §9 |
-| P6-b 승인 시각안 구현 | 승인된 selector/header·두 홈 전환만 최소 적용, P5 guard 재사용; 승인한 경우에만 타이머 홈 control 최소 보강 | 승인 시안 대비 세 화면 캡처, 직접 1탭·동일 mode no-op·취소 없는 timer→home·stack/session 회귀 통과 |
+| P6-b 승인 시각안 구현 | 승인된 selector/header·두 홈 전환만 최소 적용, P5 guard 재사용; 승인한 경우에만 타이머 홈 control 최소 보강 | **구현 완료**, §10. native Flutter 11장, 1탭·동일 mode no-op·안전한 timer→home·stack/session 회귀 증거는 구현 보고서. 전체 수락은 P6-c/d 후 별도 |
 | P6-c 5언어·제품 정리 | 공용 ModeTextSet, 기존 SessionTexts 용어 일치, 승인된 sub-brand 처리·기능 번들 점검, 홈 복귀 semantics·parent gate·설명 초안 | 5언어 key/placeholder·문구 검수, 승인한 브랜드 위계·gate/구매 동작 유지 |
 | P6-d 검증·인계 | 위 크기/글자/언어 매트릭스, 접근성·timer 탐색·P5/기존 양 mode 회귀, analyze | [05](05_TEST_RELEASE_PLAN_KO.md) P6 gate 증거·승인 시안 대비 차이·실패/미실행·수동 확인 목록. P7 실기기/출시 gate는 별도 |
 
@@ -195,7 +197,7 @@ P6-a는 문구/아키텍처 표로 끝내지 않는다. **초기 mode 선택 화
 - **타이머 탐색:** 기존 복귀 위치에 `홈으로` 글자를 보이게 한다. 실패 시 이동 차단·동일 세션 보존·실제 target 확보는 필수 구현/검증 사항이다.
 - **추가 제품 선택:** 현재 없음. 선택한 방향을 바꿔야 하는 실제 제약이 확인될 때만 근거와 대안을 보고한다. 이 선택 기록만으로 P6-b/c/d 구현을 시작하지 않는다.
 
-이전 계획 개정에서는 두 TimerScreen·공용 navigation·로컬 Flutter SDK 소스를 조사했다. `flutter test --no-pub test/shared/global_session_widget_test.dart --plain-name 'real timer leaves to origin home, switches 100 times, retains one owner and SQLite session'`는 **당시 1개 통과**했다. 이는 Daily AppBar 복귀·동일 handle·100회 전환 범위이며 Meal/iOS 실제 조작 증거가 아니다. P6-a의 정적 시안·확인 결과는 아래 §9에 기록한다. P6-a 당시에는 실제 구현·기기·접근성 검증이 없었다. 과거 P5 통과를 새 시각안/기기 검증 결과로 재사용하지 않는다.
+이전 계획 개정에서는 두 TimerScreen·공용 navigation·로컬 Flutter SDK 소스를 조사했다. `flutter test --no-pub test/shared/global_session_widget_test.dart --plain-name 'real timer leaves to origin home, switches 100 times, retains one owner and SQLite session'`는 **당시 1개 통과**했다. 이는 Daily AppBar 복귀·동일 handle·100회 전환 범위이며 Meal/iOS 실제 조작 증거가 아니다. P6-a의 정적 시안·확인 결과는 아래 §9에 기록한다. P6-a 당시에는 실제 구현·기기·접근성 검증이 없었다. 이후 P6-b 구현·검증은 §10을 따르며 과거 P5 통과를 새 시각안/기기 검증 결과로 재사용하지 않는다.
 
 ## 9. P6-a r1 제출·제품 소유자 선택 기록
 
@@ -204,4 +206,11 @@ P6-a는 문구/아키텍처 표로 끝내지 않는다. **초기 mode 선택 화
 - **시안 확인:** 35개 viewport, 6개 전체 scroll, 3개 비교 PNG. 작은 phone·iPad 세로/가로·Split View·긴 번역·200%를 포함한다. 390×844·100%에서 5언어 모두 두 mode 진입 행동이 첫 safe viewport 안이다. 정적 시안의 이미지 load·가로 overflow·주요 target을 확인했으며 P6-d 실행으로 간주하지 않는다.
 - **안전 보강:** 현재 timer exit는 저장 실패를 성공과 구분하지 못해 홈 이동을 시도할 수 있다. 성공 결과 확인·실패 시 현재 화면/retry·동일 session/intent 보존·중복/stale guard가 필수다. 이번에는 보고만 했으며 앱 동작은 변경하지 않았다.
 - **남은 선택:** 현재 추가 제품 선택 없음. 실패 시 이동 차단·실제 target 확보·번역/반응형 미세 조정은 구현/검증으로 처리한다.
-- **P6-a 종료 시점:** 시각안 제작·비교/측정 제출 및 제품 소유자 선택 기록 완료. 이 단계에서는 선택만 문서에 기록했고 P6-b/c/d는 시작하지 않았다. P6-b는 별도 구현 지시 후 진행한다.
+- **P6-a 종료 시점:** 시각안 제작·비교/측정 제출 및 제품 소유자 선택 기록 완료. 이 단계에서는 선택만 문서에 기록했고 P6-b/c/d는 시작하지 않았다. 이후 P6-b 진행은 아래 §10을 따른다.
+
+## 10. P6-b 구현 결과와 다음 단계 경계
+
+- 제품 소유자의 P6-b 한정 구현 지시에 따라 S1 직접 전환, B2 작은 얌얌 표식, r1 selector/양 홈 헤더, 양 타이머의 보이는 `홈으로`와 저장 실패·중복·stale 이동 guard를 구현했다.
+- [구현 보고서](P6B_IMPLEMENTATION_REPORT_KO.md), [r1 대조 갤러리](p6b_evidence/index.html), [검증 결과](p6b_evidence/unit-tests.json), [변경·보존 근거](p6b_evidence/source-manifest.json)에 현재 소스의 증거를 남겼다. 전체 테스트 1,055개 통과/1개 opt-in skip, 별도 opt-in 1개 통과, analyze 및 Android debug/iOS simulator 빌드 통과다.
+- P6-c/d/P7은 수행하지 않았다. 새 control에 필요한 5언어 문구는 기존 `SessionTexts`로 연결했지만 공용 번들 통합·번역/브랜드 전체 검수·기기/글자/보조기술 매트릭스 완료로 간주하지 않는다. A01~A12 전체 수락 체크는 유지한다.
+- release gate, SQLite 스키마, Bundle/IAP ID, 구매/복원 정책, 버전/빌드 번호, 기존 자산은 유지했다. Yamyam 저장소 수정·commit·push는 하지 않았다. 추가 제품 선택 없이 P6-c 인계 가능하며 현재 작업은 P6-b에서 종료한다.
