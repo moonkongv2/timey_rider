@@ -1,0 +1,127 @@
+{
+  "scope": "390x844 KO, approved shared branding/S1/entry geometry; native fonts and below-header legacy body differ",
+  "comparisons": [
+    {
+      "run": "ios-entries",
+      "case": "ko/phone390/1.0/selector",
+      "proposal": "entry-ko-390",
+      "logo_delta": {
+        "x": -3.8109,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      },
+      "cta_delta": {
+        "mealtime": {
+          "x": -4.8109,
+          "y": 2.90625,
+          "width": 2.0,
+          "height": 0.0,
+          "bottom": 2.90625
+        },
+        "daily": {
+          "x": -4.8109,
+          "y": 0.90625,
+          "width": 2.0,
+          "height": 0.0,
+          "bottom": 0.90625
+        }
+      }
+    },
+    {
+      "run": "ios-entries",
+      "case": "ko/phone390/1.0/mealtime",
+      "proposal": "meal-s1-b2-ko-390",
+      "logo_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      },
+      "switcher_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      }
+    },
+    {
+      "run": "ios-entries",
+      "case": "ko/phone390/1.0/daily",
+      "proposal": "daily-s1-b1-ko-390",
+      "logo_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      },
+      "switcher_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      }
+    },
+    {
+      "run": "android-native",
+      "case": "ko/phone390/1.0/selector",
+      "proposal": "entry-ko-390",
+      "logo_delta": {
+        "x": -0.9147,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      },
+      "cta_delta": {
+        "mealtime": {
+          "x": -1.9147,
+          "y": 4.90625,
+          "width": 2.0,
+          "height": 0.0,
+          "bottom": 4.90625
+        },
+        "daily": {
+          "x": -1.9147,
+          "y": 2.90625,
+          "width": 2.0,
+          "height": 0.0,
+          "bottom": 2.90625
+        }
+      }
+    },
+    {
+      "run": "android-native",
+      "case": "ko/phone390/1.0/mealtime",
+      "proposal": "meal-s1-b2-ko-390",
+      "logo_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      },
+      "switcher_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      }
+    },
+    {
+      "run": "android-native",
+      "case": "ko/phone390/1.0/daily",
+      "proposal": "daily-s1-b1-ko-390",
+      "logo_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      },
+      "switcher_delta": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,626 @@
+{
+  "platform": "ios",
+  "cases": [
+    {
+      "id": "os-selector",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "unifiedHomeLogo": {
+        "x": 20.0,
+        "y": 55.0,
+        "width": 126.0,
+        "height": 86.0,
+        "bottom": 141.0
+      },
+      "modeSettingsButton": {
+        "x": 322.0,
+        "y": 74.0,
+        "width": 48.0,
+        "height": 48.0,
+        "bottom": 122.0
+      },
+      "modeEntryAction_mealtime": {
+        "x": 36.0,
+        "y": 417.0,
+        "width": 318.0,
+        "height": 48.0,
+        "bottom": 465.0
+      },
+      "modeEntryAction_daily": {
+        "x": 36.0,
+        "y": 635.0,
+        "width": 318.0,
+        "height": 48.0,
+        "bottom": 683.0
+      }
+    },
+    {
+      "id": "os-mealtime",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "unifiedHomeLogo": {
+        "x": 20.0,
+        "y": 55.0,
+        "width": 126.0,
+        "height": 86.0,
+        "bottom": 141.0
+      },
+      "modeSegmentedControl": {
+        "x": 20.0,
+        "y": 157.0,
+        "width": 350.0,
+        "height": 58.0,
+        "bottom": 215.0
+      },
+      "modeSettingsButton": {
+        "x": 322.0,
+        "y": 74.0,
+        "width": 48.0,
+        "height": 48.0,
+        "bottom": 122.0
+      }
+    },
+    {
+      "id": "os-daily",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "unifiedHomeLogo": {
+        "x": 20.0,
+        "y": 55.0,
+        "width": 126.0,
+        "height": 86.0,
+        "bottom": 141.0
+      },
+      "modeSegmentedControl": {
+        "x": 20.0,
+        "y": 157.0,
+        "width": 350.0,
+        "height": 58.0,
+        "bottom": 215.0
+      },
+      "modeSettingsButton": {
+        "x": 322.0,
+        "y": 74.0,
+        "width": 48.0,
+        "height": 48.0,
+        "bottom": 122.0
+      }
+    },
+    {
+      "id": "en/phone390/1.0/selector",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "en",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "unifiedHomeLogo": {
+        "x": 17.989983654022218,
+        "y": 55.0,
+        "width": 126.0,
+        "height": 86.0,
+        "bottom": 141.0
+      },
+      "modeSegmentedControl": {
+        "x": 407.11045532669874,
+        "y": 157.0,
+        "width": 349.99999999999994,
+        "height": 66.0,
+        "bottom": 223.0
+      },
+      "modeSettingsButton": {
+        "x": 319.98998365402224,
+        "y": 74.0,
+        "width": 48.0,
+        "height": 48.0,
+        "bottom": 122.0
+      },
+      "modeEntryAction_mealtime": {
+        "x": 33.98998365402222,
+        "y": 414.0,
+        "width": 318.0,
+        "height": 48.0,
+        "bottom": 462.0
+      },
+      "modeEntryAction_daily": {
+        "x": 33.98998365402222,
+        "y": 632.0,
+        "width": 318.0,
+        "height": 48.0,
+        "bottom": 680.0
+      }
+    },
+    {
+      "id": "en/phone390/1.0/mealtime",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "en",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "unifiedHomeLogo": {
+        "x": 20.0,
+        "y": 55.0,
+        "width": 126.0,
+        "height": 86.0,
+        "bottom": 141.0
+      },
+      "modeSegmentedControl": {
+        "x": 20.0,
+        "y": 157.0,
+        "width": 350.0,
+        "height": 58.0,
+        "bottom": 215.0
+      },
+      "modeSettingsButton": {
+        "x": 322.0,
+        "y": 74.0,
+        "width": 48.0,
+        "height": 48.0,
+        "bottom": 122.0
+      }
+    },
+    {
+      "id": "en/phone390/1.0/daily",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "en",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "unifiedHomeLogo": {
+        "x": 20.0,
+        "y": 55.0,
+        "width": 126.0,
+        "height": 86.0,
+        "bottom": 141.0
+      },
+      "modeSegmentedControl": {
+        "x": 20.0,
+        "y": 157.0,
+        "width": 350.0,
+        "height": 66.0,
+        "bottom": 223.0
+      },
+      "modeSettingsButton": {
+        "x": 322.0,
+        "y": 74.0,
+        "width": 48.0,
+        "height": 48.0,
+        "bottom": 122.0
+      }
+    },
+    {
+      "id": "ko/phone390/1.0/selector",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "unifiedHomeLogo": {
+        "x": 16.18909590691328,
+        "y": 55.0,
+        "width": 126.0,
+        "height": 86.0,
+        "bottom": 141.0
+      },
+      "modeSegmentedControl": {
+        "x": 403.7054504606128,
+        "y": 157.0,
+        "width": 350.00000000000006,
+        "height": 58.0,
+        "bottom": 215.0
+      },
+      "modeSettingsButton": {
+        "x": 318.1890959069133,
+        "y": 74.0,
+        "width": 48.0,
+        "height": 48.0,
+        "bottom": 122.0
+      },
+      "modeEntryAction_mealtime": {
+        "x": 32.18909590691328,
+        "y": 417.0,
+        "width": 318.0,
+        "height": 48.0,
+        "bottom": 465.0
+      },
+      "modeEntryAction_daily": {
+        "x": 32.18909590691328,
+        "y": 635.0,
+        "width": 318.0,
+        "height": 48.0,
+        "bottom": 683.0
+      }
+    },
+    {
+      "id": "ko/phone390/1.0/mealtime",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "unifiedHomeLogo": {
+        "x": 20.0,
+        "y": 55.0,
+        "width": 126.0,
+        "height": 86.0,
+        "bottom": 141.0
+      },
+      "modeSegmentedControl": {
+        "x": 20.0,
+        "y": 157.0,
+        "width": 350.0,
+        "height": 58.0,
+        "bottom": 215.0
+      },
+      "modeSettingsButton": {
+        "x": 322.0,
+        "y": 74.0,
+        "width": 48.0,
+        "height": 48.0,
+        "bottom": 122.0
+      }
+    },
+    {
+      "id": "ko/phone390/1.0/daily",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "unifiedHomeLogo": {
+        "x": 20.0,
+        "y": 55.0,
+        "width": 126.0,
+        "height": 86.0,
+        "bottom": 141.0
+      },
+      "modeSegmentedControl": {
+        "x": 20.0,
+        "y": 157.0,
+        "width": 350.0,
+        "height": 58.0,
+        "bottom": 215.0
+      },
+      "modeSettingsButton": {
+        "x": 322.0,
+        "y": 74.0,
+        "width": 48.0,
+        "height": 48.0,
+        "bottom": 122.0
+      }
+    },
+    {
+      "id": "ja/phone390/1.0/selector",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "ja",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "unifiedHomeLogo": {
+        "x": 18.76104114484042,
+        "y": 55.0,
+        "width": 126.0,
+        "height": 86.0,
+        "bottom": 141.0
+      },
+      "modeSegmentedControl": {
+        "x": 408.2952176475525,
+        "y": 157.0,
+        "width": 350.0,
+        "height": 58.0,
+        "bottom": 215.0
+      },
+      "modeSettingsButton": {
+        "x": 320.7610411448404,
+        "y": 74.0,
+        "width": 48.0,
+        "height": 48.0,
+        "bottom": 122.0
+      },
+      "modeEntryAction_mealtime": {
+        "x": 34.76104114484042,
+        "y": 414.0,
+        "width": 318.0,
+        "height": 48.0,
+        "bottom": 462.0
+      },
+      "modeEntryAction_daily": {
+        "x": 34.76104114484042,
+        "y": 632.0,
+        "width": 318.0,
+        "height": 48.0,
+        "bottom": 680.0
+      }
+    },
+    {
+      "id": "ja/phone390/1.0/mealtime",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "ja",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "unifiedHomeLogo": {
+        "x": 20.0,
+        "y": 55.0,
+        "width": 126.0,
+        "height": 86.0,
+        "bottom": 141.0
+      },
+      "modeSegmentedControl": {
+        "x": 20.0,
+        "y": 157.0,
+        "width": 350.0,
+        "height": 58.0,
+        "bottom": 215.0
+      },
+      "modeSettingsButton": {
+        "x": 322.0,
+        "y": 74.0,
+        "width": 48.0,
+        "height": 48.0,
+        "bottom": 122.0
+      }
+    },
+    {
+      "id": "ja/phone390/1.0/daily",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "ja",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "unifiedHomeLogo": {
+        "x": 20.0,
+        "y": 55.0,
+        "width": 126.0,
+        "height": 86.0,
+        "bottom": 141.0
+      },
+      "modeSegmentedControl": {
+        "x": 20.0,
+        "y": 157.0,
+        "width": 350.0,
+        "height": 58.0,
+        "bottom": 215.0
+      },
+      "modeSettingsButton": {
+        "x": 322.0,
+        "y": 74.0,
+        "width": 48.0,
+        "height": 48.0,
+        "bottom": 122.0
+      }
+    },
+    {
+      "id": "es/phone390/1.0/selector",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "es",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "unifiedHomeLogo": {
+        "x": 17.479583740234375,
+        "y": 55.0,
+        "width": 126.0,
+        "height": 86.0,
+        "bottom": 141.0
+      },
+      "modeSegmentedControl": {
+        "x": 406.23357479125264,
+        "y": 157.0,
+        "width": 350.0,
+        "height": 66.0,
+        "bottom": 223.0
+      },
+      "modeSettingsButton": {
+        "x": 319.4795837402344,
+        "y": 74.0,
+        "width": 48.0,
+        "height": 48.0,
+        "bottom": 122.0
+      },
+      "modeEntryAction_mealtime": {
+        "x": 33.479583740234375,
+        "y": 414.0,
+        "width": 318.0,
+        "height": 48.0,
+        "bottom": 462.0
+      },
+      "modeEntryAction_daily": {
+        "x": 33.479583740234375,
+        "y": 651.0,
+        "width": 318.0,
+        "height": 48.0,
+        "bottom": 699.0
+      }
+    },
+    {
+      "id": "es/phone390/1.0/mealtime",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "es",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "unifiedHomeLogo": {
+        "x": 20.0,
+        "y": 55.0,
+        "width": 126.0,
+        "height": 86.0,
+        "bottom": 141.0
+      },
+      "modeSegmentedControl": {
+        "x": 20.0,
+        "y": 157.0,
+        "width": 350.0,
+        "height": 66.0,
+        "bottom": 223.0
+      },
+      "modeSettingsButton": {
+        "x": 322.0,
+        "y": 74.0,
+        "width": 48.0,
+        "height": 48.0,
+        "bottom": 122.0
+      }
+    },
+    {
+      "id": "es/phone390/1.0/daily",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "es",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "unifiedHomeLogo": {
+        "x": 20.0,
+        "y": 55.0,
+        "width": 126.0,
+        "height": 86.0,
+        "bottom": 141.0
+      },
+      "modeSegmentedControl": {
+        "x": 20.0,
+        "y": 157.0,
+        "width": 350.0,
+        "height": 66.0,
+        "bottom": 223.0
+      },
+      "modeSettingsButton": {
+        "x": 322.0,
+        "y": 74.0,
+        "width": 48.0,
+        "height": 48.0,
+        "bottom": 122.0
+      }
+    },
+    {
+      "id": "pt-BR/phone390/1.0/selector",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "pt-BR",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "unifiedHomeLogo": {
+        "x": 16.18909590691328,
+        "y": 55.0,
+        "width": 126.0,
+        "height": 86.0,
+        "bottom": 141.0
+      },
+      "modeSegmentedControl": {
+        "x": 403.7054504606128,
+        "y": 157.0,
+        "width": 350.00000000000006,
+        "height": 66.0,
+        "bottom": 223.0
+      },
+      "modeSettingsButton": {
+        "x": 318.1890959069133,
+        "y": 74.0,
+        "width": 48.0,
+        "height": 48.0,
+        "bottom": 122.0
+      },
+      "modeEntryAction_mealtime": {
+        "x": 32.18909590691328,
+        "y": 414.0,
+        "width": 318.0,
+        "height": 48.0,
+        "bottom": 462.0
+      },
+      "modeEntryAction_daily": {
+        "x": 32.18909590691328,
+        "y": 651.0,
+        "width": 318.0,
+        "height": 66.0,
+        "bottom": 717.0
+      }
+    },
+    {
+      "id": "pt-BR/phone390/1.0/mealtime",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "pt-BR",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "unifiedHomeLogo": {
+        "x": 20.0,
+        "y": 55.0,
+        "width": 126.0,
+        "height": 86.0,
+        "bottom": 141.0
+      },
+      "modeSegmentedControl": {
+        "x": 20.0,
+        "y": 157.0,
+        "width": 350.0,
+        "height": 66.0,
+        "bottom": 223.0
+      },
+      "modeSettingsButton": {
+        "x": 322.0,
+        "y": 74.0,
+        "width": 48.0,
+        "height": 48.0,
+        "bottom": 122.0
+      }
+    },
+    {
+      "id": "pt-BR/phone390/1.0/daily",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "pt-BR",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "unifiedHomeLogo": {
+        "x": 20.0,
+        "y": 55.0,
+        "width": 126.0,
+        "height": 86.0,
+        "bottom": 141.0
+      },
+      "modeSegmentedControl": {
+        "x": 20.0,
+        "y": 157.0,
+        "width": 350.0,
+        "height": 66.0,
+        "bottom": 223.0
+      },
+      "modeSettingsButton": {
+        "x": 322.0,
+        "y": 74.0,
+        "width": 48.0,
+        "height": 48.0,
+        "bottom": 122.0
+      }
+    }
+  ],
+  "issues": [],
+  "samples": [
+    "os-selector",
+    "os-mealtime",
+    "os-daily",
+    "en-phone390-1.0-selector",
+    "en-phone390-1.0-mealtime",
+    "en-phone390-1.0-daily",
+    "ko-phone390-1.0-selector",
+    "ko-phone390-1.0-mealtime",
+    "ko-phone390-1.0-daily",
+    "ja-phone390-1.0-selector",
+    "ja-phone390-1.0-mealtime",
+    "ja-phone390-1.0-daily",
+    "es-phone390-1.0-selector",
+    "es-phone390-1.0-mealtime",
+    "es-phone390-1.0-daily",
+    "pt-BR-phone390-1.0-selector",
+    "pt-BR-phone390-1.0-mealtime",
+    "pt-BR-phone390-1.0-daily"
+  ],
+  "scope": "Native renderer and isolated SQLite with fake store/audio; logical viewport overrides except os-* captures"
+}

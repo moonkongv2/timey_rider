@@ -67,7 +67,9 @@ class _AppBouncyButtonState extends State<AppBouncyButton> {
     return SizedBox(
       width: widget.fullWidth ? double.infinity : null,
       child: AnimatedScale(
-        duration: AppMotion.fast,
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : AppMotion.fast,
         curve: AppMotion.playfulCurve,
         scale: _isPressed ? 0.96 : 1,
         child: DecoratedBox(

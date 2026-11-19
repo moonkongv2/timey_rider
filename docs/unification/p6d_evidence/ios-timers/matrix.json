@@ -1,0 +1,1314 @@
+{
+  "platform": "ios",
+  "cases": [
+    {
+      "id": "os-selector",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "unifiedHomeLogo": {
+        "x": 20.0,
+        "y": 55.0,
+        "width": 126.0,
+        "height": 86.0,
+        "bottom": 141.0
+      },
+      "modeSettingsButton": {
+        "x": 322.0,
+        "y": 74.0,
+        "width": 48.0,
+        "height": 48.0,
+        "bottom": 122.0
+      },
+      "modeEntryAction_mealtime": {
+        "x": 36.0,
+        "y": 417.0,
+        "width": 318.0,
+        "height": 48.0,
+        "bottom": 465.0
+      },
+      "modeEntryAction_daily": {
+        "x": 36.0,
+        "y": 635.0,
+        "width": 318.0,
+        "height": 48.0,
+        "bottom": 683.0
+      }
+    },
+    {
+      "id": "os-mealtime",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "unifiedHomeLogo": {
+        "x": 20.0,
+        "y": 55.0,
+        "width": 126.0,
+        "height": 86.0,
+        "bottom": 141.0
+      },
+      "modeSegmentedControl": {
+        "x": 20.0,
+        "y": 157.0,
+        "width": 350.0,
+        "height": 58.0,
+        "bottom": 215.0
+      },
+      "modeSettingsButton": {
+        "x": 322.0,
+        "y": 74.0,
+        "width": 48.0,
+        "height": 48.0,
+        "bottom": 122.0
+      }
+    },
+    {
+      "id": "os-daily",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "unifiedHomeLogo": {
+        "x": 20.0,
+        "y": 55.0,
+        "width": 126.0,
+        "height": 86.0,
+        "bottom": 141.0
+      },
+      "modeSegmentedControl": {
+        "x": 20.0,
+        "y": 157.0,
+        "width": 350.0,
+        "height": 58.0,
+        "bottom": 215.0
+      },
+      "modeSettingsButton": {
+        "x": 322.0,
+        "y": 74.0,
+        "width": 48.0,
+        "height": 48.0,
+        "bottom": 122.0
+      }
+    },
+    {
+      "id": "timer/running/mealtime/en/1.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "en",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 112.0,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/running/mealtime/en/1.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "en",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 98.30599975585938,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/running/mealtime/en/2.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "en",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 149.01201629638672,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/running/mealtime/en/2.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "en",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 136.6120147705078,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/running/mealtime/ko/1.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 112.0,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/running/mealtime/ko/1.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 92.33000183105469,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/running/mealtime/ko/2.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 136.9600067138672,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/running/mealtime/ko/2.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 124.66000366210938,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/running/mealtime/ja/1.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "ja",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 112.84000396728516,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/running/mealtime/ja/1.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "ja",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 111.58000183105469,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/running/mealtime/ja/2.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "ja",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 161.2800064086914,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/running/mealtime/ja/2.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "ja",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 163.16000366210938,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/running/mealtime/es/1.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "es",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 112.0,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/running/mealtime/es/1.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "es",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 95.90156555175781,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/running/mealtime/es/2.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "es",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 144.40314483642578,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/running/mealtime/es/2.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "es",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 131.8031463623047,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/running/mealtime/pt-BR/1.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "pt-BR",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 112.0,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/running/mealtime/pt-BR/1.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "pt-BR",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 95.90156555175781,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/running/mealtime/pt-BR/2.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "pt-BR",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 144.40314483642578,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/running/mealtime/pt-BR/2.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "pt-BR",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 131.8031463623047,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/paused/mealtime/en/1.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "en",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 112.0,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/paused/mealtime/en/1.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "en",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 98.30599975585938,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/paused/mealtime/en/2.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "en",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 149.01201629638672,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/paused/mealtime/en/2.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "en",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 136.6120147705078,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/paused/mealtime/ko/1.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 112.0,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/paused/mealtime/ko/1.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 92.33000183105469,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/paused/mealtime/ko/2.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 136.9600067138672,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/paused/mealtime/ko/2.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 124.66000366210938,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/paused/mealtime/ja/1.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "ja",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 112.84000396728516,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/paused/mealtime/ja/1.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "ja",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 111.58000183105469,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/paused/mealtime/ja/2.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "ja",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 161.2800064086914,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/paused/mealtime/ja/2.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "ja",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 163.16000366210938,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/paused/mealtime/es/1.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "es",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 112.0,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/paused/mealtime/es/1.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "es",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 95.90156555175781,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/paused/mealtime/es/2.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "es",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 144.40314483642578,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/paused/mealtime/es/2.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "es",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 131.8031463623047,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/paused/mealtime/pt-BR/1.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "pt-BR",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 112.0,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/paused/mealtime/pt-BR/1.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "pt-BR",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 95.90156555175781,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/paused/mealtime/pt-BR/2.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "pt-BR",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 144.40314483642578,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/paused/mealtime/pt-BR/2.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "pt-BR",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 131.8031463623047,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/running/daily/en/1.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "en",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 112.0,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/running/daily/en/1.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "en",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 98.30599975585938,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/running/daily/en/2.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "en",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 149.01201629638672,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/running/daily/en/2.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "en",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 136.6120147705078,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/running/daily/ko/1.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 112.0,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/running/daily/ko/1.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 92.33000183105469,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/running/daily/ko/2.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 136.9600067138672,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/running/daily/ko/2.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 124.66000366210938,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/running/daily/ja/1.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "ja",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 112.84000396728516,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/running/daily/ja/1.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "ja",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 111.58000183105469,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/running/daily/ja/2.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "ja",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 161.2800064086914,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/running/daily/ja/2.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "ja",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 163.16000366210938,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/running/daily/es/1.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "es",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 112.0,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/running/daily/es/1.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "es",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 95.90156555175781,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/running/daily/es/2.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "es",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 144.40314483642578,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/running/daily/es/2.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "es",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 131.8031463623047,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/running/daily/pt-BR/1.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "pt-BR",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 112.0,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/running/daily/pt-BR/1.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "pt-BR",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 95.90156555175781,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/running/daily/pt-BR/2.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "pt-BR",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 144.40314483642578,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/running/daily/pt-BR/2.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "pt-BR",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 131.8031463623047,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/paused/daily/en/1.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "en",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 112.0,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/paused/daily/en/1.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "en",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 98.30599975585938,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/paused/daily/en/2.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "en",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 149.01201629638672,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/paused/daily/en/2.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "en",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 136.6120147705078,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/paused/daily/ko/1.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 112.0,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/paused/daily/ko/1.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 92.33000183105469,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/paused/daily/ko/2.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 136.9600067138672,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/paused/daily/ko/2.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 124.66000366210938,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/paused/daily/ja/1.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "ja",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 112.84000396728516,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/paused/daily/ja/1.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "ja",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 111.58000183105469,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/paused/daily/ja/2.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "ja",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 161.2800064086914,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/paused/daily/ja/2.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "ja",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 163.16000366210938,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/paused/daily/es/1.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "es",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 112.0,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/paused/daily/es/1.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "es",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 95.90156555175781,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/paused/daily/es/2.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "es",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 144.40314483642578,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/paused/daily/es/2.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "es",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 131.8031463623047,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/paused/daily/pt-BR/1.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "pt-BR",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 112.0,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/paused/daily/pt-BR/1.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "pt-BR",
+      "disableAnimations": false,
+      "textScale16": 1.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 95.90156555175781,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    },
+    {
+      "id": "timer/paused/daily/pt-BR/2.0/portrait",
+      "width": 390.0,
+      "height": 844.0,
+      "locale": "pt-BR",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 47.0,
+        "width": 144.40314483642578,
+        "height": 56.0,
+        "bottom": 103.0
+      }
+    },
+    {
+      "id": "timer/paused/daily/pt-BR/2.0/landscape",
+      "width": 844.0,
+      "height": 390.0,
+      "locale": "pt-BR",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 12.0,
+        "y": 4.0,
+        "width": 131.8031463623047,
+        "height": 48.0,
+        "bottom": 52.0
+      }
+    }
+  ],
+  "issues": [],
+  "samples": [
+    "os-selector",
+    "os-mealtime",
+    "os-daily",
+    "timer-running-mealtime-ko-1.0-portrait",
+    "timer-running-mealtime-ko-1.0-landscape",
+    "timer-paused-mealtime-ko-1.0-portrait",
+    "timer-paused-mealtime-ko-1.0-landscape",
+    "timer-running-daily-ko-1.0-portrait",
+    "timer-running-daily-ko-1.0-landscape",
+    "timer-paused-daily-ko-1.0-portrait",
+    "timer-paused-daily-ko-1.0-landscape"
+  ],
+  "scope": "Native renderer and isolated SQLite with fake store/audio; logical viewport overrides except os-* captures"
+}

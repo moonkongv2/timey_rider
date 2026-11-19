@@ -1604,7 +1604,11 @@ class _HeroMissionCard extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.lg),
             AppBouncyButton(
+              key: const ValueKey('startMealtimeButton'),
               label: ctaLabel,
+              foregroundColor: SharedAppScope.maybeOf(context) == null
+                  ? null
+                  : AppColors.brown900,
               icon: Icons.play_arrow_rounded,
               onPressed: onStart,
               variant: AppButtonVariant.primary,

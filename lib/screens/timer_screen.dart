@@ -1837,6 +1837,9 @@ class _TimerScreenState extends State<TimerScreen>
                             onPressed: _confirmExit,
                             busy: _exitInFlight,
                           ),
+                    toolbarHeight: widget.sessionHandle == null
+                        ? null
+                        : TimerHomeButton.preferredHeight(context),
                     leadingWidth: widget.sessionHandle == null
                         ? null
                         : TimerHomeButton.preferredWidth(context),

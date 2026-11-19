@@ -1,0 +1,39 @@
+{
+  "base_head": "f02f984",
+  "groups": {
+    "release_gate": {
+      "checked": 3,
+      "changed": []
+    },
+    "versions_dependencies": {
+      "checked": 2,
+      "changed": []
+    },
+    "platform_ids_store_configuration": {
+      "checked": 81,
+      "changed": []
+    },
+    "sqlite_storage": {
+      "checked": 4,
+      "changed": []
+    },
+    "purchase_profile_owners": {
+      "checked": 29,
+      "changed": []
+    },
+    "session_coordinator": {
+      "checked": 1,
+      "changed": []
+    },
+    "approved_assets": {
+      "checked": 305,
+      "changed": []
+    }
+  },
+  "timer_exit_guards": {
+    "lib/screens/timer_screen.dart:_confirmExit": "6572a906baab368d65e69a6d96e900a3e2de42b378babba6a462c558b2fc7bf0",
+    "lib/screens/timer_screen.dart:_persistActiveSession": "65136353fa1f98018ddc63ce198e8e044873bab90e91f58f46429314b1f84fb6",
+    "lib/features/mealtime/screens/timer_screen.dart:_confirmExit": "58a37273351936d3181aca0f227ce27a35f572df909a0d9daf8e06c58b64051f",
+    "lib/features/mealtime/screens/timer_screen.dart:_persistActiveSession": "65136353fa1f98018ddc63ce198e8e044873bab90e91f58f46429314b1f84fb6"
+  }
+}

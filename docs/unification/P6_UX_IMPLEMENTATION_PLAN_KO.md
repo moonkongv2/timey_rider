@@ -1,7 +1,7 @@
 # P6 공용 진입·모드 탐색 UX 및 현지화 구현 계획
 
-개정: 2026-11-19. **r1 기반 S1+B2 / 현재 여백 / 타이머 `홈으로` 승인 후 P6-b와 P6-c 구현 완료. P6-d/P7 미착수, release gate 유지**.
-제품 소유자가 시안을 검토하고 `S1, B2, 지금 정도 여백 좋음, 홈으로 글자도 보이게`를 선택하고 이후 P6-b만 구현하도록 지시했다. 11월19일 단계별 커밋과 다음 작업을 지시해 P6-c를 수행했다. [시안 갤러리](p6a_proposals/index.html)·[비교/측정/안전 보고서](p6a_proposals/REPORT_KO.md), 선택 기록은 §9, P6-b 결과는 §10과 [보고서](P6B_IMPLEMENTATION_REPORT_KO.md), 현재 P6-c 결과는 §11과 [보고서](P6C_IMPLEMENTATION_REPORT_KO.md)를 따른다.
+개정: 2026-11-19. **r1 S1+B2 승인 후 P6-b/c 구현, P6-d 자동 검증·최소 접근성 보강 완료. A09/A10 수동 수락 대기, P7 미착수·release gate 유지**.
+제품 소유자가 시안을 검토하고 `S1, B2, 지금 정도 여백 좋음, 홈으로 글자도 보이게`를 선택하고 이후 P6-b만 구현하도록 지시했다. 11월19일 단계별 커밋과 다음 작업을 지시해 P6-c를 수행했다. [시안 갤러리](p6a_proposals/index.html)·[비교/측정/안전 보고서](p6a_proposals/REPORT_KO.md), 선택 기록은 §9, P6-b 결과는 §10과 [보고서](P6B_IMPLEMENTATION_REPORT_KO.md), P6-c 결과는 §11과 [보고서](P6C_IMPLEMENTATION_REPORT_KO.md), 현재 P6-d 자동 검증·수동 인계는 §12와 [보고서](P6D_IMPLEMENTATION_REPORT_KO.md)를 따른다.
 P6 이전 선택 화면과 주황색 텍스트·화살표 `모드 변경` 컨트롤은 동작 검증용 프로토타입이었다. P5 기능 검증은 시각 디자인 승인을 뜻하지 않는다. 이 문서는 [02의 P6](02_MIGRATION_PLAN_KO.md)와 [04의 선택·전환 설계](04_UX_NAVIGATION_KO.md)를 구체화하며, 기존 segmented control 미채택·selector 경유 2탭 전환 결정을 대체한다.
 
 계획 개정 후 P6-a에서 정적 시안과 비교 자료를 제작했다. P6-a 당시에는 production UI 코드·자산·번역을 구현하지 않았다. **전체 범위 승인, 구조 비교, 이전 agy 계획 리뷰의 지적 없음은 시각 디자인 승인이 아니다.** 세 화면의 시안과 브랜딩 비교 후 제품 소유자의 선택·구현 지시를 기록하고 P6-b를 수행했다. 시안 제작/제출 자체를 승인으로 기록하지 않는다.
@@ -161,24 +161,24 @@ P6-a는 문구/아키텍처 표로 끝내지 않는다. **초기 mode 선택 화
 | P6-a 구체적 시각 제안·검토 | §2.4 세 화면의 실제 크기 시안·양 홈 S1/S2 비교·dropdown 평가·B1/B2 브랜드 비교·현재 타이머 탐색 확인/최소안 | **r1 제안 제출·검토 및 S1+B2/현재 여백/`홈으로` 글자 표시 선택 기록 완료**, §9 |
 | P6-b 승인 시각안 구현 | 승인된 selector/header·두 홈 전환만 최소 적용, P5 guard 재사용; 승인한 경우에만 타이머 홈 control 최소 보강 | **구현 완료**, §10. native Flutter 11장, 1탭·동일 mode no-op·안전한 timer→home·stack/session 회귀 증거는 구현 보고서. 전체 수락은 P6-c/d 후 별도 |
 | P6-c 5언어·제품 정리 | 공용 ModeTextSet, 기존 SessionTexts 용어 일치, 승인된 sub-brand 처리·기능 번들 점검, 홈 복귀 semantics·parent gate·설명 초안 | **구현·자동 검증 완료**, §11. 5언어 key/입력·브랜드 점검과 문구 정리. 원어민 최종 감수·기기/접근성 전체 검증은 후속 수락 범위 |
-| P6-d 검증·인계 | 위 크기/글자/언어 매트릭스, 접근성·timer 탐색·P5/기존 양 mode 회귀, analyze | [05](05_TEST_RELEASE_PLAN_KO.md) P6 gate 증거·승인 시안 대비 차이·실패/미실행·수동 확인 목록. P7 실기기/출시 gate는 별도 |
+| P6-d 검증·인계 | 위 크기/글자/언어 매트릭스, 접근성·timer 탐색·P5/기존 양 mode 회귀, analyze | **자동 검증·최소 보강 및 수동 인계 완료**, §12·[보고서](P6D_IMPLEMENTATION_REPORT_KO.md). 실제 VoiceOver/TalkBack·기기/멀티태스킹 수락은 미완료. P6 전체·P7 출시 gate 유지 |
 
 실제 변경 예상 경계는 `mode_selection_screen.dart`, `mode_home_header.dart`, 양 `home_screen.dart`의 헤더, `ModeNavigationController`와 `UnifiedModeShell`/`SharedModeHome`/`MealtimeHome`의 callback 연결, 관련 l10n·테스트다. 타이머는 §2.6에서 필요성이 확인·승인된 leading/back target·label과 exit 호출부의 최소 안전 보강만 예외로 허용한다. root 세션·보상 계산·저장·구매 owner를 UI 개선 명목으로 리팩토링하지 않는다. 새 의존성은 기본적으로 필요 없다.
 
 ## 6. 수용 기준 — 구현 후 증거로만 체크
 
-- [ ] A01 selector·Mealtime home header·Daily home header의 실제 자산/크기 시안을 제시하고 제품 소유자의 검토/승인 결과·시안 식별자를 기록했다. 프로토타입·아키텍처 비교·범위 승인·agy 리뷰를 시각 승인으로 간주하지 않았다.
-- [ ] A02 기존 Timey Rider 그림·색·로고를 사용한 제품 수준 selector에서 두 목적이 제목/그림/설명으로 구별된다. 390×844·기본 글자에 두 진입 행동이 scroll 없이 보이고 작은 화면/큰 글자는 scroll을 허용한다. 개발 안내가 제품 본문에 없다.
-- [ ] A03 양 홈의 최소 두 실제 시각 treatment(S1 segmented/S2 목적명 pill)를 390×844에서 나란히 비교하고 320×568·iPad·긴 label/200%도 제시했다. dropdown·세로 선택 대안과 target/탭 수를 평가하고 승인한 기본안/반응형 안의 이유를 기록했다.
-- [ ] A04 차단 사유가 없는 양 mode home에서 다른 home까지 1탭, selector 중간 노출 0. 동일 mode tap은 no-op이다. 부득이한 2탭 fallback은 별도 제약으로 보고한다.
-- [ ] A05 Timey Rider를 유일한 앱 브랜드로 유지하며 B1 통일 로고와 B2 작은 Yamyam sub-brand의 동일 크기 시안·시각적 장단점·제품 소유자 선택을 기록했다. 승인한 위계로 로고/여백/주요 동작을 맞췄으며 큰 로고 두 개의 경쟁·두 번째 splash가 없다.
-- [ ] A06 P5 전역 session/결과 intent·origin navigation·guard·banner/알람·lease 계약을 보존한다. 교차 전환 100회에도 route/owner 누적·ID 변경·자동 cancel/ack/award 0건이다.
-- [ ] A07 기존 Meal/Daily timer/reward/history/preset/profile·구매/복원/gate 회귀가 없다. 양 TimerScreen에서 iOS/Android·세로/가로의 보이는 control tap으로 origin home에 복귀하고 running/paused/결과 intent·동일 session key/config를 보존했다. 자동 cancel/clear/complete/ack·controller dispose 0건이며 저장 오류 시 필요한 이동 차단/retry를 검증했다. 타이머 개선은 탐색 최소 보강뿐이다.
-- [ ] A08 한국어·영어·일본어·스페인어·브라질 포르투갈어의 공용 UI/타이머 홈 복귀 semantics와 기존 번들 점검을 완료했다. key/placeholder 누락·한국어 fallback·승인되지 않은 별도 앱 브랜드 잔존 0건이며 승인한 mode sub-brand는 일관되게 처리했다.
+- [x] A01 selector·Mealtime home header·Daily home header의 실제 자산/크기 시안을 제시하고 제품 소유자의 검토/승인 결과·시안 식별자를 기록했다. 프로토타입·아키텍처 비교·범위 승인·agy 리뷰를 시각 승인으로 간주하지 않았다.
+- [x] A02 기존 Timey Rider 그림·색·로고를 사용한 제품 수준 selector에서 두 목적이 제목/그림/설명으로 구별된다. 390×844·기본 글자에 두 진입 행동이 scroll 없이 보이고 작은 화면/큰 글자는 scroll을 허용한다. 개발 안내가 제품 본문에 없다.
+- [x] A03 양 홈의 최소 두 실제 시각 treatment(S1 segmented/S2 목적명 pill)를 390×844에서 나란히 비교하고 320×568·iPad·긴 label/200%도 제시했다. dropdown·세로 선택 대안과 target/탭 수를 평가하고 승인한 기본안/반응형 안의 이유를 기록했다.
+- [x] A04 차단 사유가 없는 양 mode home에서 다른 home까지 1탭, selector 중간 노출 0. 동일 mode tap은 no-op이다. 부득이한 2탭 fallback은 별도 제약으로 보고한다.
+- [x] A05 Timey Rider를 유일한 앱 브랜드로 유지하며 B1 통일 로고와 B2 작은 Yamyam sub-brand의 동일 크기 시안·시각적 장단점·제품 소유자 선택을 기록했다. 승인한 위계로 로고/여백/주요 동작을 맞췄으며 큰 로고 두 개의 경쟁·두 번째 splash가 없다.
+- [x] A06 P5 전역 session/결과 intent·origin navigation·guard·banner/알람·lease 계약을 보존한다. 교차 전환 100회에도 route/owner 누적·ID 변경·자동 cancel/ack/award 0건이다.
+- [x] A07 기존 Meal/Daily timer/reward/history/preset/profile·구매/복원/gate 회귀가 없다. 양 TimerScreen에서 iOS/Android·세로/가로의 보이는 control tap으로 origin home에 복귀하고 running/paused/결과 intent·동일 session key/config를 보존했다. 자동 cancel/clear/complete/ack·controller dispose 0건이며 저장 오류 시 필요한 이동 차단/retry를 검증했다. 타이머 개선은 탐색 최소 보강뿐이다.
+- [x] A08 한국어·영어·일본어·스페인어·브라질 포르투갈어의 공용 UI/타이머 홈 복귀 semantics와 기존 번들 점검을 완료했다. key/placeholder 누락·한국어 fallback·승인되지 않은 별도 앱 브랜드 잔존 0건이며 승인한 mode sub-brand는 일관되게 처리했다.
 - [ ] A09 작은 휴대폰·iPad 세로/가로/Split View·100/130/200% 글자 조합에서 overflow/잘림/접근 불가 동작 0건이며 OS 최대 글자도 수동 확인했다.
 - [ ] A10 선택/전환·타이머 홈 복귀 target이 실제 표시 크기에서 48×48 이상이고 대비·VoiceOver/TalkBack·keyboard/focus·선택/disabled 안내를 확인했다. iOS swipe에 의존하지 않으며 색만으로 구별하는 상태가 없다.
-- [ ] A11 관련 widget/navigation/localization 회귀 및 `flutter analyze --no-pub`·`flutter test --no-pub` 결과를 기록하고 실패 원인/범위·미실행을 구분했다. P5 과거 통과를 P6 증거로 재사용하지 않았다.
-- [ ] A12 P6-a 시각안·switcher·브랜딩 검토/승인을 거친 후 P6-b 최종 UI를 구현했고, 전후 캡처·승인 시안과 차이·수동 확인 목록을 남겼다. 승인 대기/미응답을 완료로 표시하지 않았으며 P6 완료를 release gate 해제/P7 출시 수락으로 간주하지 않는다.
+- [x] A11 관련 widget/navigation/localization 회귀 및 `flutter analyze --no-pub`·`flutter test --no-pub` 결과를 기록하고 실패 원인/범위·미실행을 구분했다. P5 과거 통과를 P6 증거로 재사용하지 않았다.
+- [x] A12 P6-a 시각안·switcher·브랜딩 검토/승인을 거친 후 P6-b 최종 UI를 구현했고, 전후 캡처·승인 시안과 차이·수동 확인 목록을 남겼다. 승인 대기/미응답을 완료로 표시하지 않았으며 P6 완료를 release gate 해제/P7 출시 수락으로 간주하지 않는다.
 
 ## 7. 구현 후 사용자가 확인할 영역
 
@@ -222,3 +222,11 @@ P6-a는 문구/아키텍처 표로 끝내지 않는다. **초기 mode 선택 화
 - Timey Rider만 앱 브랜드로 유지하고 작은 Yamyam mode identity는 보존했다. Meal의 독립 앱처럼 읽히던 onboarding/가이드와 공용 라이더 이미지 가져오기 문구를 수정했다. 통합/비통합 가이드는 실제 exit 동작에 맞춰 분리하며 구매/부모 확인 구현은 유지한다.
 - [구현 보고서](P6C_IMPLEMENTATION_REPORT_KO.md), [제품 설명 초안](P6C_PRODUCT_COPY_DRAFT_KO.md), [검증 요약](p6c_evidence/verification.json), [번들 점검](p6c_evidence/localization-audit.json), [보존 비교](p6c_evidence/preservation.json)를 제공한다. 자동 점검은 125개 번들·3,805개 public 문구 멤버이며 새 locale 테스트26개를 추가했다.
 - P6-d/P7·원어민 최종 감수·기기/글자/보조기술 전체 매트릭스·실제 store·출시 gate 해제는 미실행이다. 추가 제품 선택 없이 P6-d로 인계할 수 있고 A01~A12 전체 수락 체크는 후속 증거까지 유지한다.
+
+## 12. P6-d 자동 검증·수동 인계 — 전체 수락은 대기
+
+- 사용자 다음 단계 지시에 따라 P6-d의 native/widget 매트릭스와 최소 접근성 보강을 수행했다. [보고서](P6D_IMPLEMENTATION_REPORT_KO.md), [native 갤러리](p6d_evidence/index.html), [검증 요약](p6d_evidence/verification.json)에 현재 결과·재현 명령·범위를 기록한다. 앞 절의 P6-d 미착수 표기는 각 단계 종료 당시 기록이다.
+- 실제 양 홈/selector를 5언어·8 logical viewport·100/130/200%로 검증하고 진행/도착/결과/busy banner, 같은 running/paused session의 세로/가로 홈 복귀, keyboard·reduce motion·대비를 확인했다. iPad OS 최대 Dynamic Type와 Android의 실제 system Back도 별도 실행했다.
+- 실제 발견한 문제만 최소 수정했다: S1 keyboard focus/outline·route semantics, 공유 banner의 대비·세로 배치/높이 제한/스크롤/busy 표시, 큰 글자 timer home의 toolbar 높이, 통합 Meal 시작 글자 대비와 Reduce Motion. 타이머 저장·실패/retry guard 본문과 P5 소유권·DB·구매 정책은 유지한다.
+- 위 체크 중 A01~A08/A11/A12는 시각 선택 기록과 명시한 자동 검증·구현 경계의 증거로 체크했다. **A09/A10은 실제 VoiceOver/TalkBack, iPad keyboard/회전/Split View와 물리 기기 수락이 남아 미완료다.** 원어민 최종 문구 감수도 별도로 남긴다.
+- 제품 소유자의 추가 디자인 선택은 현재 없다. 보고서 M01~M05를 확인해야 P6 전체 gate를 판단할 수 있다. P7/실제 store/출시 작업과 release gate 해제는 수행하지 않았다.

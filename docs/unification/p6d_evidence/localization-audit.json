@@ -1,0 +1,515 @@
+{
+  "scope": "P6-c source completeness; not native-language or P6-d acceptance",
+  "locales": [
+    "ko",
+    "en",
+    "ja",
+    "es",
+    "pt_BR"
+  ],
+  "bundles_checked": 125,
+  "members_checked": 3805,
+  "issues": [],
+  "bundles": [
+    {
+      "file": "lib/l10n/ko/activity_history.dart",
+      "members": 30
+    },
+    {
+      "file": "lib/l10n/en/activity_history.dart",
+      "members": 30
+    },
+    {
+      "file": "lib/l10n/ja/activity_history.dart",
+      "members": 30
+    },
+    {
+      "file": "lib/l10n/es/activity_history.dart",
+      "members": 30
+    },
+    {
+      "file": "lib/l10n/pt_BR/activity_history.dart",
+      "members": 30
+    },
+    {
+      "file": "lib/l10n/ko/activity_marker.dart",
+      "members": 9
+    },
+    {
+      "file": "lib/l10n/en/activity_marker.dart",
+      "members": 9
+    },
+    {
+      "file": "lib/l10n/ja/activity_marker.dart",
+      "members": 9
+    },
+    {
+      "file": "lib/l10n/es/activity_marker.dart",
+      "members": 9
+    },
+    {
+      "file": "lib/l10n/pt_BR/activity_marker.dart",
+      "members": 9
+    },
+    {
+      "file": "lib/l10n/ko/avatar_setup.dart",
+      "members": 53
+    },
+    {
+      "file": "lib/l10n/en/avatar_setup.dart",
+      "members": 53
+    },
+    {
+      "file": "lib/l10n/ja/avatar_setup.dart",
+      "members": 53
+    },
+    {
+      "file": "lib/l10n/es/avatar_setup.dart",
+      "members": 53
+    },
+    {
+      "file": "lib/l10n/pt_BR/avatar_setup.dart",
+      "members": 53
+    },
+    {
+      "file": "lib/l10n/ko/common.dart",
+      "members": 14
+    },
+    {
+      "file": "lib/l10n/en/common.dart",
+      "members": 14
+    },
+    {
+      "file": "lib/l10n/ja/common.dart",
+      "members": 14
+    },
+    {
+      "file": "lib/l10n/es/common.dart",
+      "members": 14
+    },
+    {
+      "file": "lib/l10n/pt_BR/common.dart",
+      "members": 14
+    },
+    {
+      "file": "lib/l10n/ko/home.dart",
+      "members": 72
+    },
+    {
+      "file": "lib/l10n/en/home.dart",
+      "members": 72
+    },
+    {
+      "file": "lib/l10n/ja/home.dart",
+      "members": 72
+    },
+    {
+      "file": "lib/l10n/es/home.dart",
+      "members": 72
+    },
+    {
+      "file": "lib/l10n/pt_BR/home.dart",
+      "members": 72
+    },
+    {
+      "file": "lib/l10n/ko/onboarding.dart",
+      "members": 3
+    },
+    {
+      "file": "lib/l10n/en/onboarding.dart",
+      "members": 3
+    },
+    {
+      "file": "lib/l10n/ja/onboarding.dart",
+      "members": 3
+    },
+    {
+      "file": "lib/l10n/es/onboarding.dart",
+      "members": 3
+    },
+    {
+      "file": "lib/l10n/pt_BR/onboarding.dart",
+      "members": 3
+    },
+    {
+      "file": "lib/l10n/ko/purchase.dart",
+      "members": 27
+    },
+    {
+      "file": "lib/l10n/en/purchase.dart",
+      "members": 27
+    },
+    {
+      "file": "lib/l10n/ja/purchase.dart",
+      "members": 27
+    },
+    {
+      "file": "lib/l10n/es/purchase.dart",
+      "members": 27
+    },
+    {
+      "file": "lib/l10n/pt_BR/purchase.dart",
+      "members": 27
+    },
+    {
+      "file": "lib/l10n/ko/result.dart",
+      "members": 27
+    },
+    {
+      "file": "lib/l10n/en/result.dart",
+      "members": 27
+    },
+    {
+      "file": "lib/l10n/ja/result.dart",
+      "members": 27
+    },
+    {
+      "file": "lib/l10n/es/result.dart",
+      "members": 27
+    },
+    {
+      "file": "lib/l10n/pt_BR/result.dart",
+      "members": 27
+    },
+    {
+      "file": "lib/l10n/ko/rewards.dart",
+      "members": 46
+    },
+    {
+      "file": "lib/l10n/en/rewards.dart",
+      "members": 46
+    },
+    {
+      "file": "lib/l10n/ja/rewards.dart",
+      "members": 46
+    },
+    {
+      "file": "lib/l10n/es/rewards.dart",
+      "members": 46
+    },
+    {
+      "file": "lib/l10n/pt_BR/rewards.dart",
+      "members": 46
+    },
+    {
+      "file": "lib/l10n/ko/settings.dart",
+      "members": 45
+    },
+    {
+      "file": "lib/l10n/en/settings.dart",
+      "members": 45
+    },
+    {
+      "file": "lib/l10n/ja/settings.dart",
+      "members": 45
+    },
+    {
+      "file": "lib/l10n/es/settings.dart",
+      "members": 45
+    },
+    {
+      "file": "lib/l10n/pt_BR/settings.dart",
+      "members": 45
+    },
+    {
+      "file": "lib/l10n/ko/timer.dart",
+      "members": 33
+    },
+    {
+      "file": "lib/l10n/en/timer.dart",
+      "members": 33
+    },
+    {
+      "file": "lib/l10n/ja/timer.dart",
+      "members": 33
+    },
+    {
+      "file": "lib/l10n/es/timer.dart",
+      "members": 33
+    },
+    {
+      "file": "lib/l10n/pt_BR/timer.dart",
+      "members": 33
+    },
+    {
+      "file": "lib/l10n/ko/user_guide.dart",
+      "members": 24
+    },
+    {
+      "file": "lib/l10n/en/user_guide.dart",
+      "members": 24
+    },
+    {
+      "file": "lib/l10n/ja/user_guide.dart",
+      "members": 24
+    },
+    {
+      "file": "lib/l10n/es/user_guide.dart",
+      "members": 24
+    },
+    {
+      "file": "lib/l10n/pt_BR/user_guide.dart",
+      "members": 24
+    },
+    {
+      "file": "lib/features/mealtime/l10n/ko/avatar_setup.dart",
+      "members": 53
+    },
+    {
+      "file": "lib/features/mealtime/l10n/en/avatar_setup.dart",
+      "members": 53
+    },
+    {
+      "file": "lib/features/mealtime/l10n/ja/avatar_setup.dart",
+      "members": 53
+    },
+    {
+      "file": "lib/features/mealtime/l10n/es/avatar_setup.dart",
+      "members": 53
+    },
+    {
+      "file": "lib/features/mealtime/l10n/pt_BR/avatar_setup.dart",
+      "members": 53
+    },
+    {
+      "file": "lib/features/mealtime/l10n/ko/common.dart",
+      "members": 13
+    },
+    {
+      "file": "lib/features/mealtime/l10n/en/common.dart",
+      "members": 13
+    },
+    {
+      "file": "lib/features/mealtime/l10n/ja/common.dart",
+      "members": 13
+    },
+    {
+      "file": "lib/features/mealtime/l10n/es/common.dart",
+      "members": 13
+    },
+    {
+      "file": "lib/features/mealtime/l10n/pt_BR/common.dart",
+      "members": 13
+    },
+    {
+      "file": "lib/features/mealtime/l10n/ko/first_run_onboarding.dart",
+      "members": 8
+    },
+    {
+      "file": "lib/features/mealtime/l10n/en/first_run_onboarding.dart",
+      "members": 8
+    },
+    {
+      "file": "lib/features/mealtime/l10n/ja/first_run_onboarding.dart",
+      "members": 8
+    },
+    {
+      "file": "lib/features/mealtime/l10n/es/first_run_onboarding.dart",
+      "members": 8
+    },
+    {
+      "file": "lib/features/mealtime/l10n/pt_BR/first_run_onboarding.dart",
+      "members": 8
+    },
+    {
+      "file": "lib/features/mealtime/l10n/ko/home.dart",
+      "members": 41
+    },
+    {
+      "file": "lib/features/mealtime/l10n/en/home.dart",
+      "members": 41
+    },
+    {
+      "file": "lib/features/mealtime/l10n/ja/home.dart",
+      "members": 41
+    },
+    {
+      "file": "lib/features/mealtime/l10n/es/home.dart",
+      "members": 41
+    },
+    {
+      "file": "lib/features/mealtime/l10n/pt_BR/home.dart",
+      "members": 41
+    },
+    {
+      "file": "lib/features/mealtime/l10n/ko/meal_history.dart",
+      "members": 23
+    },
+    {
+      "file": "lib/features/mealtime/l10n/en/meal_history.dart",
+      "members": 23
+    },
+    {
+      "file": "lib/features/mealtime/l10n/ja/meal_history.dart",
+      "members": 23
+    },
+    {
+      "file": "lib/features/mealtime/l10n/es/meal_history.dart",
+      "members": 23
+    },
+    {
+      "file": "lib/features/mealtime/l10n/pt_BR/meal_history.dart",
+      "members": 23
+    },
+    {
+      "file": "lib/features/mealtime/l10n/ko/meal_ingredient.dart",
+      "members": 9
+    },
+    {
+      "file": "lib/features/mealtime/l10n/en/meal_ingredient.dart",
+      "members": 9
+    },
+    {
+      "file": "lib/features/mealtime/l10n/ja/meal_ingredient.dart",
+      "members": 9
+    },
+    {
+      "file": "lib/features/mealtime/l10n/es/meal_ingredient.dart",
+      "members": 9
+    },
+    {
+      "file": "lib/features/mealtime/l10n/pt_BR/meal_ingredient.dart",
+      "members": 9
+    },
+    {
+      "file": "lib/features/mealtime/l10n/ko/purchases.dart",
+      "members": 39
+    },
+    {
+      "file": "lib/features/mealtime/l10n/en/purchases.dart",
+      "members": 39
+    },
+    {
+      "file": "lib/features/mealtime/l10n/ja/purchases.dart",
+      "members": 39
+    },
+    {
+      "file": "lib/features/mealtime/l10n/es/purchases.dart",
+      "members": 39
+    },
+    {
+      "file": "lib/features/mealtime/l10n/pt_BR/purchases.dart",
+      "members": 39
+    },
+    {
+      "file": "lib/features/mealtime/l10n/ko/result.dart",
+      "members": 21
+    },
+    {
+      "file": "lib/features/mealtime/l10n/en/result.dart",
+      "members": 21
+    },
+    {
+      "file": "lib/features/mealtime/l10n/ja/result.dart",
+      "members": 21
+    },
+    {
+      "file": "lib/features/mealtime/l10n/es/result.dart",
+      "members": 21
+    },
+    {
+      "file": "lib/features/mealtime/l10n/pt_BR/result.dart",
+      "members": 21
+    },
+    {
+      "file": "lib/features/mealtime/l10n/ko/rewards.dart",
+      "members": 47
+    },
+    {
+      "file": "lib/features/mealtime/l10n/en/rewards.dart",
+      "members": 47
+    },
+    {
+      "file": "lib/features/mealtime/l10n/ja/rewards.dart",
+      "members": 47
+    },
+    {
+      "file": "lib/features/mealtime/l10n/es/rewards.dart",
+      "members": 47
+    },
+    {
+      "file": "lib/features/mealtime/l10n/pt_BR/rewards.dart",
+      "members": 47
+    },
+    {
+      "file": "lib/features/mealtime/l10n/ko/settings.dart",
+      "members": 40
+    },
+    {
+      "file": "lib/features/mealtime/l10n/en/settings.dart",
+      "members": 40
+    },
+    {
+      "file": "lib/features/mealtime/l10n/ja/settings.dart",
+      "members": 40
+    },
+    {
+      "file": "lib/features/mealtime/l10n/es/settings.dart",
+      "members": 40
+    },
+    {
+      "file": "lib/features/mealtime/l10n/pt_BR/settings.dart",
+      "members": 40
+    },
+    {
+      "file": "lib/features/mealtime/l10n/ko/timer.dart",
+      "members": 30
+    },
+    {
+      "file": "lib/features/mealtime/l10n/en/timer.dart",
+      "members": 30
+    },
+    {
+      "file": "lib/features/mealtime/l10n/ja/timer.dart",
+      "members": 30
+    },
+    {
+      "file": "lib/features/mealtime/l10n/es/timer.dart",
+      "members": 30
+    },
+    {
+      "file": "lib/features/mealtime/l10n/pt_BR/timer.dart",
+      "members": 30
+    },
+    {
+      "file": "lib/features/mealtime/l10n/ko/user_guide.dart",
+      "members": 24
+    },
+    {
+      "file": "lib/features/mealtime/l10n/en/user_guide.dart",
+      "members": 24
+    },
+    {
+      "file": "lib/features/mealtime/l10n/ja/user_guide.dart",
+      "members": 24
+    },
+    {
+      "file": "lib/features/mealtime/l10n/es/user_guide.dart",
+      "members": 24
+    },
+    {
+      "file": "lib/features/mealtime/l10n/pt_BR/user_guide.dart",
+      "members": 24
+    },
+    {
+      "file": "lib/shared/l10n/ko/mode.dart",
+      "members": 30
+    },
+    {
+      "file": "lib/shared/l10n/en/mode.dart",
+      "members": 30
+    },
+    {
+      "file": "lib/shared/l10n/ja/mode.dart",
+      "members": 30
+    },
+    {
+      "file": "lib/shared/l10n/es/mode.dart",
+      "members": 30
+    },
+    {
+      "file": "lib/shared/l10n/pt_BR/mode.dart",
+      "members": 30
+    }
+  ]
+}

@@ -14,18 +14,33 @@ class TimerHomeButton extends StatelessWidget {
   final VoidCallback onPressed;
   final bool busy;
 
-  static double preferredWidth(BuildContext context) {
-    final painter = TextPainter(
-      text: TextSpan(
-        text: SessionTexts(context).home,
-        style: Theme.of(context).textTheme.labelLarge,
+  static TextPainter _labelPainter(BuildContext context) => TextPainter(
+    text: TextSpan(
+      text: SessionTexts(context).home,
+      style: Theme.of(context).textTheme.labelLarge?.merge(
+        Theme.of(context).textButtonTheme.style?.textStyle?.resolve({}),
       ),
-      textDirection: Directionality.of(context),
-      textScaler: MediaQuery.textScalerOf(context),
-    )..layout();
-    final width = painter.width + 64;
+    ),
+    textDirection: Directionality.of(context),
+    textScaler: MediaQuery.textScalerOf(context),
+  );
+
+  static double preferredWidth(BuildContext context) {
+    final painter = _labelPainter(context)..layout();
+    final width = (painter.width + 64).clamp(
+      112.0,
+      MediaQuery.sizeOf(context).width * .75,
+    );
     painter.dispose();
-    return width < 112 ? 112 : width;
+    return width;
+  }
+
+  static double preferredHeight(BuildContext context) {
+    final painter = _labelPainter(context)
+      ..layout(maxWidth: preferredWidth(context) - 56);
+    final height = painter.height + 16;
+    painter.dispose();
+    return height < kToolbarHeight ? kToolbarHeight : height;
   }
 
   @override
@@ -40,7 +55,10 @@ class TimerHomeButton extends StatelessWidget {
     icon: busy
         ? const SizedBox.square(
             dimension: 18,
-            child: CircularProgressIndicator(strokeWidth: 2),
+            child: CircularProgressIndicator(
+              color: AppColors.brown700,
+              strokeWidth: 2,
+            ),
           )
         : const Icon(Icons.arrow_back_rounded, size: 24),
     label: Text(

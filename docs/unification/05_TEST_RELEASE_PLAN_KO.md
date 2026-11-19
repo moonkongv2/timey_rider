@@ -128,3 +128,9 @@ Apple 4.3 및 Kids/metadata 요구는 제출 시 최신 원문과 실제 심사 
 DB plugin SDK 호환성·실제 crash/restore·iPad layout은 아직 미검증이다. local cache로 강한 부정 구매 방지나 실시간 revocation을 보장하지 않는다. 실제 사용자의 옛 데이터 샘플 확보나 역사 복원은 출시 blocker가 아니다.
 
 이번 개정은 Markdown 문서만 변경한다. Flutter test/analyze/build와 실제 구매/기기 조작은 하지 않았다. source 재조사·문서 정합성·파일 hash·Git 상태 및 agy 설계 리뷰 결과는 [06](06_DECISIONS_AND_OPEN_ISSUES_KO.md)에 기록한다. 이전 설계 리뷰 결과를 이번 개정 검증으로 간주하지 않는다.
+
+## P6-d 실행 기록 (2026-11-19)
+
+[P6-d 보고서](P6D_IMPLEMENTATION_REPORT_KO.md)와 [native case/PNG 갤러리](p6d_evidence/index.html)에 이번 소스의 W03/W12~W19·analyze·전체 회귀 결과, 실패/수정 범위와 실제 platform 실행을 기록했다. 5언어/8 viewport/100·130·200% logical 매트릭스, iPhone running/paused 집중 검증, 실제 iPad OS 최대 글자, Android native system Back을 포함한다.
+
+**I10/I13/I14의 물리 기기·실제 멀티태스킹·VoiceOver/TalkBack 수동 수락은 미완료**다. widget keyboard와 native logical viewport 검증을 해당 수동 결과로 대체하지 않는다. 보고서 M01~M05 확인 전 P6 전체 수락·release gate 해제·P7 출시 승인을 선언하지 않는다.

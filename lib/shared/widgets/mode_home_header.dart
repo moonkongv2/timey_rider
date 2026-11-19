@@ -44,24 +44,39 @@ class ModeHomeHeader extends StatelessWidget {
           selected: selected,
           child: TextButton(
             key: selected ? null : const ValueKey('switchModeButton'),
+            autofocus: selected,
             onPressed: blocked
                 ? null
                 : selected
                 ? () {}
                 : onSwitchMode,
-            style: TextButton.styleFrom(
-              foregroundColor: AppColors.brown900,
-              disabledForegroundColor: AppColors.brown500,
-              backgroundColor: selected ? AppColors.surfaceWarm : null,
-              minimumSize: const Size(48, 48),
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-                side: BorderSide(
-                  color: selected ? AppColors.brown700 : AppColors.transparent,
+            style:
+                TextButton.styleFrom(
+                  foregroundColor: AppColors.brown900,
+                  disabledForegroundColor: AppColors.brown500,
+                  backgroundColor: selected ? AppColors.surfaceWarm : null,
+                  minimumSize: const Size(48, 48),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 8,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                ).copyWith(
+                  side: WidgetStateProperty.resolveWith((states) {
+                    final keyboardFocus =
+                        states.contains(WidgetState.focused) &&
+                        FocusManager.instance.highlightMode ==
+                            FocusHighlightMode.traditional;
+                    return BorderSide(
+                      color: selected || keyboardFocus
+                          ? AppColors.brown700
+                          : AppColors.transparent,
+                      width: keyboardFocus ? 2 : 1,
+                    );
+                  }),
                 ),
-              ),
-            ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -144,13 +159,17 @@ class ModeHomeHeader extends StatelessWidget {
           ),
         ),
         SizedBox(height: wide ? 26 : AppSpacing.xl),
-        Text(
-          texts.title(mode),
-          style: TextStyle(
-            fontSize: wide ? 28 : 23,
-            fontWeight: FontWeight.w800,
-            height: 1.3,
-            color: AppColors.brown900,
+        Semantics(
+          header: true,
+          namesRoute: true,
+          child: Text(
+            texts.title(mode),
+            style: TextStyle(
+              fontSize: wide ? 28 : 23,
+              fontWeight: FontWeight.w800,
+              height: 1.3,
+              color: AppColors.brown900,
+            ),
           ),
         ),
         if (mode == AppMode.mealtime) ...[

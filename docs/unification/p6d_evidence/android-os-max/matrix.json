@@ -1,0 +1,138 @@
+{
+  "platform": "android",
+  "cases": [
+    {
+      "id": "os-selector",
+      "width": 411.42857142857144,
+      "height": 914.2857142857143,
+      "locale": "en",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "unifiedHomeLogo": {
+        "x": 20.0,
+        "y": 56.76190476190476,
+        "width": 126.0,
+        "height": 86.0,
+        "bottom": 142.76190476190476
+      },
+      "modeSettingsButton": {
+        "x": 343.42857142857144,
+        "y": 75.76190476190476,
+        "width": 48.0,
+        "height": 48.0,
+        "bottom": 123.76190476190476
+      },
+      "modeEntryAction_mealtime": {
+        "x": 36.0,
+        "y": 773.7619047619048,
+        "width": 339.42857142857144,
+        "height": 67.0,
+        "bottom": 840.7619047619048
+      },
+      "modeEntryAction_daily": {
+        "x": 36.0,
+        "y": 1168.7619047619048,
+        "width": 339.42857142857144,
+        "height": 112.0,
+        "bottom": 1280.7619047619048
+      }
+    },
+    {
+      "id": "os-mealtime",
+      "width": 411.42857142857144,
+      "height": 914.2857142857143,
+      "locale": "en",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "unifiedHomeLogo": {
+        "x": 20.0,
+        "y": 56.76190476190476,
+        "width": 126.0,
+        "height": 86.0,
+        "bottom": 142.76190476190476
+      },
+      "modeSegmentedControl": {
+        "x": 20.0,
+        "y": 158.76190476190476,
+        "width": 371.42857142857144,
+        "height": 128.0,
+        "bottom": 286.76190476190476
+      },
+      "modeSettingsButton": {
+        "x": 343.42857142857144,
+        "y": 75.76190476190476,
+        "width": 48.0,
+        "height": 48.0,
+        "bottom": 123.76190476190476
+      }
+    },
+    {
+      "id": "os-daily",
+      "width": 411.42857142857144,
+      "height": 914.2857142857143,
+      "locale": "en",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "unifiedHomeLogo": {
+        "x": 20.0,
+        "y": 56.76190476190476,
+        "width": 126.0,
+        "height": 86.0,
+        "bottom": 142.76190476190476
+      },
+      "modeSegmentedControl": {
+        "x": 20.0,
+        "y": 158.76190476190476,
+        "width": 371.42857142857144,
+        "height": 128.0,
+        "bottom": 286.76190476190476
+      },
+      "modeSettingsButton": {
+        "x": 343.42857142857144,
+        "y": 75.76190476190476,
+        "width": 48.0,
+        "height": 48.0,
+        "bottom": 123.76190476190476
+      }
+    },
+    {
+      "id": "os-timer-mealtime",
+      "width": 411.42857142857144,
+      "height": 914.2857142857143,
+      "locale": "en",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 48.76190476190476,
+        "width": 139.2808609008789,
+        "height": 56.0,
+        "bottom": 104.76190476190476
+      }
+    },
+    {
+      "id": "os-timer-daily",
+      "width": 411.42857142857144,
+      "height": 914.2857142857143,
+      "locale": "en",
+      "disableAnimations": false,
+      "textScale16": 2.0,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 48.76190476190476,
+        "width": 139.2808609008789,
+        "height": 56.0,
+        "bottom": 104.76190476190476
+      }
+    }
+  ],
+  "issues": [],
+  "samples": [
+    "os-selector",
+    "os-mealtime",
+    "os-daily",
+    "os-timer-mealtime",
+    "os-timer-daily"
+  ],
+  "scope": "Native renderer and isolated SQLite with fake store/audio; logical viewport overrides except os-* captures"
+}

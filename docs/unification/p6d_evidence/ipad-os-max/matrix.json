@@ -1,0 +1,138 @@
+{
+  "platform": "ios",
+  "cases": [
+    {
+      "id": "os-selector",
+      "width": 820.0,
+      "height": 1180.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 3.1176470588235294,
+      "unifiedHomeLogo": {
+        "x": 50.0,
+        "y": 32.0,
+        "width": 126.0,
+        "height": 86.0,
+        "bottom": 118.0
+      },
+      "modeSettingsButton": {
+        "x": 722.0,
+        "y": 51.0,
+        "width": 48.0,
+        "height": 48.0,
+        "bottom": 99.0
+      },
+      "modeEntryAction_mealtime": {
+        "x": 66.0,
+        "y": 839.0,
+        "width": 688.0,
+        "height": 95.0,
+        "bottom": 934.0
+      },
+      "modeEntryAction_daily": {
+        "x": 66.0,
+        "y": 1351.0,
+        "width": 688.0,
+        "height": 95.0,
+        "bottom": 1446.0
+      }
+    },
+    {
+      "id": "os-mealtime",
+      "width": 820.0,
+      "height": 1180.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 3.1176470588235294,
+      "unifiedHomeLogo": {
+        "x": 50.0,
+        "y": 44.0,
+        "width": 126.0,
+        "height": 86.0,
+        "bottom": 130.0
+      },
+      "modeSegmentedControl": {
+        "x": 50.0,
+        "y": 154.0,
+        "width": 520.0,
+        "height": 178.0,
+        "bottom": 332.0
+      },
+      "modeSettingsButton": {
+        "x": 722.0,
+        "y": 63.0,
+        "width": 48.0,
+        "height": 48.0,
+        "bottom": 111.0
+      }
+    },
+    {
+      "id": "os-daily",
+      "width": 820.0,
+      "height": 1180.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 3.1176470588235294,
+      "unifiedHomeLogo": {
+        "x": 50.0,
+        "y": 44.0,
+        "width": 126.0,
+        "height": 86.0,
+        "bottom": 130.0
+      },
+      "modeSegmentedControl": {
+        "x": 50.0,
+        "y": 154.0,
+        "width": 520.0,
+        "height": 178.0,
+        "bottom": 332.0
+      },
+      "modeSettingsButton": {
+        "x": 722.0,
+        "y": 63.0,
+        "width": 48.0,
+        "height": 48.0,
+        "bottom": 111.0
+      }
+    },
+    {
+      "id": "os-timer-mealtime",
+      "width": 820.0,
+      "height": 1180.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 3.1176470588235294,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 24.0,
+        "width": 177.56414794921875,
+        "height": 78.0,
+        "bottom": 102.0
+      }
+    },
+    {
+      "id": "os-timer-daily",
+      "width": 820.0,
+      "height": 1180.0,
+      "locale": "ko",
+      "disableAnimations": false,
+      "textScale16": 3.1176470588235294,
+      "timerHomeButton": {
+        "x": 0.0,
+        "y": 24.0,
+        "width": 177.56414794921875,
+        "height": 78.0,
+        "bottom": 102.0
+      }
+    }
+  ],
+  "issues": [],
+  "samples": [
+    "os-selector",
+    "os-mealtime",
+    "os-daily",
+    "os-timer-mealtime",
+    "os-timer-daily"
+  ],
+  "scope": "Native renderer and isolated SQLite with fake store/audio; logical viewport overrides except os-* captures"
+}

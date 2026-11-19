@@ -37,7 +37,9 @@ class ModeNavigationController {
 
   void _pushHome(AppMode mode) {
     final generation = ++_homeGeneration;
-    final route = MaterialPageRoute<void>(
+    final route = _ModeHomeRoute(
+      reduceMotion:
+          MediaQuery.maybeOf(navigator.context)?.disableAnimations ?? false,
       settings: RouteSettings(name: homeRoute(mode)),
       builder: (_) => homeBuilder(mode, () {
         if (!_isCurrentHome(generation) || _homeRoute?.isCurrent != true) {
@@ -131,4 +133,19 @@ class ModeNavigationController {
     ++_request;
     ++_homeGeneration;
   }
+}
+
+class _ModeHomeRoute extends MaterialPageRoute<void> {
+  _ModeHomeRoute({
+    required this.reduceMotion,
+    required super.builder,
+    super.settings,
+  });
+  final bool reduceMotion;
+  @override
+  Duration get transitionDuration =>
+      reduceMotion ? Duration.zero : super.transitionDuration;
+  @override
+  Duration get reverseTransitionDuration =>
+      reduceMotion ? Duration.zero : super.reverseTransitionDuration;
 }

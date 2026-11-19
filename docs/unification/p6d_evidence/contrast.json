@@ -1,0 +1,48 @@
+{
+  "scope": "Shared entry/header/banner/timer-home and unified Meal primary text; decorative borders/orange dot are redundant to selected dark outline and labels",
+  "pairs": [
+    {
+      "foreground": "brown900",
+      "background": "orange",
+      "ratio": 4.748,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "white",
+      "background": "brown900",
+      "ratio": 12.303,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "brown700",
+      "background": "cream",
+      "ratio": 8.393,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "brown500",
+      "background": "yellow",
+      "ratio": 5.02,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "brown900",
+      "background": "creamDark",
+      "ratio": 10.35,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "brown700",
+      "background": "surfaceWarm",
+      "ratio": 8.58,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "brown900",
+      "background": "white",
+      "ratio": 12.303,
+      "minimum": 4.5
+    }
+  ],
+  "original_orange_on_white": 2.592
+}

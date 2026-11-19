@@ -20,6 +20,7 @@ import '../profile/shared_app_controller.dart';
 import '../storage/storage_models.dart';
 import 'coordinated_services.dart';
 import 'session_texts.dart';
+import '../widgets/session_banner_actions.dart';
 
 enum TimerSessionSaveResult { saved, noSnapshot, busy, failed }
 
@@ -295,11 +296,15 @@ class GlobalSessionBanner extends StatelessWidget {
       Expanded(child: child),
       if (!app.isReady && app.error != null)
         Material(
-          child: TextButton(
-            key: const ValueKey('sessionRecoveryRetry'),
-            onPressed: () =>
-                unawaited(app.initialize().catchError((Object _) {})),
-            child: Text(SessionTexts(context).saveError),
+          child: SessionBannerActions(
+            actions: [
+              TextButton(
+                key: const ValueKey('sessionRecoveryRetry'),
+                onPressed: () =>
+                    unawaited(app.initialize().catchError((Object _) {})),
+                child: Text(SessionTexts(context).saveError),
+              ),
+            ],
           ),
         ),
       if (app.isReady)
@@ -312,16 +317,23 @@ class GlobalSessionBanner extends StatelessWidget {
             final owner = app.sessions;
             if (owner.error != null && owner.error is! StorageConflict) {
               return Material(
-                child: TextButton(
-                  key: const ValueKey('sessionCommandRetry'),
-                  onPressed: () => unawaited(
-                    owner.retryRecovery().catchError((Object _) {}),
-                  ),
-                  child: Text(SessionTexts(context).saveError),
+                child: SessionBannerActions(
+                  actions: [
+                    TextButton(
+                      key: const ValueKey('sessionCommandRetry'),
+                      onPressed: () => unawaited(
+                        owner.retryRecovery().catchError((Object _) {}),
+                      ),
+                      child: Text(SessionTexts(context).saveError),
+                    ),
+                  ],
                 ),
               );
             }
             final active = owner.active;
+            final navigationBusy =
+                app.purchases.state.status ==
+                VehiclePackPurchaseStatus.purchaseInProgress;
             final key = active?.key ?? owner.outcomes.firstOrNull?.key;
             final routeName =
                 appRouteObserver.currentRoute.value?.settings.name ?? '';
@@ -332,48 +344,53 @@ class GlobalSessionBanner extends StatelessWidget {
             return Material(
               key: const ValueKey('globalSessionBanner'),
               color: Theme.of(context).colorScheme.surfaceContainer,
-              child: SafeArea(
-                top: false,
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: TextButton(
-                        onPressed: () {
-                          final c = contextForNavigation();
-                          if (c != null) {
-                            unawaited(reviewUnifiedSession(c, key));
-                          }
-                        },
-                        child: Text(
-                          '${texts.modeTitle(key.mode)} · ${active?.phase == SessionPhase.arrived ? texts.arrived : texts.review}',
-                        ),
+              child: SessionBannerActions(
+                actions: [
+                  TextButton(
+                    key: const ValueKey('sessionBannerReview'),
+                    onPressed: navigationBusy
+                        ? null
+                        : () {
+                            final c = contextForNavigation();
+                            if (c != null) {
+                              unawaited(reviewUnifiedSession(c, key));
+                            }
+                          },
+                    child: Text(
+                      '${texts.modeTitle(key.mode)} · ${active?.phase == SessionPhase.arrived ? texts.arrived : texts.review}',
+                    ),
+                  ),
+                  if (active != null && owner.outcomes.isNotEmpty)
+                    TextButton(
+                      key: const ValueKey('sessionBannerResults'),
+                      onPressed: navigationBusy
+                          ? null
+                          : () {
+                              final c = contextForNavigation();
+                              if (c != null) {
+                                unawaited(
+                                  reviewUnifiedSession(
+                                    c,
+                                    owner.outcomes.first.key,
+                                  ),
+                                );
+                              }
+                            },
+                      child: Text(texts.results(owner.outcomes.length)),
+                    ),
+                  if (active?.phase == SessionPhase.arrived &&
+                      active?.alarmAcknowledged == false)
+                    TextButton.icon(
+                      key: const ValueKey('sessionBannerMute'),
+                      label: Text(texts.mute),
+                      icon: const Icon(Icons.volume_off),
+                      onPressed: () => unawaited(
+                        owner
+                            .acknowledgeAlarm(expectedKey: key)
+                            .catchError((Object _) {}),
                       ),
                     ),
-                    if (active != null && owner.outcomes.isNotEmpty)
-                      TextButton(
-                        onPressed: () {
-                          final c = contextForNavigation();
-                          if (c != null) {
-                            unawaited(
-                              reviewUnifiedSession(c, owner.outcomes.first.key),
-                            );
-                          }
-                        },
-                        child: Text(texts.results(owner.outcomes.length)),
-                      ),
-                    if (active?.phase == SessionPhase.arrived &&
-                        active?.alarmAcknowledged == false)
-                      TextButton.icon(
-                        label: Text(texts.mute),
-                        icon: const Icon(Icons.volume_off),
-                        onPressed: () => unawaited(
-                          owner
-                              .acknowledgeAlarm(expectedKey: key)
-                              .catchError((Object _) {}),
-                        ),
-                      ),
-                  ],
-                ),
+                ],
               ),
             );
           },
