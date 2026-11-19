@@ -7,7 +7,7 @@ class PtBrAvatarSetupTexts implements AvatarSetupTextSet {
 
   String get title => 'Criar o rider da criança';
   String get intro =>
-      'Crie e envie a imagem do rider que será usada no Yamyam Rider.';
+      "Crie uma imagem de rider para o Timey Rider e depois escolha aqui a imagem pronta.";
   String get selectedVehicleTitle => 'Veículo selecionado';
   String get currentAvatarModeTitle => 'Modo da imagem do rider';
   String get defaultImageMode => 'Usar imagem padrão';
@@ -23,7 +23,7 @@ class PtBrAvatarSetupTexts implements AvatarSetupTextSet {
   String get vehicleSelectionTitle => 'Veículo do rider';
   String get vehicleSelectionSubtitle => 'Referência do prompt';
   String get compositePreviewTitle => 'Prévia';
-  String get compositePreviewSubtitle => 'Usar este visual no Yamyam Rider?';
+  String get compositePreviewSubtitle => 'Usar este visual no Timey Rider?';
   String get defaultPreviewTitle => 'Prévia da imagem padrão';
   String get useDefaultImageButton => 'Usar imagem padrão';
   String get adjustmentTitle => 'Ajustar posição do rider';
@@ -45,19 +45,18 @@ class PtBrAvatarSetupTexts implements AvatarSetupTextSet {
   String get promptCollapseLabel => 'Fechar prompt';
   String get promptToggleSemanticLabel => 'Abrir e fechar prompt do rider';
   String get copyPromptButton => 'Copiar prompt';
-  String get uploadTitle => 'Enviar imagem do rider';
+  String get uploadTitle => 'Importar imagem do rider';
   String get uploadInstructions =>
-      'Envie uma imagem quadrada do rider criada em um serviço externo de IA.\n'
-      'Fica mais natural com o rosto centralizado e fundo transparente.';
-  String get uploadingButton => 'Enviando';
-  String get reuploadButton => 'Enviar de novo';
-  String get uploadButton => 'Enviar imagem do rider';
+      'Escolha uma imagem quadrada feita com app de fotos ou serviço externo de IA.\n'
+      "Funciona melhor quando o rosto está centralizado em fundo transparente.";
+  String get uploadingButton => 'Importando';
+  String get reuploadButton => 'Escolher de novo';
+  String get uploadButton => 'Escolher imagem do rider';
   String get selectedImageFallback => 'Imagem de rider selecionada';
   String get privacyNote =>
-      'O app não cria imagens de IA nem envia fotos da criança por conta própria.\n'
-      'A seleção de fotos/imagens só abre quando um responsável inicia, e a imagem escolhida fica salva apenas neste dispositivo.\n'
-      'Crie a imagem no serviço externo escolhido e adicione ao Yamyam Rider apenas a imagem final do rider.\n'
-      'Antes de usar um serviço externo, confira como ele trata fotos e dados pessoais.';
+      "Este app não cria imagens de IA nem envia a foto da criança por conta própria.\n"
+      'Escolha uma imagem pronta deste dispositivo. O Timey Rider salva localmente e não envia para um servidor.\n'
+      'Confira as políticas de fotos e privacidade antes de usar um serviço externo.';
 
   String get guidePopupTitle => 'Guia para criar o rider';
   String get guideReplayTooltip => 'Ver guia de novo';
@@ -69,13 +68,13 @@ class PtBrAvatarSetupTexts implements AvatarSetupTextSet {
       'Use a função de recortar pessoa ou remover fundo no Galaxy, iPhone ou outro app de fotos para salvar apenas o rosto da criança em um formato perto do quadrado.';
   String get guidePopupMethod2Title => '2. Usar um serviço de IA';
   String get guidePopupMethod2Body =>
-      '“Envie uma imagem quadrada do rider criada em um serviço externo de IA.”';
+      'Escolha uma imagem quadrada de rider criada com um serviço externo de IA.';
   String get guidePopupPrivacyTitle =>
       '🔒 Por que o app não processa a imagem automaticamente?';
   String get guidePopupPrivacyBody =>
-      'Como o app não recorta nem transforma fotos em servidores, ele não envia a foto original para um servidor externo para processamento. A seleção só abre quando um responsável inicia, e a imagem escolhida fica salva apenas neste dispositivo.';
-  String get guidePopupSafetyTitle => '🛡️ Usado apenas neste dispositivo';
+      "O app importa a imagem do rider que você preparar. Não gera imagens com IA nem envia fotos aos nossos servidores.";
+  String get guidePopupSafetyTitle => "🛡️ Imagens e privacidade";
   String get guidePopupSafetyBody =>
-      'A imagem preparada pelo responsável e registrada no app fica salva dentro do celular. Ela é usada localmente, sem servidor, login, publicidade ou analítica.';
+      "As imagens escolhidas ficam no armazenamento do app no dispositivo e não são enviadas aos nossos servidores. Os backups dependem das configurações do dispositivo. Consulte a política de privacidade antes de fornecer fotos a um serviço externo.";
   String get guidePopupConfirmButton => 'Confirmar';
 }

@@ -5,7 +5,7 @@ import '../text_sets.dart';
 class EnFirstRunOnboardingTexts implements FirstRunOnboardingTextSet {
   const EnFirstRunOnboardingTexts();
 
-  String get title => 'Before your first Yamyam ride';
+  String get title => 'Before your first meal ride';
   String get subtitle => 'Turn mealtime into a gentle little journey.';
   String get previousButtonLabel => 'Back';
   String get nextButtonLabel => 'Next';
@@ -19,7 +19,7 @@ class EnFirstRunOnboardingTexts implements FirstRunOnboardingTextSet {
       body:
           'Some days, even one more bite can feel far away.\n'
           'Parents can feel tired, and children can start to feel pressured.\n'
-          'Yamyam Rider helps replace repeated reminders with a gentle meal flow.',
+          'Mealtime in Timey Rider helps replace repeated reminders with a gentle meal flow.',
       bullets: [
         'Children can see time moving forward.',
         'Parents can rely on a simple visual rhythm.',
@@ -52,7 +52,7 @@ class EnFirstRunOnboardingTexts implements FirstRunOnboardingTextSet {
       emoji: '🌱',
       title: 'It does not have to be perfect',
       body:
-          'Yamyam Rider is not here to judge your child. It is a gentle tool for supporting today’s meal rhythm.',
+          'Mealtime in Timey Rider is not here to judge your child. It is a gentle tool for supporting today’s meal rhythm.',
       bullets: [
         'Pausing is not a failure.',
         'Incomplete records are guidance for the next try.',

@@ -10,7 +10,7 @@ class PtBrUserGuideTexts implements UserGuideTextSet {
       'Confira ingredientes, vídeos de incentivo e regras dos adesivos.';
   String get introTitle => 'Guia para responsáveis';
   String get introBody =>
-      'Antes de usar o Yamyam Rider, você pode revisar o ritmo da refeição e as regras do app. Também ajuda outros cuidadores que acompanham a criança.';
+      'Antes de usar o modo de refeições do Timey Rider, você pode revisar o ritmo da refeição e as regras do app. Também ajuda outros cuidadores que acompanham a criança.';
   String get basicFlowTitle => startCourseTitle;
   String get ingredientsTitle => roadIngredientsTitle;
   String get motivationTitle => 'Vídeos de incentivo';
@@ -18,9 +18,9 @@ class PtBrUserGuideTexts implements UserGuideTextSet {
   String get historyTitle => historyRewardsTitle;
   String get guardianTipsTitle => 'Dicas para responsáveis';
 
-  String get whatIsYamyamTitle => 'O que é o Yamyam Rider?';
+  String get whatIsYamyamTitle => 'O que é o modo de refeições?';
   List<String> get whatIsYamyamItems => const [
-    'É um app que transforma a refeição em uma rota divertida, não apenas em uma contagem regressiva.',
+    'Yamyam é o modo de refeições do Timey Rider. Ele transforma a hora de comer em uma rota divertida.',
     'A criança escolhe um veículo e acompanha a rota durante o tempo definido para ajustar o ritmo da refeição.',
     'No final, um responsável confirma se a refeição terminou e define o status.',
   ];

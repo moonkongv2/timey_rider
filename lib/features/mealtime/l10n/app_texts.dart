@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import '../../../shared/l10n/mode_texts.dart';
+
 import 'en/common.dart';
 import 'en/avatar_setup.dart';
 import 'en/first_run_onboarding.dart';
@@ -66,6 +68,7 @@ class AppTextBundle {
   const AppTextBundle({
     required this.avatarSetup,
     required this.common,
+    required this.mode,
     required this.firstRunOnboarding,
     required this.home,
     required this.mealIngredient,
@@ -80,6 +83,7 @@ class AppTextBundle {
 
   final AvatarSetupTextSet avatarSetup;
   final CommonTextSet common;
+  final ModeTextSet mode;
   final FirstRunOnboardingTextSet firstRunOnboarding;
   final HomeTextSet home;
   final MealIngredientTextSet mealIngredient;
@@ -102,6 +106,7 @@ abstract final class AppTexts {
   ];
 
   static const ko = AppTextBundle(
+    mode: ModeTexts.ko,
     avatarSetup: AvatarSetupTexts(),
     common: CommonTexts(),
     firstRunOnboarding: FirstRunOnboardingTexts(),
@@ -117,6 +122,7 @@ abstract final class AppTexts {
   );
 
   static const en = AppTextBundle(
+    mode: ModeTexts.en,
     avatarSetup: EnAvatarSetupTexts(),
     common: EnCommonTexts(),
     firstRunOnboarding: EnFirstRunOnboardingTexts(),
@@ -132,6 +138,7 @@ abstract final class AppTexts {
   );
 
   static const ja = AppTextBundle(
+    mode: ModeTexts.ja,
     avatarSetup: JaAvatarSetupTexts(),
     common: JaCommonTexts(),
     firstRunOnboarding: JaFirstRunOnboardingTexts(),
@@ -147,6 +154,7 @@ abstract final class AppTexts {
   );
 
   static const es = AppTextBundle(
+    mode: ModeTexts.es,
     avatarSetup: EsAvatarSetupTexts(),
     common: EsCommonTexts(),
     firstRunOnboarding: EsFirstRunOnboardingTexts(),
@@ -162,6 +170,7 @@ abstract final class AppTexts {
   );
 
   static const ptBr = AppTextBundle(
+    mode: ModeTexts.ptBr,
     avatarSetup: PtBrAvatarSetupTexts(),
     common: PtBrCommonTexts(),
     firstRunOnboarding: PtBrFirstRunOnboardingTexts(),

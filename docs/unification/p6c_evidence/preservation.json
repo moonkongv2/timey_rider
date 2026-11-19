@@ -1,0 +1,33 @@
+{
+  "base_head": "8314788",
+  "groups": {
+    "release_gate": {
+      "checked": 3,
+      "changed": []
+    },
+    "versions_dependencies": {
+      "checked": 2,
+      "changed": []
+    },
+    "platform_configuration": {
+      "checked": 81,
+      "changed": []
+    },
+    "sqlite_storage": {
+      "checked": 4,
+      "changed": []
+    },
+    "purchase_implementation": {
+      "checked": 5,
+      "changed": []
+    },
+    "session_safety_logic": {
+      "checked": 5,
+      "changed": []
+    },
+    "approved_visual_assets": {
+      "checked": 305,
+      "changed": []
+    }
+  }
+}

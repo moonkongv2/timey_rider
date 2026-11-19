@@ -5,7 +5,7 @@ import '../text_sets.dart';
 class PtBrFirstRunOnboardingTexts implements FirstRunOnboardingTextSet {
   const PtBrFirstRunOnboardingTexts();
 
-  String get title => 'Antes da primeira rota Yamyam';
+  String get title => 'Antes do primeiro percurso de refeição';
   String get subtitle =>
       'Transforme a refeição em um passeio leve e acolhedor.';
   String get previousButtonLabel => 'Voltar';
@@ -20,7 +20,7 @@ class PtBrFirstRunOnboardingTexts implements FirstRunOnboardingTextSet {
       body:
           'Quando o adulto repete "só mais uma colherada", ele também se cansa\n'
           'e a refeição pode ficar pesada para a criança.\n'
-          'O Yamyam Rider cria um ritmo de refeição seguindo uma rota divertida, sem pressa.',
+          'O modo de refeições do Timey Rider cria um ritmo de refeição seguindo uma rota divertida, sem pressa.',
       bullets: [
         'A criança consegue ver o tempo passar.',
         'Ajuda a reduzir lembretes repetidos.',
@@ -53,7 +53,7 @@ class PtBrFirstRunOnboardingTexts implements FirstRunOnboardingTextSet {
       emoji: '🌱',
       title: 'Não precisa ser perfeito',
       body:
-          'O Yamyam Rider não avalia a criança.\nEle ajuda a hora da refeição a ficar um pouco mais tranquila.',
+          'O modo de refeições do Timey Rider não avalia a criança.\nEle ajuda a hora da refeição a ficar um pouco mais tranquila.',
       bullets: [
         'A cada dia, a criança pratica o ritmo da refeição.',
         'Não concluir não é falhar; é informação para a próxima tentativa.',

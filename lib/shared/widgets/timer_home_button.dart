@@ -43,6 +43,11 @@ class TimerHomeButton extends StatelessWidget {
             child: CircularProgressIndicator(strokeWidth: 2),
           )
         : const Icon(Icons.arrow_back_rounded, size: 24),
-    label: Text(SessionTexts(context).home),
+    label: Text(
+      SessionTexts(context).home,
+      semanticsLabel: busy
+          ? SessionTexts(context).wait
+          : SessionTexts(context).homeSemantics,
+    ),
   );
 }

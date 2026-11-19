@@ -5,7 +5,7 @@ import '../text_sets.dart';
 class HomeTexts implements HomeTextSet {
   const HomeTexts();
 
-  String get subtitle => '오늘도 냠냠 코스를 달려볼까?';
+  String get subtitle => '오늘도 얌얌 코스를 달려볼까?';
   String get heroMissionSubtitle => '라이더가 맛있는 완주를 기다리고 있어요';
   String get todayVehicleTitle => '오늘의 빠방';
   String get morningCourse => '15분 코스';
@@ -42,7 +42,7 @@ class HomeTexts implements HomeTextSet {
   String normalCourse(int minutes) => '$minutes분 보통 코스';
   String alternateCourse(int minutes) => '$minutes분 코스';
   String heroMissionTitle(String childName) =>
-      '${_casualKoreanName(childName)}의 냠냠 미션';
+      '${_casualKoreanName(childName)}의 얌얌 미션';
   String alternateCourseSubtitle(int minutes) {
     return switch (minutes) {
       15 => '가볍게 워밍업',
@@ -53,7 +53,7 @@ class HomeTexts implements HomeTextSet {
   }
 
   String progressTitle(String childName) =>
-      '${_casualKoreanName(childName)}의 냠냠 기록';
+      '${_casualKoreanName(childName)}의 얌얌 기록';
   String mealCount(int count) => '$count번';
   String stickerKindCount(int count) => '$count개';
   String stickerCount(int count) => '$count장';

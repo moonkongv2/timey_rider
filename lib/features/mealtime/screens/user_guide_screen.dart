@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/profile/shared_app_scope.dart';
+
 import '../config/app_feature_flags.dart';
 import '../l10n/app_texts.dart';
 import '../../../theme/app_colors.dart';
@@ -18,6 +20,8 @@ class UserGuideScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final texts = AppTexts.of(context).userGuide;
     final textTheme = Theme.of(context).textTheme;
+    final unified = SharedAppScope.maybeOf(context) != null;
+    final modeTexts = AppTexts.of(context).mode;
 
     return Scaffold(
       appBar: AppBar(title: Text(texts.title)),
@@ -118,10 +122,19 @@ class UserGuideScreen extends StatelessWidget {
             items: texts.historyRewardsItems,
             accentColor: AppColors.surfaceBlue,
           ),
+          if (unified)
+            _GuideSectionCard(
+              icon: Icons.swap_horiz_rounded,
+              title: modeTexts.sharedModesGuideTitle,
+              items: modeTexts.sharedModesGuideItems,
+              accentColor: AppColors.surfaceBlue,
+            ),
           _GuideSectionCard(
             icon: Icons.exit_to_app_rounded,
             title: texts.exitResumeTitle,
-            items: texts.exitResumeItems,
+            items: unified
+                ? modeTexts.timerExitGuideItems
+                : texts.exitResumeItems,
             accentColor: AppColors.surfaceMint,
           ),
           _GuideSectionCard(

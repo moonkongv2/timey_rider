@@ -9,7 +9,7 @@ class JaUserGuideTexts implements UserGuideTextSet {
   String get subtitle => '食材、応援動画、シールのルールを確認します。';
   String get introTitle => '保護者ガイド';
   String get introBody =>
-      'Yamyam Riderを始める前に、食事の流れとアプリのルールを確認できます。保護者だけでなく、食事を一緒に支える方にも役立ちます。';
+      'Timey Riderの食事モードを始める前に、食事の流れとアプリのルールを確認できます。保護者だけでなく、食事を一緒に支える方にも役立ちます。';
   String get basicFlowTitle => startCourseTitle;
   String get ingredientsTitle => roadIngredientsTitle;
   String get motivationTitle => '応援動画';
@@ -17,9 +17,9 @@ class JaUserGuideTexts implements UserGuideTextSet {
   String get historyTitle => historyRewardsTitle;
   String get guardianTipsTitle => '保護者の使い方ヒント';
 
-  String get whatIsYamyamTitle => 'Yamyam Riderはどんなアプリですか？';
+  String get whatIsYamyamTitle => '食事モードとは？';
   List<String> get whatIsYamyamItems => const [
-    '食事時間をただのカウントダウンではなく、楽しいコース走行のように感じられるアプリです。',
+    'Timey Riderの食事モード「Yamyam」は、食事時間を楽しいコースのライドに変えます。',
     'お子さまがのりものを選び、決めた時間のあいだコースを進みながら食事のペースを合わせます。',
     '最後に保護者が食事を終えたか確認し、完了かどうかを決めます。',
   ];

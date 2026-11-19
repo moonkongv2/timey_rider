@@ -9,7 +9,7 @@ class UserGuideTexts implements UserGuideTextSet {
   String get subtitle => '식재료, 응원 영상, 스티커 규칙을 확인해요.';
   String get introTitle => '보호자 가이드';
   String get introBody =>
-      '냠냠 라이더를 시작하기 전에 식사 흐름과 앱 규칙을 한눈에 확인할 수 있어요. 부모님뿐 아니라 아이의 식사를 함께 돕는 보호자도 참고할 수 있어요.';
+      'Timey Rider의 식사 모드를 시작하기 전에 식사 흐름과 앱 규칙을 한눈에 확인할 수 있어요. 부모님뿐 아니라 아이의 식사를 함께 돕는 보호자도 참고할 수 있어요.';
   String get basicFlowTitle => startCourseTitle;
   String get ingredientsTitle => roadIngredientsTitle;
   String get motivationTitle => '동기부여 영상';
@@ -17,9 +17,9 @@ class UserGuideTexts implements UserGuideTextSet {
   String get historyTitle => historyRewardsTitle;
   String get guardianTipsTitle => '보호자 사용 팁';
 
-  String get whatIsYamyamTitle => '냠냠 라이더는 어떤 앱인가요?';
+  String get whatIsYamyamTitle => '얌얌 식사 모드는 무엇인가요?';
   List<String> get whatIsYamyamItems => const [
-    '식사 시간을 단순한 카운트다운이 아니라 신나는 코스 주행처럼 느끼게 해주는 앱이에요.',
+    'Timey Rider의 식사 모드는 식사 시간을 즐거운 얌얌 코스 주행으로 바꿔줘요.',
     '아이가 차량을 고르고, 정해진 시간 동안 코스를 따라가며 식사 페이스를 맞춰요.',
     '마지막에는 보호자가 식사를 마쳤는지 확인해 완료 여부를 정해요.',
   ];

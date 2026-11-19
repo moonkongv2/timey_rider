@@ -10,7 +10,7 @@ class EsUserGuideTexts implements UserGuideTextSet {
       'Revisa ingredientes, vídeos de ánimo y reglas de pegatinas.';
   String get introTitle => 'Guía para adultos';
   String get introBody =>
-      'Antes de usar Yamyam Rider, puedes revisar el ritmo de comida y las reglas de la app. También sirve para otros cuidadores que acompañan al peque.';
+      'Antes de usar el modo de comidas de Timey Rider, puedes revisar el ritmo de comida y las reglas de la app. También sirve para otros cuidadores que acompañan al peque.';
   String get basicFlowTitle => startCourseTitle;
   String get ingredientsTitle => roadIngredientsTitle;
   String get motivationTitle => 'Vídeos de ánimo';
@@ -18,9 +18,9 @@ class EsUserGuideTexts implements UserGuideTextSet {
   String get historyTitle => historyRewardsTitle;
   String get guardianTipsTitle => 'Consejos para adultos';
 
-  String get whatIsYamyamTitle => '¿Qué es Yamyam Rider?';
+  String get whatIsYamyamTitle => '¿Qué es el modo de comidas?';
   List<String> get whatIsYamyamItems => const [
-    'Es una app que convierte la comida en una ruta divertida, no solo en una cuenta atrás.',
+    'Yamyam es el modo de comidas de Timey Rider. Convierte la hora de comer en una ruta divertida.',
     'El peque elige un vehículo y sigue la ruta durante el tiempo marcado para acompasar la comida.',
     'Al final, un adulto confirma si la comida terminó y decide el estado.',
   ];

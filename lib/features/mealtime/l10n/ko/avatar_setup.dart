@@ -6,7 +6,7 @@ class AvatarSetupTexts implements AvatarSetupTextSet {
   const AvatarSetupTexts();
 
   String get title => '우리 아이 라이더 만들기';
-  String get intro => '냠냠 라이더에 사용할 아이 라이더 이미지를 만든 뒤 업로드해 주세요.';
+  String get intro => 'Timey Rider에 사용할 아이 라이더 이미지를 만든 뒤 선택해 주세요.';
   String get selectedVehicleTitle => '현재 선택한 차량';
   String get currentAvatarModeTitle => '현재 라이더 모드';
   String get defaultImageMode => '기본 이미지 사용';
@@ -19,7 +19,7 @@ class AvatarSetupTexts implements AvatarSetupTextSet {
   String get vehicleSelectionTitle => '라이더를 태울 차량';
   String get vehicleSelectionSubtitle => '프롬프트 기준';
   String get compositePreviewTitle => '합성 미리보기';
-  String get compositePreviewSubtitle => '이 모습으로 냠냠 라이더를 탈까요?';
+  String get compositePreviewSubtitle => '이 모습으로 Timey Rider를 탈까요?';
   String get defaultPreviewTitle => '기본 이미지 미리보기';
   String get useDefaultImageButton => '기본 이미지로 사용하기';
   String get adjustmentTitle => '라이더 위치 조정';
@@ -40,18 +40,17 @@ class AvatarSetupTexts implements AvatarSetupTextSet {
   String get promptCollapseLabel => '프롬프트 접기';
   String get promptToggleSemanticLabel => '라이더 이미지 프롬프트 열고 닫기';
   String get copyPromptButton => '프롬프트 복사하기';
-  String get uploadTitle => '라이더 이미지 업로드';
+  String get uploadTitle => '라이더 이미지 가져오기';
   String get uploadInstructions =>
-      '외부 AI 서비스에서 만든 정사각형 라이더 이미지를 업로드해 주세요.\n'
+      '사진 앱이나 외부 AI 서비스에서 만든 정사각형 라이더 이미지를 선택해 주세요.\n'
       '아이 얼굴이 중앙에 있고 투명 배경이면 가장 자연스러워요.';
-  String get uploadingButton => '업로드 중';
-  String get reuploadButton => '다시 업로드';
-  String get uploadButton => '라이더 이미지 업로드';
+  String get uploadingButton => '가져오는 중';
+  String get reuploadButton => '다시 선택';
+  String get uploadButton => '라이더 이미지 선택';
   String get selectedImageFallback => '선택한 라이더 이미지';
   String get privacyNote =>
       '앱이 직접 AI 이미지를 만들거나 아이 사진을 업로드하지는 않아요.\n'
-      '사진/이미지 선택은 보호자가 직접 누를 때만 열리며, 선택한 라이더 이미지는 이 기기 안에만 저장돼요.\n'
-      '사용자가 선택한 외부 AI 서비스에서 이미지를 만든 뒤, 완성된 라이더 이미지만 냠냠 라이더에 추가해 주세요.\n'
+      '이 기기에서 완성된 라이더 이미지를 선택하면 Timey Rider가 로컬에만 저장하고 서버로 보내지 않아요.\n'
       '외부 서비스 이용 전 사진/개인정보 처리 방침을 확인해 주세요.';
 
   String get guidePopupTitle => '우리 아이 라이더 만들기 안내';
@@ -63,13 +62,12 @@ class AvatarSetupTexts implements AvatarSetupTextSet {
   String get guidePopupMethod1Body =>
       '갤럭시나 아이폰의 기본 사진 앱에서 제공하는 \'피사체 오려내기(배경 지우기)\' 기능을 사용해 아이의 얼굴 부분만 정사각형에 가깝게 잘라내어 저장해 주세요.';
   String get guidePopupMethod2Title => '2. AI 서비스 활용하기';
-  String get guidePopupMethod2Body =>
-      '“외부 AI 서비스에서 만든 정사각형 라이더 이미지를 업로드해 주세요.”';
+  String get guidePopupMethod2Body => '“외부 AI 서비스에서 만든 정사각형 라이더 이미지를 선택해 주세요.”';
   String get guidePopupPrivacyTitle => '🔒 왜 앱에서 자동으로 이미지를 처리하지 않나요?';
   String get guidePopupPrivacyBody =>
-      '앱 안에서 사진을 정교하게 오려내거나 변환하지 않기 때문에 원본 사진을 외부 서버로 보내 처리하지 않습니다. 사진/이미지 선택은 보호자가 직접 시작할 때만 열리며, 선택한 라이더 이미지는 이 기기 안에만 저장됩니다.';
-  String get guidePopupSafetyTitle => '🛡️ 기기 안에서만 사용돼요';
+      "앱은 보호자가 준비한 라이더 이미지를 가져오는 방식입니다. AI 이미지를 직접 생성하거나 사진을 저희 서버로 전송하지 않습니다.";
+  String get guidePopupSafetyTitle => "🛡️ 이미지 저장과 개인정보";
   String get guidePopupSafetyBody =>
-      '부모님께서 준비해 이 앱에 등록하신 라이더 이미지는 사용 중인 스마트폰 기기 내부에 저장됩니다. 서버, 로그인, 광고, 분석 도구 없이 로컬에서만 사용됩니다.';
+      "선택한 라이더 이미지는 기기의 앱 저장 공간에 보관되며 저희 서버로 업로드되지 않습니다. 시스템 백업 여부는 기기 설정에 따라 달라집니다. 외부 서비스에 사진을 제공하기 전 해당 개인정보 처리방침을 확인해 주세요.";
   String get guidePopupConfirmButton => '확인';
 }

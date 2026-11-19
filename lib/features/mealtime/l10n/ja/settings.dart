@@ -38,7 +38,7 @@ class JaSettingsTexts implements SettingsTextSet {
   String get vehicleSelection => 'のりものを選ぶ';
   String get childNameTitle => 'お子さまの名前';
   String get childNameFieldLabel => '名前';
-  String get childNameSetupTitle => '今日はだれがYamyam Riderに乗る？';
+  String get childNameSetupTitle => '今日はだれが乗りますか？';
   String get childNameSetupSubtitle => 'まずお子さまの名前を教えてください。';
   String get saveChildName => '名前を保存';
   String get childNameRequiredMessage => 'お子さまの名前を入力してください。';

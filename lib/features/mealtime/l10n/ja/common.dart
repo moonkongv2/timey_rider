@@ -13,7 +13,7 @@ class JaCommonTexts implements CommonTextSet {
   String get defaultChildName => 'ハル';
   String get complete => '完了';
   String get finishPointSemanticLabel => 'ゴール地点';
-  String get home => 'ホーム';
+  String get home => 'ホームへ';
   String get notYet => 'まだ';
   String get restartRide => 'もう一度出発';
   String get settings => '設定';

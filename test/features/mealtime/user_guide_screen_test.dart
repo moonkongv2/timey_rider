@@ -69,7 +69,7 @@ void main() {
       find.text('Review ingredients, motivation videos, and sticker rules.'),
       findsOneWidget,
     );
-    expect(find.text('What is Yamyam Rider?'), findsOneWidget);
+    expect(find.text('What is Mealtime mode?'), findsOneWidget);
 
     await tester.scrollUntilVisible(
       find.text('Road ingredients'),

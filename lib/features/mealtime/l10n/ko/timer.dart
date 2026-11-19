@@ -5,16 +5,16 @@ import '../text_sets.dart';
 class TimerTexts implements TimerTextSet {
   const TimerTexts();
 
-  String get courseTitle => '오늘의 냠냠코스';
+  String get courseTitle => '오늘의 얌얌코스';
   String get progressJustStarted => '출발했어요!';
   String get progressGoingWell => '잘 가고 있어요!';
   String get progressPastHalfway => '벌써 많이 왔어요!';
   String get progressAlmostThere => '거의 도착했어요!';
   String get progressArrived => '도착했어요!';
   String get completeDialogTitle => '식사를 완료했어?';
-  String get completeDialogMessage => '오늘의 냠냠코스를 마무리할까?';
+  String get completeDialogMessage => '오늘의 얌얌코스를 마무리할까?';
   String get exitDialogTitle => '코스를 그만할까요?';
-  String get exitDialogMessage => '지금 나가면 진행 중인 냠냠코스가 저장되지 않아요.';
+  String get exitDialogMessage => '지금 나가면 진행 중인 얌얌코스가 저장되지 않아요.';
   String get exitDialogCancelButton => '계속하기';
   String get exitDialogConfirmButton => '그만하기';
   String get pauseButton => '일시정지';

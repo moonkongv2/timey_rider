@@ -5,7 +5,7 @@ import '../text_sets.dart';
 class JaFirstRunOnboardingTexts implements FirstRunOnboardingTextSet {
   const JaFirstRunOnboardingTexts();
 
-  String get title => 'Yamyam Riderを始める前に';
+  String get title => '食事モードを始める前に';
   String get subtitle => '食事時間を、無理のない楽しいライドに変えます。';
   String get previousButtonLabel => '戻る';
   String get nextButtonLabel => '次へ';
@@ -19,7 +19,7 @@ class JaFirstRunOnboardingTexts implements FirstRunOnboardingTextSet {
       body:
           'もう一口をすすめるうちに保護者も疲れ、\n'
           'お子さまにとって食事時間が重く感じられることがあります。\n'
-          'Yamyam Riderは急かす代わりに、楽しいコースを進む食事の流れを作ります。',
+          'Timey Riderの食事モードは急かす代わりに、楽しいコースを進む食事の流れを作ります。',
       bullets: ['時間の流れを目で感じられます。', 'くり返し声をかける負担を減らします。', '今日の小さな挑戦を応援します。'],
     ),
     FirstRunOnboardingSlideText(
@@ -46,7 +46,7 @@ class JaFirstRunOnboardingTexts implements FirstRunOnboardingTextSet {
     FirstRunOnboardingSlideText(
       emoji: '🌱',
       title: '完璧でなくても大丈夫',
-      body: 'Yamyam Riderはお子さまを評価するアプリではありません。\n食事時間が少し楽しくなるよう手助けする道具です。',
+      body: 'Timey Riderの食事モードはお子さまを評価するアプリではありません。\n食事時間が少し楽しくなるよう手助けする道具です。',
       bullets: [
         '毎日の食事の流れに少しずつ慣れていきます。',
         '未完了は失敗ではなく、次のための記録です。',

@@ -1,7 +1,7 @@
 # P6 공용 진입·모드 탐색 UX 및 현지화 구현 계획
 
-개정: 2026-11-15. **r1 기반 S1+B2 / 현재 여백 / 타이머 `홈으로` 글자 표시 승인 후 P6-b 구현 완료. P6-c/d 미착수, release gate 유지**.
-제품 소유자가 시안을 검토하고 `S1, B2, 지금 정도 여백 좋음, 홈으로 글자도 보이게`를 선택하고 이후 P6-b만 구현하도록 지시했다. [시안 갤러리](p6a_proposals/index.html)·[비교/측정/안전 보고서](p6a_proposals/REPORT_KO.md), 선택 기록은 §9, 현재 구현·검증 범위는 §10과 [P6-b 구현 보고서](P6B_IMPLEMENTATION_REPORT_KO.md)를 따른다.
+개정: 2026-11-19. **r1 기반 S1+B2 / 현재 여백 / 타이머 `홈으로` 승인 후 P6-b와 P6-c 구현 완료. P6-d/P7 미착수, release gate 유지**.
+제품 소유자가 시안을 검토하고 `S1, B2, 지금 정도 여백 좋음, 홈으로 글자도 보이게`를 선택하고 이후 P6-b만 구현하도록 지시했다. 11월19일 단계별 커밋과 다음 작업을 지시해 P6-c를 수행했다. [시안 갤러리](p6a_proposals/index.html)·[비교/측정/안전 보고서](p6a_proposals/REPORT_KO.md), 선택 기록은 §9, P6-b 결과는 §10과 [보고서](P6B_IMPLEMENTATION_REPORT_KO.md), 현재 P6-c 결과는 §11과 [보고서](P6C_IMPLEMENTATION_REPORT_KO.md)를 따른다.
 P6 이전 선택 화면과 주황색 텍스트·화살표 `모드 변경` 컨트롤은 동작 검증용 프로토타입이었다. P5 기능 검증은 시각 디자인 승인을 뜻하지 않는다. 이 문서는 [02의 P6](02_MIGRATION_PLAN_KO.md)와 [04의 선택·전환 설계](04_UX_NAVIGATION_KO.md)를 구체화하며, 기존 segmented control 미채택·selector 경유 2탭 전환 결정을 대체한다.
 
 계획 개정 후 P6-a에서 정적 시안과 비교 자료를 제작했다. P6-a 당시에는 production UI 코드·자산·번역을 구현하지 않았다. **전체 범위 승인, 구조 비교, 이전 agy 계획 리뷰의 지적 없음은 시각 디자인 승인이 아니다.** 세 화면의 시안과 브랜딩 비교 후 제품 소유자의 선택·구현 지시를 기록하고 P6-b를 수행했다. 시안 제작/제출 자체를 승인으로 기록하지 않는다.
@@ -160,7 +160,7 @@ P6-a는 문구/아키텍처 표로 끝내지 않는다. **초기 mode 선택 화
 |---|---|---|
 | P6-a 구체적 시각 제안·검토 | §2.4 세 화면의 실제 크기 시안·양 홈 S1/S2 비교·dropdown 평가·B1/B2 브랜드 비교·현재 타이머 탐색 확인/최소안 | **r1 제안 제출·검토 및 S1+B2/현재 여백/`홈으로` 글자 표시 선택 기록 완료**, §9 |
 | P6-b 승인 시각안 구현 | 승인된 selector/header·두 홈 전환만 최소 적용, P5 guard 재사용; 승인한 경우에만 타이머 홈 control 최소 보강 | **구현 완료**, §10. native Flutter 11장, 1탭·동일 mode no-op·안전한 timer→home·stack/session 회귀 증거는 구현 보고서. 전체 수락은 P6-c/d 후 별도 |
-| P6-c 5언어·제품 정리 | 공용 ModeTextSet, 기존 SessionTexts 용어 일치, 승인된 sub-brand 처리·기능 번들 점검, 홈 복귀 semantics·parent gate·설명 초안 | 5언어 key/placeholder·문구 검수, 승인한 브랜드 위계·gate/구매 동작 유지 |
+| P6-c 5언어·제품 정리 | 공용 ModeTextSet, 기존 SessionTexts 용어 일치, 승인된 sub-brand 처리·기능 번들 점검, 홈 복귀 semantics·parent gate·설명 초안 | **구현·자동 검증 완료**, §11. 5언어 key/입력·브랜드 점검과 문구 정리. 원어민 최종 감수·기기/접근성 전체 검증은 후속 수락 범위 |
 | P6-d 검증·인계 | 위 크기/글자/언어 매트릭스, 접근성·timer 탐색·P5/기존 양 mode 회귀, analyze | [05](05_TEST_RELEASE_PLAN_KO.md) P6 gate 증거·승인 시안 대비 차이·실패/미실행·수동 확인 목록. P7 실기기/출시 gate는 별도 |
 
 실제 변경 예상 경계는 `mode_selection_screen.dart`, `mode_home_header.dart`, 양 `home_screen.dart`의 헤더, `ModeNavigationController`와 `UnifiedModeShell`/`SharedModeHome`/`MealtimeHome`의 callback 연결, 관련 l10n·테스트다. 타이머는 §2.6에서 필요성이 확인·승인된 leading/back target·label과 exit 호출부의 최소 안전 보강만 예외로 허용한다. root 세션·보상 계산·저장·구매 owner를 UI 개선 명목으로 리팩토링하지 않는다. 새 의존성은 기본적으로 필요 없다.
@@ -214,3 +214,11 @@ P6-a는 문구/아키텍처 표로 끝내지 않는다. **초기 mode 선택 화
 - [구현 보고서](P6B_IMPLEMENTATION_REPORT_KO.md), [r1 대조 갤러리](p6b_evidence/index.html), [검증 결과](p6b_evidence/unit-tests.json), [변경·보존 근거](p6b_evidence/source-manifest.json)에 현재 소스의 증거를 남겼다. 전체 테스트 1,055개 통과/1개 opt-in skip, 별도 opt-in 1개 통과, analyze 및 Android debug/iOS simulator 빌드 통과다.
 - P6-c/d/P7은 수행하지 않았다. 새 control에 필요한 5언어 문구는 기존 `SessionTexts`로 연결했지만 공용 번들 통합·번역/브랜드 전체 검수·기기/글자/보조기술 매트릭스 완료로 간주하지 않는다. A01~A12 전체 수락 체크는 유지한다.
 - release gate, SQLite 스키마, Bundle/IAP ID, 구매/복원 정책, 버전/빌드 번호, 기존 자산은 유지했다. Yamyam 저장소 수정·commit·push는 하지 않았다. 추가 제품 선택 없이 P6-c 인계 가능하며 현재 작업은 P6-b에서 종료한다.
+
+## 11. P6-c 결과와 P6-d 인계
+
+- 2026-11-19 사용자 지시에 따라 P6-a(`76ef7d4`)·P6-b(`8314788`)를 각각 커밋한 뒤 P6-c만 수행했다. P6-b의 미착수·commit 미수행 기록은 당시 상태이며 현재 상태는 이 절을 따른다.
+- 양 bundle이 같은 공용 `ModeTextSet`을 사용하고 `SessionTexts`가 이에 위임한다. selector/header/switcher·settings 목적명·홈 복귀·busy/오류/세션 용어와 semantics를 5언어로 정리했다.
+- Timey Rider만 앱 브랜드로 유지하고 작은 Yamyam mode identity는 보존했다. Meal의 독립 앱처럼 읽히던 onboarding/가이드와 공용 라이더 이미지 가져오기 문구를 수정했다. 통합/비통합 가이드는 실제 exit 동작에 맞춰 분리하며 구매/부모 확인 구현은 유지한다.
+- [구현 보고서](P6C_IMPLEMENTATION_REPORT_KO.md), [제품 설명 초안](P6C_PRODUCT_COPY_DRAFT_KO.md), [검증 요약](p6c_evidence/verification.json), [번들 점검](p6c_evidence/localization-audit.json), [보존 비교](p6c_evidence/preservation.json)를 제공한다. 자동 점검은 125개 번들·3,805개 public 문구 멤버이며 새 locale 테스트26개를 추가했다.
+- P6-d/P7·원어민 최종 감수·기기/글자/보조기술 전체 매트릭스·실제 store·출시 gate 해제는 미실행이다. 추가 제품 선택 없이 P6-d로 인계할 수 있고 A01~A12 전체 수락 체크는 후속 증거까지 유지한다.

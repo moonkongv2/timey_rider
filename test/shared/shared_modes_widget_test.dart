@@ -8,6 +8,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:timey_rider/app.dart';
 import 'package:timey_rider/app_mode.dart';
 import 'package:timey_rider/features/mealtime/mealtime_access.dart';
+import 'package:timey_rider/features/mealtime/l10n/app_texts.dart' as meal;
 import 'package:timey_rider/features/mealtime/models/active_meal_timer_session.dart';
 import 'package:timey_rider/features/mealtime/models/meal_timer_config.dart'
     as meal;
@@ -261,7 +262,9 @@ void main() {
         await tester.pump();
         final upload = find.widgetWithText(
           FilledButton,
-          mode == AppMode.daily ? '라이더 이미지 선택' : '라이더 이미지 업로드',
+          mode == AppMode.daily
+              ? AppTexts.ko.avatarSetup.uploadButton
+              : meal.AppTexts.ko.avatarSetup.uploadButton,
         );
         for (
           var scroll = 0;
@@ -272,13 +275,16 @@ void main() {
           await tester.pumpAndSettle();
         }
         await tester.ensureVisible(upload);
+        await tester.pumpAndSettle();
         await tester.tap(upload);
         await settleShared(
           tester,
           () => find
               .widgetWithText(
                 FilledButton,
-                mode == AppMode.daily ? '다시 선택' : '다시 업로드',
+                mode == AppMode.daily
+                    ? AppTexts.ko.avatarSetup.reuploadButton
+                    : meal.AppTexts.ko.avatarSetup.reuploadButton,
               )
               .evaluate()
               .isNotEmpty,

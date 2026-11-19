@@ -18,9 +18,9 @@ class EnUserGuideTexts implements UserGuideTextSet {
   String get historyTitle => historyRewardsTitle;
   String get guardianTipsTitle => 'Parent tips';
 
-  String get whatIsYamyamTitle => 'What is Yamyam Rider?';
+  String get whatIsYamyamTitle => 'What is Mealtime mode?';
   List<String> get whatIsYamyamItems => const [
-    'Yamyam Rider turns mealtime from a plain countdown into a small course ride.',
+    'Mealtime is the Yamyam mode in Timey Rider. It turns meals into a playful course ride.',
     'Children choose a vehicle and follow the course for the set meal time to pace the meal.',
     'At the end, you confirm whether the meal was completed.',
   ];

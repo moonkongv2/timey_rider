@@ -169,7 +169,7 @@ void main() {
     await tester.pump();
 
     expect(store.clearStarted, isTrue);
-    expect(find.text('오늘의 냠냠코스'), findsOneWidget);
+    expect(find.text(AppTexts.ko.timer.courseTitle), findsOneWidget);
     expect(find.text('타이머 닫힘'), findsNothing);
 
     store.completeClear();

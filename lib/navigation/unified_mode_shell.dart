@@ -10,7 +10,7 @@ import '../models/active_activity_timer_session.dart';
 import '../features/mealtime/models/active_meal_timer_session.dart';
 import '../screens/settings_screen.dart' as daily;
 import '../features/mealtime/screens/settings_screen.dart' as meal;
-import '../shared/session/session_texts.dart';
+import '../shared/l10n/mode_texts.dart';
 
 /// Real unified root. The release gate lives at the application entry point.
 /// The P1 fake harness remains available only through explicit test injection.
@@ -72,7 +72,9 @@ class _UnifiedModeShellState extends State<UnifiedModeShell> {
                 ListTile(
                   key: ValueKey('modeSettings_${mode.name}'),
                   title: Text(
-                    '${SessionTexts(sheet).modeTitle(mode)} · ${AppTexts.of(sheet).common.settings}',
+                    AppTexts.of(
+                      sheet,
+                    ).mode.settingsTitle(ModeTexts.of(sheet).title(mode)),
                   ),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => Navigator.pop(sheet, mode),

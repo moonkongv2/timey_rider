@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../app_mode.dart';
 import '../services/vehicle_pack_purchase_controller.dart';
 import '../shared/profile/shared_app_scope.dart';
-import '../shared/session/session_texts.dart';
+import '../shared/l10n/mode_texts.dart';
 import '../shared/widgets/mode_brand_header.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
@@ -20,7 +20,7 @@ class ModeSelectionScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final texts = SessionTexts(context);
+    final texts = ModeTexts.of(context);
     final owner = SharedAppScope.maybeOf(context);
     final enabled =
         owner == null ||
@@ -55,13 +55,7 @@ class ModeSelectionScreen extends StatelessWidget {
                 ModeBrandHeader(onSettings: onSettings, enabled: enabled),
                 SizedBox(height: wide ? 32 : 16),
                 Text(
-                  texts.text(
-                    '오늘은 어떤 시간을\n함께할까요?',
-                    'What shall we\nride through today?',
-                    '今日はどんな時間を\n一緒に過ごそう？',
-                    'O que vamos fazer\njuntos hoje?',
-                    '¿Qué hacemos\njuntos hoy?',
-                  ),
+                  texts.selectorTitle,
                   style: TextStyle(
                     fontSize: wide ? 32 : 27,
                     fontWeight: FontWeight.w900,
@@ -72,13 +66,7 @@ class ModeSelectionScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  texts.text(
-                    '작은 일상도, 즐거운 한 번의 라이딩으로.',
-                    'A little adventure in every routine.',
-                    'いつもの時間を、楽しいライドに。',
-                    'Uma pequena aventura em cada rotina.',
-                    'Una pequeña aventura en cada rutina.',
-                  ),
+                  texts.selectorSubtitle,
                   style: const TextStyle(
                     fontSize: 14,
                     height: 1.5,
@@ -102,13 +90,7 @@ class ModeSelectionScreen extends StatelessWidget {
                 ],
                 const SizedBox(height: 18),
                 Text(
-                  texts.text(
-                    '어떤 모드든, 나의 라이더와 함께해요.',
-                    'Your rider comes with you in either mode.',
-                    'どちらのモードも、いつものライダーと。',
-                    'Seu piloto acompanha você nos dois modos.',
-                    'Tu piloto te acompaña en los dos modos.',
-                  ),
+                  texts.selectorFootnote,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontSize: 12,
@@ -132,44 +114,16 @@ class _ModeEntryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final texts = SessionTexts(context);
+    final texts = ModeTexts.of(context);
     final meal = mode == AppMode.mealtime;
     final large = MediaQuery.textScalerOf(context).scale(16) >= 24;
-    final description = meal
-        ? texts.text(
-            '식재료를 고르고\n즐겁게 식사해요.',
-            'Choose ingredients.\nEnjoy mealtime together.',
-            '食材を選んで、\n楽しくごはんを食べよう。',
-            'Escolha os ingredientes\ne aproveite a refeição.',
-            'Elige ingredientes y\ndisfruta de la comida.',
-          )
-        : texts.text(
-            '양치, 정리, 독서와 놀이를\n함께해요.',
-            'Make brushing, tidying,\nreading and play a ride.',
-            '歯みがき、お片づけ、\n読書や遊びのおともに。',
-            'Companhia para escovar\nos dentes, ler, brincar e arrumar.',
-            'Acompaña el cepillado,\nel orden, la lectura y el juego.',
-          );
-    final action = meal
-        ? texts.text(
-            '식사 시간 시작하기',
-            'Start Mealtime',
-            '食事の時間を始める',
-            'Começar a hora da refeição',
-            'Empezar la hora de comer',
-          )
-        : texts.text(
-            '일상 활동 시작하기',
-            'Start Daily Activities',
-            '毎日の活動を始める',
-            'Começar as atividades diárias',
-            'Empezar actividades diarias',
-          );
+    final description = texts.description(mode);
+    final action = texts.entryAction(mode);
     final copy = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          texts.modeTitle(mode),
+          texts.title(mode),
           style: TextStyle(
             fontSize: wide ? 27 : 23,
             fontWeight: FontWeight.w800,
@@ -235,7 +189,7 @@ class _ModeEntryCard extends StatelessWidget {
       key: ValueKey('selectMode_${mode.name}'),
       button: true,
       enabled: onTap != null,
-      label: '${texts.modeTitle(mode)}. $description. $action',
+      label: texts.entrySemantics(mode),
       onTap: onTap,
       child: Material(
         color: meal ? AppColors.yellow : AppColors.sky,

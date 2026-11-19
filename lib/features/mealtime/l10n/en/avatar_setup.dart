@@ -7,7 +7,7 @@ class EnAvatarSetupTexts implements AvatarSetupTextSet {
 
   String get title => "Create Your Child's Rider";
   String get intro =>
-      "Create a rider image for Yamyam Rider, then upload the finished image here.";
+      "Create a rider image for Timey Rider, then choose the finished image here.";
   String get selectedVehicleTitle => 'Selected vehicle';
   String get currentAvatarModeTitle => 'Rider image mode';
   String get defaultImageMode => 'Use default image';
@@ -22,7 +22,7 @@ class EnAvatarSetupTexts implements AvatarSetupTextSet {
   String get vehicleSelectionTitle => 'Vehicle for this rider';
   String get vehicleSelectionSubtitle => 'Prompt reference';
   String get compositePreviewTitle => 'Rider preview';
-  String get compositePreviewSubtitle => 'Use this look for Yamyam Rider?';
+  String get compositePreviewSubtitle => 'Use this look for Timey Rider?';
   String get defaultPreviewTitle => 'Default image preview';
   String get useDefaultImageButton => 'Use default image';
   String get adjustmentTitle => 'Adjust rider position';
@@ -45,18 +45,17 @@ class EnAvatarSetupTexts implements AvatarSetupTextSet {
   String get promptToggleSemanticLabel =>
       'Open or close the rider image prompt';
   String get copyPromptButton => 'Copy prompt';
-  String get uploadTitle => 'Upload rider image';
+  String get uploadTitle => 'Import rider image';
   String get uploadInstructions =>
-      'Upload a square rider image made with an external AI service.\n'
+      'Choose a square rider image made with a photo app or external AI service.\n'
       "It works best when your child's face is centered on a transparent background.";
-  String get uploadingButton => 'Uploading';
-  String get reuploadButton => 'Upload again';
-  String get uploadButton => 'Upload rider image';
+  String get uploadingButton => 'Importing';
+  String get reuploadButton => 'Choose again';
+  String get uploadButton => 'Choose rider image';
   String get selectedImageFallback => 'Selected rider image';
   String get privacyNote =>
       "This app does not create AI images or upload your child's photo itself.\n"
-      'Photo or image selection opens only when a guardian starts it, and the selected rider image is saved on this device only.\n'
-      'Create the image with an external AI service you choose, then add only the finished rider image to Yamyam Rider.\n'
+      'Choose a finished rider image from this device. Timey Rider stores it locally and does not send it to a server.\n'
       'Check the photo and privacy policies before using an external service.';
 
   String get guidePopupTitle => "Create Your Child's Rider";
@@ -69,13 +68,13 @@ class EnAvatarSetupTexts implements AvatarSetupTextSet {
       'Use the "Remove Background" or "Cutout" feature in your Galaxy or iPhone\'s default photo app to crop just your child\'s face and save it in a nearly square shape.';
   String get guidePopupMethod2Title => '2. Use an AI Service';
   String get guidePopupMethod2Body =>
-      '“Please upload a square rider image created using an external AI service.”';
+      '“Please choose a square rider image created using an external AI service.”';
   String get guidePopupPrivacyTitle =>
       '🔒 Why doesn\'t the app process images automatically?';
   String get guidePopupPrivacyBody =>
-      'The app does not cut out or transform photos itself, so it does not send the original photo to an external server for processing. Photo or image selection opens only when a guardian starts it, and the selected rider image is saved on this device only.';
-  String get guidePopupSafetyTitle => '🛡️ Your privacy is protected!';
+      "The app imports a rider image that you prepare. It does not generate AI images or send photos to our servers.";
+  String get guidePopupSafetyTitle => "🛡️ Image storage and privacy";
   String get guidePopupSafetyBody =>
-      'The rider image you prepare and add to this app is stored on your device. It is used locally without a server, login, ads, or analytics.';
+      "Selected rider images are stored in the app on your device and are not uploaded to our servers. System backups depend on your device settings. Review the privacy policy before providing photos to an external service.";
   String get guidePopupConfirmButton => 'Confirm';
 }

@@ -29,7 +29,7 @@
 | D09 | Daily meal 선택/실행 제거 | 옛 역사/preset 보존 필요 없음, migration UI 삭제 |
 | D10 | 완료 outcome result/config/ack 유지 | commit 후 UI 전 crash 복구와 duplicate 지급 방지 |
 | D11 | P1 shell은 fake로 먼저, public switch는 P5 이후 | 데이터 이관 의존 제거, 불완전한 실제 실행 공개 방지 |
-| D12 | P6-a r1 시각 비교 후 제품 소유자가 S1+B2·현재 여백 유지·타이머 `홈으로` 글자 표시 선택 | Timey 단일 앱 브랜드·Meal 작은 얌얌 표식. 추가 제품 선택 없음, 실패 시 이동 차단은 필수 보강. 구현/검증은 미완료이며 이번 선택 기록으로 P6-b/c/d를 시작하지 않음; [P6 §8~9](P6_UX_IMPLEMENTATION_PLAN_KO.md) |
+| D12 | P6-a r1 시각 비교 후 제품 소유자가 S1+B2·현재 여백 유지·타이머 `홈으로` 글자 표시 선택 | Timey 단일 앱 브랜드·Meal 작은 얌얌 표식. 이후 별도 지시로 P6-b 안전/UI와 P6-c 5언어·제품 문구를 구현했다. 추가 제품 선택 없음, P6-d/P7·최종 수락은 미완료; [P6 §9~11](P6_UX_IMPLEMENTATION_PLAN_KO.md) |
 
 SQL 선택은 선결 가정이 아니라 A~D 비교 결과다. SQLite 없이도 논리 경합은 크게 줄일 수 있지만 저장 성공 후 durability는 보장할 수 없다는 제한을 숨기지 않는다. 신뢰성 기준을 낮추는 사용자 승인을 전제로 한 대안은 채택하지 않았다.
 

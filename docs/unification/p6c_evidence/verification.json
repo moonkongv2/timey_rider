@@ -1,0 +1,81 @@
+{
+  "base_head": "8314788",
+  "full_suite": {
+    "command": "flutter test --no-pub --reporter json",
+    "success": true,
+    "passed": 1081,
+    "skipped": [
+      "opt-in main opens preview before production bootstrap and preserves local data"
+    ],
+    "failures": []
+  },
+  "analyze": {
+    "command": "flutter analyze --no-pub",
+    "success": true
+  },
+  "targeted": {
+    "command": "flutter test --no-pub test/shared/mode_localization_test.dart test/shared/shared_modes_widget_test.dart test/features/mealtime/timer_audio_lifecycle_test.dart",
+    "result": "00:05 +49: All tests passed!"
+  },
+  "opt_in_bootstrap": {
+    "command": "flutter test --no-pub --dart-define=ENABLE_UNIFICATION_PREVIEW=true test/unification_preview_bootstrap_test.dart",
+    "result": "00:00 +1: All tests passed!"
+  },
+  "android_build": {
+    "command": "flutter build apk --debug --no-pub --dart-define=ENABLE_UNIFICATION_PREVIEW=true",
+    "success": true,
+    "warnings": "Existing Gradle 8.12 / AGP 8.9.1 / Kotlin 2.1.0 support and built-in Kotlin migration warnings. No toolchain change."
+  },
+  "not_executed": [
+    "P6-c native screenshots and iOS rebuild",
+    "P6-d complete locale/device/text-scale/assistive-technology matrix",
+    "native-speaker final review",
+    "P7 physical-device/store/release acceptance"
+  ],
+  "source_sha256": {
+    "lib/features/mealtime/l10n/app_texts.dart": "c08130d2fcd375d9005a975125673e3281007ce581abd8f832526d8a2090d03e",
+    "lib/features/mealtime/l10n/en/avatar_setup.dart": "e8837aa6020d71acc1c5d2297e21cbab62b720102545b0ffaaaf01f2ea1cbe48",
+    "lib/features/mealtime/l10n/en/first_run_onboarding.dart": "7c97a8c730bd65f183c95df478dad567b4e8f237e4c1da937caa67f2dd0b2180",
+    "lib/features/mealtime/l10n/en/user_guide.dart": "487e9922a9103bdef72d86160cc9b6424d6b116094ecdc32c83274c4e9385c86",
+    "lib/features/mealtime/l10n/es/avatar_setup.dart": "8bef59e4fa392633670d3b495a613c34b8b94018244d02d29e9ae79beeb93ae1",
+    "lib/features/mealtime/l10n/es/first_run_onboarding.dart": "700af4c87d8fd631700f0200c095bfbca32a2df2c884975a27163c603c1247c4",
+    "lib/features/mealtime/l10n/es/user_guide.dart": "f48f13454a2bca629ec11de7d858afc0da2e441ecf60082d4cc6d2d37a10073d",
+    "lib/features/mealtime/l10n/ja/avatar_setup.dart": "420b03d98dc0ac9bdcfc75394038ef1af6fb210bb151dce6ae300718d167c153",
+    "lib/features/mealtime/l10n/ja/common.dart": "7fd747b93b21a9b1d25b90aece9042f92f82ab563ac40bfce5eca7375418346c",
+    "lib/features/mealtime/l10n/ja/first_run_onboarding.dart": "8c4500d91bd74c02af57d44866b83e0377b0a9a05551294fe68531130df623f5",
+    "lib/features/mealtime/l10n/ja/settings.dart": "a4fb5c4e0fc23872dfcbeaee9e0080674ae6aa0f18dbd5452d5d958caa37b640",
+    "lib/features/mealtime/l10n/ja/user_guide.dart": "fce657244383f8e5b110e62b7ce7d0a565373dcf39baba8386e10a4a7446d661",
+    "lib/features/mealtime/l10n/ko/avatar_setup.dart": "0c8c1115f2798ba85ed0bdebf12d06ffb4f8905d9abf7dc51be315018dcd2ada",
+    "lib/features/mealtime/l10n/ko/first_run_onboarding.dart": "01289e0bd31afba8fcee6cdb8abcb05ac5c25384afa512fa1e8fc775e8945dab",
+    "lib/features/mealtime/l10n/ko/home.dart": "0986c6e8927262e78022caf9b812ed346641b5d541a9d4b5477309e2034552be",
+    "lib/features/mealtime/l10n/ko/meal_ingredient.dart": "b81b22cc72436d94b924187ffe92d49c610ace7337ad74031ee79d385361bcd8",
+    "lib/features/mealtime/l10n/ko/result.dart": "63ab5edebe45d295756581a7b9aa5721a8db5c24a7ec11b8f3bd1e04ad62f4d0",
+    "lib/features/mealtime/l10n/ko/settings.dart": "3a83510060cfe45db2e89cac4dab9fd53279aec661770d252d59296fcfc40898",
+    "lib/features/mealtime/l10n/ko/timer.dart": "582557e8f2ce870d8f4f0c8b3ffe94a3841c9670d3a92a86295f57b2a49d9bb7",
+    "lib/features/mealtime/l10n/ko/user_guide.dart": "f2d7a0e01042fe93cfc97f96bd1ad2ba05a62e3311515c2c186719c13cd3b18a",
+    "lib/features/mealtime/l10n/pt_BR/avatar_setup.dart": "2041a5127915c062819c46e05ab103f733b336ecc53c0df3b0bc59202a736d18",
+    "lib/features/mealtime/l10n/pt_BR/first_run_onboarding.dart": "0df35a66a17fce46f461590b577e3c523eb42e52491257a5638305b7cbd36224",
+    "lib/features/mealtime/l10n/pt_BR/user_guide.dart": "4716f30a86d1a8bc04b7fa1024922b353105a1978dd2e60dc378fa63fd74ff2e",
+    "lib/features/mealtime/screens/user_guide_screen.dart": "3fa33c397b93f8935b9acb1fb9e0ab60e2864c097f4341143717d14bb0c55818",
+    "lib/l10n/app_texts.dart": "7f02d421cad1d73538deb3b4a57c6613a5c0c63afd9bb33e9278de3ac273a240",
+    "lib/l10n/ja/common.dart": "b9628e9f6c39d87c12a27283e6d9132ee0a34cbbf042a5fdee36dd8eb8db50c5",
+    "lib/navigation/unified_mode_shell.dart": "bc58e137f1e00bf420f53dc09137bca5502e778ebf625bc729ecafb26828653e",
+    "lib/screens/mode_selection_screen.dart": "25c75b2fa41f1c708891e7ab7202417049f2d0bd31767fff6fb610809f5da91b",
+    "lib/screens/user_guide_screen.dart": "b83e1f38ddaa5e05bc2e750b43562f8b652516f102f3c52b8ffff74dd255a1bb",
+    "lib/shared/l10n/en/mode.dart": "784cb52f22f3e1bd5ec8c4a1b3401a5df62f20872fa3befba8fefe54d1308e37",
+    "lib/shared/l10n/es/mode.dart": "0a779a892da9de6927b84ef07b6dae2b9035654de60cfbe60e81c1c74117bdcc",
+    "lib/shared/l10n/ja/mode.dart": "2255030c8e58ade337b18cc6f2c5b2817165830dc07236db8b415aa2f82c443d",
+    "lib/shared/l10n/ko/mode.dart": "1e1cf552b2edf0c1e26519706029431bb73f1dced6da828e961f22a49cbfa466",
+    "lib/shared/l10n/mode_texts.dart": "2212e2f7603e477fb1abfbf0a8b4c22ec7bcbd70c28f6864843f9130363bda23",
+    "lib/shared/l10n/pt_BR/mode.dart": "46ba1fd982a2151592eff2f528ed05261b4d0af38bb8b785b5ef1d281ab99ee5",
+    "lib/shared/l10n/text_sets.dart": "64c19212b149bef815ce545e5c75c19efecfa140f83b7b35d003feeff35d441f",
+    "lib/shared/session/session_texts.dart": "62ecd7e87bddb15bd7b21204d71cd238064ca0e745589c40bec6089163978b1d",
+    "lib/shared/widgets/mode_home_header.dart": "21cb10d33777b878adf8dd4a243e2d25b37f540bb3fa8f42a5ac814add92910a",
+    "lib/shared/widgets/timer_home_button.dart": "e5a1ddc7b0259fa43f5e482c5951cdd9b176665d26d3716320070cb72eb0ee1f",
+    "test/features/mealtime/timer_audio_lifecycle_test.dart": "d2e1328c092202533d9fecbcb10182c207abfb7b536692168aafa8262d90f822",
+    "test/features/mealtime/user_guide_screen_test.dart": "1833f6dd6a39ed87cd274076d0f7e04a92b368738ffd4834d179263ff61c7069",
+    "test/shared/mode_localization_test.dart": "bdb3a48666e9f22b8385689cb384e4560587d1c03ac78387ce174add71dd3736",
+    "test/shared/shared_modes_widget_test.dart": "55016e77734de7b306cc9b91063ff3a156bfe3e1092d79b3d6d6c2b376b2c18e",
+    "tool/audit_unification_localizations.py": "b2e21e6afcbbdf1d03bd7abb63170e6b32c277e44c1ecb9b17d1cc32f8c9d702"
+  }
+}
