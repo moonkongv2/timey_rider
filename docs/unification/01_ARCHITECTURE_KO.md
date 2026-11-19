@@ -37,7 +37,7 @@
 |---|---|---|---|---|
 | 부트스트랩 | `lib/main.dart:14`, `lib/app.dart:47` 설정·구매 cache 후 앱 실행 | `lib/main.dart:16`, `lib/app.dart:53` 별도 startListening·scope | binding/portrait 공통. Timey root 하나, 새 DB 열기, 구매 구독 하나; 중복 구독 0 | 중·높음 |
 | 온보딩 | `lib/app.dart:167` onboarding flag 후 이름 | `lib/app.dart:138` 이름 있으면 첫 안내 생략 가능 | 선택 화면 우선, 최초 안내는 선택 후 1회; 통합 앱 재실행 이름 재입력 0 | 중·중 |
-| 홈/이동 | `lib/screens/home_screen.dart:98,321,777` RouteAware, push | 동일 경로 `:93,336,949` 식사 퀵스타트·차량 grid | 각각 유지, 헤더 모드 변경 버튼만 공유; 한 번으로 선택 화면 | 중·중 |
+| 홈/이동 | `lib/screens/home_screen.dart:98,321,777` RouteAware, push | 동일 경로 `:93,336,949` 식사 퀵스타트·차량 grid | 홈 기능 유지, P6 공용 헤더·switcher로 양 홈 직접 1탭 전환 우선; [상세 UX](P6_UX_IMPLEMENTATION_PLAN_KO.md) | 중·중 |
 | 설정/프리셋 | `lib/services/local_saved_timer_preset_service.dart:12`, `local_recent_timer_service.dart:10` | `lib/catalogs/meal_course_catalog.dart:1`, `lib/config/meal_timer_policy.dart:21` | Daily 저장 5/즐겨찾기 3; Meal 15/25/35분 유지; 최근 저장 최대5 유지·4번째 즐겨찾기 거절 | 중·높음 |
 | 실행 | `lib/controllers/activity_timer_controller.dart:9,155` 도착 ticker 취소 | `lib/controllers/meal_timer_controller.dart:11,152` 도착 후 ticker 계속 | wall clock/16ms 공통이나 정책 별도; 소유권만 coordinator로 이동 | 높음·높음 |
 | 시간 범위 | `lib/catalogs/timer_duration_catalog.dart:1` custom 1~60 | `lib/config/meal_timer_policy.dart:21` 배포 5~60, nonrelease ALLOW_SHORT_TIMER 1분 | 동일 clamp 강제 금지; 1/4/5/60/61 경계 테스트 | 낮음·높음 |
@@ -98,7 +98,7 @@ lib/
     storage/local_state_database.dart NEW 두 테이블·명시 메서드
     profile/shared_profile_store.dart NEW
     purchases/purchase_scope.dart   NEW Timey state 전달
-    widgets/mode_switch_button.dart NEW
+    widgets/mode_home_header.dart   ADAPT P6 공용 헤더·직접 mode 선택
   features/mealtime/
     screens/                        MOVE(COPY) Y 화면, main/app 제외
     controllers/                    MOVE(COPY) Meal 정책 controller

@@ -2,6 +2,10 @@
 
 기존 구현 근거는 [01](01_ARCHITECTURE_KO.md), 새 행동은 PROPOSED다. 이미지나 mockup은 생성하지 않았다.
 
+2026-11-15 P6 개정: 현재 선택 화면과 주황색 텍스트·화살표 `모드 변경`은 승인된 최종 디자인이 아닌 기능 프로토타입이다. 아래 §2~4는 제품 수준 공용 진입·홈 헤더 및 직접 전환을 위한 제안이며, **UI 변경 전에** [P6 상세 계획·수용 기준](P6_UX_IMPLEMENTATION_PLAN_KO.md)을 보고한다. 타이머·보상 화면 전면 재디자인은 제외하고 P5 세션·탐색 안전 계약을 유지한다.
+
+추가 명확화: P6 전체 범위는 승인됐으나 최종 UI 전에 **세 화면의 실제 크기 시각안·switcher 최소 두 표현·Timey 단독/작은 Yamyam sub-brand의 장단점**을 제시하고 제품 소유자의 시각 검토/승인을 기록한다. 구조 비교·agy 리뷰는 시각 승인이 아니다. P6-a r1 제시 후 제품 소유자는 S1+B2·현재 여백 유지·타이머 `홈으로` 글자 표시를 선택했다. Timey Rider만 앱 브랜드이며 얌얌은 Meal 안의 작은 표식으로 유지한다. 타이머는 홈 복귀 발견성의 최소 보강만 허용한다. 최신 상세 기준은 [P6 §2.4~2.6](P6_UX_IMPLEMENTATION_PLAN_KO.md)을 따른다.
+
 ## 1. 매 실행의 정의
 
 Fresh launch는 새 Dart root/app bootstrap이 만들어지는 실행이다. 콜드 실행과 OS 프로세스 종료 후 재생성을 포함한다. 새 앱 창/engine이 생기면 동일 원칙을 적용하되 현재 모바일 단일 app root가 기본 가정이다. 단순 `resumed`, 전화/권한/구매창 복귀, home 버튼 후 복귀는 fresh launch가 아니다. hot reload도 제품 launch가 아니다.
@@ -18,7 +22,9 @@ Fresh launch는 새 Dart root/app bootstrap이 만들어지는 실행이다. 콜
 
 Flutter lifecycle 통지는 모든 상태를 반드시 전달하지 않으며 강제 종료 전 통지가 없을 수 있다. 따라서 `paused`에만 저장하면 안 된다. start/pause/resume/완료 선택마다 먼저 commit하며 route 변경이 타이머 취소를 의미하지 않는다. [Flutter AppLifecycleState](https://api.flutter.dev/flutter/dart-ui/AppLifecycleState.html).
 
-## 2. 선택 화면 wireframe
+## 2. 제품 수준 선택 화면 제안
+
+아래는 정보 순서이며 최종 비주얼 디자인이 아니다. 기본 ListTile 프로토타입을 그대로 제품화하지 않고 기존 Timey Rider 로고·라이더·음식·활동 자산으로 큰 진입 카드 두 개를 구성한다.
 
 ```text
 Timey Rider                         [보호자 설정]
@@ -36,17 +42,21 @@ Timey Rider                         [보호자 설정]
 [있을 때만: 일상 활동 결과 확인이 필요해요    결과 확인]
 ```
 
-기존 palette/card/rider 이미지를 사용한다. portrait는 세로 두 카드, iPad/충분한 폭은 동일 읽기 순서의 2열; 높이 부족 시 scroll. 숨은 mode를 암시하는 색상만으로 구분하지 않고 제목/아이콘을 함께 둔다. 모드 선택에는 parent gate를 넣지 않는다. 필수 이름 입력은 첫 mode 선택 후 기존 screen을 공용 profile 저장으로 연결하고 다른 mode에서 반복하지 않는다. 통합 앱이 저장한 온보딩 flag를 존중하며 장문의 새 통합 onboarding을 추가하지 않는다.
+기존 palette/card/rider 이미지를 사용한다. portrait는 세로 두 카드, iPad/충분한 폭은 동일 읽기 순서의 2열; 높이 부족 시 scroll. 큰 글자·긴 번역·Split View에서는 1열로 재배치하고 카드 전체를 하나의 접근 가능한 선택 target으로 둔다. 제목/그림/설명과 mode별 보조 색으로 구분하면서 공용 브랜드·설정·카드/버튼 스타일을 유지해 별도 설치 앱처럼 보이지 않게 한다. 제품 본문의 임시 개발 안내는 제거한다. 모드 선택에는 parent gate를 넣지 않는다. 필수 이름 입력은 첫 mode 선택 후 기존 screen을 공용 profile 저장으로 연결하고 다른 mode에서 반복하지 않는다. 통합 앱이 저장한 온보딩 flag를 존중하며 장문의 새 통합 onboarding을 추가하지 않는다.
 
 ## 3. 전환 대안 평가
 
-| 대안 | 장점 | 현재 구조 위험 | 결론 |
+| 대안 | 장점 | 검토할 제약 | P6 제안 |
 |---|---|---|---|
-| A 헤더 segmented control | 바로 mode 선택 가능 | Y home의 grid/Timey builder header 공간 경쟁, deep stack·state 보존 기대를 만듦 | 이번에는 미채택 |
-| B 항상 보이는 공용 switcher | deep screen에서도 즉시 전환 | timer/result/구매 modal 안에 노출하면 저장·orientation 회귀 큼 | home header에 한정 채택 |
-| C 공용 선택 화면 복귀 | 기존 Navigator와 잘 맞음, 목적 설명 재사용 | selector 거쳐 목적 mode 선택까지 2 tap | B의 home 버튼과 결합 |
+| A compact segmented control | 현재/목적 mode를 항상 표시, 직접 1탭 | 작은 폭·긴 번역·큰 글자·홈 콘텐츠와 공간 경쟁 | **기본 권고**, 양 홈 헤더 한정·동일 위치 |
+| B mode dropdown | 가로 공간 절약 | 열기+선택 2탭·목적 mode 발견성·focus | 비교 시안 필수, 기본안으로 우선하지 않음 |
+| C 현재 mode badge + 목적명 전환 pill / 세로 2항목 선택 | 직접 1탭, 큰 글자 반응형 대안 | 목적지 label 길이·헤더 높이·두 방향 발견성 | A가 부적합할 때 우선 비교 |
+| D 공용 selector 복귀 | 목적 설명 재사용·기존 root 유지 | 목적 home까지 2탭 | cold launch/home back용 유지, 주 전환에서 제외 |
+| E bottom navigation·swipe·icon-only | 지속 노출 또는 간결함 | deep 화면 확대·별도 stack 오인·낮은 발견성 | 이번 범위 미채택 |
 
-양 home 헤더의 `[식사 시간 ▾]` 또는 `[일상 활동 ▾]` + 보이는 `모드 변경` 버튼을 탭하면 선택 화면으로 바로 간다. back 여러 번은 필요 없다. 선택에서 목적 mode를 한 번 더 탭한다. 이는 persistent bottom shell 도입 없이 동일한 상호작용을 제공한다.
+기존 segmented 미채택·selector 경유 2탭 결정을 대체한다. 주황색 텍스트·화살표 `모드 변경`을 공용 헤더에 통합한 선택 컴포넌트로 교체하고, 차단 사유가 없는 양 home에서 다른 mode를 1탭으로 직접 선택하는 안을 우선한다. 현재 mode tap은 no-op이다. 좁은 폭에서는 전환 행 분리·세로 선택·목적명 pill을 먼저 검토하며 label을 숨기거나 글자를 축소하지 않는다. 부득이한 dropdown fallback은 실측 제약·조건을 보고하고 1탭 수락으로 간주하지 않는다.
+
+양 홈은 공용 로고 자산·scale·정렬·header spacing·설정 위치·주요 동작 강조 규칙을 맞춘다. mode별 목적·그림·보조 색은 구별하되 기존 Meal quick start와 Daily builder/preset 기능은 유지한다. 타이머·결과·보상 화면에 switcher를 확대하거나 해당 화면을 전면 재디자인하지 않는다. 비교 기준과 구현/검증 순서는 [P6 §2~6](P6_UX_IMPLEMENTATION_PLAN_KO.md)에 정의한다.
 
 ## 4. route 구조와 back
 
@@ -63,6 +73,8 @@ flowchart TD
  DR --> Daily
  Meal --> Select
  Daily --> Select
+ Meal -->|홈 switcher 직접 선택| Daily
+ Daily -->|홈 switcher 직접 선택| Meal
  Select --> Settings[공유 설정 및 구매]
  Meal --> MH[Meal 기록·스티커·목표]
  Daily --> DH[Daily 기록·스티커·목표]
@@ -70,7 +82,11 @@ flowchart TD
 
 단일 Navigator의 root를 selector로 둔다. home 전환 시 selector 위 stack을 정리한 뒤 새 home 한 장을 push한다. 두 home을 계속 쌓지 않는다. global modal이 있으면 먼저 정상 dismiss 경로를 실행한다. 전환 command는 직렬화하고 generation token으로 늦은 route callback을 무시한다.
 
+직접 전환은 selector를 중간 화면으로 노출하지 않고 목적 home을 표시한다. 이동 차단 시 선택 표시도 실제 route와 일치시킨다. 전환은 새 타이머 시작이 아니므로 active/pending 상태에서도 홈 탐색은 허용하며 start/cancel/complete/ack를 호출하지 않는다. 새 시작에만 §5 충돌 계약을 적용한다. native 구매창 등 기존 navigation guard는 그대로 유지한다.
+
 Deep screen back은 같은 mode home, home back은 selector, selector Android back은 OS 종료 동작이다. iOS back swipe도 동일한 승인/저장 경계를 통과해야 한다. timer에는 `홈으로`를 제공하고 첫 이탈에 “타이머는 계속 진행돼요” 안내. 이탈 자체는 취소 확인이 아니며, cancel은 별도 명시 버튼으로만 수행한다. 저장 실패 시 성공한 것처럼 화면을 닫지 않는다. 결과 저장/선택 미완료 back은 선택 미완료 상태를 durable하게 남기고 home banner로 접근 가능하게 한다.
+
+실제 소스 확인: 통합 TimerScreen의 세로 AppBar 자동 back·가로 화살표는 이미 `_confirmExit()`의 취소 없는 origin-home 경로에 연결돼 있다. iOS의 현재 `PopScope(canPop: false)`에서는 swipe를 복귀 수단으로 가정하지 않으며 **보이는 버튼 tap**을 양 mode·세로/가로에서 검증한다. 필요시 기존 control의 홈 label/semantics·실제 48×48 target만 보강한다. 자세한 소스 근거·저장 실패 검증·비통합 경로 구분은 P6 §2.6에 기록한다.
 
 공유 settings는 이름/라이더/차량팩/복원/법적 안내를 한 곳에서 제공한다. 각 home에서 열면 현재 mode의 timer sound/remaining time/awake/motivation 설정 section을 별도로 표시한다. selector에서는 mode별 설정으로 들어가는 두 명시 entry를 둔다. history/sticker/reward는 각 mode 화면과 서비스만 연결하고 “식사 스티커”, “일상 활동 스티커”를 제목에 붙인다. 기존 parent gate를 구매/외부 링크 경계에 유지하며 history·목표 편집의 기존 gate 유무는 원 UI 테스트로 보존한다.
 
@@ -137,6 +153,8 @@ native 구매창 표시 중 switch 불가; 복귀 시 mode selector를 새로 �
 VERIFIED: `lib/l10n/app_texts.dart:95`와 Y 대응 파일은 Dart TextSet 번들 방식이며 en/ko/ja/es/pt_BR를 지원한다. ARB 재생성·새 localization 프레임워크는 필요 없다. 기존 Daily 번들 유지, Meal 번들은 feature-local import alias, 공용 `ModeTextSet`/shared purchase/profile 번들을 추가한다. Meal widget에서 Daily `AppTexts`를 실수로 import하는 lint/compile test를 둔다.
 
 공용 string 식별자: `modeSelectionTitle`, `mealtimeModeTitle`, `dailyModeTitle`, `switchMode`, `activeTimerReturn`, `timerConflictCancelAndStart`, `pendingResultReview`, `storageRetry`. 언어별 key 존재와 placeholder 수를 테스트한다. terminology는 식사/일상 활동/각 mode 스티커를 구별하고 스토어 설명도 동일 용어로 맞춘다. 영어 `Mealtime`, `Daily Activities`를 포함해 나머지 언어 문구는 직역 대신 기존 어투를 기준으로 원어민 검수한다. 일본어·스페인어·pt_BR 긴 버튼, 200% text scale, screen reader focus, 음식/활동 아이콘 대체 텍스트를 확인한다.
+
+P6에서는 기존 5언어 `shared/session/session_texts.dart`를 중복 구현하지 않고 공용 mode 용어와 일치시킨다. selector/switcher/header의 한국어 전용 문구·접근성 label을 완성하고 기존 timer/reward/history/purchase/parent gate 번들의 누락·브랜드 혼용을 점검한다. 작은 phone/iPad/Split View·100/130/200% 및 OS 최대 글자, 최소 48×48 target·대비·VoiceOver/TalkBack·keyboard 검증 기준은 [P6 §4](P6_UX_IMPLEMENTATION_PLAN_KO.md)를 따른다.
 
 ## 9. adapter 추출 시 주의할 코드 경계
 

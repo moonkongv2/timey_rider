@@ -2,6 +2,8 @@
 
 2026-11-14. 이 문서는 이전 과거 데이터 보존 권고를 대체한다. 새 결정의 비교 근거는 [07](07_SIMPLIFICATION_REVIEW_KO.md), 데이터 계약은 [03](03_DATA_IAP_DESIGN_KO.md).
 
+2026-11-15 P6 개정: 공용 진입·mode 탐색·홈 헤더의 UX 범위와 수용 기준을 [P6 상세 계획](P6_UX_IMPLEMENTATION_PLAN_KO.md)에 추가했다. 현재 selector/주황색 텍스트·화살표 전환은 최종 디자인 승인이 없는 기능 프로토타입이다. D08의 selector 경유 전환을 대체하되 P5 안전 계약은 유지한다. 이번 개정은 문서 수정·제안 보고만이며 아래 과거 조사/리뷰 결과를 새 UI 검증으로 간주하지 않는다.
+
 ## 1. 확정 요구
 
 - 최종 Timey Rider, T repository·bundle/application ID·Timey IAP 상품 유지. Y는 reference로만 읽는다.
@@ -10,7 +12,7 @@
 - Meal/Daily history·inventory·earning·goal/progress/redemption·통계·삭제 영향 독립. 공용 reward wallet/전송 없음.
 - 공용 차량/프로필/사진·단일 Vehicle Pack owner, 실제 Timey store restore 유지. Y bundle 구매 자동 이전 없음.
 - fresh selector, warm route 유지, 쉬운 모드 전환, active1개, session mode/완료 멱등성 유지.
-- 5언어·기존 정책/UX 유지, Daily meal 신규 실행 제거, serverless. 현재 작업은 설계 문서 수정만.
+- 5언어·기존 타이머/보상/기록/구매 행동 유지, Daily meal 신규 실행 제거, serverless. 공용 진입·mode 탐색·양 홈 헤더는 P6에서 제품 수준으로 개선한다. 현재 작업은 설계 문서 수정만.
 
 ## 2. 개정 결정
 
@@ -23,10 +25,11 @@
 | D05 | 기존 reward 계산·API 재사용 | storage IO와 journal만 교체, 목표 철학 유지 |
 | D06 | coordinator notifier+queue+handle1개 | 옛 session 병합/복구 queue 없음, 현재 session 복구는 유지 |
 | D07 | root Timey 구매 controller 하나 | 양 mode 같은 entitlement·store stream, Y request guard/restore wait 보완 |
-| D08 | mode home→선택 버튼, origin home callback | nested app/shell 불필요, route.isFirst 함정 방지 |
+| D08 | P6 공용 home switcher로 양 home 직접 1탭 우선, selector는 cold/back용; origin home callback 유지 | segmented/dropdown/1탭 대안 비교, nested app/독립 stack 불필요, P5 직렬화·guard·session/결과 보존 |
 | D09 | Daily meal 선택/실행 제거 | 옛 역사/preset 보존 필요 없음, migration UI 삭제 |
 | D10 | 완료 outcome result/config/ack 유지 | commit 후 UI 전 crash 복구와 duplicate 지급 방지 |
 | D11 | P1 shell은 fake로 먼저, public switch는 P5 이후 | 데이터 이관 의존 제거, 불완전한 실제 실행 공개 방지 |
+| D12 | P6-a r1 시각 비교 후 제품 소유자가 S1+B2·현재 여백 유지·타이머 `홈으로` 글자 표시 선택 | Timey 단일 앱 브랜드·Meal 작은 얌얌 표식. 추가 제품 선택 없음, 실패 시 이동 차단은 필수 보강. 구현/검증은 미완료이며 이번 선택 기록으로 P6-b/c/d를 시작하지 않음; [P6 §8~9](P6_UX_IMPLEMENTATION_PLAN_KO.md) |
 
 SQL 선택은 선결 가정이 아니라 A~D 비교 결과다. SQLite 없이도 논리 경합은 크게 줄일 수 있지만 저장 성공 후 durability는 보장할 수 없다는 제한을 숨기지 않는다. 신뢰성 기준을 낮추는 사용자 승인을 전제로 한 대안은 채택하지 않았다.
 

@@ -2,6 +2,8 @@
 
 이번 작업은 설계 문서 개정만 했다. **Flutter test/analyze/build, 앱 실행, StoreKit/Play Billing 구매, 실기기 테스트는 실행하지 않았다.** 테스트 통과를 주장하지 않는다. SDK/생성 파일·cache 쓰기를 유발하는 baseline 실행은 향후 P0 구현 작업으로 남겼다. 이번 검증은 source 조사, 문서 경로/구조 확인, 기존 tracked 변경 목록·diff 통계·HEAD 비교, agy 설계 리뷰다.
 
+2026-11-15 P6 최초 범위 개정은 문서 전용이었다. 후속 시각 승인·브랜딩·타이머 탐색 명확화에서는 소스 조사와 기존 Daily 홈 복귀/100회 전환 widget 테스트 **1개 통과**를 확인했다. 명령·한계는 [P6 §8](P6_UX_IMPLEMENTATION_PLAN_KO.md)에 기록하며 새 UI 구현·실제 기기/시각 검증·agy 리뷰 결과로 간주하지 않는다. 아래 표는 **예정 검증**이다. P0~P5 구현 당시 결과는 각 구현 보고서와 구분하고 P6 범위/수용 기준은 상세 계획을 따른다.
+
 ## 1. 기존 테스트 회귀 목록 — VERIFIED 파일 존재, 통과 미확인
 
 T `_test.dart` 63개, Y 71개. 중복 테스트 이름은 Meal feature 아래 별도 유지한다.
@@ -53,8 +55,8 @@ P0에서 각 앱의 `flutter test`, `flutter analyze` 결과를 분리 보관한
 | ID | 흐름 | 기대 |
 |---|---|---|
 | W01 | 통합 신규 설치·재실행 | 항상 fresh selector, 이름/안내는 최초1회 |
-| W02 | Meal/Daily 선택 | 각 기존 home UX·올바른 mode 제목 |
-| W03 | home switch100회 | stack 누적0, 실행 ID 불변, listener 중복0 |
+| W02 | Meal/Daily 선택 | 각 기존 home 기능·공용 헤더·올바른 mode 제목 |
+| W03 | home switch100회 | P6 직접 양방향 1탭·selector 중간 노출0, stack 누적0, 실행 ID 불변, listener 중복0 |
 | W04 | 각 history/sticker/goal | 자기 mode 저장 facade만 주입 |
 | W05 | 실행 중 새 start | return/cancel+start/stay 계약, 조용한 취소0 |
 | W06 | 미확정 result back/restart | banner와 동일 intent 복구, 새 start는 확인 우선 |
@@ -63,7 +65,14 @@ P0에서 각 앱의 `flutter test`, `flutter analyze` 결과를 분리 보관한
 | W09 | result home·deleted cleanup·selector 결과 banner | origin home back, 잘못 route.isFirst pop0 |
 | W10 | DB 오류·corrupt unified payload | retry/error, 빈 지갑으로 조용히 계속0 |
 | W11 | Daily builder/preset/recent/direct start meal 입력 | 신규 Daily meal session 생성0, 이관 UI 없음 |
-| W12 | locale5×orientation2×large text | overflow0, 독립 보상 label·접근성 |
+| W12 | selector/양 home × locale5 × 작은 phone/iPad/Split View × 100/130/200% 글자 | P6 §4 조합에서 overflow/잘림/접근 불가0, 독립 보상 label·기존 자산/브랜드 |
+| W13 | 양 home switcher의 다른 mode/현재 mode/빠른 교차 tap | 다른 mode 직접 1탭, 현재 mode no-op, 최종 유효 목적지·선택 표시/route 일치, stale callback 무효 |
+| W14 | running/paused/arrived/미확정/확정 pending/commit된 미확인 outcome에서 직접 전환·복귀 | session key/config/상태·intent·outcome 유지, 자동 cancel/ack/award0, 새 start만 기존 충돌 규칙 |
+| W15 | native 구매창/기존 modal·guard 차단/장기 pending/restore 중 switch | 차단 시 mode 표시 유지·busy/disabled 안내, pending/restore 기존 이동 허용, owner 재생성0 |
+| W16 | 5언어 공용 selector/switcher/header·SessionTexts·기존 feature 번들 | key/placeholder 누락·한국어 fallback·별도 앱 브랜드 혼용0, 접근성 label·mode 용어 일치 |
+| W17 | touch target·semantic selected/disabled·읽기/focus 순서·대비 | 최소 48×48, 대비 목표 충족, 색 외 선택 표시, 장식 중복 낭독0; 실제 보조기술은 수동 별도 |
+| W18 | selector/양 home의 banner 없음/진행/결과/busy·긴 번역/200% 글자 | banner·복구/음소거·설정·주요 행동 접근 가능, Navigator subtree/세션 수명 유지 |
+| W19 | 양 TimerScreen × iOS/Android × 세로/가로의 보이는 홈 복귀 control·running/paused/결과 대기·저장 실패 | swipe 의존 없이 origin home·동일 session key/config/intent 유지, 자동 cancel/clear/complete/ack0, 필요한 저장 실패 차단/retry·실제 target 검증 |
 
 ## 4. integration·실기기
 
@@ -81,6 +90,8 @@ P0에서 각 앱의 `flutter test`, `flutter analyze` 결과를 분리 보관한
 | I10 | 실제 iPad portrait/landscape/split view와 Android tablet/phone | 화면 잘림/버튼 접근 불가0 |
 | I11 | completion commit 직후 result UI 전 kill | 미확인 outcome/config 복구, 홈/닫기 ack 후 banner0, 재지급0 |
 | I12 | 정상 fresh 설치와 반복 launch/update/restore | 최초 defaults1회, startup 전체 clear/delete0 |
+| I13 | P6 selector/양 home을 5언어·최소 phone·iPad portrait/landscape/Split View·OS 최대 글자로 조작 | 선택·전환·복구·주요 행동 모두 접근 가능, 로고/여백/강조 규칙 조화·mode 구별 |
+| I14 | VoiceOver/TalkBack·iPad keyboard·애니메이션 감소 설정 | 선택/목적/disabled 안내·논리적 읽기/tab 순서·전환 후 목적 헤더 focus, 숨은 제스처 의존0 |
 
 **iOS:** Xcode StoreKit T 상품 ID로 성공/취소/interrupted/pending/빈 restore/재설치 시험, 이어 실제 sandbox/TestFlight에서 상품 조회와 실제 Timey 구매 restore를 검증한다. iPhone과 심사 iPad에서 사진 허용·거절, 무음/헤드폰, orientation, parent gate, 외부 support 링크, 5언어 확인. StoreKit mock 성공은 Console 설정 증거가 아니다.
 
@@ -92,6 +103,7 @@ P0에서 각 앱의 `flutter test`, `flutter analyze` 결과를 분리 보관한
 - P2: U03~U09/U17/U18을 도메인 fixture로 구동한 저장 메서드 단위 검사 및 실제 SQLite 생성·transaction smoke. SharedPreferences 원본 읽기0.
 - P3/P4: 양 정상 흐름과 공유 IAP/profile 테스트. production 두 mode 실행은 아직 비노출.
 - P5: U05/U06/U10/U11/U15/U16, W03~W11, I03/I04/I05/I11. 통과 전 public switch 금지.
+- P6: **최종 UI 구현 전** 세 화면의 실제 크기 시각안·switcher 최소 두 표현·브랜딩 B1/B2 장단점·[A01~A12 수용 기준](P6_UX_IMPLEMENTATION_PLAN_KO.md)을 제시하고 제품 소유자의 시각 검토/승인을 기록한다. 범위 승인·구조 비교는 시각 승인이 아니다. 구현 후 W01~W19 중 관련 회귀, 특히 W03/W12~W19 및 I10/I13/I14를 실행한다. `test/shared/global_session_widget_test.dart`, `shared_modes_widget_test.dart`, `presentation_lease_test.dart`와 기존 양 mode timer/reward/history/purchase/localization suite를 검증하고 `flutter analyze --no-pub`·`flutter test --no-pub` 결과를 기록한다. 예전 2탭 selector helper만 수정해 통과시키지 말고 직접 전환·동일 mode no-op·차단 상태·session 보존을 실제 route로 검증한다. 5언어/기기/글자 조합 캡처·iOS 보이는 타이머 홈 버튼·보조기술 수동 결과·미실행/실패 범위를 남긴다. UI/접근성 미검증을 완료로 표시하지 않으며 release gate는 유지한다.
 - P7: 전체 필수 suite 및 실제 iOS/Android restore/kill/update. 새 데이터 유실·중복 지급·mode 누출·동시 실행0건.
 
 cold selector 표시, 60분 실행 frame time, switch100회 memory/ticker/video 자원, history1,000/10,000건 snapshot encode·쓰기 시간을 동일 기기 profile/release로 baseline과 비교한다. 지금은 수치를 측정하지 않았고 DB 선택으로 빨라진다고 주장하지 않는다. SQL은 tick마다 실행하지 않는다. frame을 지속적으로 막는 payload 크기가 확인될 때만 해당 저장 구조 최적화를 별도 검토한다. 단일 구매 subscription1, active controller1, 화면 밖 video decoder0을 확인한다.

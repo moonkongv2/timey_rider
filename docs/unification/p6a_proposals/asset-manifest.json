@@ -1,0 +1,62 @@
+[
+  {
+    "file": "assets/timey-logo.webp",
+    "source": "assets/images/timey_rider_logo.webp",
+    "sha256": "c9aada87e24eaa094965ab12aab5d09e44f2f764cb4afef1e44f592419ac6473",
+    "bytes": 553804
+  },
+  {
+    "file": "assets/bus.webp",
+    "source": "assets/images/vehicle_bus.webp",
+    "sha256": "21e9716a6fd823f8974d0b767509e0ff382a5e62e7b4be181c591c264f0fc8d1",
+    "bytes": 722166
+  },
+  {
+    "file": "assets/rider.webp",
+    "source": "assets/images/riders/rider_bus.webp",
+    "sha256": "19682da554591fbfb295f93f844acac14c515a8be31dcb7b3ab26520d18b00a0",
+    "bytes": 836684
+  },
+  {
+    "file": "assets/meal-course.webp",
+    "source": "assets/mealtime/images/ingredient_markers.webp",
+    "sha256": "071b1e6dcd607f2f2e90a837a3d721efb05adabfefc3ce5973b67c86ea078270",
+    "bytes": 186510
+  },
+  {
+    "file": "assets/egg.webp",
+    "source": "assets/mealtime/images/ingredients/egg.webp",
+    "sha256": "748765ceef5d7e530fa9608290e1fb5168f19782d1de826045cf4966446a54d3",
+    "bytes": 712054
+  },
+  {
+    "file": "assets/footprints.webp",
+    "source": "assets/images/markers/footprints.webp",
+    "sha256": "233e56eb43c12ad93f38eeca5e8572664dd061914619e7ab70de24b0bc8af366",
+    "bytes": 30002
+  },
+  {
+    "file": "assets/settings.webp",
+    "source": "assets/images/icon_setting_rgba.webp",
+    "sha256": "1de75d50c807cf44f27443a285c95d90df0e9d2f8b65587451ff329010cc97c2",
+    "bytes": 785328
+  },
+  {
+    "file": "assets/CalSans-Regular.ttf",
+    "source": "assets/fonts/CalSans-Regular.ttf",
+    "sha256": "ed3461b0d44fc9bc090f5418cbc8acb7e0ae16ee3514020b5caeccd57183a541",
+    "bytes": 148964
+  },
+  {
+    "file": "assets/font-license.txt",
+    "source": "assets/fonts/OFL.txt",
+    "sha256": "c6bd569e2bb98d55fcdaeb53918c023741772ea882d470844195f858a41c5551",
+    "bytes": 4381
+  },
+  {
+    "file": "assets/yamyam-reference.webp",
+    "source": "/Users/moonkong/dev/jy_yamyam/assets/images/logo_eng.webp",
+    "sha256": "2e0185216e2ba4e229c35a4cb100443fcfa5b6e0ce339566e36cf0166febf88b",
+    "bytes": 1620334
+  }
+]

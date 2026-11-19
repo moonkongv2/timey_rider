@@ -6,7 +6,9 @@
 
 파일명은 유지하지만 이제 **기능 이식·신규 저장 경계의 구현 계획**이다. 사전 출시 데이터 변환 작업은 없다. `LegacyTimeyImporter`, 과거 snapshot backup/marker/replay/복구 queue, 옛 설치 호환 PR는 폐기했다. 통합 앱의 새 데이터 recovery는 계속 필수다.
 
-**P0 기준선 → P1 개발용 mode shell → P2 새 저장 경계 → P3 Meal 이식 → P4 공유 구매·프로필 → P5 단일 세션·모드 전환 공개 → P6 번역·제품 정리 → P7 검증**. P1은 fake 서비스로 UI를 검증하므로 DB 구현이 선행할 필요 없다. P3 파일 복사/compile은 P1 이후 가능하나 실제 저장 경로는 P2를 통과해야 한다. 개발용 진입은 release에서 제거되고 P5 전에는 실제 두 mode 실행을 일반 사용자에게 노출하지 않는다.
+**P0 기준선 → P1 개발용 mode shell → P2 새 저장 경계 → P3 Meal 이식 → P4 공유 구매·프로필 → P5 단일 세션·모드 전환 공개 → P6 공용 진입·홈 헤더 UX 및 5언어 → P7 검증**. P1은 fake 서비스로 UI를 검증하므로 DB 구현이 선행할 필요 없다. P3 파일 복사/compile은 P1 이후 가능하나 실제 저장 경로는 P2를 통과해야 한다. 개발용 진입은 release에서 제거되고 P5 전에는 실제 두 mode 실행을 일반 사용자에게 노출하지 않는다.
+
+2026-11-15 P6 개정: 현재 selector와 주황색 텍스트·화살표 `모드 변경`은 기능 프로토타입이며 최종 디자인이 아니다. **UI 수정 전에** [P6 상세 계획·제안·수용 기준](P6_UX_IMPLEMENTATION_PLAN_KO.md)을 검토·보고한다. P5 보고서의 개발 opt-in/release 비노출 및 미검증 항목을 유지하며 P6 완료로 공개 gate를 해제하지 않는다.
 
 ```mermaid
 flowchart LR
@@ -17,7 +19,7 @@ flowchart LR
  P2 --> P4[공유 구매 및 profile]
  P3 --> P5[단일 session과 전환 공개]
  P4 --> P5
- P5 --> P6[번역과 제품 정리]
+ P5 --> P6[공용 진입 및 홈 헤더 UX와 5언어]
  P6 --> P7[실기기 검증]
 ```
 
@@ -26,7 +28,7 @@ flowchart LR
 | 현재 파일군 | 처리 | 목표/변경 이유 | 필수 검증 |
 |---|---|---|---|
 | T `lib/main.dart`, `lib/app.dart` | ADAPT | 새 DB open 및 최초 생성, shared owners, ModeSelectionScreen | cold/warm 각각 한 번의 의도된 route |
-| T `lib/screens/home_screen.dart` | ADAPT | 모드 버튼, Daily meal 시작 제거, 전역 session conflict | 기존 builder/5개/3개 유지 |
+| T `lib/screens/home_screen.dart` | ADAPT | P5 Daily meal 시작 제거·전역 session conflict, P6 공용 헤더·직접 mode 선택 | 기존 builder/5개/3개·P5 세션 안전 유지 |
 | T `lib/screens/timer_screen.dart` | EXTRACT | session 생성·완료·save를 `shared/session/daily_session_adapter.dart`로 | timeEnded/needsMoreTime/선택 결과 동일 |
 | T `lib/controllers/activity_timer_controller.dart` | KEEP+ADAPT | 계산 유지, root owner 주입 | pause·도착·wall clock 유지 |
 | T `lib/screens/result_screen.dart` | ADAPT | coordinator/transaction gateway; 저장 뒤 cleanup 원자성 | sticker skip·pending 재시작 |
@@ -69,10 +71,17 @@ MOVE는 원본 Y를 변경하는 작업이 아니다. 테스트 `package:jy_yamy
 | P5-a | root ActiveSessionCoordinator·기존 두 controller owner 이전 | 화면 dispose와 시간 분리, new start conflict20회 active1 | 공개 기능 비활성화, 이미 생성한 session 복구 entry 유지 | 높음 / 수명 소유권 |
 | P5-b | P2 저장 메서드와 coordinator의 completion/outcome·삭제/cancel·route 연결 | kill 경계 원자성·미확인 결과·24h 복구·ID stale clear 방지 | schema 유지한 수정판 | 높음 / 중복 보상·조용한 세션 삭제 |
 | P5-c | home switch 공개, Daily meal 선택·모든 start 진입 차단 | P2~P5 전 gate 통과, 기록/목표 자기 mode만 표시 | 통합 데이터 삭제 없이 UI 제한 | 중 / 버튼 숨기기만으로 start 허용하지 않음 |
-| P6 | 공용 ModeTextSet·5언어·parent gate·metadata | overflow0·목적/보상 문구 정확, 이관 안내 문구 없음 | UI/문구 수정 | 중 / 언어·iPad |
+| P6-a | 세 화면 실제 크기 시각안·양 홈 switcher 최소 2안·Timey 단독/Yamyam 보조 표식 비교·타이머 홈 복귀 조사 | 시안·장단점 제시 후 제품 소유자 선택/승인 기록. 범위 승인·구조 비교는 시각 승인이 아님 | 문서·시안 수정 | 중 / 시각 비교·선택 기록과 구현 분리 |
+| P6-b | 승인된 selector·switcher·양 홈 헤더/로고/여백/주요 동작 적용, 필요한 타이머 홈 control 최소 보강 | 양 홈 직접 1탭 우선, 같은 mode no-op, 취소 없는 timer→home, P5 session/route/purchase guard 회귀0 | 데이터 유지한 UI 수정 | 중 / 전환 안전·타이머 전면 재설계 제외 |
+| P6-c | 공용 ModeTextSet·기존 SessionTexts 용어 일치·ko/en/ja/es/pt_BR·parent gate·설명 초안 | 누락/fallback0·목적/보상 문구 정확·이관 안내 없음, 기존 timer/reward/history/purchase 행동 보존 | 문구 수정 | 중 / 자연스러운 번역·의미 일치 |
+| P6-d | 작은 phone/iPad/Split View·글자 확대·target/대비/보조기술·회귀 | 상세 A01~A12와 05 P6 gate 증거·전후 캡처·수동 확인 목록, 미검증 별도 보고 | UI/문구 수정 | 중 / 접근성·실기기 공백 |
 | P7 | test 및 실기기 restore/kill/update·성능 측정 | 05 mandatory gate, 미검증 release blocker 해소 | rollout 중단·통합 schema 지원 patch | 높음 / 시험과 실서비스 구분 |
 
 각 PR은 구현한 저장 경계만 검증하고 앱 전체 재작성으로 확장하지 않는다. T controller 계산은 P5 이전 바꾸지 않으며 P3에서는 개발용 독립 시나리오만 실행한다. 기능의 정책·UI 변경과 저장 adapter 변경은 별 PR로 분리한다. 단계가 8개인 것은 제품 게이트를 명확히 하기 위한 것이며 이전 이관 PR의 작업량이 유지된다는 뜻은 아니다.
+
+P6는 공용 진입·mode 탐색·양 홈 헤더에 시각 변경을 한정한다. 타이머/도로/결과/보상/기록 화면의 전면 재디자인, 홈 builder/grid 전면 재배치, 시간·보상·구매 정책 변경은 제외한다. 상세 작업 경계·반응형 규칙·검증 조합·수동 확인 영역은 [P6 계획](P6_UX_IMPLEMENTATION_PLAN_KO.md)을 따른다.
+
+추가 명확화: 타이머는 기존 취소 없는 홈 복귀의 발견성·iOS 버튼 tap을 확인하고 필요한 label/target·exit 안전 보강만 예외로 허용한다. Timey Rider는 유일한 앱 브랜드다. P6-a r1 비교 후 제품 소유자는 S1+B2·현재 여백 유지·타이머 `홈으로` 글자 표시를 선택했다. 선택 기록은 완료됐고 P6-b/c/d 구현·검증은 아직 시작하지 않았다.
 
 ## 4. 제외 대상과 통합 후 보존
 

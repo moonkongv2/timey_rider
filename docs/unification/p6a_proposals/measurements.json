@@ -1,0 +1,3404 @@
+{
+  "scope": "P6-a static proposal artifact checks only; no P6-d or native app verification",
+  "measurements": [
+    {
+      "id": "entry-ko-390",
+      "mode": "entry",
+      "s": "S1",
+      "b": "B1",
+      "lang": "ko",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "extra": "",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "safeInsets": {
+        "top": 47,
+        "bottom": 34
+      },
+      "content": {
+        "width": 390,
+        "height": 844
+      },
+      "logo": {
+        "x": 20,
+        "y": 55,
+        "width": 126,
+        "height": 86,
+        "bottom": 141
+      },
+      "switcher": null,
+      "intro": null,
+      "entryActions": [
+        {
+          "mode": "meal",
+          "x": 37,
+          "y": 414.09375,
+          "width": 316,
+          "height": 48,
+          "bottom": 462.09375
+        },
+        {
+          "mode": "daily",
+          "x": 37,
+          "y": 634.09375,
+          "width": 316,
+          "height": 48,
+          "bottom": 682.09375
+        }
+      ],
+      "targets": [
+        {
+          "label": "설정",
+          "x": 322,
+          "y": 74,
+          "width": 48,
+          "height": 48,
+          "bottom": 122
+        },
+        {
+          "label": "식사 시간식재료를 고르고즐겁게 식사해요.식사 시간 시작하기→",
+          "x": 20,
+          "y": 275.09375,
+          "width": 350,
+          "height": 204,
+          "bottom": 479.09375
+        },
+        {
+          "label": "일상 활동양치, 정리, 독서와 놀이를함께해요.일상 활동 시작하기→",
+          "x": 20,
+          "y": 495.09375,
+          "width": 350,
+          "height": 204,
+          "bottom": 699.09375
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/meal-course.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/egg.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "meal-s1-b1-ko-390",
+      "mode": "meal",
+      "s": "S1",
+      "b": "B1",
+      "lang": "ko",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "extra": "",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "safeInsets": {
+        "top": 47,
+        "bottom": 34
+      },
+      "content": {
+        "width": 390,
+        "height": 857
+      },
+      "logo": {
+        "x": 20,
+        "y": 55,
+        "width": 126,
+        "height": 86,
+        "bottom": 141
+      },
+      "switcher": {
+        "x": 20,
+        "y": 157,
+        "width": 350,
+        "height": 58,
+        "bottom": 215
+      },
+      "intro": {
+        "x": 20,
+        "y": 235,
+        "width": 350,
+        "height": 56.890625,
+        "bottom": 291.890625
+      },
+      "entryActions": [],
+      "targets": [
+        {
+          "label": "설정",
+          "x": 322,
+          "y": 74,
+          "width": 48,
+          "height": 48,
+          "bottom": 122
+        },
+        {
+          "label": "식사 시간",
+          "x": 25,
+          "y": 162,
+          "width": 168,
+          "height": 48,
+          "bottom": 210
+        },
+        {
+          "label": "일상 활동",
+          "x": 197,
+          "y": 162,
+          "width": 168,
+          "height": 48,
+          "bottom": 210
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/egg.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/footprints.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/rider.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "daily-s1-b1-ko-390",
+      "mode": "daily",
+      "s": "S1",
+      "b": "B1",
+      "lang": "ko",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "extra": "",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "safeInsets": {
+        "top": 47,
+        "bottom": 34
+      },
+      "content": {
+        "width": 390,
+        "height": 857
+      },
+      "logo": {
+        "x": 20,
+        "y": 55,
+        "width": 126,
+        "height": 86,
+        "bottom": 141
+      },
+      "switcher": {
+        "x": 20,
+        "y": 157,
+        "width": 350,
+        "height": 58,
+        "bottom": 215
+      },
+      "intro": {
+        "x": 20,
+        "y": 235,
+        "width": 350,
+        "height": 56.890625,
+        "bottom": 291.890625
+      },
+      "entryActions": [],
+      "targets": [
+        {
+          "label": "설정",
+          "x": 322,
+          "y": 74,
+          "width": 48,
+          "height": 48,
+          "bottom": 122
+        },
+        {
+          "label": "식사 시간",
+          "x": 25,
+          "y": 162,
+          "width": 168,
+          "height": 48,
+          "bottom": 210
+        },
+        {
+          "label": "일상 활동",
+          "x": 197,
+          "y": 162,
+          "width": 168,
+          "height": 48,
+          "bottom": 210
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/egg.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/footprints.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/rider.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "meal-s2-b1-ko-390",
+      "mode": "meal",
+      "s": "S2",
+      "b": "B1",
+      "lang": "ko",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "extra": "",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "safeInsets": {
+        "top": 47,
+        "bottom": 34
+      },
+      "content": {
+        "width": 390,
+        "height": 885
+      },
+      "logo": {
+        "x": 20,
+        "y": 55,
+        "width": 126,
+        "height": 86,
+        "bottom": 141
+      },
+      "switcher": {
+        "x": 20,
+        "y": 157,
+        "width": 350,
+        "height": 86.1875,
+        "bottom": 243.1875
+      },
+      "intro": {
+        "x": 20,
+        "y": 263.1875,
+        "width": 350,
+        "height": 56.890625,
+        "bottom": 320.078125
+      },
+      "entryActions": [],
+      "targets": [
+        {
+          "label": "설정",
+          "x": 322,
+          "y": 74,
+          "width": 48,
+          "height": 48,
+          "bottom": 122
+        },
+        {
+          "label": "일상 활동으로→",
+          "x": 20,
+          "y": 191.1875,
+          "width": 350,
+          "height": 52,
+          "bottom": 243.1875
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/footprints.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/rider.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "daily-s2-b1-ko-390",
+      "mode": "daily",
+      "s": "S2",
+      "b": "B1",
+      "lang": "ko",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "extra": "",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "safeInsets": {
+        "top": 47,
+        "bottom": 34
+      },
+      "content": {
+        "width": 390,
+        "height": 885
+      },
+      "logo": {
+        "x": 20,
+        "y": 55,
+        "width": 126,
+        "height": 86,
+        "bottom": 141
+      },
+      "switcher": {
+        "x": 20,
+        "y": 157,
+        "width": 350,
+        "height": 86.1875,
+        "bottom": 243.1875
+      },
+      "intro": {
+        "x": 20,
+        "y": 263.1875,
+        "width": 350,
+        "height": 56.890625,
+        "bottom": 320.078125
+      },
+      "entryActions": [],
+      "targets": [
+        {
+          "label": "설정",
+          "x": 322,
+          "y": 74,
+          "width": 48,
+          "height": 48,
+          "bottom": 122
+        },
+        {
+          "label": "식사 시간으로→",
+          "x": 20,
+          "y": 191.1875,
+          "width": 350,
+          "height": 52,
+          "bottom": 243.1875
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/egg.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/rider.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "meal-s1-b2-ko-390",
+      "mode": "meal",
+      "s": "S1",
+      "b": "B2",
+      "lang": "ko",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "extra": "",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "safeInsets": {
+        "top": 47,
+        "bottom": 34
+      },
+      "content": {
+        "width": 390,
+        "height": 890
+      },
+      "logo": {
+        "x": 20,
+        "y": 55,
+        "width": 126,
+        "height": 86,
+        "bottom": 141
+      },
+      "switcher": {
+        "x": 20,
+        "y": 157,
+        "width": 350,
+        "height": 58,
+        "bottom": 215
+      },
+      "intro": {
+        "x": 20,
+        "y": 235,
+        "width": 350,
+        "height": 89.6875,
+        "bottom": 324.6875
+      },
+      "entryActions": [],
+      "targets": [
+        {
+          "label": "설정",
+          "x": 322,
+          "y": 74,
+          "width": 48,
+          "height": 48,
+          "bottom": 122
+        },
+        {
+          "label": "식사 시간",
+          "x": 25,
+          "y": 162,
+          "width": 168,
+          "height": 48,
+          "bottom": 210
+        },
+        {
+          "label": "일상 활동",
+          "x": 197,
+          "y": 162,
+          "width": 168,
+          "height": 48,
+          "bottom": 210
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/egg.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/footprints.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/rider.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "meal-s2-b2-ko-390",
+      "mode": "meal",
+      "s": "S2",
+      "b": "B2",
+      "lang": "ko",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "extra": "",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "safeInsets": {
+        "top": 47,
+        "bottom": 34
+      },
+      "content": {
+        "width": 390,
+        "height": 918
+      },
+      "logo": {
+        "x": 20,
+        "y": 55,
+        "width": 126,
+        "height": 86,
+        "bottom": 141
+      },
+      "switcher": {
+        "x": 20,
+        "y": 157,
+        "width": 350,
+        "height": 86.1875,
+        "bottom": 243.1875
+      },
+      "intro": {
+        "x": 20,
+        "y": 263.1875,
+        "width": 350,
+        "height": 89.6875,
+        "bottom": 352.875
+      },
+      "entryActions": [],
+      "targets": [
+        {
+          "label": "설정",
+          "x": 322,
+          "y": 74,
+          "width": 48,
+          "height": 48,
+          "bottom": 122
+        },
+        {
+          "label": "일상 활동으로→",
+          "x": 20,
+          "y": 191.1875,
+          "width": 350,
+          "height": 52,
+          "bottom": 243.1875
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/footprints.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/rider.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "meal-dropdown-closed",
+      "mode": "meal",
+      "s": "S3",
+      "b": "B1",
+      "lang": "ko",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "extra": "",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "safeInsets": {
+        "top": 47,
+        "bottom": 34
+      },
+      "content": {
+        "width": 390,
+        "height": 855
+      },
+      "logo": {
+        "x": 20,
+        "y": 55,
+        "width": 126,
+        "height": 86,
+        "bottom": 141
+      },
+      "switcher": {
+        "x": 20,
+        "y": 157,
+        "width": 350,
+        "height": 56,
+        "bottom": 213
+      },
+      "intro": {
+        "x": 20,
+        "y": 233,
+        "width": 350,
+        "height": 56.890625,
+        "bottom": 289.890625
+      },
+      "entryActions": [],
+      "targets": [
+        {
+          "label": "설정",
+          "x": 322,
+          "y": 74,
+          "width": 48,
+          "height": 48,
+          "bottom": 122
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/rider.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "meal-dropdown-open",
+      "mode": "meal",
+      "s": "S3",
+      "b": "B1",
+      "lang": "ko",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "extra": "open=1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "safeInsets": {
+        "top": 47,
+        "bottom": 34
+      },
+      "content": {
+        "width": 390,
+        "height": 855
+      },
+      "logo": {
+        "x": 20,
+        "y": 55,
+        "width": 126,
+        "height": 86,
+        "bottom": 141
+      },
+      "switcher": {
+        "x": 20,
+        "y": 157,
+        "width": 350,
+        "height": 56,
+        "bottom": 213
+      },
+      "intro": {
+        "x": 20,
+        "y": 233,
+        "width": 350,
+        "height": 56.890625,
+        "bottom": 289.890625
+      },
+      "entryActions": [],
+      "targets": [
+        {
+          "label": "설정",
+          "x": 322,
+          "y": 74,
+          "width": 48,
+          "height": 48,
+          "bottom": 122
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/rider.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "entry-ko-320",
+      "mode": "entry",
+      "s": "S1",
+      "b": "B1",
+      "lang": "ko",
+      "w": 320,
+      "h": 568,
+      "scale": 1,
+      "extra": "",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "safeInsets": {
+        "top": 20,
+        "bottom": 0
+      },
+      "content": {
+        "width": 320,
+        "height": 746
+      },
+      "logo": {
+        "x": 16,
+        "y": 28,
+        "width": 126,
+        "height": 86,
+        "bottom": 114
+      },
+      "switcher": null,
+      "intro": null,
+      "entryActions": [
+        {
+          "mode": "meal",
+          "x": 33,
+          "y": 387.09375,
+          "width": 254,
+          "height": 48,
+          "bottom": 435.09375
+        },
+        {
+          "mode": "daily",
+          "x": 33,
+          "y": 607.09375,
+          "width": 254,
+          "height": 48,
+          "bottom": 655.09375
+        }
+      ],
+      "targets": [
+        {
+          "label": "설정",
+          "x": 256,
+          "y": 47,
+          "width": 48,
+          "height": 48,
+          "bottom": 95
+        },
+        {
+          "label": "식사 시간식재료를 고르고즐겁게 식사해요.식사 시간 시작하기→",
+          "x": 16,
+          "y": 248.09375,
+          "width": 288,
+          "height": 204,
+          "bottom": 452.09375
+        },
+        {
+          "label": "일상 활동양치, 정리, 독서와 놀이를함께해요.일상 활동 시작하기→",
+          "x": 16,
+          "y": 468.09375,
+          "width": 288,
+          "height": 204,
+          "bottom": 672.09375
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/meal-course.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/egg.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": false
+    },
+    {
+      "id": "meal-s1-ko-320",
+      "mode": "meal",
+      "s": "S1",
+      "b": "B1",
+      "lang": "ko",
+      "w": 320,
+      "h": 568,
+      "scale": 1,
+      "extra": "",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "safeInsets": {
+        "top": 20,
+        "bottom": 0
+      },
+      "content": {
+        "width": 320,
+        "height": 830
+      },
+      "logo": {
+        "x": 16,
+        "y": 28,
+        "width": 126,
+        "height": 86,
+        "bottom": 114
+      },
+      "switcher": {
+        "x": 16,
+        "y": 130,
+        "width": 288,
+        "height": 58,
+        "bottom": 188
+      },
+      "intro": {
+        "x": 16,
+        "y": 208,
+        "width": 288,
+        "height": 56.890625,
+        "bottom": 264.890625
+      },
+      "entryActions": [],
+      "targets": [
+        {
+          "label": "설정",
+          "x": 256,
+          "y": 47,
+          "width": 48,
+          "height": 48,
+          "bottom": 95
+        },
+        {
+          "label": "식사 시간",
+          "x": 21,
+          "y": 135,
+          "width": 137,
+          "height": 48,
+          "bottom": 183
+        },
+        {
+          "label": "일상 활동",
+          "x": 162,
+          "y": 135,
+          "width": 137,
+          "height": 48,
+          "bottom": 183
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/egg.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/footprints.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/rider.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "meal-s2-ko-320",
+      "mode": "meal",
+      "s": "S2",
+      "b": "B1",
+      "lang": "ko",
+      "w": 320,
+      "h": 568,
+      "scale": 1,
+      "extra": "",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "safeInsets": {
+        "top": 20,
+        "bottom": 0
+      },
+      "content": {
+        "width": 320,
+        "height": 858
+      },
+      "logo": {
+        "x": 16,
+        "y": 28,
+        "width": 126,
+        "height": 86,
+        "bottom": 114
+      },
+      "switcher": {
+        "x": 16,
+        "y": 130,
+        "width": 288,
+        "height": 86.1875,
+        "bottom": 216.1875
+      },
+      "intro": {
+        "x": 16,
+        "y": 236.1875,
+        "width": 288,
+        "height": 56.890625,
+        "bottom": 293.078125
+      },
+      "entryActions": [],
+      "targets": [
+        {
+          "label": "설정",
+          "x": 256,
+          "y": 47,
+          "width": 48,
+          "height": 48,
+          "bottom": 95
+        },
+        {
+          "label": "일상 활동으로→",
+          "x": 16,
+          "y": 164.1875,
+          "width": 288,
+          "height": 52,
+          "bottom": 216.1875
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/footprints.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/rider.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "daily-s1-ko-320",
+      "mode": "daily",
+      "s": "S1",
+      "b": "B1",
+      "lang": "ko",
+      "w": 320,
+      "h": 568,
+      "scale": 1,
+      "extra": "",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "safeInsets": {
+        "top": 20,
+        "bottom": 0
+      },
+      "content": {
+        "width": 320,
+        "height": 830
+      },
+      "logo": {
+        "x": 16,
+        "y": 28,
+        "width": 126,
+        "height": 86,
+        "bottom": 114
+      },
+      "switcher": {
+        "x": 16,
+        "y": 130,
+        "width": 288,
+        "height": 58,
+        "bottom": 188
+      },
+      "intro": {
+        "x": 16,
+        "y": 208,
+        "width": 288,
+        "height": 56.890625,
+        "bottom": 264.890625
+      },
+      "entryActions": [],
+      "targets": [
+        {
+          "label": "설정",
+          "x": 256,
+          "y": 47,
+          "width": 48,
+          "height": 48,
+          "bottom": 95
+        },
+        {
+          "label": "식사 시간",
+          "x": 21,
+          "y": 135,
+          "width": 137,
+          "height": 48,
+          "bottom": 183
+        },
+        {
+          "label": "일상 활동",
+          "x": 162,
+          "y": 135,
+          "width": 137,
+          "height": 48,
+          "bottom": 183
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/egg.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/footprints.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/rider.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "daily-s2-ko-320",
+      "mode": "daily",
+      "s": "S2",
+      "b": "B1",
+      "lang": "ko",
+      "w": 320,
+      "h": 568,
+      "scale": 1,
+      "extra": "",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "safeInsets": {
+        "top": 20,
+        "bottom": 0
+      },
+      "content": {
+        "width": 320,
+        "height": 858
+      },
+      "logo": {
+        "x": 16,
+        "y": 28,
+        "width": 126,
+        "height": 86,
+        "bottom": 114
+      },
+      "switcher": {
+        "x": 16,
+        "y": 130,
+        "width": 288,
+        "height": 86.1875,
+        "bottom": 216.1875
+      },
+      "intro": {
+        "x": 16,
+        "y": 236.1875,
+        "width": 288,
+        "height": 56.890625,
+        "bottom": 293.078125
+      },
+      "entryActions": [],
+      "targets": [
+        {
+          "label": "설정",
+          "x": 256,
+          "y": 47,
+          "width": 48,
+          "height": 48,
+          "bottom": 95
+        },
+        {
+          "label": "식사 시간으로→",
+          "x": 16,
+          "y": 164.1875,
+          "width": 288,
+          "height": 52,
+          "bottom": 216.1875
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/egg.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/rider.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "meal-s1-banner-split",
+      "mode": "meal",
+      "s": "S1",
+      "b": "B2",
+      "lang": "ko",
+      "w": 375,
+      "h": 1024,
+      "scale": 1,
+      "extra": "banner=1",
+      "viewport": {
+        "width": 375,
+        "height": 1024
+      },
+      "safeInsets": {
+        "top": 24,
+        "bottom": 20
+      },
+      "content": {
+        "width": 375,
+        "height": 1024
+      },
+      "logo": {
+        "x": 20,
+        "y": 32,
+        "width": 126,
+        "height": 86,
+        "bottom": 118
+      },
+      "switcher": {
+        "x": 20,
+        "y": 134,
+        "width": 335,
+        "height": 58,
+        "bottom": 192
+      },
+      "intro": {
+        "x": 20,
+        "y": 212,
+        "width": 335,
+        "height": 89.6875,
+        "bottom": 301.6875
+      },
+      "entryActions": [],
+      "targets": [
+        {
+          "label": "설정",
+          "x": 307,
+          "y": 51,
+          "width": 48,
+          "height": 48,
+          "bottom": 99
+        },
+        {
+          "label": "식사 시간",
+          "x": 25,
+          "y": 139,
+          "width": 160.5,
+          "height": 48,
+          "bottom": 187
+        },
+        {
+          "label": "일상 활동",
+          "x": 189.5,
+          "y": 139,
+          "width": 160.5,
+          "height": 48,
+          "bottom": 187
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/egg.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/footprints.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/rider.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "entry-ipad-portrait",
+      "mode": "entry",
+      "s": "S1",
+      "b": "B1",
+      "lang": "ko",
+      "w": 834,
+      "h": 1194,
+      "scale": 1,
+      "extra": "",
+      "viewport": {
+        "width": 834,
+        "height": 1194
+      },
+      "safeInsets": {
+        "top": 24,
+        "bottom": 20
+      },
+      "content": {
+        "width": 834,
+        "height": 1194
+      },
+      "logo": {
+        "x": 57,
+        "y": 44,
+        "width": 126,
+        "height": 86,
+        "bottom": 130
+      },
+      "switcher": null,
+      "intro": null,
+      "entryActions": [
+        {
+          "mode": "meal",
+          "x": 82,
+          "y": 627,
+          "width": 298,
+          "height": 56,
+          "bottom": 683
+        },
+        {
+          "mode": "daily",
+          "x": 454,
+          "y": 627,
+          "width": 298,
+          "height": 56,
+          "bottom": 683
+        }
+      ],
+      "targets": [
+        {
+          "label": "설정",
+          "x": 729,
+          "y": 63,
+          "width": 48,
+          "height": 48,
+          "bottom": 111
+        },
+        {
+          "label": "식사 시간식재료를 고르고즐겁게 식사해요.식사 시간 시작하기→",
+          "x": 57,
+          "y": 300.90625,
+          "width": 348,
+          "height": 407.09375,
+          "bottom": 708
+        },
+        {
+          "label": "일상 활동양치, 정리, 독서와 놀이를함께해요.일상 활동 시작하기→",
+          "x": 429,
+          "y": 300.90625,
+          "width": 348,
+          "height": 407.09375,
+          "bottom": 708
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/meal-course.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/egg.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "entry-ipad-landscape",
+      "mode": "entry",
+      "s": "S1",
+      "b": "B1",
+      "lang": "ko",
+      "w": 1194,
+      "h": 834,
+      "scale": 1,
+      "extra": "",
+      "viewport": {
+        "width": 1194,
+        "height": 834
+      },
+      "safeInsets": {
+        "top": 24,
+        "bottom": 20
+      },
+      "content": {
+        "width": 1194,
+        "height": 834
+      },
+      "logo": {
+        "x": 237,
+        "y": 44,
+        "width": 126,
+        "height": 86,
+        "bottom": 130
+      },
+      "switcher": null,
+      "intro": null,
+      "entryActions": [
+        {
+          "mode": "meal",
+          "x": 262,
+          "y": 627,
+          "width": 298,
+          "height": 56,
+          "bottom": 683
+        },
+        {
+          "mode": "daily",
+          "x": 634,
+          "y": 627,
+          "width": 298,
+          "height": 56,
+          "bottom": 683
+        }
+      ],
+      "targets": [
+        {
+          "label": "설정",
+          "x": 909,
+          "y": 63,
+          "width": 48,
+          "height": 48,
+          "bottom": 111
+        },
+        {
+          "label": "식사 시간식재료를 고르고즐겁게 식사해요.식사 시간 시작하기→",
+          "x": 237,
+          "y": 300.90625,
+          "width": 348,
+          "height": 407.09375,
+          "bottom": 708
+        },
+        {
+          "label": "일상 활동양치, 정리, 독서와 놀이를함께해요.일상 활동 시작하기→",
+          "x": 609,
+          "y": 300.90625,
+          "width": 348,
+          "height": 407.09375,
+          "bottom": 708
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/meal-course.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/egg.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "meal-s1-ipad",
+      "mode": "meal",
+      "s": "S1",
+      "b": "B2",
+      "lang": "ko",
+      "w": 834,
+      "h": 1194,
+      "scale": 1,
+      "extra": "",
+      "viewport": {
+        "width": 834,
+        "height": 1194
+      },
+      "safeInsets": {
+        "top": 24,
+        "bottom": 20
+      },
+      "content": {
+        "width": 834,
+        "height": 1194
+      },
+      "logo": {
+        "x": 57,
+        "y": 44,
+        "width": 126,
+        "height": 86,
+        "bottom": 130
+      },
+      "switcher": {
+        "x": 57,
+        "y": 154,
+        "width": 520,
+        "height": 58,
+        "bottom": 212
+      },
+      "intro": {
+        "x": 57,
+        "y": 238,
+        "width": 720,
+        "height": 96.1875,
+        "bottom": 334.1875
+      },
+      "entryActions": [],
+      "targets": [
+        {
+          "label": "설정",
+          "x": 729,
+          "y": 63,
+          "width": 48,
+          "height": 48,
+          "bottom": 111
+        },
+        {
+          "label": "식사 시간",
+          "x": 62,
+          "y": 159,
+          "width": 253,
+          "height": 48,
+          "bottom": 207
+        },
+        {
+          "label": "일상 활동",
+          "x": 319,
+          "y": 159,
+          "width": 253,
+          "height": 48,
+          "bottom": 207
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/egg.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/footprints.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/rider.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "meal-s2-ipad",
+      "mode": "meal",
+      "s": "S2",
+      "b": "B2",
+      "lang": "ko",
+      "w": 834,
+      "h": 1194,
+      "scale": 1,
+      "extra": "",
+      "viewport": {
+        "width": 834,
+        "height": 1194
+      },
+      "safeInsets": {
+        "top": 24,
+        "bottom": 20
+      },
+      "content": {
+        "width": 834,
+        "height": 1194
+      },
+      "logo": {
+        "x": 57,
+        "y": 44,
+        "width": 126,
+        "height": 86,
+        "bottom": 130
+      },
+      "switcher": {
+        "x": 57,
+        "y": 154,
+        "width": 520,
+        "height": 86.1875,
+        "bottom": 240.1875
+      },
+      "intro": {
+        "x": 57,
+        "y": 266.1875,
+        "width": 720,
+        "height": 96.1875,
+        "bottom": 362.375
+      },
+      "entryActions": [],
+      "targets": [
+        {
+          "label": "설정",
+          "x": 729,
+          "y": 63,
+          "width": 48,
+          "height": 48,
+          "bottom": 111
+        },
+        {
+          "label": "일상 활동으로→",
+          "x": 57,
+          "y": 188.1875,
+          "width": 520,
+          "height": 52,
+          "bottom": 240.1875
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/footprints.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/rider.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "daily-s1-ipad-landscape",
+      "mode": "daily",
+      "s": "S1",
+      "b": "B1",
+      "lang": "ko",
+      "w": 1194,
+      "h": 834,
+      "scale": 1,
+      "extra": "",
+      "viewport": {
+        "width": 1194,
+        "height": 834
+      },
+      "safeInsets": {
+        "top": 24,
+        "bottom": 20
+      },
+      "content": {
+        "width": 1194,
+        "height": 834
+      },
+      "logo": {
+        "x": 237,
+        "y": 44,
+        "width": 126,
+        "height": 86,
+        "bottom": 130
+      },
+      "switcher": {
+        "x": 237,
+        "y": 154,
+        "width": 520,
+        "height": 58,
+        "bottom": 212
+      },
+      "intro": {
+        "x": 237,
+        "y": 238,
+        "width": 720,
+        "height": 63.390625,
+        "bottom": 301.390625
+      },
+      "entryActions": [],
+      "targets": [
+        {
+          "label": "설정",
+          "x": 909,
+          "y": 63,
+          "width": 48,
+          "height": 48,
+          "bottom": 111
+        },
+        {
+          "label": "식사 시간",
+          "x": 242,
+          "y": 159,
+          "width": 253,
+          "height": 48,
+          "bottom": 207
+        },
+        {
+          "label": "일상 활동",
+          "x": 499,
+          "y": 159,
+          "width": 253,
+          "height": 48,
+          "bottom": 207
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/egg.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/footprints.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/rider.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "daily-s2-ipad-landscape",
+      "mode": "daily",
+      "s": "S2",
+      "b": "B1",
+      "lang": "ko",
+      "w": 1194,
+      "h": 834,
+      "scale": 1,
+      "extra": "",
+      "viewport": {
+        "width": 1194,
+        "height": 834
+      },
+      "safeInsets": {
+        "top": 24,
+        "bottom": 20
+      },
+      "content": {
+        "width": 1194,
+        "height": 834
+      },
+      "logo": {
+        "x": 237,
+        "y": 44,
+        "width": 126,
+        "height": 86,
+        "bottom": 130
+      },
+      "switcher": {
+        "x": 237,
+        "y": 154,
+        "width": 520,
+        "height": 86.1875,
+        "bottom": 240.1875
+      },
+      "intro": {
+        "x": 237,
+        "y": 266.1875,
+        "width": 720,
+        "height": 63.390625,
+        "bottom": 329.578125
+      },
+      "entryActions": [],
+      "targets": [
+        {
+          "label": "설정",
+          "x": 909,
+          "y": 63,
+          "width": 48,
+          "height": 48,
+          "bottom": 111
+        },
+        {
+          "label": "식사 시간으로→",
+          "x": 237,
+          "y": 188.1875,
+          "width": 520,
+          "height": 52,
+          "bottom": 240.1875
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/egg.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/rider.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "entry-en",
+      "mode": "entry",
+      "s": "S1",
+      "b": "B1",
+      "lang": "en",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "extra": "",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "safeInsets": {
+        "top": 47,
+        "bottom": 34
+      },
+      "content": {
+        "width": 390,
+        "height": 844
+      },
+      "logo": {
+        "x": 20,
+        "y": 55,
+        "width": 126,
+        "height": 86,
+        "bottom": 141
+      },
+      "switcher": null,
+      "intro": null,
+      "entryActions": [
+        {
+          "mode": "meal",
+          "x": 37,
+          "y": 414.09375,
+          "width": 316,
+          "height": 48,
+          "bottom": 462.09375
+        },
+        {
+          "mode": "daily",
+          "x": 37,
+          "y": 634.09375,
+          "width": 316,
+          "height": 48,
+          "bottom": 682.09375
+        }
+      ],
+      "targets": [
+        {
+          "label": "Settings",
+          "x": 322,
+          "y": 74,
+          "width": 48,
+          "height": 48,
+          "bottom": 122
+        },
+        {
+          "label": "MealtimeChoose ingredients.Enjoy mealtime together.Start Mealtime→",
+          "x": 20,
+          "y": 275.09375,
+          "width": 350,
+          "height": 204,
+          "bottom": 479.09375
+        },
+        {
+          "label": "Daily ActivitiesMake brushing, tidying,reading and play a ride.Start Daily Activities→",
+          "x": 20,
+          "y": 495.09375,
+          "width": 350,
+          "height": 204,
+          "bottom": 699.09375
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/meal-course.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/egg.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "entry-pt-br",
+      "mode": "entry",
+      "s": "S1",
+      "b": "B1",
+      "lang": "pt_BR",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "extra": "",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "safeInsets": {
+        "top": 47,
+        "bottom": 34
+      },
+      "content": {
+        "width": 390,
+        "height": 844
+      },
+      "logo": {
+        "x": 20,
+        "y": 55,
+        "width": 126,
+        "height": 86,
+        "bottom": 141
+      },
+      "switcher": null,
+      "intro": null,
+      "entryActions": [
+        {
+          "mode": "meal",
+          "x": 37,
+          "y": 414.09375,
+          "width": 316,
+          "height": 48,
+          "bottom": 462.09375
+        },
+        {
+          "mode": "daily",
+          "x": 37,
+          "y": 652.875,
+          "width": 316,
+          "height": 48,
+          "bottom": 700.875
+        }
+      ],
+      "targets": [
+        {
+          "label": "Configurações",
+          "x": 322,
+          "y": 74,
+          "width": 48,
+          "height": 48,
+          "bottom": 122
+        },
+        {
+          "label": "Hora da refeiçãoEscolha os ingredientese aproveite a refeição.Começar a hora da refeição→",
+          "x": 20,
+          "y": 275.09375,
+          "width": 350,
+          "height": 204,
+          "bottom": 479.09375
+        },
+        {
+          "label": "Atividades diáriasCompanhia para escovaros dentes, ler, brincar e arrumar.Começar as atividades diárias→",
+          "x": 20,
+          "y": 495.09375,
+          "width": 350,
+          "height": 222.78125,
+          "bottom": 717.875
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/meal-course.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/egg.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "meal-s1-pt-br",
+      "mode": "meal",
+      "s": "S1",
+      "b": "B1",
+      "lang": "pt_BR",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "extra": "",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "safeInsets": {
+        "top": 47,
+        "bottom": 34
+      },
+      "content": {
+        "width": 390,
+        "height": 911
+      },
+      "logo": {
+        "x": 20,
+        "y": 55,
+        "width": 126,
+        "height": 86,
+        "bottom": 141
+      },
+      "switcher": {
+        "x": 20,
+        "y": 157,
+        "width": 350,
+        "height": 68.5,
+        "bottom": 225.5
+      },
+      "intro": {
+        "x": 20,
+        "y": 245.5,
+        "width": 350,
+        "height": 56.890625,
+        "bottom": 302.390625
+      },
+      "entryActions": [],
+      "targets": [
+        {
+          "label": "Configurações",
+          "x": 322,
+          "y": 74,
+          "width": 48,
+          "height": 48,
+          "bottom": 122
+        },
+        {
+          "label": "Hora da refeição",
+          "x": 25,
+          "y": 162,
+          "width": 168,
+          "height": 58.5,
+          "bottom": 220.5
+        },
+        {
+          "label": "Atividades diárias",
+          "x": 197,
+          "y": 162,
+          "width": 168,
+          "height": 58.5,
+          "bottom": 220.5
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/egg.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/footprints.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/rider.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "meal-s2-pt-br",
+      "mode": "meal",
+      "s": "S2",
+      "b": "B1",
+      "lang": "pt_BR",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "extra": "",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "safeInsets": {
+        "top": 47,
+        "bottom": 34
+      },
+      "content": {
+        "width": 390,
+        "height": 928
+      },
+      "logo": {
+        "x": 20,
+        "y": 55,
+        "width": 126,
+        "height": 86,
+        "bottom": 141
+      },
+      "switcher": {
+        "x": 20,
+        "y": 157,
+        "width": 350,
+        "height": 86.1875,
+        "bottom": 243.1875
+      },
+      "intro": {
+        "x": 20,
+        "y": 263.1875,
+        "width": 350,
+        "height": 56.890625,
+        "bottom": 320.078125
+      },
+      "entryActions": [],
+      "targets": [
+        {
+          "label": "Configurações",
+          "x": 322,
+          "y": 74,
+          "width": 48,
+          "height": 48,
+          "bottom": 122
+        },
+        {
+          "label": "Ir para as atividades diárias→",
+          "x": 20,
+          "y": 191.1875,
+          "width": 350,
+          "height": 52,
+          "bottom": 243.1875
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/footprints.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/rider.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "daily-s1-pt-br",
+      "mode": "daily",
+      "s": "S1",
+      "b": "B1",
+      "lang": "pt_BR",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "extra": "",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "safeInsets": {
+        "top": 47,
+        "bottom": 34
+      },
+      "content": {
+        "width": 390,
+        "height": 892
+      },
+      "logo": {
+        "x": 20,
+        "y": 55,
+        "width": 126,
+        "height": 86,
+        "bottom": 141
+      },
+      "switcher": {
+        "x": 20,
+        "y": 157,
+        "width": 350,
+        "height": 68.5,
+        "bottom": 225.5
+      },
+      "intro": {
+        "x": 20,
+        "y": 245.5,
+        "width": 350,
+        "height": 56.890625,
+        "bottom": 302.390625
+      },
+      "entryActions": [],
+      "targets": [
+        {
+          "label": "Configurações",
+          "x": 322,
+          "y": 74,
+          "width": 48,
+          "height": 48,
+          "bottom": 122
+        },
+        {
+          "label": "Hora da refeição",
+          "x": 25,
+          "y": 162,
+          "width": 168,
+          "height": 58.5,
+          "bottom": 220.5
+        },
+        {
+          "label": "Atividades diárias",
+          "x": 197,
+          "y": 162,
+          "width": 168,
+          "height": 58.5,
+          "bottom": 220.5
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/egg.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/footprints.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/rider.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "daily-s2-pt-br",
+      "mode": "daily",
+      "s": "S2",
+      "b": "B1",
+      "lang": "pt_BR",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "extra": "",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "safeInsets": {
+        "top": 47,
+        "bottom": 34
+      },
+      "content": {
+        "width": 390,
+        "height": 909
+      },
+      "logo": {
+        "x": 20,
+        "y": 55,
+        "width": 126,
+        "height": 86,
+        "bottom": 141
+      },
+      "switcher": {
+        "x": 20,
+        "y": 157,
+        "width": 350,
+        "height": 86.1875,
+        "bottom": 243.1875
+      },
+      "intro": {
+        "x": 20,
+        "y": 263.1875,
+        "width": 350,
+        "height": 56.890625,
+        "bottom": 320.078125
+      },
+      "entryActions": [],
+      "targets": [
+        {
+          "label": "Configurações",
+          "x": 322,
+          "y": 74,
+          "width": 48,
+          "height": 48,
+          "bottom": 122
+        },
+        {
+          "label": "Ir para a hora da refeição→",
+          "x": 20,
+          "y": 191.1875,
+          "width": 350,
+          "height": 52,
+          "bottom": 243.1875
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/egg.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/rider.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "entry-ja",
+      "mode": "entry",
+      "s": "S1",
+      "b": "B1",
+      "lang": "ja",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "extra": "",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "safeInsets": {
+        "top": 47,
+        "bottom": 34
+      },
+      "content": {
+        "width": 390,
+        "height": 844
+      },
+      "logo": {
+        "x": 20,
+        "y": 55,
+        "width": 126,
+        "height": 86,
+        "bottom": 141
+      },
+      "switcher": null,
+      "intro": null,
+      "entryActions": [
+        {
+          "mode": "meal",
+          "x": 37,
+          "y": 414.09375,
+          "width": 316,
+          "height": 48,
+          "bottom": 462.09375
+        },
+        {
+          "mode": "daily",
+          "x": 37,
+          "y": 634.09375,
+          "width": 316,
+          "height": 48,
+          "bottom": 682.09375
+        }
+      ],
+      "targets": [
+        {
+          "label": "設定",
+          "x": 322,
+          "y": 74,
+          "width": 48,
+          "height": 48,
+          "bottom": 122
+        },
+        {
+          "label": "食事の時間食材を選んで、楽しくごはんを食べよう。食事の時間を始める→",
+          "x": 20,
+          "y": 275.09375,
+          "width": 350,
+          "height": 204,
+          "bottom": 479.09375
+        },
+        {
+          "label": "毎日の活動歯みがき、お片づけ、読書や遊びのおともに。毎日の活動を始める→",
+          "x": 20,
+          "y": 495.09375,
+          "width": 350,
+          "height": 204,
+          "bottom": 699.09375
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/meal-course.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/egg.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "entry-es",
+      "mode": "entry",
+      "s": "S1",
+      "b": "B1",
+      "lang": "es",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "extra": "",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "safeInsets": {
+        "top": 47,
+        "bottom": 34
+      },
+      "content": {
+        "width": 390,
+        "height": 844
+      },
+      "logo": {
+        "x": 20,
+        "y": 55,
+        "width": 126,
+        "height": 86,
+        "bottom": 141
+      },
+      "switcher": null,
+      "intro": null,
+      "entryActions": [
+        {
+          "mode": "meal",
+          "x": 37,
+          "y": 414.09375,
+          "width": 316,
+          "height": 48,
+          "bottom": 462.09375
+        },
+        {
+          "mode": "daily",
+          "x": 37,
+          "y": 652.875,
+          "width": 316,
+          "height": 48,
+          "bottom": 700.875
+        }
+      ],
+      "targets": [
+        {
+          "label": "Ajustes",
+          "x": 322,
+          "y": 74,
+          "width": 48,
+          "height": 48,
+          "bottom": 122
+        },
+        {
+          "label": "Hora de comerElige ingredientes ydisfruta de la comida.Empezar la hora de comer→",
+          "x": 20,
+          "y": 275.09375,
+          "width": 350,
+          "height": 204,
+          "bottom": 479.09375
+        },
+        {
+          "label": "Actividades diariasAcompaña el cepillado,el orden, la lectura y el juego.Empezar actividades diarias→",
+          "x": 20,
+          "y": 495.09375,
+          "width": 350,
+          "height": 222.78125,
+          "bottom": 717.875
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/meal-course.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/egg.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "daily-en",
+      "mode": "daily",
+      "s": "S1",
+      "b": "B1",
+      "lang": "en",
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "extra": "",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "safeInsets": {
+        "top": 47,
+        "bottom": 34
+      },
+      "content": {
+        "width": 390,
+        "height": 867
+      },
+      "logo": {
+        "x": 20,
+        "y": 55,
+        "width": 126,
+        "height": 86,
+        "bottom": 141
+      },
+      "switcher": {
+        "x": 20,
+        "y": 157,
+        "width": 350,
+        "height": 68.5,
+        "bottom": 225.5
+      },
+      "intro": {
+        "x": 20,
+        "y": 245.5,
+        "width": 350,
+        "height": 56.890625,
+        "bottom": 302.390625
+      },
+      "entryActions": [],
+      "targets": [
+        {
+          "label": "Settings",
+          "x": 322,
+          "y": 74,
+          "width": 48,
+          "height": 48,
+          "bottom": 122
+        },
+        {
+          "label": "Mealtime",
+          "x": 25,
+          "y": 162,
+          "width": 168,
+          "height": 58.5,
+          "bottom": 220.5
+        },
+        {
+          "label": "Daily Activities",
+          "x": 197,
+          "y": 162,
+          "width": 168,
+          "height": 58.5,
+          "bottom": 220.5
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/egg.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/footprints.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/rider.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "entry-large-390",
+      "mode": "entry",
+      "s": "S1",
+      "b": "B1",
+      "lang": "pt_BR",
+      "w": 390,
+      "h": 844,
+      "scale": 2,
+      "extra": "",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "safeInsets": {
+        "top": 47,
+        "bottom": 34
+      },
+      "content": {
+        "width": 390,
+        "height": 1712
+      },
+      "logo": {
+        "x": 20,
+        "y": 55,
+        "width": 126,
+        "height": 86,
+        "bottom": 141
+      },
+      "switcher": null,
+      "intro": null,
+      "entryActions": [
+        {
+          "mode": "meal",
+          "x": 37,
+          "y": 848.921875,
+          "width": 316,
+          "height": 111.59375,
+          "bottom": 960.515625
+        },
+        {
+          "mode": "daily",
+          "x": 37,
+          "y": 1400.109375,
+          "width": 316,
+          "height": 156.390625,
+          "bottom": 1556.5
+        }
+      ],
+      "targets": [
+        {
+          "label": "Configurações",
+          "x": 322,
+          "y": 74,
+          "width": 48,
+          "height": 48,
+          "bottom": 122
+        },
+        {
+          "label": "Hora da refeiçãoEscolha os ingredientese aproveite a refeição.Começar a hora da refeição→",
+          "x": 20,
+          "y": 484.328125,
+          "width": 350,
+          "height": 493.1875,
+          "bottom": 977.515625
+        },
+        {
+          "label": "Atividades diáriasCompanhia para escovaros dentes, ler, brincar e arrumar.Começar as atividades diárias→",
+          "x": 20,
+          "y": 993.515625,
+          "width": 350,
+          "height": 579.984375,
+          "bottom": 1573.5
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/meal-course.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/egg.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": false
+    },
+    {
+      "id": "meal-s1-large-320",
+      "mode": "meal",
+      "s": "S1",
+      "b": "B2",
+      "lang": "pt_BR",
+      "w": 320,
+      "h": 568,
+      "scale": 2,
+      "extra": "",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "safeInsets": {
+        "top": 20,
+        "bottom": 0
+      },
+      "content": {
+        "width": 320,
+        "height": 2121
+      },
+      "logo": {
+        "x": 16,
+        "y": 28,
+        "width": 126,
+        "height": 86,
+        "bottom": 114
+      },
+      "switcher": {
+        "x": 16,
+        "y": 138,
+        "width": 288,
+        "height": 179.59375,
+        "bottom": 317.59375
+      },
+      "intro": {
+        "x": 16,
+        "y": 337.59375,
+        "width": 288,
+        "height": 306.375,
+        "bottom": 643.96875
+      },
+      "entryActions": [],
+      "targets": [
+        {
+          "label": "Configurações",
+          "x": 256,
+          "y": 47,
+          "width": 48,
+          "height": 48,
+          "bottom": 95
+        },
+        {
+          "label": "Hora da refeição",
+          "x": 21,
+          "y": 143,
+          "width": 278,
+          "height": 101.59375,
+          "bottom": 244.59375
+        },
+        {
+          "label": "Atividades diárias",
+          "x": 21,
+          "y": 248.59375,
+          "width": 278,
+          "height": 64,
+          "bottom": 312.59375
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/egg.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/footprints.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/rider.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "meal-s2-large-320",
+      "mode": "meal",
+      "s": "S2",
+      "b": "B2",
+      "lang": "pt_BR",
+      "w": 320,
+      "h": 568,
+      "scale": 2,
+      "extra": "",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "safeInsets": {
+        "top": 20,
+        "bottom": 0
+      },
+      "content": {
+        "width": 320,
+        "height": 2186
+      },
+      "logo": {
+        "x": 16,
+        "y": 28,
+        "width": 126,
+        "height": 86,
+        "bottom": 114
+      },
+      "switcher": {
+        "x": 16,
+        "y": 138,
+        "width": 288,
+        "height": 245.171875,
+        "bottom": 383.171875
+      },
+      "intro": {
+        "x": 16,
+        "y": 403.171875,
+        "width": 288,
+        "height": 306.375,
+        "bottom": 709.546875
+      },
+      "entryActions": [],
+      "targets": [
+        {
+          "label": "Configurações",
+          "x": 256,
+          "y": 47,
+          "width": 48,
+          "height": 48,
+          "bottom": 95
+        },
+        {
+          "label": "Ir para as atividades diárias→",
+          "x": 16,
+          "y": 226.78125,
+          "width": 288,
+          "height": 156.390625,
+          "bottom": 383.171875
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/footprints.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/rider.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "daily-s1-large-320",
+      "mode": "daily",
+      "s": "S1",
+      "b": "B1",
+      "lang": "pt_BR",
+      "w": 320,
+      "h": 568,
+      "scale": 2,
+      "extra": "",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "safeInsets": {
+        "top": 20,
+        "bottom": 0
+      },
+      "content": {
+        "width": 320,
+        "height": 1856
+      },
+      "logo": {
+        "x": 16,
+        "y": 28,
+        "width": 126,
+        "height": 86,
+        "bottom": 114
+      },
+      "switcher": {
+        "x": 16,
+        "y": 138,
+        "width": 288,
+        "height": 179.59375,
+        "bottom": 317.59375
+      },
+      "intro": {
+        "x": 16,
+        "y": 337.59375,
+        "width": 288,
+        "height": 214.78125,
+        "bottom": 552.375
+      },
+      "entryActions": [],
+      "targets": [
+        {
+          "label": "Configurações",
+          "x": 256,
+          "y": 47,
+          "width": 48,
+          "height": 48,
+          "bottom": 95
+        },
+        {
+          "label": "Hora da refeição",
+          "x": 21,
+          "y": 143,
+          "width": 278,
+          "height": 64,
+          "bottom": 207
+        },
+        {
+          "label": "Atividades diárias",
+          "x": 21,
+          "y": 211,
+          "width": 278,
+          "height": 101.59375,
+          "bottom": 312.59375
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/egg.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/footprints.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/rider.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    },
+    {
+      "id": "daily-s2-large-320",
+      "mode": "daily",
+      "s": "S2",
+      "b": "B1",
+      "lang": "pt_BR",
+      "w": 320,
+      "h": 568,
+      "scale": 2,
+      "extra": "",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "safeInsets": {
+        "top": 20,
+        "bottom": 0
+      },
+      "content": {
+        "width": 320,
+        "height": 1921
+      },
+      "logo": {
+        "x": 16,
+        "y": 28,
+        "width": 126,
+        "height": 86,
+        "bottom": 114
+      },
+      "switcher": {
+        "x": 16,
+        "y": 138,
+        "width": 288,
+        "height": 245.171875,
+        "bottom": 383.171875
+      },
+      "intro": {
+        "x": 16,
+        "y": 403.171875,
+        "width": 288,
+        "height": 214.78125,
+        "bottom": 617.953125
+      },
+      "entryActions": [],
+      "targets": [
+        {
+          "label": "Configurações",
+          "x": 256,
+          "y": 47,
+          "width": 48,
+          "height": 48,
+          "bottom": 95
+        },
+        {
+          "label": "Ir para a hora da refeição→",
+          "x": 16,
+          "y": 226.78125,
+          "width": 288,
+          "height": 156.390625,
+          "bottom": 383.171875
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/timey-logo.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/settings.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/egg.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/rider.webp",
+          "loaded": true
+        },
+        {
+          "src": "assets/bus.webp",
+          "loaded": true
+        }
+      ],
+      "bodyFont": "-apple-system, \"system-ui\", Roboto, \"Apple SD Gothic Neo\", \"Hiragino Sans\", sans-serif",
+      "horizontalOverflow": false,
+      "imagesLoaded": true,
+      "targetsAtLeast48": true,
+      "entryActionsAboveSafeBottom": true
+    }
+  ]
+}
