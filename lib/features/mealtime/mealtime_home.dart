@@ -56,7 +56,17 @@ class _MealtimeHomeState extends State<MealtimeHome> {
   @override
   void initState() {
     super.initState();
-    unawaited(_load());
+    final shared = widget.sharedController;
+    if (shared != null && shared.isReady) {
+      // The root already loaded and validated this state. Home sections load
+      // live session/progress data without replacing the entire home with a spinner.
+      _config = ActiveMealTimerSession.decodeConfig(
+        shared.modeConfig(AppMode.mealtime),
+      );
+      _onboardingSeen = shared.hasSeenMealtimeOnboarding;
+    } else {
+      unawaited(_load());
+    }
   }
 
   Future<void> _load() async {
@@ -188,7 +198,12 @@ class _MealtimeHomeState extends State<MealtimeHome> {
     if (!_onboardingSeen) {
       return FirstRunOnboardingScreen(
         onCompleted: () async {
-          await _settings.saveHasSeenFirstRunOnboarding(true);
+          final shared = widget.sharedController;
+          if (shared == null) {
+            await _settings.saveHasSeenFirstRunOnboarding(true);
+          } else {
+            await shared.finishMealtimeOnboarding();
+          }
           if (mounted) setState(() => _onboardingSeen = true);
         },
       );

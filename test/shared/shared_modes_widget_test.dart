@@ -15,6 +15,8 @@ import 'package:timey_rider/features/mealtime/models/meal_timer_config.dart'
 import 'package:timey_rider/features/mealtime/screens/home_screen.dart' as meal;
 import 'package:timey_rider/features/mealtime/screens/avatar_setup_screen.dart'
     as meal;
+import 'package:timey_rider/features/mealtime/screens/first_run_onboarding_screen.dart'
+    as meal;
 import 'package:timey_rider/l10n/app_texts.dart';
 import 'package:timey_rider/models/active_activity_timer_session.dart';
 import 'package:timey_rider/models/activity_timer_config.dart';
@@ -61,7 +63,11 @@ void main() {
   late LocalStateDatabase db;
   late SharedAppController owner;
   late SharedTestPurchaseClient client;
-  Future<void> mount(WidgetTester tester, AppMode mode) async {
+  Future<void> mount(
+    WidgetTester tester,
+    AppMode mode, {
+    bool mealtimeOnboardingSeen = true,
+  }) async {
     tester.platformDispatcher.localeTestValue = const Locale('ko');
     tester.platformDispatcher.localesTestValue = const [Locale('ko')];
     addTearDown(tester.platformDispatcher.clearLocaleTestValue);
@@ -82,7 +88,7 @@ void main() {
       );
       await owner.initialize();
       await owner.finishOnboarding();
-      await db.mealtime.saveOnboardingSeen(true);
+      if (mealtimeOnboardingSeen) await owner.finishMealtimeOnboarding();
       await owner.saveProfile({'childName': '하루'}, baseline: {'childName': ''});
     });
     addTearDown(() async {
@@ -137,6 +143,59 @@ void main() {
           .isNotEmpty,
     );
   }
+
+  testWidgets('real mode homes stay visible from the first switch frame', (
+    tester,
+  ) async {
+    await mount(tester, AppMode.daily);
+    final purchases = owner.purchases;
+    final sessions = owner.sessions;
+    for (var cycle = 0; cycle < 6; cycle++) {
+      await tester.tap(find.byKey(const ValueKey('switchModeButton')));
+      final destination = cycle.isEven ? meal.HomeScreen : HomeScreen;
+      for (var frame = 0; frame < 4; frame++) {
+        await tester.pump(Duration(milliseconds: frame == 0 ? 0 : 16));
+        expect(
+          find.byType(destination),
+          findsOneWidget,
+          reason: 'switch $cycle frame $frame must show the destination home',
+        );
+        expect(find.byKey(const ValueKey('modeSelectionScreen')), findsNothing);
+      }
+      await settleShared(tester, () => true);
+      expect(owner.purchases, same(purchases));
+      expect(owner.sessions, same(sessions));
+    }
+    expect(client.streamReads, 1);
+    await finish(tester);
+  });
+
+  testWidgets('Mealtime keeps its own onboarding and remembers completion', (
+    tester,
+  ) async {
+    await mount(tester, AppMode.daily, mealtimeOnboardingSeen: false);
+    expect(owner.hasSeenOnboarding, isTrue);
+    expect(owner.hasSeenMealtimeOnboarding, isFalse);
+    await tester.tap(find.byKey(const ValueKey('switchModeButton')));
+    await tester.pump();
+    expect(find.byType(meal.FirstRunOnboardingScreen), findsOneWidget);
+    await tester.runAsync(
+      tester
+          .widget<meal.FirstRunOnboardingScreen>(
+            find.byType(meal.FirstRunOnboardingScreen),
+          )
+          .onCompleted,
+    );
+    await settleShared(tester, () => true);
+    expect(owner.hasSeenMealtimeOnboarding, isTrue);
+    expect(find.byType(meal.HomeScreen), findsOneWidget);
+    await switchTo(tester, AppMode.daily);
+    await tester.tap(find.byKey(const ValueKey('switchModeButton')));
+    await tester.pump();
+    expect(find.byType(meal.HomeScreen), findsOneWidget);
+    expect(find.byType(meal.FirstRunOnboardingScreen), findsNothing);
+    await finish(tester);
+  });
 
   testWidgets(
     'actual Daily and Meal homes observe one persistent profile and purchase owner across navigation',

@@ -58,6 +58,7 @@ class SharedAppController extends ChangeNotifier {
   Object? error;
   bool missingAvatar = false;
   bool hasSeenOnboarding = false;
+  bool hasSeenMealtimeOnboarding = false;
   bool get isReady => _ready;
   LocalStateDatabase get database => _database!;
   UnifiedAvatarImageService get avatars => _avatars!;
@@ -89,9 +90,11 @@ class SharedAppController extends ChangeNotifier {
     _modeSettings[AppMode.daily] = Map<String, Object?>.from(
       (await database.daily.load()).payload['settings'] as Map,
     );
+    final mealtime = await database.mealtime.load();
     _modeSettings[AppMode.mealtime] = Map<String, Object?>.from(
-      (await database.mealtime.load()).payload['settings'] as Map,
+      mealtime.payload['settings'] as Map,
     );
+    hasSeenMealtimeOnboarding = mealtime.payload['onboardingSeen'] as bool;
     if (_disposed) return;
     if (_purchases == null) {
       _purchases = VehiclePackPurchaseController(
@@ -130,6 +133,11 @@ class SharedAppController extends ChangeNotifier {
   Future<void> finishOnboarding() => _serialize(() async {
     await database.shared.saveOnboarding(true);
     hasSeenOnboarding = true;
+    _notify();
+  });
+  Future<void> finishMealtimeOnboarding() => _serialize(() async {
+    await database.mealtime.saveOnboardingSeen(true);
+    hasSeenMealtimeOnboarding = true;
     _notify();
   });
   Future<T> _serialize<T>(Future<T> Function() operation) {

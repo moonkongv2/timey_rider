@@ -60,7 +60,7 @@ void main() {
       );
       await owner.initialize();
       await owner.finishOnboarding();
-      await database.mealtime.saveOnboardingSeen(true);
+      await owner.finishMealtimeOnboarding();
       final dailyConfig = ActivityTimerConfig.defaults().copyWith(
         childName: '하루',
         soundEnabled: false,

@@ -94,3 +94,15 @@ release entry/gate·pubspec/lock·tracked Android/iOS 설정·SQLite schema/stor
 - 검증: 관련45개·전체1,101개 통과, 기본 opt-in1개 skip, analyze 이슈0. 위 P6-d의1,099개 결과는 이전 시점의 기록이다. 사용자 원본 녹화와 개인 화면은 저장소에 복사하지 않았다.
 
 실제 iPhone에서 양방향 S1 전환 중 첫 선택 화면·이중 로고가 보이지 않는지 다시 확인해야 한다. A09/A10·M01~M05 수동 수락과 release gate 상태는 그대로 유지한다.
+
+## 2026-11-20 후속 수정: Daily → Mealtime의 전체 화면 로딩 깜빡임
+
+사용자는 위 selector 노출 해결을 확인한 뒤, 새 iPhone 영상에서 Daily → Mealtime 진입 시의 깜빡임을 보고했다. 60fps 프레임으로 확인한 크림색 화면은 `MealtimeHome._load()`가 완료되기 전 표시하던 전체 화면 spinner다. Daily는 준비된 공통 상태로 홈을 즉시 구성했지만 Mealtime은 매 진입 시 설정·온보딩·세션·결과·진행 정보를 다시 기다렸다. selector 노출 검사만으로 이 문제는 검출되지 않았다.
+
+- 준비된 `SharedAppController`가 있을 때 Mealtime도 메모리의 검증된 설정과 식사 온보딩 상태로 첫 프레임부터 홈을 구성한다. 홈의 기존 session/progress 비동기 조회와 영역별 오류·retry는 유지한다. 공통 owner가 없는 기존 Mealtime 경로는 `_load()`를 유지한다.
+- 식사 온보딩 완료 여부는 앱 초기화의 **기존 Mealtime state 조회 결과**에서 함께 읽는다. 별도 초기 DB 조회나 schema 추가는 없다. 완료 시 기존 DB 저장이 성공한 후에만 공통 owner의 캐시를 갱신한다. Daily의 공통 온보딩과 합치지 않는다. 검증 fixture도 owner를 통해 완료하도록 맞췄다.
+- 성능 측면에서 추가 보관 값은 bool 하나다. 두 홈을 계속 살려 두거나 세션/기록 캐시를 새로 만들지 않는다. 중복 진입 조회를 제거하며 최신 세션·진행 조회는 기존 비동기 방식을 사용한다. 활성 세션을 둔100회 전환에서 첫 프레임의 목적 홈 표시와 이전 홈 제거, 동일 session/purchase owner 유지도 검사한다. 이 검사는 실기기 RSS·GPU 프레임 시간 측정 결과를 의미하지 않는다.
+- 새 실제 홈 첫 프레임 테스트는 수정 전 switch0/frame0에서 목적 홈이 없어 실패했고, 수정 후 양방향6회×4프레임에서 통과했다. 식사 온보딩의 별도 표시·재진입, 저장 실패 시 캐시 불변, 저장 후 DB 재개방 복원도 검사한다.
+- 검증: 관련72개 통과, 최종 `flutter test --no-pub --reporter json` **1,104개 통과 / 기존 opt-in bootstrap1개 skip / 실패0**, `flutter analyze --no-pub` 이슈0, Dart format·`git diff --check` 통과. 활성 세션100회 전환의 이전 홈 제거 검사도 최종 전체 suite에 포함한다. 이번 수정 후 native 빌드·실기기 성능 측정은 실행하지 않았다.
+
+수동 확인: 앱을 재시작하고 Daily ↔ Mealtime을 반복 전환하여 크림색 빈 화면·헤더 깜빡임이 없는지 확인한다. 타이머 실행/일시정지 상태에서 홈으로 나온 후 다른 모드를 경유해 재개했을 때 동일 세션인지, 최초 식사 온보딩은 완료 후 재등장하지 않는지도 확인한다. 개인 원본 영상은 저장소에 복사하지 않았으며 A09/A10·release gate는 유지한다.

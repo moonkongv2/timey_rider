@@ -121,6 +121,26 @@ void sharedProfilePurchaseScenarios(DatabaseFactory factory) {
     },
   );
   test(
+    'Meal onboarding cache changes only after saving and survives reopening',
+    () async {
+      expect(owner.hasSeenMealtimeOnboarding, isFalse);
+      await db.close();
+      await expectLater(owner.finishMealtimeOnboarding(), throwsA(anything));
+      expect(owner.hasSeenMealtimeOnboarding, isFalse);
+      await owner.close();
+      await bind();
+      expect(owner.hasSeenMealtimeOnboarding, isFalse);
+      await owner.finishMealtimeOnboarding();
+      expect(owner.hasSeenMealtimeOnboarding, isTrue);
+      expect(owner.hasSeenOnboarding, isFalse);
+      await owner.close();
+      await db.close();
+      await bind();
+      expect(owner.hasSeenMealtimeOnboarding, isTrue);
+      expect(owner.hasSeenOnboarding, isFalse);
+    },
+  );
+  test(
     'stale mode drafts merge field changes without losing another name or vehicle edit',
     () async {
       final old = owner.presentationProfile;

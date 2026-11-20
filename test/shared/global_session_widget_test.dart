@@ -26,6 +26,7 @@ import 'package:timey_rider/features/mealtime/screens/settings_screen.dart'
     as meal;
 import 'package:timey_rider/screens/result_screen.dart' as daily;
 import 'package:timey_rider/screens/home_screen.dart' as daily;
+import 'package:timey_rider/features/mealtime/screens/home_screen.dart' as meal;
 import 'package:timey_rider/services/local_activity_progress_service.dart';
 import 'package:timey_rider/services/local_settings_service.dart';
 import 'package:timey_rider/services/timer_audio_service.dart';
@@ -118,7 +119,7 @@ void main() {
       );
       await app.initialize();
       await app.finishOnboarding();
-      await db.mealtime.saveOnboardingSeen(true);
+      await app.finishMealtimeOnboarding();
       await app.saveModeConfig(
         AppMode.daily,
         ActiveActivityTimerSession.encodeConfig(dailyConfig),
@@ -569,7 +570,21 @@ void main() {
       expect(app.sessions.handle, same(h));
       for (var i = 0; i < 100; i++) {
         await t.tap(find.byKey(const ValueKey('switchModeButton')));
+        await t.pump();
+        expect(
+          find.byType(i.isEven ? meal.HomeScreen : daily.HomeScreen),
+          findsOneWidget,
+          reason: 'active-session switch $i must show home in its first frame',
+        );
         await drain(t);
+        expect(
+          find.byType(
+            i.isEven ? daily.HomeScreen : meal.HomeScreen,
+            skipOffstage: false,
+          ),
+          findsNothing,
+          reason: 'switch $i must dispose the previous home',
+        );
         expect(find.byKey(const ValueKey('modeSelectionScreen')), findsNothing);
         final target = find.byKey(
           ValueKey('modeSegment_${i.isEven ? 'mealtime' : 'daily'}'),
