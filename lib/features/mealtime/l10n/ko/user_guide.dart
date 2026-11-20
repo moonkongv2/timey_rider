@@ -17,9 +17,9 @@ class UserGuideTexts implements UserGuideTextSet {
   String get historyTitle => historyRewardsTitle;
   String get guardianTipsTitle => '보호자 사용 팁';
 
-  String get whatIsYamyamTitle => '얌얌 식사 모드는 무엇인가요?';
+  String get whatIsYamyamTitle => '냠냠 식사 모드는 무엇인가요?';
   List<String> get whatIsYamyamItems => const [
-    'Timey Rider의 식사 모드는 식사 시간을 즐거운 얌얌 코스 주행으로 바꿔줘요.',
+    'Timey Rider의 식사 모드는 식사 시간을 즐거운 냠냠 코스 주행으로 바꿔줘요.',
     '아이가 차량을 고르고, 정해진 시간 동안 코스를 따라가며 식사 페이스를 맞춰요.',
     '마지막에는 보호자가 식사를 마쳤는지 확인해 완료 여부를 정해요.',
   ];

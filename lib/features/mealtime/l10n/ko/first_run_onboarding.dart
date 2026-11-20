@@ -36,7 +36,7 @@ class FirstRunOnboardingTexts implements FirstRunOnboardingTextSet {
     FirstRunOnboardingSlideText(
       emoji: '🧭',
       title: '이렇게 시작해요',
-      body: '아이 이름을 입력하고, 오늘 탈 빠방이와 식사 시간을 고르면 얌얌 코스가 시작돼요.',
+      body: '아이 이름을 입력하고, 오늘 탈 빠방이와 식사 시간을 고르면 냠냠 코스가 시작돼요.',
       bullets: [
         '이름 설정 → 탈것 선택 → 시간 선택 → 출발',
         '설정에 따라 식재료를 고를 수 있어요.',

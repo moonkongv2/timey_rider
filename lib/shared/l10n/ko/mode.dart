@@ -16,8 +16,8 @@ class KoModeTexts implements ModeTextSet {
   String get dailyAction => "일상 활동 시작하기";
   String get mealtimeHeaderDescription => "식재료를 고르고 나만의 코스를 달려요.";
   String get dailyHeaderDescription => "양치부터 독서까지, 나만의 속도로.";
-  String get mealtimeBadge => "얌얌 · Yamyam";
-  String get mealtimeBadgeSemantics => "얌얌, Timey Rider의 식사 모드";
+  String get mealtimeBadge => "냠냠 · Yamyam";
+  String get mealtimeBadgeSemantics => "냠냠, Timey Rider의 식사 모드";
   String get timerHome => "홈으로";
   String get timerHomeSemantics => "타이머를 취소하지 않고 홈으로";
   String get wait => "잠시만 기다려 주세요.";

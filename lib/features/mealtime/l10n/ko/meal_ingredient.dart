@@ -6,7 +6,7 @@ class MealIngredientTexts implements MealIngredientTextSet {
   const MealIngredientTexts();
 
   String get title => '오늘 먹을 재료를 골라볼까?';
-  String get subtitle => '고른 재료가 얌얌 코스 위에 차례로 나타나요.';
+  String get subtitle => '고른 재료가 냠냠 코스 위에 차례로 나타나요.';
   String get helpLinkLabel => '식재료는 어떤 의미인가요?';
   String get helpTitle => '도로 위 식재료 안내';
   List<String> get helpBodyParagraphs => const [
