@@ -150,6 +150,8 @@ void main() {
     await mount(tester, AppMode.daily);
     final purchases = owner.purchases;
     final sessions = owner.sessions;
+    final logo = find.byKey(const ValueKey('unifiedHomeLogo'));
+    final logoRect = tester.getRect(logo);
     for (var cycle = 0; cycle < 6; cycle++) {
       await tester.tap(find.byKey(const ValueKey('switchModeButton')));
       final destination = cycle.isEven ? meal.HomeScreen : HomeScreen;
@@ -161,6 +163,30 @@ void main() {
           reason: 'switch $cycle frame $frame must show the destination home',
         );
         expect(find.byKey(const ValueKey('modeSelectionScreen')), findsNothing);
+        final image = tester.widget<Image>(
+          find.descendant(of: logo, matching: find.byType(Image)),
+        );
+        expect(
+          (image.image as AssetImage).assetName,
+          cycle.isEven
+              ? 'assets/images/yamyam_logo_eng.webp'
+              : 'assets/images/timey_rider_logo.webp',
+        );
+        expect(
+          image.semanticLabel,
+          cycle.isEven ? 'Yamyam Rider' : 'Timey Rider',
+        );
+        expect(tester.getRect(logo), logoRect);
+        expect(
+          tester
+              .widget<RawImage>(
+                find.descendant(of: logo, matching: find.byType(RawImage)),
+              )
+              .image,
+          isNotNull,
+          reason: 'switch $cycle frame $frame must paint the logo immediately',
+        );
+        expect(find.byKey(const ValueKey('mealtimeSubBrand')), findsNothing);
       }
       await settleShared(tester, () => true);
       expect(owner.purchases, same(purchases));

@@ -145,8 +145,8 @@ class _ButtonVariantStyle {
   static _ButtonVariantStyle forVariant(AppButtonVariant variant) {
     return switch (variant) {
       AppButtonVariant.primary => _ButtonVariantStyle(
-        backgroundColor: AppColors.primary,
-        foregroundColor: AppColors.white,
+        backgroundColor: AppColors.buttonPrimary,
+        foregroundColor: AppColors.onButtonPrimary,
         boxShadow: AppShadows.buttonPrimary,
       ),
       AppButtonVariant.soft => _ButtonVariantStyle(

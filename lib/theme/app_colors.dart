@@ -22,6 +22,9 @@ abstract final class AppColors {
   static const primarySoft = Color(0xFFFFDCC7);
   static const primaryPressed = Color(0xFFE96631);
 
+  static const buttonPrimary = Color(0xFFF5C88F);
+  static const onButtonPrimary = Color(0xFF43362C);
+
   static const surfaceWarm = Color(0xFFFFFBF5);
   static const surfaceSoft = Color(0xFFFFF7EC);
   static const surfaceBlue = sky;

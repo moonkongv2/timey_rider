@@ -2352,7 +2352,12 @@ class _ArrivalActionPanel extends StatelessWidget {
                     key: const ValueKey('arrivalPrimaryButton'),
                     style: buttonStyle,
                     onPressed: onPrimary,
-                    child: Text(primaryLabel, style: buttonTextStyle),
+                    child: Text(
+                      primaryLabel,
+                      style: buttonTextStyle?.copyWith(
+                        color: AppColors.onButtonPrimary,
+                      ),
+                    ),
                   ),
                 ),
               ],
@@ -2386,12 +2391,12 @@ class _CompactLandscapeButton extends StatelessWidget {
     final isPrimary = variant == _CompactLandscapeButtonVariant.primary;
     final backgroundColor = isEnabled
         ? isPrimary
-              ? AppColors.primary
+              ? AppColors.buttonPrimary
               : AppColors.white.withValues(alpha: 0.94)
         : AppColors.brown300.withValues(alpha: 0.30);
     final foregroundColor = isEnabled
         ? isPrimary
-              ? AppColors.white
+              ? AppColors.onButtonPrimary
               : AppColors.brown700
         : AppColors.brown500.withValues(alpha: 0.56);
     final border = isPrimary

@@ -159,7 +159,7 @@ void main() {
         ),
       );
       await t.pumpAndSettle();
-      expect(find.text(texts.mealtimeBadge), findsOneWidget);
+      expect(find.text(texts.mealtimeBadge), findsNothing);
       final mealSegment = find.byKey(const ValueKey('modeSegment_mealtime'));
       expect(
         t.getSemantics(mealSegment).getSemanticsData().label,

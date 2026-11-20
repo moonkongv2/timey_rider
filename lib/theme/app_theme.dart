@@ -68,8 +68,8 @@ abstract final class AppTheme {
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size.fromHeight(58),
-          backgroundColor: AppColors.primary,
-          foregroundColor: AppColors.white,
+          backgroundColor: AppColors.buttonPrimary,
+          foregroundColor: AppColors.onButtonPrimary,
           disabledBackgroundColor: AppColors.brown300.withValues(alpha: 0.32),
           disabledForegroundColor: AppColors.brown500.withValues(alpha: 0.56),
           elevation: 0,

@@ -123,7 +123,7 @@ class ModeHomeHeader extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        ModeBrandHeader(onSettings: onSettings, enabled: !blocked),
+        ModeBrandHeader(mode: mode, onSettings: onSettings, enabled: !blocked),
         SizedBox(height: wide ? AppSpacing.xxl : AppSpacing.lg),
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 520),
@@ -172,27 +172,6 @@ class ModeHomeHeader extends StatelessWidget {
             ),
           ),
         ),
-        if (mode == AppMode.mealtime) ...[
-          const SizedBox(height: AppSpacing.sm),
-          Container(
-            key: const ValueKey('mealtimeSubBrand'),
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-            decoration: BoxDecoration(
-              color: AppColors.yellow,
-              borderRadius: BorderRadius.circular(9),
-              border: Border.all(color: AppColors.borderSoft),
-            ),
-            child: Text(
-              texts.mealtimeBadge,
-              semanticsLabel: texts.mealtimeBadgeSemantics,
-              style: const TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                color: AppColors.brown500,
-              ),
-            ),
-          ),
-        ],
         const SizedBox(height: 6),
         Text(
           texts.headerDescription(mode),

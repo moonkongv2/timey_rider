@@ -235,9 +235,13 @@ class _ModeEntryCard extends StatelessWidget {
                       vertical: 10,
                     ),
                     decoration: BoxDecoration(
-                      color: meal ? AppColors.orangeDeep : AppColors.brown900,
+                      color: meal
+                          ? AppColors.buttonPrimary
+                          : AppColors.brown900,
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: AppColors.brown700),
+                      border: Border.all(
+                        color: meal ? AppColors.borderSoft : AppColors.brown700,
+                      ),
                     ),
                     child: Row(
                       children: [
@@ -248,7 +252,7 @@ class _ModeEntryCard extends StatelessWidget {
                               fontSize: 16,
                               fontWeight: FontWeight.w800,
                               color: meal
-                                  ? AppColors.brown900
+                                  ? AppColors.onButtonPrimary
                                   : AppColors.white,
                             ),
                           ),
@@ -257,7 +261,9 @@ class _ModeEntryCard extends StatelessWidget {
                         Icon(
                           Icons.arrow_forward_rounded,
                           size: 24,
-                          color: meal ? AppColors.brown900 : AppColors.white,
+                          color: meal
+                              ? AppColors.onButtonPrimary
+                              : AppColors.white,
                         ),
                       ],
                     ),

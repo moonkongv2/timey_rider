@@ -46,7 +46,7 @@ import 'settings_screen.dart';
 import 'sticker_collection_screen.dart';
 import 'timer_screen.dart';
 
-const _homeLogoAssetPath = 'assets/images/timey_rider_logo.webp';
+const _homeLogoAssetPath = 'assets/images/yamyam_logo_eng.webp';
 const _settingsIconAssetPath = 'assets/images/icon_setting_rgba.webp';
 
 const _unscopedPurchaseEntitlement = PurchaseEntitlement(
@@ -799,7 +799,7 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            _HomeLogo(semanticLabel: texts.common.appTitle),
+                            const _HomeLogo(semanticLabel: 'Yamyam Rider'),
                           ],
                         ),
                       ),
@@ -1606,9 +1606,6 @@ class _HeroMissionCard extends StatelessWidget {
             AppBouncyButton(
               key: const ValueKey('startMealtimeButton'),
               label: ctaLabel,
-              foregroundColor: SharedAppScope.maybeOf(context) == null
-                  ? null
-                  : AppColors.brown900,
               icon: Icons.play_arrow_rounded,
               onPressed: onStart,
               variant: AppButtonVariant.primary,

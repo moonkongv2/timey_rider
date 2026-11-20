@@ -160,7 +160,7 @@ void main() {
     await t.tap(find.byKey(const ValueKey('selectMode_mealtime')));
     await settle();
     expect(find.byType(meal.HomeScreen), findsOneWidget);
-    expect(find.byKey(const ValueKey('mealtimeSubBrand')), findsOneWidget);
+    expect(find.byKey(const ValueKey('mealtimeSubBrand')), findsNothing);
     await capture('meal-s1-b2-390');
     await t.tap(find.byKey(const ValueKey('switchModeButton')));
     await settle();
