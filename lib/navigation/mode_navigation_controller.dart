@@ -35,9 +35,10 @@ class ModeNavigationController {
     });
   }
 
-  void _pushHome(AppMode mode) {
+  void _pushHome(AppMode mode, {bool replaceCurrentHome = false}) {
     final generation = ++_homeGeneration;
     final route = _ModeHomeRoute(
+      instantEntry: replaceCurrentHome,
       reduceMotion:
           MediaQuery.maybeOf(navigator.context)?.disableAnimations ?? false,
       settings: RouteSettings(name: homeRoute(mode)),
@@ -49,23 +50,30 @@ class ModeNavigationController {
           if (!_isCurrentHome(generation) || _homeRoute?.isCurrent != true) {
             return;
           }
-          navigator.popUntil((route) => route.isFirst);
           _pushHome(
             mode == AppMode.mealtime ? AppMode.daily : AppMode.mealtime,
+            replaceCurrentHome: true,
           );
         });
       }),
     );
     _homeRoute = route;
-    navigator.push<void>(route);
+    if (replaceCurrentHome) {
+      // Peer homes replace in place so the selector stays covered every frame.
+      navigator.pushReplacement<void, void>(route);
+    } else {
+      navigator.push<void>(route);
+    }
   }
 
   bool _isCurrentHome(int generation) =>
       generation == _homeGeneration && (_homeRoute?.isActive ?? false);
 
   Future<void> selectMode(AppMode mode) => _enqueue(() {
-    if (_homeRoute?.isCurrent == true &&
-        _homeRoute?.settings.name == homeRoute(mode)) {
+    if (_homeRoute?.isCurrent == true) {
+      if (_homeRoute?.settings.name != homeRoute(mode)) {
+        _pushHome(mode, replaceCurrentHome: true);
+      }
       return;
     }
     navigator.popUntil((route) => route.isFirst);
@@ -138,13 +146,15 @@ class ModeNavigationController {
 class _ModeHomeRoute extends MaterialPageRoute<void> {
   _ModeHomeRoute({
     required this.reduceMotion,
+    this.instantEntry = false,
     required super.builder,
     super.settings,
   });
   final bool reduceMotion;
+  final bool instantEntry;
   @override
   Duration get transitionDuration =>
-      reduceMotion ? Duration.zero : super.transitionDuration;
+      reduceMotion || instantEntry ? Duration.zero : super.transitionDuration;
   @override
   Duration get reverseTransitionDuration =>
       reduceMotion ? Duration.zero : super.reverseTransitionDuration;

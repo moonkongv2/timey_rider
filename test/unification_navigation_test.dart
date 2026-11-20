@@ -365,6 +365,12 @@ class _StackObserver extends NavigatorObserver {
   @override
   void didRemove(Route<dynamic> route, Route<dynamic>? previousRoute) =>
       routes.remove(route);
+
+  @override
+  void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) {
+    final index = routes.indexOf(oldRoute!);
+    routes[index] = newRoute!;
+  }
 }
 
 class _UnusedSettings extends LocalSettingsService {

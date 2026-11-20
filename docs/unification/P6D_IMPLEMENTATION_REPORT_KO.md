@@ -83,3 +83,14 @@ release entry/gate·pubspec/lock·tracked Android/iOS 설정·SQLite schema/stor
 재현용: `flutter test --no-pub test/shared/p6d_accessibility_test.dart`, `flutter test --no-pub --no-uninstall integration_test/p6d_layout_test.dart -d <검증용기기>`. 실제 Android Back은 `python3 tool/run_p6d_android_native.py --device <검증용emulator> --log <로그경로>`로 실행한다. native suite는 독립 fixture DB·fake store/audio를 쓰므로 실제 구매 증거가 아니다.
 
 **P6-d 자동 검증·수동 인계에서 종료한다. 추가 제품 디자인 선택은 현재 없으며 P7이나 출시 작업을 이어서 수행하지 않는다.**
+
+## 2026-11-20 후속 수정: 모드 전환 중 selector 노출
+
+사용자가 제공한 약4초의 iPhone 녹화에서 약1.4초·2.5초에 selector가 뒤로 드러났다. 의도한 UX가 아니며 A04의 “selector 중간 노출0” 위반이다. 이전 `pumpAndSettle` 이후 화면/stack 검사와 정적 캡처는 이 전환 중간 프레임을 놓쳤다. 위 native 실행 기록을 중간 프레임 노출0의 근거로 사용하지 않는다.
+
+- 원인: home을 selector까지 `pop`한 직후 다른 home을 `push`하면서 iOS의 outgoing/incoming 슬라이드가 겹쳤다.
+- 수정: 현재 home은 `pushReplacement`로 교체하고 **모드 간 진입 animation만0**으로 한다. selector를 거치는 pop을 제거하며 `[selector, destination home]` stack·generation/canNavigate·same-mode no-op를 유지한다. selector에서의 첫 진입과 home→selector back의 기존 전환은 유지한다. 세션 저장·구매 코드는 변경하지 않았다.
+- 회귀: [중간 프레임 테스트](../../test/shared/mode_switch_frames_test.dart)는 selector에 고유 배경색을 주고 iOS/Android에서 양방향 switch와 직접 `selectMode` 호출의 첫 프레임부터31프레임씩, 총186프레임을 픽셀 검사한다. 수정 전 iOS는 switch0/frame2에서 selector4480픽셀 노출로 실패했고 수정 후 노출0으로 통과했다. back 후 root selector 복귀와 두 route 유지도 확인한다.
+- 검증: 관련45개·전체1,101개 통과, 기본 opt-in1개 skip, analyze 이슈0. 위 P6-d의1,099개 결과는 이전 시점의 기록이다. 사용자 원본 녹화와 개인 화면은 저장소에 복사하지 않았다.
+
+실제 iPhone에서 양방향 S1 전환 중 첫 선택 화면·이중 로고가 보이지 않는지 다시 확인해야 한다. A09/A10·M01~M05 수동 수락과 release gate 상태는 그대로 유지한다.
