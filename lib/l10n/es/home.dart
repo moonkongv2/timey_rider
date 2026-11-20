@@ -93,6 +93,8 @@ class EsHomeTexts implements HomeTextSet {
     };
   }
 
+  String dailyActivitiesTitle(String childName) =>
+      'Actividades diarias de $childName';
   String progressTitle(String childName) =>
       'Historial de actividades de $childName';
   String activityCount(int count) => '$count';

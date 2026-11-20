@@ -86,6 +86,7 @@ class JaHomeTexts implements HomeTextSet {
     };
   }
 
+  String dailyActivitiesTitle(String childName) => '$childNameの毎日の活動';
   String progressTitle(String childName) => '$childNameの活動履歴';
   String activityCount(int count) => '$count';
   String stickerKindCount(int count) => '$count';

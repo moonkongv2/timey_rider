@@ -92,6 +92,8 @@ class PtBrHomeTexts implements HomeTextSet {
     };
   }
 
+  String dailyActivitiesTitle(String childName) =>
+      'Atividades diárias de $childName';
   String progressTitle(String childName) =>
       'Histórico de atividades de $childName';
   String activityCount(int count) => '$count';

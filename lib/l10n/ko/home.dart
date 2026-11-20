@@ -85,6 +85,8 @@ class HomeTexts implements HomeTextSet {
     };
   }
 
+  String dailyActivitiesTitle(String childName) =>
+      '${_casualKoreanName(childName)}의 일상 활동';
   String progressTitle(String childName) =>
       '${_casualKoreanName(childName)}의 활동 기록';
   String activityCount(int count) => '$count번';

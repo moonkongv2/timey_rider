@@ -725,6 +725,11 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
                 if (widget.onSwitchMode != null && !kReleaseMode)
                   ModeHomeHeader(
                     mode: AppMode.daily,
+                    heading: _config.childName.trim().isEmpty
+                        ? null
+                        : texts.home.dailyActivitiesTitle(
+                            _config.childName.trim(),
+                          ),
                     onSwitchMode: widget.onSwitchMode!,
                     onSettings: _openSettings,
                   )

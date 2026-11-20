@@ -15,11 +15,13 @@ class ModeHomeHeader extends StatelessWidget {
     required this.mode,
     required this.onSwitchMode,
     this.onSettings,
+    this.heading,
   });
 
   final AppMode mode;
   final VoidCallback onSwitchMode;
   final VoidCallback? onSettings;
+  final String? heading;
 
   static String title(AppMode mode) => switch (mode) {
     AppMode.mealtime => '식사 시간',
@@ -163,7 +165,9 @@ class ModeHomeHeader extends StatelessWidget {
           header: true,
           namesRoute: true,
           child: Text(
-            texts.title(mode),
+            heading ?? texts.title(mode),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: wide ? 28 : 23,
               fontWeight: FontWeight.w800,

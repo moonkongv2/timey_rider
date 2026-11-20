@@ -92,6 +92,8 @@ class EnHomeTexts implements HomeTextSet {
     };
   }
 
+  String dailyActivitiesTitle(String childName) =>
+      "$childName’s Daily Activities";
   String progressTitle(String childName) => "$childName's activity history";
   String activityCount(int count) => '$count';
   String stickerKindCount(int count) => '$count';

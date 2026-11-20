@@ -245,6 +245,7 @@ void main() {
       await switchTo(tester, AppMode.daily);
       var daily = tester.widget<HomeScreen>(find.byType(HomeScreen));
       expect(daily.config.childName, '공유 이름');
+      expect(find.text('공유 이름이의 일상 활동'), findsOneWidget);
       expect(daily.config.vehicleId, 'supercar');
       expect(daily.purchaseController, same(owner.purchases));
       await tester.runAsync(() async {
@@ -255,6 +256,15 @@ void main() {
       await tester.pump();
       daily = tester.widget<HomeScreen>(find.byType(HomeScreen));
       expect(daily.purchaseState.vehiclePackUnlocked, isTrue);
+      await tester.runAsync(
+        () => owner.saveProfile(
+          {'childName': '지우'},
+          baseline: {'childName': '공유 이름'},
+        ),
+      );
+      await tester.pump();
+      expect(find.text('지우의 일상 활동'), findsOneWidget);
+      expect(find.text('공유 이름이의 일상 활동'), findsNothing);
       await tester.runAsync(
         () => owner.saveProfile(
           {'vehicleId': 'bus'},

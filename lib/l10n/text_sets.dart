@@ -72,6 +72,7 @@ abstract interface class OnboardingTextSet {
 
 abstract interface class HomeTextSet {
   String get subtitle;
+  String dailyActivitiesTitle(String childName);
   String get heroMissionTitle;
   String get heroMissionSubtitle;
   String get todayVehicleTitle;
