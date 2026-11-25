@@ -160,3 +160,98 @@ Android에는 Gradle/AGP/Kotlin 지원 종료 예정과 플러그인 Built-in Ko
 - `docs/unification/P7A_PREPARATION_REPORT_KO.md`
 
 빌드 과정의 ignored `build/`, 생성 xcconfig 및 로컬 SDK/도구 캐시는 위 Git 변경 목록에서 제외된다. DB schema·의존성·식별자·스토어 구성·기존 gate와 기존 미커밋 구현의 파일 해시는 검증 종료까지 보존했다. Yamyam 저장소는 이번 작업 경로에 포함하지 않았다.
+
+## 2026-11-26 준비 보완 · 현재 기준
+
+앞부분은 11월 24일 실행과 미커밋 상태의 역사 기록이다. 현재 제품 코드 기준은 **`2e86679a3a61a224ed13fe17b8d9a55ba095a532`**다. 요청한 메시지 `fix(unification): resolve independent audit findings and prepare P7 verification`로 감사 Phase 1–4·P7 준비·기존 로그를 커밋했다. 이 기준 커밋은 108개 파일을 포함한다. 시작 시 tracked 48개 및 untracked 10개를 소스 지문·diff·보고서·테스트 목록과 대조했으며 모두 기존 감사 수정과 P7 준비 범위였다.
+
+문서 제외 기존 848개 파일의 해시와 tracked patch 해시는 11월 24일 검증 상태와 일치했다. 이번에는 제품 코드를 추가 수정하지 않아 기존 전체 suite 1,164 통과·기본 bootstrap 1 skip, 별도 opt-in 2 통과 및 analyze/번역 감사 증거를 사용한다. 같은 코드를 단순 재실행해 새 기능 수락으로 계산하지 않는다. SQLite schema, pubspec/lock, 앱·상품 ID·스토어·toolchain 설정은 변경하지 않았다. 기존 `android/key.properties`는 ignored로 확인했고 커밋에 포함하지 않았다.
+
+[보존 로그](p7a_evidence/README_KO.md)와 [원본/압축 SHA-256 목록](p7a_evidence/manifest.json)에 남아 있던 Phase 1–4 및 P7-a 로그 **48개**를 보존했다. gzip 원문과 hash를 검증했다. 임시 스크립트·키·인증서·프로비저닝·앱 바이너리는 Git에 포함하지 않는다. 본 보완 문서와 실기기 빌드 증거는 제품 기준 커밋을 가리키는 후속 문서 변경이다.
+
+### 현재 기기 상태
+
+`flutter devices --machine`, `xcrun devicectl list devices`, `adb devices -l`로 조회했다.
+
+| 대상 | 2026-11-26 관찰 | 설치·실행/기능 검증 |
+|---|---|---|
+| iPhone 11 Pro, iPhone 12 | CoreDevice에 등록돼 있으나 두 대 모두 unavailable. Flutter 사용 가능 목록에는 없음 | Not Tested |
+| iPad 실기기 | 연결된 기기 없음 | Not Tested |
+| Android 폰·태블릿 | adb 목록에 장치 없음 | Not Tested |
+| iOS simulator | 기존 simulator들은 shutdown. 실기기 대상과 별도 | 이번 실행 없음, 이전 simulator build만 성공 |
+| macOS·Chrome | Flutter에 표시됨 | 모바일 실기기 검증 대상에 해당하지 않음 |
+
+기기가 연결되면 USB/무선 연결·신뢰·잠금 해제·개발자 모드/USB debugging·기존 provisioning 대상 포함 여부를 확인한다. 연결되지 않은 기기를 Pass로 처리하지 않는다.
+
+### 실기기용 debug 빌드
+
+현재 기준 커밋의 `lib/main.dart`, `ENABLE_UNIFICATION_PREVIEW=true`, 기본 `ENABLE_MOTIVATION_MEDIA=false`, 버전 `1.0.0+2`를 사용했다.
+
+```sh
+flutter build ios --debug --no-pub --dart-define=ENABLE_UNIFICATION_PREVIEW=true
+flutter build apk --debug --no-pub --target-platform android-arm64 --dart-define=ENABLE_UNIFICATION_PREVIEW=true
+```
+
+| 산출물 | 실제 결과 | 준비 상태 |
+|---|---|---|
+| `build/ios/iphoneos/Runner.app` | 기존 Xcode 개발 서명 설정으로 성공, Xcode 27.1초. `DTPlatformName=iphoneos`, arm64, iPhone/iPad 대상 | 실기기용 서명 build 완료, 설치·실행 미검증 |
+| `build/app/outputs/flutter-apk/app-debug.apk` | Gradle 19.2초 성공. Flutter engine은 arm64-v8a, 일부 plugin native library는 다른 ABI 디렉터리에도 포함 | Android arm64 실기기용 build 완료, 설치·실행 미검증 |
+| 이전 `build/ios/Debug-iphonesimulator/Runner.app` | 11월 24일 arm64 simulator 빌드 | iOS 실기기에 설치할 수 있는 바이너리에 해당하지 않음 |
+
+iOS `codesign --verify --deep --strict`는 호스트 서명 검증에서 종료 0이었다. 기존 development profile은 get-task-allow=true, 등록 기기 3개, 만료 시각 2027-10-05 15:47:53 UTC로 확인했다. 실제 연결 기기의 profile 포함 여부·설치 허용은 별도다. 서명 identity·프로필·toolchain을 변경하지 않았다. Android의 기존 Gradle/AGP/Kotlin 향후 지원 경고는 여전히 존재한다.
+
+기본 바이너리를 향후 빌드의 덮어쓰기와 구분하도록 ignored build 폴더에 복사했다.
+
+- iOS `build/p7a-device-baseline-2e86679/ios/Runner.app`의 167개 파일 상대 경로·SHA-256 연결 지문은 `8d0c4a4c74eb8362eab9721a187f6975f9f7276f47eedd7a1bac81b9e9b8d006`이다.
+- Android `build/p7a-device-baseline-2e86679/android/app-debug-arm64.apk`는 226,691,347 bytes, SHA-256 `b06be4b4bceb1521e54a6faa87ab4fe4f409894a3282d4a39bfec71a6f0d5f0a`다.
+
+[실기기 build 로그와 산출물 요약](p7a_evidence/refinement_2026-11-26/manifest.json)을 보존했다. 서명된 app bundle·APK는 로컬 build 산출물이며 Git 추적 대상이 아니다.
+
+### 기기 연결 후 설치·실행 명령
+
+아래 ID 자리에는 연결 후 조회한 실제 식별자를 넣는다. 현재 기기 연결이 없어 이 설치·실행 명령의 현장 성공 여부는 Not Tested다.
+
+```sh
+flutter devices
+xcrun devicectl list devices
+adb devices -l
+
+IOS_DEVICE_ID='연결된 iPhone 또는 iPad의 UDID'
+ANDROID_DEVICE_SERIAL='adb 목록의 Android 실기기 serial'
+
+xcrun devicectl device install app --device "$IOS_DEVICE_ID" \
+  build/p7a-device-baseline-2e86679/ios/Runner.app
+flutter run --debug -d "$IOS_DEVICE_ID" --no-pub \
+  --use-application-binary=build/p7a-device-baseline-2e86679/ios/Runner.app \
+  --dart-define=ENABLE_UNIFICATION_PREVIEW=true
+
+adb -s "$ANDROID_DEVICE_SERIAL" install -r \
+  build/p7a-device-baseline-2e86679/android/app-debug-arm64.apk
+adb -s "$ANDROID_DEVICE_SERIAL" shell am start -W -n com.timeyrider.app/.MainActivity
+```
+
+iOS debug는 JIT/debugger 연결 조건이 있어 Flutter/Xcode를 통해 실행한다. 기기에서 아이콘만 눌러 실행하는 결과와 debugger 실행을 구별한다. 이미 데이터를 보유한 기기에는 테스트용 설치 계획을 확인하고, 업데이트 시험에서 앱을 제거하지 않는다. 프로필에 새 기기를 등록하거나 서명 구성을 바꾸는 작업이 필요하면 별도 승인을 받는다.
+
+소스에서 새로 빌드·설치·실행할 때는 아래 명령을 사용한다. 이 경우 보관된 A와 새 바이너리가 같은 파일이라고 간주하지 말고 hash와 현재 commit을 기록한다.
+
+```sh
+flutter run --debug -d "$IOS_DEVICE_ID" --no-pub --dart-define=ENABLE_UNIFICATION_PREVIEW=true
+flutter run --debug -d "$ANDROID_DEVICE_SERIAL" --no-pub --dart-define=ENABLE_UNIFICATION_PREVIEW=true
+```
+
+동기부여 영상 Q26/L11은 별도 기능 활성화 빌드가 필요하다. 아래 명령은 향후 실행용이며 이번에 영상 ON 산출물은 생성하지 않았다. 기본/OFF 산출물은 위 baseline 폴더에 보존하고 영상 ON 산출물은 별도 이름·hash로 기록한다.
+
+```sh
+flutter build ios --debug --no-pub \
+  --dart-define=ENABLE_UNIFICATION_PREVIEW=true --dart-define=ENABLE_MOTIVATION_MEDIA=true
+flutter build apk --debug --no-pub --target-platform android-arm64 \
+  --dart-define=ENABLE_UNIFICATION_PREVIEW=true --dart-define=ENABLE_MOTIVATION_MEDIA=true
+```
+
+### 간단 체크리스트와 다음 순서
+
+[빠른 수동 체크리스트](P7_QUICK_MANUAL_CHECKLIST_KO.md)는 28개 워크플로를 제공한다. Q01–Q22는 iPhone·Android 폰 기능, Q23–Q25는 태블릿 특화, Q26–Q28은 별도 영상 빌드·실제 후보 업데이트·보유자 계정이 필요한 조건부 검증이다. 원본 56개 ID·표·미검증 상태는 유지했다. 호스트 실패 주입·성능·스토어 시나리오는 담당자 별도 표에 연결했다.
+
+최초 구매는 양 모드에 각각 독립 미보유 store 상태를 준비한다. 로컬 앱 제거만으로 비소모성 소유권이 초기화되지 않는다. native timeout·pending·ack 실패를 안정적으로 강제할 수 없으면 해당 분기는 Not Tested와 도구 제약을 기록하고 기존 호스트 F04 근거를 연결한다. in-place update는 서로 다른 소스/바이너리의 baseline A와 candidate B, 동일 ID·플랫폼 서명·호환 schema가 필요하다. 현재 A만 확보했으며 후속 B는 Not Tested다.
+
+합의한 순서는 debug preview 실기기 기능 검증 → 최소 수정·자동 회귀 → 진입점 활성화 명시 승인 → 일반 release 후보 빌드 → 실제 release/native-store 검증 → 최종 독립 diff 리뷰 → 별도 출시 승인이다. 현재 릴리즈 gate는 닫혀 있으며 이 보완은 준비 단계에서 끝난다.

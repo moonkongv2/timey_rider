@@ -1,0 +1,25 @@
+{
+  "baseline": "2e86679a3a61a224ed13fe17b8d9a55ba095a532",
+  "files": [
+    {
+      "file": "timey-p7a-device-ios-signed.log.gz",
+      "original_sha256": "25c2644b1e5f3ce4c2cc50eb637ecaab66ae2f9cb957bacf1e017b556c834ed4",
+      "gzip_sha256": "c411372e0e24741909b214b131d9adfe2475db62fa8d5b3de1a386d8296c844e"
+    },
+    {
+      "file": "timey-p7a-device-android.log.gz",
+      "original_sha256": "01f2ce9c9b9a878c8382022413400d8e5dd091e6ccbff05c53a18c41ca871d94",
+      "gzip_sha256": "9171951fb39d4d7b6143bd31059935b714fbf3fb30fa5a0dab105ebd553fa07e"
+    }
+  ],
+  "ios_codesign_verify_exit": 0,
+  "installation": "Not Tested - no available physical devices",
+  "ios_bundle_sha256": "8d0c4a4c74eb8362eab9721a187f6975f9f7276f47eedd7a1bac81b9e9b8d006",
+  "android_apk_sha256": "b06be4b4bceb1521e54a6faa87ab4fe4f409894a3282d4a39bfec71a6f0d5f0a",
+  "device_summary": {
+    "iphone11pro": "unavailable",
+    "iphone12": "unavailable",
+    "ipad": "none connected",
+    "android": "adb list empty"
+  }
+}
