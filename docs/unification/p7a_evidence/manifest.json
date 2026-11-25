@@ -1,0 +1,293 @@
+{
+  "description": "2026-11-26 보존. 기존 Phase 1–4와 P7-a의 성공·실패·중간 실행 로그 원본. 단계별 판정은 보고서의 최종 결과를 사용한다.",
+  "files": [
+    {
+      "file": "timey-p7a-analyze.log.gz",
+      "original_bytes": 96,
+      "original_sha256": "64dc6dc8f423c6a761370544d561d78c10c45101f14de54463f96109dee64ab5",
+      "gzip_sha256": "40635c3123aaec686b538be2f98668778b52f3d069d8dd590ee1fec1645f3efb"
+    },
+    {
+      "file": "timey-p7a-android.log.gz",
+      "original_bytes": 3676,
+      "original_sha256": "a0e933eaacc6af85addd03c8eb0d46b9221767d97a256e8e58416f7a30d4b1ba",
+      "gzip_sha256": "2700f479f0875af0cea1fe6d920d659daa163c6a8cd9a08b051b5eb2eef4ab0b"
+    },
+    {
+      "file": "timey-p7a-bootstrap.log.gz",
+      "original_bytes": 457,
+      "original_sha256": "11887ba2931014e421e0f1d08d94afd82251d9b2eebc20c89ca3bee64d6d4654",
+      "gzip_sha256": "be5987dd4b27cf5d5e2708d343df5ae7ae8cfcc91efc3104008711dbc52419bc"
+    },
+    {
+      "file": "timey-p7a-ios-arm64.log.gz",
+      "original_bytes": 697654,
+      "original_sha256": "49d6bd669c1fd99fbca529b4989401958d3cbaff1c6970ed1762089763cd9fc8",
+      "gzip_sha256": "e4f09d04adcf56269a85c3985e96f612972680d90f779f4f7eca0a8f72a8bb99"
+    },
+    {
+      "file": "timey-p7a-ios-retry.log.gz",
+      "original_bytes": 253406,
+      "original_sha256": "49ff9dc830570649c0e62d7849914e34e914f0d33fc6eb4d6911cc017c743f2e",
+      "gzip_sha256": "fab12939f6c39f1b66cbb6e8b9dff75d3241bf3f1f12febbd40a2c2284a2b823"
+    },
+    {
+      "file": "timey-p7a-ios.log.gz",
+      "original_bytes": 306,
+      "original_sha256": "093ec5243ef7e2ada61254008ee26b3c5d581baec91207df2dbcfdb9b483dda0",
+      "gzip_sha256": "6037699eaf438eb23a0cfd462eb81b960fa6302be06540b9ceb30bac5efde9d2"
+    },
+    {
+      "file": "timey-p7a-tests.jsonl.gz",
+      "original_bytes": 621741,
+      "original_sha256": "1b01eadb134eebee6dd15e35085779058040e4774ebf5115520c5f599565b574",
+      "gzip_sha256": "533c6cf16dc23d6b85798741429eed6b6e011f4138e8a3aaa3b6d23c0b761ea1"
+    },
+    {
+      "file": "timey-phase1-analyze.log.gz",
+      "original_bytes": 96,
+      "original_sha256": "8e0d432154f477fd59d7e127b7277e23eadd5bf6cbf19fd3db378bacbcf293de",
+      "gzip_sha256": "5f78de322381824168cf48863db535d18d276390c1ef8a28abeffe72dd28b795"
+    },
+    {
+      "file": "timey-phase1-baseline.log.gz",
+      "original_bytes": 6492,
+      "original_sha256": "4c9dc9b10a93288e305a8ad880e921191f5011b4fb3716a458b8c93cb4999ae7",
+      "gzip_sha256": "e4d956ffd1920782c4b8b6d0d285bbfbc31ac952974720258ff88b235b9c3b37"
+    },
+    {
+      "file": "timey-phase1-bootstrap.log.gz",
+      "original_bytes": 457,
+      "original_sha256": "11887ba2931014e421e0f1d08d94afd82251d9b2eebc20c89ca3bee64d6d4654",
+      "gzip_sha256": "be5987dd4b27cf5d5e2708d343df5ae7ae8cfcc91efc3104008711dbc52419bc"
+    },
+    {
+      "file": "timey-phase1-final-analyze.log.gz",
+      "original_bytes": 96,
+      "original_sha256": "842a8ceaf1a42bf152720e50cf5557e70d4b570c81b44fac5ab6c0cd96009777",
+      "gzip_sha256": "8c851dbbc763d23912da364191f61f544ef8fd9c60ba14ebaf097623c4e6c64c"
+    },
+    {
+      "file": "timey-phase1-final-focused.log.gz",
+      "original_bytes": 1607,
+      "original_sha256": "74cb0048348dfaefaab5c4feaac68882ffff2d6c9939d6c9f2ae9af3a966d7af",
+      "gzip_sha256": "b94c4e5707942ea8216912da77ab9acd2df2d908d7aea066413d98608ff8fb99"
+    },
+    {
+      "file": "timey-phase1-final-full.jsonl.gz",
+      "original_bytes": 623539,
+      "original_sha256": "3f7ff3841dc0b1724a461e41324ca268bd4e8527046ee3e2d225482f2b10f450",
+      "gzip_sha256": "d62bc035d06b6249ad34c26c0711f5a67241ea2c5fdb9f1476b57266e8875af5"
+    },
+    {
+      "file": "timey-phase1-focused.log.gz",
+      "original_bytes": 8050,
+      "original_sha256": "8f6eb5fcdf53a28183c04b669d31208a947ac91cc2091b3304aa0cd55c85cea4",
+      "gzip_sha256": "3f86c8480a5d3a62ef5713f39aab5ef96f7f4a7b5849493db5060766897c0fb2"
+    },
+    {
+      "file": "timey-phase1-focused2.log.gz",
+      "original_bytes": 1467,
+      "original_sha256": "f3a71d2e14a815a6e759a0b64a983a6027bb86dbd138fbdfece4f2ab459e8a38",
+      "gzip_sha256": "044c8bbf633c383f6a1817b9684598f84a055163ae33f3e2c4d3b2e97294a01a"
+    },
+    {
+      "file": "timey-phase1-full.jsonl.gz",
+      "original_bytes": 624885,
+      "original_sha256": "cdae97c36ebe65e380276ceccd689ecbc9ec63b70a4cba0f23dd5a612562757c",
+      "gzip_sha256": "5a3db50b886c7fdb4ff0d8d43a9e9375bcfb04e7f841dd9840bef9c2d3006aaf"
+    },
+    {
+      "file": "timey-phase1-new-baseline.log.gz",
+      "original_bytes": 3115,
+      "original_sha256": "4d91b62c2f294fc59d08e59df438e68cc3412fdfac5be4ce170fc0e62043da8e",
+      "gzip_sha256": "622eb2c0413b4273dc20db83c4c8370936a7221eacda0c131acddd0ce10f2b30"
+    },
+    {
+      "file": "timey-phase1-new-baseline2.log.gz",
+      "original_bytes": 11205,
+      "original_sha256": "c7b8a5deb0e9d66dacf10c93bba029b23b21f2548c8ca3deda9391efc58736cf",
+      "gzip_sha256": "e72eedd7e12d30bdcb6a430b47447c22b98bd5ae41f10b0de3703429f80d7714"
+    },
+    {
+      "file": "timey-phase2-added-baseline.log.gz",
+      "original_bytes": 3506,
+      "original_sha256": "db000cadb20a64030f5561842cb25254a4022d72784215da1a9759eac9cec275",
+      "gzip_sha256": "2fc7e81bb5813a14ed129f4d3c64348ec4fdc4cdfcfccf15caf6483307bafc86"
+    },
+    {
+      "file": "timey-phase2-analyze.log.gz",
+      "original_bytes": 757,
+      "original_sha256": "3a3a6d2de9c0ea201e5840326eb4be4b51e09f15bdfcbe22833f8d5bfb75b7dc",
+      "gzip_sha256": "628308a54114dcdd14171c43afd8464c526bd45f35238b5ec6428c5e864e7d71"
+    },
+    {
+      "file": "timey-phase2-baseline.jsonl.gz",
+      "original_bytes": 23540,
+      "original_sha256": "f64f6f46941b6d772d120fcc099c78cbb39b0ded33579c69b6df95634757d3ef",
+      "gzip_sha256": "ec60c4f48cafde368fc91291b610a9c6b11d9a23c9fa6a4777ecbbdf902a153b"
+    },
+    {
+      "file": "timey-phase2-bootstrap.log.gz",
+      "original_bytes": 457,
+      "original_sha256": "11887ba2931014e421e0f1d08d94afd82251d9b2eebc20c89ca3bee64d6d4654",
+      "gzip_sha256": "be5987dd4b27cf5d5e2708d343df5ae7ae8cfcc91efc3104008711dbc52419bc"
+    },
+    {
+      "file": "timey-phase2-final-analyze.log.gz",
+      "original_bytes": 96,
+      "original_sha256": "f9ce2885b134a6f177e0f123c573e1220d18c83530cfc8c72ac49eaa62d92a33",
+      "gzip_sha256": "518a80850c84cc32531729d88fc05d1112676fc4b813479b764e6ab7a1af7b0f"
+    },
+    {
+      "file": "timey-phase2-final-full.jsonl.gz",
+      "original_bytes": 607471,
+      "original_sha256": "ee7d8b3ff9382e96b4761c81ba89038552a4d2a590a78cb236537f59358847f5",
+      "gzip_sha256": "9fdec25a0d1a99d66c3273a7d35a9a533cb6c6df845e5ef7bded04165f332f56"
+    },
+    {
+      "file": "timey-phase2-focused.log.gz",
+      "original_bytes": 1727,
+      "original_sha256": "c76059968433253bdc3ffde1459f6b6c8792f304cbdb93082f95618e419c3e13",
+      "gzip_sha256": "0d7dc7ed06f12b0d46b215c40106cd992c6b8e6fae66ccf16ed2f0a4e0c3efe6"
+    },
+    {
+      "file": "timey-phase2-focused2.log.gz",
+      "original_bytes": 2225,
+      "original_sha256": "ed9c37d3074c2f1f6221bbf3075a29343dcde579c577827ab7fdcb214a7036d0",
+      "gzip_sha256": "b9a5d2c7d7e07d4ccf1c54b03acb538854cd35e507da3db5d54a6298f4fb7934"
+    },
+    {
+      "file": "timey-phase2-full.jsonl.gz",
+      "original_bytes": 607479,
+      "original_sha256": "ee3e8f4f621b581b4837611c1bba527120b1a9e6636f6ea121372d1bd8bec906",
+      "gzip_sha256": "d04123394609f8ec0a2067efb1934e6177d46bc6ecc67d3c3f96599df2c3b9df"
+    },
+    {
+      "file": "timey-phase3-analyze.log.gz",
+      "original_bytes": 511,
+      "original_sha256": "7a6658300391ed4c57de1fe119015b6a136779639283748d2c242bc72eac73fe",
+      "gzip_sha256": "5f64ef3c792d482959162640832377dafca5d5121eb150a5485c3b082591d0a3"
+    },
+    {
+      "file": "timey-phase3-baseline.jsonl.gz",
+      "original_bytes": 6085,
+      "original_sha256": "cf748152e8fa53e777a20f61115fff856cf08d3cb3595e72e4f422acf2d164a4",
+      "gzip_sha256": "8b8020037f9e23d8cafb03e8de8b2a5c77adcb4fb484703736d6967cbcb463fb"
+    },
+    {
+      "file": "timey-phase3-bootstrap.log.gz",
+      "original_bytes": 457,
+      "original_sha256": "11887ba2931014e421e0f1d08d94afd82251d9b2eebc20c89ca3bee64d6d4654",
+      "gzip_sha256": "be5987dd4b27cf5d5e2708d343df5ae7ae8cfcc91efc3104008711dbc52419bc"
+    },
+    {
+      "file": "timey-phase3-final-analyze.log.gz",
+      "original_bytes": 96,
+      "original_sha256": "1c7850ceb78c32f595bd081cd1e91f943c56a00aaaece766a96061fc62c58383",
+      "gzip_sha256": "b341349f3dfa61fe9ef20c5572f8106a3ff7b9ce9761a63873d7390ee4ba08ec"
+    },
+    {
+      "file": "timey-phase3-final-analyze2.log.gz",
+      "original_bytes": 96,
+      "original_sha256": "26d10431ae9e1e51a73ca933b21d00d2f2be9e9717941d6a5e5cd484efaf150c",
+      "gzip_sha256": "9189aa5ec07b0ff2bc74b0aa68b22012bc06270e0a5195ac74191b04962cff19"
+    },
+    {
+      "file": "timey-phase3-final-focused.jsonl.gz",
+      "original_bytes": 50005,
+      "original_sha256": "2f80e2ccef40fa0b7f2a313246b69c44fdb9fa6c2768921b9ed5f4c0bcb9f0bf",
+      "gzip_sha256": "95c70b4a522aa74699a2fde4d49ac91a65f44d5ed4e30b12c8ecdfcae42269bc"
+    },
+    {
+      "file": "timey-phase3-final-full.jsonl.gz",
+      "original_bytes": 610058,
+      "original_sha256": "3778a4056b503c4db1ba2ed5be330fb3c9f8253e001e206ca2cffd3174ce5d3b",
+      "gzip_sha256": "799fe6007a72201c0e656f28f9093a9d550446e82f89e46320b12e4d9870ec50"
+    },
+    {
+      "file": "timey-phase3-focused.log.gz",
+      "original_bytes": 14933,
+      "original_sha256": "8e24c7877c3c862214cd8d7a78f19c25b22169e8e9a85ba961384a44f33e29a1",
+      "gzip_sha256": "430851353c1dcf460134fb02d4bc1bcf564b882812c09632e5d77406d0f542a3"
+    },
+    {
+      "file": "timey-phase3-full.jsonl.gz",
+      "original_bytes": 613693,
+      "original_sha256": "e25abe39f88294a3679e6bb47bcfa26109be0e9c3fabf40a47eb112572494319",
+      "gzip_sha256": "987cdd28f9df01a9f8543574978ca719ff20dd479fda47ebeb747f2fd7a60cf9"
+    },
+    {
+      "file": "timey-phase3-purchase-final.log.gz",
+      "original_bytes": 16775,
+      "original_sha256": "e1e1cf1de424cb4b18a21df849b5ea3f8e6f28c7ddc2ac2f7417a2a9eec12fb9",
+      "gzip_sha256": "58201bd00750ee7c56460e4071d90318b64ffc68aa29e76d9133679c4a18ece1"
+    },
+    {
+      "file": "timey-phase4-analyze.log.gz",
+      "original_bytes": 96,
+      "original_sha256": "f323bd1ee861ad232ba32a5a6d098ed9bb577be60cbdaa8fcc070b8ba04fbe94",
+      "gzip_sha256": "f197cd33053ff1ca435ebb65f47001367cb08e5739c0215670cb6b4cfd88dbf9"
+    },
+    {
+      "file": "timey-phase4-final-analyze.log.gz",
+      "original_bytes": 163,
+      "original_sha256": "af37a99a0302db643abdc62a2a75b61fdbddcc546f81e3fa7fb2d60de1d0dd9c",
+      "gzip_sha256": "c5541e6fcd988cee8e51b1bd4b9ab85288b6f40fb37c903aa2e67d6ba4cab8fd"
+    },
+    {
+      "file": "timey-phase4-final-full.jsonl.gz",
+      "original_bytes": 621658,
+      "original_sha256": "d254aed8a0917ca7bee9c8a3cad3562570e7ec76ed12c9756a25866dc7689ca7",
+      "gzip_sha256": "0cd320e120abe061bed9629f17bf43f6fed3dcdd7956c5f52c1181c0819518de"
+    },
+    {
+      "file": "timey-phase4-final-target.log.gz",
+      "original_bytes": 22665,
+      "original_sha256": "a06a04002e35f36141bd959b9c379bb31476e26b90f8fdd21b6459f9af8f2e54",
+      "gzip_sha256": "06661c295fdd6ce1f997598b1dbcf14d050da247b91c09912f66fa11a4dc153c"
+    },
+    {
+      "file": "timey-phase4-full.jsonl.gz",
+      "original_bytes": 628753,
+      "original_sha256": "5cf721f7b797dd4fef2605ee0bd748ceb72b913af74ed972064ab31e3a2de56a",
+      "gzip_sha256": "309894c2ae66df73dbdb1668e607298003a1782fcb98bd0c9a3ee79a6fe109e8"
+    },
+    {
+      "file": "timey-phase4-global-red.log.gz",
+      "original_bytes": 19298,
+      "original_sha256": "5924c43c5219009888f8fcd2b134ad7ddaabf1fbb45f10a6262b6270e60c5f5a",
+      "gzip_sha256": "f268b0f657d4a6fab41e2bac85cc682d1d2f9ae0cba562bb78238176e2bcf7f5"
+    },
+    {
+      "file": "timey-phase4-green.log.gz",
+      "original_bytes": 6752,
+      "original_sha256": "a9da597cfdd7fba9604fde55c2ccf5946fa6734c49c488325c15cc758e4c7492",
+      "gzip_sha256": "a43b7f262348857471c15898d13eae167e2af57a61adb22a4e7657a109c3d42c"
+    },
+    {
+      "file": "timey-phase4-preview.log.gz",
+      "original_bytes": 457,
+      "original_sha256": "11887ba2931014e421e0f1d08d94afd82251d9b2eebc20c89ca3bee64d6d4654",
+      "gzip_sha256": "be5987dd4b27cf5d5e2708d343df5ae7ae8cfcc91efc3104008711dbc52419bc"
+    },
+    {
+      "file": "timey-phase4-red.log.gz",
+      "original_bytes": 29891,
+      "original_sha256": "f547f5c4c8d8ba79a39d8215dcc9468512e614219129dd0535584df697cb269d",
+      "gzip_sha256": "98551fdfdadd26b2a6aad9e4c646a9128ed2ec788932cc16e5ce6eabd912c1f6"
+    },
+    {
+      "file": "timey-phase4-target-v2.log.gz",
+      "original_bytes": 3587,
+      "original_sha256": "7260b4888a204c9bce891ab8662aadda986b0e76053aaad31cba88411569f62d",
+      "gzip_sha256": "1163a07053a31d49d82a81f5aa2054136a5770c289be191afa8da63c00fc6bbd"
+    },
+    {
+      "file": "timey-phase4-target.log.gz",
+      "original_bytes": 21607,
+      "original_sha256": "da216aefc0d7d9754d158247ebc2b8eff7534c416280b92e6949a0969a77003e",
+      "gzip_sha256": "b5c0291fcd8c0dc24145a389952e6ccb0e2eaf723b561b99e5edd71ee36a2af6"
+    }
+  ]
+}

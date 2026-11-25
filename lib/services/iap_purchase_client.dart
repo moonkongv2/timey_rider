@@ -60,6 +60,7 @@ class IapPurchaseUpdate {
     required this.productId,
     required this.status,
     this.purchaseId,
+    this.storeTransactionId,
     this.transactionDate,
     this.pendingCompletePurchase = false,
     this.error,
@@ -69,6 +70,9 @@ class IapPurchaseUpdate {
   final String productId;
   final IapPurchaseStatus status;
   final String? purchaseId;
+
+  /// Stable ID for completing this transaction, when different from purchaseId.
+  final String? storeTransactionId;
   final String? transactionDate;
   final bool pendingCompletePurchase;
   final IapPurchaseError? error;
@@ -220,6 +224,9 @@ class InAppPurchaseClient
           ? IapPurchaseStatus.pending
           : _purchaseStatusFromStore(purchase.status, error),
       purchaseId: purchase.purchaseID,
+      storeTransactionId: purchase is GooglePlayPurchaseDetails
+          ? purchase.billingClientPurchase.purchaseToken
+          : purchase.purchaseID,
       transactionDate: purchase.transactionDate,
       pendingCompletePurchase: purchase.pendingCompletePurchase,
       error: error,

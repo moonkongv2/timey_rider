@@ -28,6 +28,7 @@ import 'package:path_provider/path_provider.dart';
 import 'features/mealtime/mealtime_access.dart';
 import 'shared/profile/shared_app_controller.dart';
 import 'shared/profile/shared_app_scope.dart';
+import 'shared/profile/shared_purchase_status.dart';
 import 'shared/storage/local_state_database.dart';
 import 'widgets/purchase/parent_gate_sheet.dart';
 import 'widgets/purchase/vehicle_pack_info_sheet.dart';
@@ -180,14 +181,16 @@ class _TimeyRiderAppState extends State<TimeyRiderApp>
   bool get _hasChildName => _config.childName.trim().isNotEmpty;
 
   Future<void> _finishOnboarding() async {
-    if (!_hasSeenOnboarding) {
+    await widget.settingsService.saveHasSeenOnboarding(true);
+    if (mounted && !_hasSeenOnboarding) {
       setState(() => _hasSeenOnboarding = true);
     }
-    await widget.settingsService.saveHasSeenOnboarding(true);
   }
 
-  Future<void> _saveChildName(String name) {
-    return _saveConfig(_config.copyWith(childName: name.trim()));
+  Future<void> _saveChildName(String name) async {
+    final config = _configForSaving(_config.copyWith(childName: name.trim()));
+    await widget.settingsService.saveConfig(config);
+    if (mounted) setState(() => _config = config);
   }
 
   ActivityTimerConfig get _effectiveConfig {
@@ -225,9 +228,16 @@ class _TimeyRiderAppState extends State<TimeyRiderApp>
     final shared = _sharedController!;
     final context = _navigatorKey.currentState?.overlay?.context;
     if (context == null || !shared.isReady) return;
-    if (await showParentGateSheet(context)) {
-      await shared.purchases.restoreVehiclePack();
-    }
+    if (!await showParentGateSheet(context) || !context.mounted) return;
+    await shared.purchases.restoreVehiclePack();
+    if (!context.mounted) return;
+    final message = vehiclePackRestoreMessage(
+      AppTexts.of(context).purchase,
+      shared.purchases.state,
+    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override

@@ -31,7 +31,7 @@ class ActiveSessionCoordinator extends ChangeNotifier {
   final DateTime Function() now;
   TimerAudioService? _audio;
   TimerAudioService get _alarmAudio =>
-      _audio ??= AudioplayersTimerAudioService();
+      _audio ??= AudioplayersTimerAudioService(propagateAlarmFailures: true);
   Future<void> _commands = Future.value();
   SessionSnapshot _snapshot = const SessionSnapshot(0, null);
   UnifiedSessionHandle? _handle;
@@ -39,7 +39,8 @@ class ActiveSessionCoordinator extends ChangeNotifier {
   bool _disposed = false;
   bool _closingRequested = false;
   bool _foreground = true;
-  bool _alarmPlaying = false;
+  // Null means the platform state is unknown after a failed audio command.
+  bool? _alarmPlaying = false;
   bool _reloading = false;
   bool _arrivalQueued = false;
   Future<void> _audioCommands = Future.value();
@@ -65,7 +66,12 @@ class ActiveSessionCoordinator extends ChangeNotifier {
         return result;
       } catch (failure) {
         error = failure;
-        await _reload(restore: true);
+        try {
+          await _reload(restore: true);
+        } catch (reloadFailure) {
+          debugPrint('Unable to reload session after failure: $reloadFailure');
+          if (!_disposed) notifyListeners();
+        }
         rethrow;
       }
     });
@@ -105,19 +111,29 @@ class ActiveSessionCoordinator extends ChangeNotifier {
 
   Future<void> _reload({bool restore = false}) async {
     _reloading = true;
-    _snapshot = await database.loadSession();
-    outcomes = [
-      ...await database.mealtime.unacknowledgedOutcomes(),
-      ...await database.daily.unacknowledgedOutcomes(),
-    ];
-    final session = active;
-    if (_handle?.key != session?.key) {
-      _handle?._retire();
-      _handle = session == null ? null : UnifiedSessionHandle._(this, session);
-    } else if (restore && session != null && !pending) {
-      _handle?._restore(session);
+    try {
+      final snapshot = await database.loadSession();
+      final unreadOutcomes = [
+        ...await database.mealtime.unacknowledgedOutcomes(),
+        ...await database.daily.unacknowledgedOutcomes(),
+      ];
+      final session = snapshot.active;
+      final replaceHandle = _handle?.key != session?.key;
+      if (replaceHandle) {
+        final next = session == null
+            ? null
+            : UnifiedSessionHandle._(this, session);
+        _handle?._retire();
+        _handle = next;
+      }
+      _snapshot = snapshot;
+      outcomes = unreadOutcomes;
+      if (!replaceHandle && restore && session != null && !pending) {
+        _handle?._restore(session);
+      }
+    } finally {
+      _reloading = false;
     }
-    _reloading = false;
     _schedule();
     _syncAlarm();
     if (error == null) _changed();
@@ -219,10 +235,19 @@ class ActiveSessionCoordinator extends ChangeNotifier {
     return operation();
   });
 
-  Future<void> cancel(SessionKey key, {required int expectedRevision}) =>
-      command(
-        () => database.cancelSession(key, expectedRevision: expectedRevision),
-      );
+  /// Home cards pin the shown key and may use the latest revision of that key.
+  Future<void> cancel(SessionKey key, {int? expectedRevision}) =>
+      command(() async {
+        var revision = expectedRevision;
+        if (revision == null) {
+          final current = await database.loadSession();
+          if (current.active?.key != key) {
+            throw const StorageConflict('Stale or foreign active session');
+          }
+          revision = current.revision;
+        }
+        await database.cancelSession(key, expectedRevision: revision);
+      });
 
   Future<void> acknowledge(StoredOutcome outcome) => command(
     () =>
@@ -234,10 +259,14 @@ class ActiveSessionCoordinator extends ChangeNotifier {
     final key = expectedKey ?? active?.key;
     return command(() async {
       final current = await database.loadSession();
-      final arrived =
-          _handle?.daily?.hasArrived ?? _handle?.meal?.hasArrived ?? false;
-      if (key == null || current.active?.key != key || !arrived) return;
-      final json = current.active!.toJson()..['alarmAcknowledged'] = true;
+      final session = current.active;
+      if (session == null ||
+          session.key != key ||
+          session.phase != SessionPhase.arrived ||
+          session.alarmAcknowledged) {
+        return;
+      }
+      final json = session.toJson()..['alarmAcknowledged'] = true;
       await database.updateSession(
         SessionEnvelope.fromJson(json),
         expectedRevision: current.revision,
@@ -313,23 +342,22 @@ class ActiveSessionCoordinator extends ChangeNotifier {
     Future<void> Function(TimerAudioService) operation, {
     bool requiresForeground = false,
   }) {
-    final next = _audioCommands.then((_) async {
+    final next = _audioCommands.then<void>((_) async {
       if (lease.isCurrent &&
           !_disposed &&
           (!requiresForeground || _foreground)) {
         await operation(_alarmAudio);
       }
     });
-    _audioCommands = next.catchError((Object failure) {
-      error = failure;
-    });
-    return next;
+    return _audioCommands = next.catchError(_reportAudioFailure);
   }
 
   Future<void> stopPresentationAudio(PresentationLease lease) =>
       presentationAudio(lease, (audio) async {
+        _alarmPlaying = null;
         await audio.stopAll();
-        if (_alarmPlaying) await audio.startTimerEndAlarm();
+        _alarmPlaying = false;
+        await _applyAlarm();
       });
   Future<void> releasePresentation(PresentationLease lease) async {
     await stopPresentationAudio(lease);
@@ -337,6 +365,14 @@ class ActiveSessionCoordinator extends ChangeNotifier {
   }
 
   void _syncAlarm() {
+    _audioCommands = _audioCommands
+        .then<void>((_) async {
+          if (!_disposed) await _applyAlarm();
+        })
+        .catchError(_reportAudioFailure);
+  }
+
+  Future<void> _applyAlarm() async {
     final s = active;
     final shouldPlay =
         _foreground &&
@@ -347,16 +383,17 @@ class ActiveSessionCoordinator extends ChangeNotifier {
                 s?.config['soundEnabled']) ==
             true;
     if (_alarmPlaying == shouldPlay) return;
+    _alarmPlaying = null;
+    if (shouldPlay) {
+      await _alarmAudio.startTimerEndAlarm();
+    } else {
+      await _audio?.stopTimerEndAlarm();
+    }
     _alarmPlaying = shouldPlay;
-    _audioCommands = _audioCommands
-        .then(
-          (_) => shouldPlay
-              ? _alarmAudio.startTimerEndAlarm()
-              : (_audio?.stopTimerEndAlarm() ?? Future<void>.value()),
-        )
-        .catchError((Object failure) {
-          error = failure;
-        });
+  }
+
+  void _reportAudioFailure(Object failure) {
+    debugPrint('Unable to update session audio: $failure');
   }
 
   Future<void>? _closing;
@@ -369,8 +406,8 @@ class ActiveSessionCoordinator extends ChangeNotifier {
     await _commands;
     dispose();
     await _audioCommands;
-    await _audio?.stopTimerEndAlarm();
-    await _audio?.dispose();
+    await _audio?.stopTimerEndAlarm().catchError(_reportAudioFailure);
+    await _audio?.dispose().catchError(_reportAudioFailure);
     await presentation.pendingCommands;
   }
 

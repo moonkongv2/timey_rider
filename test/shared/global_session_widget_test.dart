@@ -7,6 +7,7 @@ import 'package:timey_rider/features/mealtime/screens/result_screen.dart'
 import 'dart:async';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -15,9 +16,11 @@ import 'package:timey_rider/app.dart';
 import 'package:timey_rider/app_mode.dart';
 import 'package:timey_rider/models/active_activity_timer_session.dart';
 import 'package:timey_rider/models/activity_timer_config.dart';
+import 'package:timey_rider/models/activity_timer_preset.dart';
 import 'package:timey_rider/models/pending_activity_result.dart';
 import 'package:timey_rider/features/mealtime/models/active_meal_timer_session.dart';
 import 'package:timey_rider/features/mealtime/models/meal_timer_config.dart';
+import 'package:timey_rider/features/mealtime/models/meal_completion_status.dart';
 import 'package:timey_rider/features/mealtime/screens/timer_screen.dart'
     as meal;
 import 'package:timey_rider/screens/timer_screen.dart' as daily;
@@ -31,11 +34,14 @@ import 'package:timey_rider/services/local_activity_progress_service.dart';
 import 'package:timey_rider/services/local_settings_service.dart';
 import 'package:timey_rider/services/timer_audio_service.dart';
 import 'package:timey_rider/shared/profile/shared_app_controller.dart';
+import 'package:timey_rider/shared/profile/shared_purchase_status.dart';
 import 'package:timey_rider/shared/session/active_session_coordinator.dart';
 import 'package:timey_rider/shared/session/coordinated_services.dart';
+import 'package:timey_rider/shared/session/presentation_lease.dart';
 import 'package:timey_rider/shared/session/session_navigation.dart';
 import 'package:timey_rider/shared/storage/local_state_database.dart';
 import 'package:timey_rider/shared/storage/storage_models.dart';
+import 'package:timey_rider/shared/storage/sqlite_daily_services.dart';
 import '../support/shared_app_test_fakes.dart';
 import 'shared_modes_widget_test.dart' show settleShared;
 
@@ -47,6 +53,7 @@ void main() {
   late SharedAppController app;
   late SharedTestPurchaseClient client;
   late _ExitTestCoordinator sessions;
+  late _AuditAlarmAudio alarm;
   late DateTime clock;
   final dailyConfig = ActivityTimerConfig.defaults().copyWith(
     childName: '하루',
@@ -104,6 +111,7 @@ void main() {
       );
       clock = DateTime.utc(2026, 11, 15, 8);
       client = SharedTestPurchaseClient();
+      alarm = _AuditAlarmAudio();
       app = SharedAppController(
         openDatabase: () async => db,
         documentsDirectory: () async => dir,
@@ -114,7 +122,7 @@ void main() {
               db,
               avatars: avatars,
               now: () => clock,
-              audio: const NoopTimerAudioService(),
+              audio: alarm,
             ),
       );
       await app.initialize();
@@ -145,14 +153,22 @@ void main() {
     await drain(t);
   }
 
-  Future<UnifiedSessionHandle> running(WidgetTester t, AppMode mode) async {
+  Future<UnifiedSessionHandle> running(
+    WidgetTester t,
+    AppMode mode, {
+    bool sound = false,
+  }) async {
     late UnifiedSessionHandle h;
     await t.runAsync(() async {
       h = await app.sessions.prepare(
         mode,
         mode == AppMode.daily
-            ? ActiveActivityTimerSession.encodeConfig(dailyConfig)
-            : ActiveMealTimerSession.encodeConfig(mealConfig),
+            ? ActiveActivityTimerSession.encodeConfig(
+                dailyConfig.copyWith(soundEnabled: sound),
+              )
+            : ActiveMealTimerSession.encodeConfig(
+                mealConfig.copyWith(soundEnabled: sound),
+              ),
       );
       final g = h.attach();
       await app.sessions.begin(h, g);
@@ -181,6 +197,841 @@ void main() {
     });
     expect(t.takeException(), isNull);
   }
+
+  Future<void> auditWidget(
+    WidgetTester t,
+    Future<void> Function() check,
+  ) async {
+    await mount(t);
+    try {
+      await check();
+    } finally {
+      await finish(t);
+    }
+  }
+
+  testWidgets('CD-13 disposing the selector clears its navigation reference', (
+    t,
+  ) async {
+    await auditWidget(t, () async {
+      expect(app.navigation, isNotNull);
+      await t.pumpWidget(const SizedBox.shrink());
+      await t.pump();
+      expect(app.navigation, isNull);
+    });
+  });
+
+  testWidgets('HR-03 Daily settings show live pending purchase status', (
+    t,
+  ) async {
+    await auditWidget(t, () async {
+      await t.tap(find.byKey(const ValueKey('modeSettingsButton')));
+      await drain(t);
+      await t.tap(find.byKey(const ValueKey('modeSettings_daily')));
+      await drain(t);
+      client.emit(
+        sharedTestPurchase(status: IapPurchaseStatus.pending, needsAck: false),
+      );
+      await drain(t);
+      final status = find.descendant(
+        of: find.byType(daily.SettingsScreen),
+        matching: find.byType(SharedPurchaseStatus),
+      );
+      expect(status, findsOneWidget);
+      expect(find.text('구매 승인을 기다리고 있어요.'), findsOneWidget);
+    });
+  });
+
+  testWidgets('HR-03 Meal restore gives feedback next to the current view', (
+    t,
+  ) async {
+    await auditWidget(t, () async {
+      await t.tap(find.byKey(const ValueKey('modeSettingsButton')));
+      await drain(t);
+      await t.tap(find.byKey(const ValueKey('modeSettings_mealtime')));
+      await drain(t);
+      final restore = find.byKey(const ValueKey('settingsRestorePurchaseTile'));
+      await t.ensureVisible(restore);
+      client.restoreAction = () async =>
+          client.emit(sharedTestPurchase(status: IapPurchaseStatus.restored));
+      await t.tap(restore);
+      await drain(t);
+      final question = find.byWidgetPredicate(
+        (widget) =>
+            widget is Text &&
+            RegExp(r'^\d+ \+ \d+ = \?$').hasMatch(widget.data ?? ''),
+      );
+      final operands = RegExp(
+        r'\d+',
+      ).allMatches(t.widget<Text>(question).data!);
+      final answer = operands
+          .map((m) => int.parse(m.group(0)!))
+          .reduce((a, b) => a + b);
+      await t.enterText(
+        find.byKey(const ValueKey('parentGateAnswerField')),
+        '$answer',
+      );
+      await t.tap(find.byKey(const ValueKey('parentGateContinueButton')));
+      await drain(t);
+      expect(client.restores, 1);
+      expect(
+        find.descendant(
+          of: find.byType(SnackBar),
+          matching: find.text('차량팩 구매를 복원했어요.'),
+        ),
+        findsOneWidget,
+      );
+    });
+  });
+
+  Future<SessionKey> completedResult(WidgetTester t, AppMode mode) async {
+    final h = await running(t, mode);
+    await t.runAsync(() async {
+      if (mode == AppMode.daily) {
+        final snapshot = h.dailySnapshot();
+        final result = h.daily!.complete().copyWith(
+          sessionId: h.key.sessionId,
+          receiveSticker: false,
+        );
+        await CoordinatedDailyStore(app.sessions).savePendingResult(
+          PendingActivityResult(session: snapshot, result: result),
+        );
+        await app.dailyProgress.recordActivityResult(
+          result,
+          vehicleId: snapshot.config.vehicleId,
+        );
+      } else {
+        final snapshot = h.mealSnapshot();
+        final result = h.meal!
+            .complete(mealCompleted: false)
+            .copyWith(sessionId: h.key.sessionId);
+        await CoordinatedMealStore(
+          app.sessions,
+        ).save(snapshot.copyWith(pendingCompletion: result));
+        await app.mealProgress.recordMealResult(
+          result,
+          vehicleId: snapshot.config.vehicleId,
+        );
+      }
+    });
+    return h.key;
+  }
+
+  for (final mode in AppMode.values) {
+    final resultType = mode == AppMode.daily
+        ? daily.ResultScreen
+        : meal.ResultScreen;
+    testWidgets('CD-11 ${mode.name} restart uses the latest entitled profile', (
+      t,
+    ) async {
+      await auditWidget(t, () async {
+        final key = await completedResult(t, mode);
+        final store = mode == AppMode.daily ? db.daily : db.mealtime;
+        final history = (await store.outcome(key.sessionId))!;
+        await t.runAsync(
+          () => app.saveProfile({
+            'childName': '새 이름',
+            'vehicleId': 'bus',
+          }, baseline: app.presentationProfile),
+        );
+        // Daily uses an owned bus. Meal must fall back from the same locked vehicle.
+        if (mode == AppMode.daily) {
+          client.emit(sharedTestPurchase());
+          await drain(t);
+          expect(app.purchases.state.vehiclePackUnlocked, isTrue);
+        }
+        unawaited(reviewUnifiedSession(context(t), key));
+        await drain(t);
+        expect(find.byType(resultType), findsOneWidget);
+        final restart = find.text('다시 출발').hitTestable();
+        if (restart.evaluate().isEmpty) {
+          await t.ensureVisible(find.text('다시 출발').first);
+        }
+        await t.tap(restart.first);
+        await settleShared(t, () => app.sessions.active != null);
+        final active = (await db.loadSession()).active!;
+        expect(active.key, isNot(key));
+        expect(active.key.mode, mode);
+        expect(active.config['childName'], '새 이름');
+        expect(
+          active.config['vehicleId'],
+          mode == AppMode.daily ? 'bus' : 'motorcycle',
+        );
+        final courseKeys = mode == AppMode.daily
+            ? ['activityId', 'durationMs', 'markerMode', 'selectedMarkerIds']
+            : [
+                'durationMs',
+                'courseIngredientMode',
+                'selectedCourseIngredientIds',
+              ];
+        for (final field in courseKeys) {
+          expect(active.config[field], history.config![field], reason: field);
+        }
+        final original = (await store.outcome(key.sessionId))!;
+        expect(original.config, history.config);
+        expect(original.result, history.result);
+      });
+    });
+
+    testWidgets('HR-02 ${mode.name} result rebuild retains its lease', (
+      t,
+    ) async {
+      await auditWidget(t, () async {
+        final key = await completedResult(t, mode);
+        unawaited(reviewUnifiedSession(context(t), key));
+        await drain(t);
+        final result = find.byType(resultType);
+        PresentationLease lease() =>
+            (mode == AppMode.daily
+                    ? t.widget<daily.ResultScreen>(result).orientationService
+                    : t.widget<meal.ResultScreen>(result).orientationService)
+                as PresentationLease;
+        final first = lease();
+        final route = ModalRoute.of(t.element(result))!;
+        route.changedExternalState();
+        await drain(t);
+        expect(lease(), same(first));
+        expect(first.isCurrent, isTrue);
+      });
+    });
+  }
+
+  for (final choice in [
+    'sessionStay',
+    'sessionReview',
+    'dismissDialog',
+    'reservationFailure',
+    'recentWriteFailure',
+    'sessionReplace',
+  ]) {
+    testWidgets('CD-12 recent only changes on reservation after $choice', (
+      t,
+    ) async {
+      await auditWidget(t, () async {
+        final runningMeal = await running(t, AppMode.mealtime);
+        final recent = SqliteDailyServices(db).recentTimer;
+        await t.runAsync(
+          () => recent.save(
+            ActivityTimerPreset(
+              activityId: 'brushing',
+              duration: const Duration(minutes: 9),
+              markerMode: dailyConfig.markerMode,
+              updatedAt: clock,
+            ),
+          ),
+        );
+        await t.tap(find.byKey(const ValueKey('selectMode_daily')));
+        await drain(t);
+        final builder = find.byKey(const ValueKey('createTimerButton'));
+        await t.ensureVisible(builder);
+        await t.tap(builder);
+        await drain(t);
+        final start = find.byKey(const ValueKey('timerBuilderStartButton'));
+        await t.ensureVisible(start);
+        await t.tap(start);
+        await drain(t);
+        if (choice == 'dismissDialog') {
+          Navigator.of(t.element(find.byType(AlertDialog))).pop();
+        } else if (choice == 'reservationFailure') {
+          db.onTransactionStage = (stage) {
+            if (stage == 'replacement') throw StateError('reservation failure');
+          };
+          await t.tap(find.byKey(const ValueKey('sessionReplace')));
+        } else if (choice == 'recentWriteFailure') {
+          db.onTransactionStage = (stage) {
+            if (stage == 'presets') throw StateError('recent write failure');
+          };
+          await t.tap(find.byKey(const ValueKey('sessionReplace')));
+        } else {
+          await t.tap(find.byKey(ValueKey(choice)));
+        }
+        await drain(t);
+        db.onTransactionStage = null;
+        final saved = (await recent.load())!;
+        if (choice == 'sessionReplace') {
+          expect(app.sessions.active!.key.mode, AppMode.daily);
+          expect(
+            saved.duration.inMilliseconds,
+            app.sessions.active!.config['durationMs'],
+          );
+          expect(saved.updatedAt, isNot(clock));
+        } else {
+          expect(saved.duration, const Duration(minutes: 9));
+          expect(saved.updatedAt, clock);
+          if (choice == 'recentWriteFailure') {
+            expect(app.sessions.active?.key.mode, AppMode.daily);
+            expect(find.byType(daily.TimerScreen), findsOneWidget);
+          } else {
+            expect(app.sessions.active?.key, runningMeal.key);
+          }
+        }
+      });
+    });
+  }
+
+  testWidgets('CD-01 Daily sound change permits durable early completion', (
+    t,
+  ) async {
+    await auditWidget(t, () async {
+      final h = await running(t, AppMode.daily);
+      unawaited(reviewUnifiedSession(context(t), h.key));
+      await drain(t);
+      await t.tap(find.byIcon(Icons.volume_off_rounded));
+      await drain(t);
+      final active = (await db.loadSession()).active!;
+      expect(active.config['soundEnabled'], isFalse);
+      expect(
+        (active.motivationState['runtimeSettings'] as Map)['soundEnabled'],
+        isTrue,
+      );
+
+      clock = clock.add(const Duration(minutes: 1));
+      app.sessions.refreshFromClock();
+      await t.pump();
+      t
+          .widget<daily_controls.TimerControlBar>(
+            find.byType(daily_controls.TimerControlBar),
+          )
+          .onComplete!();
+      await t.pump();
+      await t.tap(find.byType(FilledButton).last);
+      await drain(t);
+      await t.pump(const Duration(seconds: 10));
+      await settleShared(
+        t,
+        () => find.byType(daily.ResultScreen).evaluate().isNotEmpty,
+      );
+
+      expect(app.sessions.active?.phase, SessionPhase.awaitingStickerChoice);
+      expect(find.byType(daily.ResultScreen), findsOneWidget);
+      expect(
+        t
+            .widget<daily.ResultScreen>(find.byType(daily.ResultScreen))
+            .config
+            .soundEnabled,
+        isTrue,
+      );
+      await settleShared(
+        t,
+        () => find.text('이번엔 차량 스티커 받지 않기').evaluate().isNotEmpty,
+      );
+      await t.tap(find.text('이번엔 차량 스티커 받지 않기'));
+      await drain(t);
+      expect(
+        (await db.daily.outcome(h.key.sessionId))?.status,
+        OutcomeStatus.completed,
+      );
+      final progress = await app.dailyProgress.loadSnapshot();
+      expect(progress.history.single.id, h.key.sessionId);
+      expect(progress.inventory, isEmpty);
+    });
+  });
+
+  testWidgets('CD-01 Daily can award a sticker after muted arrival', (t) async {
+    await auditWidget(t, () async {
+      final h = await running(t, AppMode.daily, sound: true);
+      unawaited(reviewUnifiedSession(context(t), h.key));
+      await drain(t);
+      await t.tap(find.byIcon(Icons.volume_up_rounded));
+      await drain(t);
+      final original = (await db.loadSession()).active!;
+      expect(original.config['soundEnabled'], isTrue);
+      expect(
+        (original.motivationState['runtimeSettings'] as Map)['soundEnabled'],
+        isFalse,
+      );
+
+      clock = clock.add(const Duration(hours: 1));
+      app.sessions.refreshFromClock();
+      final arrive = find.byKey(const ValueKey('arrivalPrimaryButton'));
+      await settleShared(t, () => arrive.evaluate().isNotEmpty);
+      await t.tap(arrive);
+      final choose = find.text('차량 스티커 받기');
+      await settleShared(t, () => choose.evaluate().isNotEmpty);
+      expect(
+        t
+            .widget<daily.ResultScreen>(find.byType(daily.ResultScreen))
+            .config
+            .soundEnabled,
+        isFalse,
+      );
+      await t.tap(choose);
+      await settleShared(t, () => app.sessions.active == null);
+
+      final outcome = (await db.daily.outcome(h.key.sessionId))!;
+      expect(outcome.status, OutcomeStatus.completed);
+      expect(outcome.config, original.config);
+      final progress = await app.dailyProgress.loadSnapshot();
+      expect(
+        progress.history.single.actualDuration,
+        Duration(milliseconds: original.config['durationMs'] as int),
+      );
+      expect(progress.inventory.single.count, 1);
+    });
+  });
+
+  testWidgets('CD-14 Daily completion persists once and finishes its drive', (
+    t,
+  ) async {
+    await auditWidget(t, () async {
+      final h = await running(t, AppMode.daily);
+      unawaited(reviewUnifiedSession(context(t), h.key));
+      await drain(t);
+      clock = clock.add(const Duration(minutes: 1));
+      app.sessions.refreshFromClock();
+      await t.pump();
+      final complete = t
+          .widget<daily_controls.TimerControlBar>(
+            find.byType(daily_controls.TimerControlBar),
+          )
+          .onComplete!;
+      complete();
+      await drain(t);
+      final before = sessions.viewWriteRequests;
+      final release = Completer<void>();
+      sessions.holdWrite = release.future;
+      try {
+        await t.tap(
+          find.descendant(
+            of: find.byType(AlertDialog),
+            matching: find.byType(FilledButton),
+          ),
+        );
+        await settleShared(t, () => sessions.heldWrites == 1);
+        expect(sessions.heldWrites, 1);
+        expect((await db.loadSession()).active!.pendingResult, isNull);
+        // Also exercise a callback retained from the frame before the save.
+        complete();
+        await t.pump();
+      } finally {
+        release.complete();
+        await drain(t);
+      }
+
+      expect(sessions.viewWriteRequests - before, 1);
+      expect(find.byType(daily.TimerScreen), findsOneWidget);
+      expect(find.byType(daily.ResultScreen), findsNothing);
+      await t.pump(const Duration(seconds: 10));
+      await settleShared(
+        t,
+        () => find.byType(daily.ResultScreen).evaluate().isNotEmpty,
+      );
+      expect(find.byType(daily.ResultScreen), findsOneWidget);
+      expect(app.sessions.active?.phase, SessionPhase.awaitingStickerChoice);
+    });
+  });
+
+  testWidgets('CD-14 Daily retries the same failed completion once', (t) async {
+    await auditWidget(t, () async {
+      final h = await running(t, AppMode.daily);
+      unawaited(reviewUnifiedSession(context(t), h.key));
+      await drain(t);
+      final finishedAt = clock.add(const Duration(minutes: 1));
+      clock = finishedAt;
+      app.sessions.refreshFromClock();
+      await t.pump();
+      final before = sessions.viewWriteRequests;
+      var pendingWrites = 0;
+      db.onTransactionStage = (stage) {
+        if (stage == 'session' && pendingWrites++ == 0) {
+          throw StateError('injected pending write failure');
+        }
+      };
+      t
+          .widget<daily_controls.TimerControlBar>(
+            find.byType(daily_controls.TimerControlBar),
+          )
+          .onComplete!();
+      await drain(t);
+      await t.tap(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.byType(FilledButton),
+        ),
+      );
+      await drain(t);
+      expect(pendingWrites, 1);
+      expect((await db.loadSession()).active!.pendingResult, isNull);
+      expect(find.byType(daily.ResultScreen), findsNothing);
+
+      clock = clock.add(const Duration(seconds: 10));
+      await t.tap(find.byType(SnackBarAction));
+      await settleShared(
+        t,
+        () => find.byType(daily.ResultScreen).evaluate().isNotEmpty,
+      );
+      expect(pendingWrites, 2);
+      expect(sessions.viewWriteRequests - before, 2);
+
+      final result = t
+          .widget<daily.ResultScreen>(find.byType(daily.ResultScreen))
+          .result;
+      expect(result.sessionId, h.key.sessionId);
+      expect(result.endedAt, finishedAt);
+      expect(app.sessions.active?.phase, SessionPhase.awaitingStickerChoice);
+    });
+  });
+
+  testWidgets('CD-03 a stale Daily cancel dialog preserves the replacement', (
+    t,
+  ) async {
+    await auditWidget(t, () async {
+      final original = await running(t, AppMode.daily);
+      await t.tap(find.byKey(const ValueKey('selectMode_daily')));
+      await drain(t);
+      await t.tap(find.byKey(const ValueKey('activeTimerCancelButton')));
+      await drain(t);
+      final replacement = (await t.runAsync(
+        () => app.sessions.prepare(
+          AppMode.daily,
+          ActiveActivityTimerSession.encodeConfig(dailyConfig),
+          replacing: original.key,
+          expectedRevision: app.sessions.revision,
+        ),
+      ))!;
+      await t.tap(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.byType(FilledButton),
+        ),
+      );
+      await drain(t);
+
+      expect((await db.loadSession()).active?.key, replacement.key);
+      expect(await db.daily.outcome(replacement.key.sessionId), isNull);
+      expect(find.byType(SnackBar), findsOneWidget);
+    });
+  });
+
+  testWidgets(
+    'CD-04 Meal long preview retry releases the previous controller',
+    (t) async {
+      await auditWidget(t, () async {
+        var beginAttempts = 0;
+        db.onTransactionStage = (stage) {
+          if (stage == 'beginPrepared' && ++beginAttempts == 1) {
+            throw StateError('injected begin failure');
+          }
+        };
+        final created = <AnimationController>{};
+        final disposed = <Object>{};
+        void onAllocation(ObjectEvent event) {
+          final object = event.object;
+          if (event is ObjectCreated &&
+              object is AnimationController &&
+              object.duration == const Duration(seconds: 2)) {
+            created.add(object);
+          } else if (event is ObjectDisposed && created.contains(object)) {
+            disposed.add(object);
+          }
+        }
+
+        FlutterMemoryAllocations.instance.addListener(onAllocation);
+        try {
+          unawaited(
+            startUnifiedTimer(
+              context(t),
+              AppMode.mealtime,
+              ActiveMealTimerSession.encodeConfig(
+                mealConfig.copyWith(duration: const Duration(minutes: 10)),
+              ),
+            ),
+          );
+          await settleShared(
+            t,
+            () => find.byType(SnackBarAction).evaluate().isNotEmpty,
+          );
+          expect(beginAttempts, 1);
+          final key = app.sessions.active!.key;
+          final firstPreview = created.single;
+          await t.tap(find.byType(SnackBarAction));
+          await settleShared(
+            t,
+            () => app.sessions.active?.phase == SessionPhase.running,
+          );
+
+          expect(beginAttempts, 2);
+          expect((await db.loadSession()).active?.key, key);
+          expect(disposed, contains(firstPreview));
+          await t.tap(find.byKey(const ValueKey('timerHomeButton')));
+          await drain(t);
+          expect(find.byType(meal.TimerScreen), findsNothing);
+        } finally {
+          FlutterMemoryAllocations.instance.removeListener(onAllocation);
+        }
+      });
+    },
+  );
+
+  for (final mode in AppMode.values) {
+    testWidgets('CD-03 ${mode.name} home can cancel after arrival', (t) async {
+      await auditWidget(t, () async {
+        final h = await running(t, mode);
+        await t.tap(find.byKey(ValueKey('selectMode_${mode.name}')));
+        await drain(t);
+        final cancel = find.byKey(const ValueKey('activeTimerCancelButton'));
+        expect(cancel, findsOneWidget);
+        final before = app.sessions.revision;
+        clock = clock.add(const Duration(hours: 1));
+        app.sessions.refreshFromClock();
+        await drain(t);
+        expect(app.sessions.active?.phase, SessionPhase.arrived);
+        expect(app.sessions.revision, greaterThan(before));
+
+        await t.ensureVisible(cancel);
+        await t.tap(cancel);
+        await t.pumpAndSettle();
+        await t.tap(
+          find.descendant(
+            of: find.byType(AlertDialog),
+            matching: find.byType(FilledButton),
+          ),
+        );
+        await drain(t);
+
+        final store = mode == AppMode.daily ? db.daily : db.mealtime;
+        expect(t.takeException(), isNull);
+        expect((await db.loadSession()).active, isNull);
+        expect(
+          (await store.outcome(h.key.sessionId))?.status,
+          OutcomeStatus.canceled,
+        );
+      });
+    });
+
+    testWidgets('CD-04 ${mode.name} can leave if begin retry is dismissed', (
+      t,
+    ) async {
+      await auditWidget(t, () async {
+        var failures = 0;
+        db.onTransactionStage = (stage) {
+          if (stage == 'beginPrepared' && failures++ == 0) {
+            throw StateError('injected begin failure');
+          }
+        };
+        unawaited(
+          startUnifiedTimer(
+            context(t),
+            mode,
+            mode == AppMode.daily
+                ? ActiveActivityTimerSession.encodeConfig(dailyConfig)
+                : ActiveMealTimerSession.encodeConfig(
+                    mealConfig.copyWith(duration: const Duration(minutes: 5)),
+                  ),
+          ),
+        );
+        await settleShared(
+          t,
+          () => find.byType(SnackBarAction).evaluate().isNotEmpty,
+        );
+        expect(failures, 1);
+        final key = app.sessions.active!.key;
+        expect(app.sessions.handle!.preparing, isTrue);
+        await t.pump(const Duration(seconds: 6));
+        expect(find.byType(SnackBarAction), findsOneWidget);
+        final snack = find.byType(SnackBar);
+        await t.drag(snack, const Offset(0, 200));
+        await t.pump(const Duration(milliseconds: 500));
+        await drain(t);
+        expect(find.byType(SnackBarAction), findsNothing);
+
+        await t.tap(find.byKey(const ValueKey('timerHomeButton')));
+        await drain(t);
+
+        expect(app.sessions.active?.key, key);
+        expect(find.byKey(const ValueKey('timerHomeButton')), findsNothing);
+        expect(app.sessions.handle?.preparing, isTrue);
+        final store = mode == AppMode.daily ? db.daily : db.mealtime;
+        expect(await store.outcome(key.sessionId), isNull);
+
+        await t.tap(find.byKey(const ValueKey('sessionBannerReview')));
+        await settleShared(
+          t,
+          () => app.sessions.active?.phase == SessionPhase.running,
+        );
+        expect(app.sessions.active?.key, key);
+        expect(app.sessions.active?.phase, SessionPhase.running);
+        expect(failures, 2);
+      });
+    });
+
+    testWidgets('CD-07 ${mode.name} saves a round trip of timer sound', (
+      t,
+    ) async {
+      await auditWidget(t, () async {
+        final h = await running(t, mode);
+        unawaited(reviewUnifiedSession(context(t), h.key));
+        await drain(t);
+        expect(app.modeConfig(mode)['soundEnabled'], isFalse);
+        await t.tap(find.byIcon(Icons.volume_off_rounded));
+        await drain(t);
+        expect(app.modeConfig(mode)['soundEnabled'], isTrue);
+        await t.tap(find.byIcon(Icons.volume_up_rounded));
+        await drain(t);
+
+        final store = mode == AppMode.daily ? db.daily : db.mealtime;
+        expect(
+          ((await store.load()).payload['settings'] as Map)['soundEnabled'],
+          isFalse,
+        );
+      });
+    });
+
+    testWidgets('CD-07 ${mode.name} saves ON again while profile changes', (
+      t,
+    ) async {
+      await auditWidget(t, () async {
+        final initial = app.modeConfig(mode);
+        unawaited(
+          app.saveModeConfig(mode, {
+            ...initial,
+            'soundEnabled': true,
+          }, baseline: initial),
+        );
+        await settleShared(
+          t,
+          () => app.modeConfig(mode)['soundEnabled'] == true,
+        );
+        expect(app.modeConfig(mode)['soundEnabled'], isTrue);
+        final h = await running(t, mode, sound: true);
+        unawaited(reviewUnifiedSession(context(t), h.key));
+        await drain(t);
+        final previous = app.modeConfig(mode);
+        final showRemainingTime = previous['showRemainingTime'] != true;
+        await t.tap(find.byIcon(Icons.volume_up_rounded));
+        await t.pump();
+        unawaited(
+          app.saveModeConfig(mode, {
+            ...previous,
+            'childName': '새 이름',
+            'showRemainingTime': showRemainingTime,
+          }, baseline: previous),
+        );
+        await t.tap(find.byIcon(Icons.volume_off_rounded));
+        await drain(t);
+
+        final store = mode == AppMode.daily ? db.daily : db.mealtime;
+        final settings = (await store.load()).payload['settings'] as Map;
+        expect(settings['soundEnabled'], isTrue);
+        expect(settings['showRemainingTime'], showRemainingTime);
+        expect(
+          (await db.shared.load()).payload['profile'],
+          containsPair('childName', '새 이름'),
+        );
+        expect(
+          (await db.loadSession()).active!.config['childName'],
+          previous['childName'],
+        );
+      });
+    });
+
+    testWidgets('CD-05 ${mode.name} mutes after the clock moves back', (
+      t,
+    ) async {
+      await auditWidget(t, () async {
+        final h = await running(t, mode, sound: true);
+        final start = clock;
+        clock = start.add(const Duration(hours: 1));
+        app.sessions.refreshFromClock();
+        await drain(t);
+        expect(app.sessions.active?.phase, SessionPhase.arrived);
+        expect(alarm.starts, 1);
+        clock = start.add(const Duration(minutes: 1));
+        app.sessions.refreshFromClock();
+        await t.tap(find.byKey(const ValueKey('sessionBannerMute')));
+        await drain(t);
+
+        expect((await db.loadSession()).active?.key, h.key);
+        expect((await db.loadSession()).active?.alarmAcknowledged, isTrue);
+        expect(alarm.stops, 1);
+      });
+    });
+  }
+
+  testWidgets('CD-05 Meal arrival completion survives a backward clock', (
+    t,
+  ) async {
+    await auditWidget(t, () async {
+      final h = await running(t, AppMode.mealtime);
+      final start = clock;
+      clock = start.add(const Duration(hours: 1));
+      app.sessions.refreshFromClock();
+      await drain(t);
+      expect(app.sessions.active?.phase, SessionPhase.arrived);
+      final course = h.mealSnapshot().config.duration;
+      clock = start.add(course + const Duration(seconds: 30));
+      app.sessions.refreshFromClock();
+      expect(h.meal!.elapsed, course + const Duration(seconds: 30));
+      clock = start.add(const Duration(minutes: 1));
+      final snapshot = h.mealSnapshot();
+      final result = h.meal!
+          .complete(completionStatus: MealCompletionStatus.completedAtArrival)
+          .copyWith(sessionId: h.key.sessionId);
+      await CoordinatedMealStore(
+        app.sessions,
+      ).save(snapshot.copyWith(pendingCompletion: result));
+      await app.mealProgress.recordMealResult(
+        result,
+        vehicleId: snapshot.config.vehicleId,
+      );
+      expect(result.actualDuration, course);
+      expect(
+        (await db.mealtime.outcome(h.key.sessionId))?.status,
+        OutcomeStatus.completed,
+      );
+    });
+  });
+
+  testWidgets('CD-06 a failed alarm leaves the session review action visible', (
+    t,
+  ) async {
+    await auditWidget(t, () async {
+      await running(t, AppMode.daily, sound: true);
+      alarm.failStart = true;
+      clock = clock.add(const Duration(hours: 1));
+      app.sessions.refreshFromClock();
+      await drain(t);
+      expect(alarm.starts, 1);
+      expect(app.sessions.active?.phase, SessionPhase.arrived);
+      await t.tap(find.byKey(const ValueKey('selectMode_daily')));
+      await drain(t);
+
+      expect(find.byKey(const ValueKey('sessionBannerReview')), findsOneWidget);
+      expect(find.byKey(const ValueKey('sessionBannerMute')), findsOneWidget);
+      expect(find.byKey(const ValueKey('sessionCommandRetry')), findsNothing);
+    });
+  });
+
+  testWidgets('CD-06 retries failed alarm start and stop independently', (
+    t,
+  ) async {
+    await auditWidget(t, () async {
+      await running(t, AppMode.daily, sound: true);
+      alarm.failStart = true;
+      clock = clock.add(const Duration(hours: 1));
+      app.sessions.refreshFromClock();
+      await drain(t);
+      expect(alarm.starts, 1);
+      expect(app.sessions.error, isNull);
+
+      alarm.failStart = false;
+      app.sessions.setForeground(true);
+      await drain(t);
+      expect(alarm.starts, 2);
+      alarm.failStop = true;
+      unawaited(app.sessions.acknowledgeAlarm());
+      await drain(t);
+      expect(alarm.stops, 1);
+      expect(app.sessions.active?.alarmAcknowledged, isTrue);
+      expect(app.sessions.error, isNull);
+
+      alarm.failStop = false;
+      app.sessions.setForeground(true);
+      await drain(t);
+      expect(alarm.stops, 2);
+      expect(alarm.starts, 2);
+    });
+  });
 
   for (final mode in AppMode.values) {
     for (final exit in ['portrait', 'landscape', 'androidBack']) {
@@ -963,12 +1814,35 @@ void main() {
   );
 }
 
+class _AuditAlarmAudio extends NoopTimerAudioService {
+  bool failStart = false;
+  bool failStop = false;
+  int starts = 0;
+  int stops = 0;
+
+  @override
+  Future<void> startTimerEndAlarm() async {
+    starts++;
+    if (failStart) throw StateError('injected alarm failure');
+  }
+
+  @override
+  Future<void> stopTimerEndAlarm() async {
+    stops++;
+    if (failStop) {
+      failStop = false;
+      throw StateError('injected alarm stop failure');
+    }
+  }
+}
+
 /// Holds only timer presentation writes; the real SQLite adapters still execute.
 class _ExitTestCoordinator extends ActiveSessionCoordinator {
   _ExitTestCoordinator(super.database, {super.avatars, super.now, super.audio});
   Future<void>? holdWrite;
   int heldWrites = 0;
   int failedWrites = 0;
+  int viewWriteRequests = 0;
   Object? writeFailure;
   Future<T> _held<T>(Future<T> Function() operation) async {
     final gate = holdWrite;
@@ -989,7 +1863,11 @@ class _ExitTestCoordinator extends ActiveSessionCoordinator {
     UnifiedSessionHandle handle,
     int generation,
     Future<T> Function() operation,
-  ) => super.fromView(handle, generation, () => _held(operation));
+  ) {
+    viewWriteRequests++;
+    return super.fromView(handle, generation, () => _held(operation));
+  }
+
   @override
   Future<T> fromCurrentView<T>(
     UnifiedSessionHandle handle,

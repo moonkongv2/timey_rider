@@ -486,6 +486,7 @@ class _ResultScreenState extends State<ResultScreen>
         context,
         AppMode.daily,
         ActiveActivityTimerSession.encodeConfig(widget.config),
+        reuseCourseWithLatestProfile: true,
       );
       return;
     }

@@ -1,5 +1,6 @@
 import '../shared/session/session_navigation.dart';
 import '../shared/profile/shared_app_scope.dart';
+import '../shared/storage/storage_models.dart';
 import '../widgets/activity_progress_error.dart';
 import 'dart:async';
 import 'dart:io';
@@ -343,7 +344,8 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
       markerIds: activityMarkerSelection.markerIds,
       selectedMarkerIds: activityMarkerSelection.selectedMarkerIds,
     );
-    await widget.recentTimerService.save(
+    final recent = widget.recentTimerService;
+    Future<void> saveRecent() => recent.save(
       ActivityTimerPreset(
         activityId: activity.id,
         duration: duration,
@@ -353,19 +355,19 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
         updatedAt: _now(),
       ),
     );
-    if (!mounted) {
-      return;
-    }
-
     if (SharedAppScope.read(context) != null) {
       await startUnifiedTimer(
         context,
         AppMode.daily,
         ActiveActivityTimerSession.encodeConfig(config),
+        onReserved: saveRecent,
       );
       if (mounted) _refreshHomeData();
       return;
     }
+    await saveRecent();
+    if (!mounted) return;
+
     await Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => TimerScreen(
@@ -496,7 +498,7 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
     }
   }
 
-  Future<void> _cancelActiveTimer() async {
+  Future<void> _cancelActiveTimer(String sessionId) async {
     final texts = AppTexts.of(context);
     final confirmed = await showDialog<bool>(
       context: context,
@@ -522,9 +524,17 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
       return;
     }
 
-    await widget.activeSessionStore.clear();
-    if (mounted) {
-      _refreshHomeData();
+    try {
+      final sessions = SharedAppScope.read(context)?.sessions;
+      if (sessions == null) {
+        await widget.activeSessionStore.clear();
+      } else {
+        await sessions.cancel(SessionKey(AppMode.daily, sessionId));
+      }
+    } catch (_) {
+      if (mounted) showSessionSaveFailure(context);
+    } finally {
+      if (mounted) _refreshHomeData();
     }
   }
 
@@ -790,7 +800,8 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
                             now: _now,
                             isRouteVisible: _isRouteVisible,
                             onPressed: () => _resumeActiveTimer(activeSession),
-                            onCancel: _cancelActiveTimer,
+                            onCancel: () =>
+                                _cancelActiveTimer(activeSession.sessionId),
                           ),
                         );
                       },

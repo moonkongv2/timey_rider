@@ -29,9 +29,18 @@ class _ChildNameSetupScreenState extends State<ChildNameSetupScreen> {
       return;
     }
     setState(() => _isSaving = true);
-    await widget.onNameSaved(name);
-    if (mounted) {
-      setState(() => _isSaving = false);
+    try {
+      await widget.onNameSaved(name);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppTexts.of(context).common.saveFailureMessage),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isSaving = false);
     }
   }
 

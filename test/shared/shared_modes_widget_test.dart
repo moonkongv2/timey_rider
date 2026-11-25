@@ -452,6 +452,25 @@ void main() {
           ),
           isTrue,
         );
+        // CD-16: failed replacement keeps the saved custom preview and profile.
+        final saved = owner.profile;
+        final useDefault = find.byKey(const ValueKey('avatarUseDefaultButton'));
+        await tester.ensureVisible(useDefault);
+        ScaffoldMessenger.of(
+          tester.element(useDefault),
+        ).removeCurrentSnackBar();
+        db.onTransactionStage = (stage) {
+          if (stage == 'shared') throw StateError('injected avatar DB failure');
+        };
+        await tester.tap(useDefault.hitTestable());
+        await settleShared(tester, () => owner.error != null);
+        expect(owner.profile, saved);
+        expect(confirm, findsOneWidget);
+        expect(
+          find.text(AppTexts.ko.avatarSetup.avatarSaveFailureMessage),
+          findsOneWidget,
+        );
+        db.onTransactionStage = null;
         await finish(tester);
       },
     );

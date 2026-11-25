@@ -138,7 +138,8 @@ class ResultScreen extends StatefulWidget {
   State<ResultScreen> createState() => _ResultScreenState();
 }
 
-class _ResultScreenState extends State<ResultScreen> {
+class _ResultScreenState extends State<ResultScreen>
+    with WidgetsBindingObserver {
   static const _successImagePath = 'assets/images/result_success.webp';
 
   VideoPlayerController? _introController;
@@ -149,13 +150,26 @@ class _ResultScreenState extends State<ResultScreen> {
   Object? _recordError;
   bool _introFinished = false;
   bool _introFallback = false;
+  late bool _appResumed;
+  bool _routeVisible = false;
+  bool _introReady = false;
+  bool _introPlaying = false;
+  bool _playedCheering = false;
+  Future<void> _videoCommands = Future.value();
+  Future<void> _audioCommands = Future.value();
+
   bool _handoffOrientation = false;
   bool _flyingAnimationFinished = false;
   final GlobalKey _albumButtonKey = GlobalKey();
 
+  bool get _canPresent => _appResumed && _routeVisible;
+
   @override
   void initState() {
     super.initState();
+    final lifecycle = WidgetsBinding.instance.lifecycleState;
+    _appResumed = lifecycle == null || lifecycle == AppLifecycleState.resumed;
+    WidgetsBinding.instance.addObserver(this);
     _resultAudioService =
         widget.resultAudioService ?? AudioplayersResultAudioService();
     _ownsResultAudioService = widget.resultAudioService == null;
@@ -187,18 +201,39 @@ class _ResultScreenState extends State<ResultScreen> {
     }
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final visible = ModalRoute.isCurrentOf(context) ?? true;
+    if (_routeVisible == visible) return;
+    _routeVisible = visible;
+    _syncPresentation();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final resumed = state == AppLifecycleState.resumed;
+    if (_appResumed == resumed) return;
+    _appResumed = resumed;
+    _syncPresentation();
+  }
+
   void _startIntro() {
     if (!widget.result.mealCompleted) {
       _introFinished = true;
       return;
     }
 
-    final introControllerFactory =
-        widget.introControllerFactory ?? VideoPlayerController.asset;
-    final introController = introControllerFactory(_introVideoPath);
+    final introController =
+        widget.introControllerFactory?.call(_introVideoPath) ??
+        VideoPlayerController.asset(
+          _introVideoPath,
+          // Playback is controlled here using both app and route visibility.
+          videoPlayerOptions: VideoPlayerOptions(allowBackgroundPlayback: true),
+        );
     _introController = introController;
     introController.addListener(_handleIntroChanged);
-    _initializeIntroVideo();
+    unawaited(_initializeIntroVideo(introController));
   }
 
   String get _resolvedVehicleId =>
@@ -221,50 +256,91 @@ class _ResultScreenState extends State<ResultScreen> {
     }
 
     if (value.position >= value.duration) {
-      unawaited(_resultAudioService.stop());
+      _queueAudio(_resultAudioService.stop);
       setState(() => _introFinished = true);
     }
   }
 
-  Future<void> _initializeIntroVideo() async {
-    final controller = _introController;
-    if (controller == null) {
-      return;
-    }
-
+  Future<void> _initializeIntroVideo(VideoPlayerController controller) async {
     try {
       await controller.initialize();
+      if (!mounted || _introController != controller) return;
       await controller.setLooping(false);
-      await controller.play();
-      if (widget.config.soundEnabled) {
-        unawaited(_resultAudioService.playCrowdCheering());
-      }
-      if (mounted) {
-        setState(() {});
-      }
+      if (!mounted || _introController != controller) return;
+      setState(() => _introReady = true);
+      _syncPresentation();
     } catch (_) {
-      unawaited(_resultAudioService.stop());
-      if (mounted) {
-        setState(() {
-          _introFallback = true;
-          _introFinished = true;
-        });
-      }
+      if (mounted && _introController == controller) _showIntroFallback();
     }
+  }
+
+  void _queueAudio(Future<void> Function() command) {
+    _audioCommands = _audioCommands
+        .then((_) => command())
+        .catchError((Object _) {});
+  }
+
+  void _syncPresentation() {
+    if (!_canPresent) _queueAudio(_resultAudioService.stop);
+    _videoCommands = _videoCommands
+        .then((_) async {
+          final controller = _introController;
+          if (!mounted ||
+              controller == null ||
+              !_introReady ||
+              _introFinished) {
+            return;
+          }
+          if (!_canPresent) {
+            if (_introPlaying) {
+              _introPlaying = false;
+              await controller.pause();
+            }
+            return;
+          }
+          if (_introPlaying) return;
+          _introPlaying = true;
+          await controller.play();
+          if (!mounted || _introController != controller) return;
+          _queueAudio(() async {
+            if (!mounted ||
+                !_canPresent ||
+                _introFinished ||
+                _playedCheering ||
+                !widget.config.soundEnabled) {
+              return;
+            }
+            _playedCheering = true;
+            await _resultAudioService.playCrowdCheering();
+          });
+        })
+        .catchError((Object _) {
+          if (mounted) _showIntroFallback();
+        });
+  }
+
+  void _showIntroFallback() {
+    _queueAudio(_resultAudioService.stop);
+    setState(() {
+      _introFallback = true;
+      _introFinished = true;
+    });
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     final controller = _introController;
+    _introController = null;
     if (controller != null) {
       controller.removeListener(_handleIntroChanged);
-      controller.dispose();
+      unawaited(controller.dispose().catchError((Object _) {}));
     }
-    if (_ownsResultAudioService) {
-      unawaited(_resultAudioService.dispose());
-    } else {
-      unawaited(_resultAudioService.stop());
-    }
+    _queueAudio(
+      _ownsResultAudioService
+          ? _resultAudioService.dispose
+          : _resultAudioService.stop,
+    );
     if (!_handoffOrientation) {
       unawaited(widget.orientationService.lockPortrait());
     }
@@ -289,6 +365,7 @@ class _ResultScreenState extends State<ResultScreen> {
           context,
           AppMode.mealtime,
           ActiveMealTimerSession.encodeConfig(widget.config),
+          reuseCourseWithLatestProfile: true,
         ),
       );
       return;
@@ -635,8 +712,12 @@ class _ResultScreenState extends State<ResultScreen> {
                 reward: awardedRewards.first,
                 targetKey: _albumButtonKey,
                 onAnimationFinished: () {
-                  if (widget.config.soundEnabled) {
-                    unawaited(_resultAudioService.playStickerCollect());
+                  if (mounted && _canPresent && widget.config.soundEnabled) {
+                    _queueAudio(() async {
+                      if (mounted && _canPresent) {
+                        await _resultAudioService.playStickerCollect();
+                      }
+                    });
                   }
                   if (mounted) {
                     setState(() {

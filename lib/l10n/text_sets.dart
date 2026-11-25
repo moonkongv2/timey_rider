@@ -40,7 +40,9 @@ abstract interface class PurchaseTextSet {
   String get vehiclePackRestoreButton;
   String get vehiclePackPurchaseInProgressMessage;
   String get vehiclePackPendingMessage;
+  String get vehiclePackPurchaseUnconfirmedMessage;
   String get vehiclePackRestoringMessage;
+  String get vehiclePackRestoreUnconfirmedMessage;
   String get vehiclePackRestoreNotFoundMessage;
   String get vehiclePackPurchasedMessage;
   String get vehiclePackRestoredMessage;

@@ -2,6 +2,7 @@ import '../services/vehicle_pack_purchase_controller.dart';
 import 'package:flutter/material.dart';
 import '../screens/mode_selection_screen.dart';
 import '../shared/profile/shared_app_scope.dart';
+import '../shared/profile/shared_app_controller.dart';
 import '../shared/profile/shared_mode_home.dart';
 import 'mode_navigation_controller.dart';
 import '../app_mode.dart';
@@ -22,12 +23,16 @@ class UnifiedModeShell extends StatefulWidget {
 
 class _UnifiedModeShellState extends State<UnifiedModeShell> {
   ModeNavigationController? _navigation;
+  SharedAppController? _navigationOwner;
   bool _settingsInFlight = false;
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     final owner = SharedAppScope.of(context);
-    _navigation ??= ModeNavigationController(
+    if (identical(owner, _navigationOwner)) return;
+    _unbindNavigation();
+    _navigationOwner = owner;
+    _navigation = ModeNavigationController(
       navigator: Navigator.of(context),
       canNavigate: () =>
           !owner.isReady ||
@@ -113,9 +118,17 @@ class _UnifiedModeShellState extends State<UnifiedModeShell> {
     }
   }
 
+  void _unbindNavigation() {
+    final owner = _navigationOwner;
+    if (owner != null && identical(owner.navigation, _navigation)) {
+      owner.navigation = null;
+    }
+    _navigation?.dispose();
+  }
+
   @override
   void dispose() {
-    _navigation?.dispose();
+    _unbindNavigation();
     super.dispose();
   }
 }

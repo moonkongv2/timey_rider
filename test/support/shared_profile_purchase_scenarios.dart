@@ -420,6 +420,36 @@ void sharedProfilePurchaseScenarios(DatabaseFactory factory) {
     },
   );
   test(
+    'CD-08 offline reopen preserves ownership and accepts late store acknowledgement',
+    () async {
+      client.ackFailures = 1;
+      client.emit(sharedTestPurchase());
+      await settle();
+      expect(owner.purchases.state.error?.code, 'purchase_ack_failed');
+      final entitlement = (await db.shared.load()).payload['entitlement'];
+      expect(entitlement, containsPair('vehiclePackUnlocked', true));
+
+      await owner.close();
+      await db.close();
+      await bind();
+      await settle();
+      client.recoveryError = StateError('offline query failed');
+      await owner.purchases.recoverPurchases();
+      expect(owner.purchases.state.status, VehiclePackPurchaseStatus.idle);
+      expect(owner.purchases.state.ownership, VehiclePackOwnership.owned);
+      expect((await db.shared.load()).payload['entitlement'], entitlement);
+
+      client.recoveryError = null;
+      client.recovered = [sharedTestPurchase()];
+      await owner.purchases.recoverPurchases();
+      client.emit(sharedTestPurchase(status: IapPurchaseStatus.restored));
+      await settle();
+      expect(client.completions, 1);
+      expect(owner.purchases.state.ownership, VehiclePackOwnership.owned);
+      expect(owner.purchases.state.error, isNull);
+    },
+  );
+  test(
     'late restore events are awaited with one native request and remain valid after timeout',
     () async {
       Timer? delayed;
@@ -499,12 +529,12 @@ void sharedProfilePurchaseScenarios(DatabaseFactory factory) {
     },
   );
   test(
-    'empty restore times out explicitly and later success updates both projections',
+    'silent restore is unconfirmed and later success updates both projections',
     () async {
       await owner.purchases.restoreVehiclePack();
       expect(
         owner.purchases.state.status,
-        VehiclePackPurchaseStatus.restoreNotFound,
+        VehiclePackPurchaseStatus.restoreUnconfirmed,
       );
       expect(owner.purchases.state.ownership, VehiclePackOwnership.notOwned);
       client.emit(sharedTestPurchase(status: IapPurchaseStatus.restored));

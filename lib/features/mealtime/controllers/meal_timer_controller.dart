@@ -167,6 +167,8 @@ class MealTimerController extends ChangeNotifier {
 
     if (_elapsed >= config.duration && _state == MealTimerState.running) {
       _state = MealTimerState.arrived;
+    } else if (_state == MealTimerState.arrived && _elapsed < config.duration) {
+      _elapsed = config.duration;
     }
   }
 

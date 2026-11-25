@@ -5,6 +5,8 @@ import '../../navigation/app_route_observer.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../app_mode.dart';
+import '../../catalogs/vehicle_catalog.dart';
+import '../../catalogs/vehicle_unlock_catalog.dart';
 import '../../models/active_activity_timer_session.dart';
 import '../../models/activity_history_entry.dart';
 import '../../models/activity_session_result.dart';
@@ -18,7 +20,9 @@ import '../../features/mealtime/services/local_meal_progress_service.dart';
 import '../profile/shared_app_scope.dart';
 import '../profile/shared_app_controller.dart';
 import '../storage/storage_models.dart';
+import 'active_session_coordinator.dart';
 import 'coordinated_services.dart';
+import 'presentation_lease.dart';
 import 'session_texts.dart';
 import '../widgets/session_banner_actions.dart';
 
@@ -50,8 +54,10 @@ Future<void> returnToSessionHome(
 Future<bool> startUnifiedTimer(
   BuildContext context,
   AppMode mode,
-  JsonMap config,
-) async {
+  JsonMap config, {
+  bool reuseCourseWithLatestProfile = false,
+  Future<void> Function()? onReserved,
+}) async {
   final app = SharedAppScope.of(context);
   if (app.purchases.state.status ==
       VehiclePackPurchaseStatus.purchaseInProgress) {
@@ -96,58 +102,81 @@ Future<bool> startUnifiedTimer(
     if (choice != 'replace') return false;
     replacing = before.key;
   }
+  if (app.purchases.state.status ==
+      VehiclePackPurchaseStatus.purchaseInProgress) {
+    return false;
+  }
+  final newConfig = reuseCourseWithLatestProfile
+      ? {...config, ...app.presentationProfile}
+      : config;
+  if (reuseCourseWithLatestProfile &&
+      !VehicleUnlockCatalog.isVehicleUnlocked(
+        newConfig['vehicleId'] as String? ?? VehicleCatalog.motorcycle.id,
+        app.purchases.state.entitlement,
+      )) {
+    newConfig['vehicleId'] = VehicleCatalog.motorcycle.id;
+  }
+  final UnifiedSessionHandle handle;
   try {
-    final handle = await owner.prepare(
+    handle = await owner.prepare(
       mode,
-      config,
+      newConfig,
       replacing: replacing,
       expectedRevision: revision,
     );
-    if (!context.mounted) return true;
-    await _openTimer(app, handle.key);
-    return true;
   } catch (_) {
     if (context.mounted) showSessionSaveFailure(context);
     return false;
   }
+  try {
+    await onReserved?.call();
+  } catch (_) {
+    if (context.mounted) showSessionSaveFailure(context);
+  }
+  try {
+    if (context.mounted) await _openTimer(app, handle.key);
+  } catch (_) {
+    if (context.mounted) showSessionSaveFailure(context);
+  }
+  return true;
 }
 
 Future<void> _openTimer(SharedAppController app, SessionKey key) async {
   app.sessions.refreshFromClock();
   final handle = app.sessions.handle;
   if (handle == null || handle.key != key) return;
+  late JsonMap previousConfig;
+  void saveConfig(JsonMap next) {
+    final baseline = previousConfig;
+    // Compare consecutive edits even when their writes are still queued.
+    previousConfig = next;
+    unawaited(app.saveModeConfig(key.mode, next, baseline: baseline));
+  }
+
   late final Widget screen;
   {
     if (key.mode == AppMode.daily) {
       final session = handle.dailySnapshot();
+      previousConfig = ActiveActivityTimerSession.encodeConfig(session.config);
       screen = daily.TimerScreen(
         config: session.config,
         restoredSession: handle.preparing ? null : session,
         sessionHandle: handle,
         activeSessionStore: CoordinatedDailyStore(app.sessions),
         activityProgressService: app.dailyProgress,
-        onConfigChanged: (config) => unawaited(
-          app.saveModeConfig(
-            AppMode.daily,
-            ActiveActivityTimerSession.encodeConfig(config),
-            baseline: ActiveActivityTimerSession.encodeConfig(session.config),
-          ),
-        ),
+        onConfigChanged: (config) =>
+            saveConfig(ActiveActivityTimerSession.encodeConfig(config)),
       );
     } else {
       final session = handle.mealSnapshot();
+      previousConfig = ActiveMealTimerSession.encodeConfig(session.config);
       screen = meal.TimerScreen(
         config: session.config,
         restoredSession: handle.preparing ? null : session,
         sessionHandle: handle,
         mealProgressService: app.mealProgress,
-        onConfigChanged: (config) => unawaited(
-          app.saveModeConfig(
-            AppMode.mealtime,
-            ActiveMealTimerSession.encodeConfig(config),
-            baseline: ActiveMealTimerSession.encodeConfig(session.config),
-          ),
-        ),
+        onConfigChanged: (config) =>
+            saveConfig(ActiveMealTimerSession.encodeConfig(config)),
       );
     }
   }
@@ -216,7 +245,7 @@ Future<void> reviewUnifiedSession(BuildContext context, SessionKey key) async {
         (_) => UnifiedResultBoundary(
           app: app,
           sessionKey: key,
-          child: daily_result.ResultScreen(
+          builder: (lease) => daily_result.ResultScreen(
             result: result,
             recordedSession: outcome == null
                 ? null
@@ -224,7 +253,7 @@ Future<void> reviewUnifiedSession(BuildContext context, SessionKey key) async {
             config: ActiveActivityTimerSession.decodeConfig(config),
             activityProgressService: app.dailyProgress,
             activeSessionStore: activeStore,
-            orientationService: owner.presentation.acquire(),
+            orientationService: lease,
             onConfigChanged: (next) => unawaited(
               app.saveModeConfig(
                 AppMode.daily,
@@ -245,7 +274,7 @@ Future<void> reviewUnifiedSession(BuildContext context, SessionKey key) async {
         (_) => UnifiedResultBoundary(
           app: app,
           sessionKey: key,
-          child: meal_result.ResultScreen(
+          builder: (lease) => meal_result.ResultScreen(
             result: MealSessionResult(
               sessionId: e.id,
               startedAt: e.startedAt,
@@ -262,7 +291,7 @@ Future<void> reviewUnifiedSession(BuildContext context, SessionKey key) async {
               app.avatars.resolveProfilePaths(outcome.config!),
             ),
             mealProgressService: app.mealProgress,
-            orientationService: owner.presentation.acquire(),
+            orientationService: lease,
             onConfigChanged: (next) => unawaited(
               app.saveModeConfig(
                 AppMode.mealtime,
@@ -401,26 +430,49 @@ class GlobalSessionBanner extends StatelessWidget {
 
 /// A back gesture closes a committed result explicitly. An unconfirmed Daily
 /// choice remains pending and recoverable. Failed acknowledgement keeps its banner.
-class UnifiedResultBoundary extends StatelessWidget {
+class UnifiedResultBoundary extends StatefulWidget {
   const UnifiedResultBoundary({
     super.key,
     required this.app,
     required this.sessionKey,
-    required this.child,
+    required this.builder,
   });
   final SharedAppController app;
   final SessionKey sessionKey;
-  final Widget child;
+  final Widget Function(PresentationLease) builder;
+
+  @override
+  State<UnifiedResultBoundary> createState() => _UnifiedResultBoundaryState();
+}
+
+class _UnifiedResultBoundaryState extends State<UnifiedResultBoundary> {
+  late final PresentationLease _lease;
+
+  @override
+  void initState() {
+    super.initState();
+    _lease = widget.app.sessions.presentation.acquire();
+  }
+
+  @override
+  void dispose() {
+    unawaited(_lease.release().catchError((Object _) {}));
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) => PopScope(
     onPopInvokedWithResult: (didPop, _) {
       if (didPop) {
         unawaited(
-          acknowledgeUnifiedResult(app, sessionKey).catchError((Object _) {}),
+          acknowledgeUnifiedResult(
+            widget.app,
+            widget.sessionKey,
+          ).catchError((Object _) {}),
         );
       }
     },
-    child: child,
+    child: widget.builder(_lease),
   );
 }
 

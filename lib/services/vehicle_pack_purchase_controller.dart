@@ -13,8 +13,10 @@ enum VehiclePackPurchaseStatus {
   productUnavailable,
   purchaseInProgress,
   pending,
+  purchaseUnconfirmed,
   restoring,
   restoreNotFound,
+  restoreUnconfirmed,
   purchased,
   restored,
   canceled,
@@ -24,6 +26,8 @@ enum VehiclePackPurchaseStatus {
 enum VehiclePackOwnership { loading, owned, notOwned, error }
 
 const Object _unset = Object();
+
+enum _PurchaseUpdateSource { stream, recovery, retry }
 
 class VehiclePackPurchaseState {
   const VehiclePackPurchaseState({
@@ -87,24 +91,29 @@ class VehiclePackPurchaseController extends ChangeNotifier {
   VehiclePackPurchaseController({
     required this._purchaseClient,
     required this._entitlementStore,
+    this.restoreInvocationTimeout = const Duration(seconds: 60),
     this.restoreEventTimeout = const Duration(seconds: 3),
     DateTime Function()? now,
   }) : _now = now ?? DateTime.now {
-    _purchaseSubscription = _purchaseClient.purchaseStream.listen(
-      _queuePurchaseUpdates,
-      onError: (Object error) {
-        _setState(
-          _state.copyWith(
-            status: VehiclePackPurchaseStatus.error,
-            error: _controllerError('purchase_stream_error', '$error'),
-          ),
+    _purchaseSubscription = _purchaseClient.purchaseStream.listen((purchases) {
+      if (_restoreResult != null) {
+        _restoreSawEmptyBatch |= purchases.isEmpty;
+        _restoreSawPackUpdate |= purchases.any(
+          (purchase) =>
+              purchase.productId == VehicleUnlockCatalog.vehiclePackProductId,
         );
-      },
-    );
+      }
+      unawaited(
+        _queuePurchaseWork(
+          () => _handlePurchaseUpdates(purchases, _PurchaseUpdateSource.stream),
+        ),
+      );
+    }, onError: _handleStreamError);
   }
 
   final IapPurchaseClient _purchaseClient;
   final PurchaseEntitlementStore _entitlementStore;
+  final Duration restoreInvocationTimeout;
   final Duration restoreEventTimeout;
   final DateTime Function() _now;
   late final StreamSubscription<List<IapPurchaseUpdate>> _purchaseSubscription;
@@ -113,11 +122,18 @@ class VehiclePackPurchaseController extends ChangeNotifier {
   Future<IapProductDetails?>? _productOperation;
   Future<bool>? _buyOperation;
   Future<void>? _restoreOperation;
+  Future<void>? _nativeRestoreOperation;
   Completer<void>? _restoreResult;
+  bool _restoreSawEmptyBatch = false;
+  bool _restoreSawPackUpdate = false;
+  bool _restoreStreamInterrupted = false;
   final Map<String, IapPurchaseUpdate> _failedCompletions = {};
   Timer? _retryTimer;
   bool _disposed = false;
   bool _unresolvedPurchase = false;
+  bool _purchaseStreamInterrupted = false;
+  final Set<String> _pendingPurchaseKeys = {};
+  final Set<String> _terminalPurchaseKeys = {};
   final Set<String> _completedPurchaseKeys = {};
   final Set<String> _acknowledgedPurchaseKeys = {};
   final Set<String> _processingPurchaseKeys = {};
@@ -128,11 +144,39 @@ class VehiclePackPurchaseController extends ChangeNotifier {
 
   /// Drains already queued deliveries before the root closes its database.
   Future<void> get pendingUpdates => _purchaseUpdates;
+  bool get isRestoreRunning =>
+      _restoreOperation != null || _nativeRestoreOperation != null;
+  bool get _awaitingPurchase =>
+      _unresolvedPurchase || _pendingPurchaseKeys.isNotEmpty;
   bool get hasUnresolvedPurchase =>
-      _unresolvedPurchase || _failedCompletions.isNotEmpty;
-  void _queuePurchaseUpdates(List<IapPurchaseUpdate> purchases) {
-    _purchaseUpdates = _purchaseUpdates
-        .then((_) => _handlePurchaseUpdates(purchases))
+      _awaitingPurchase ||
+      _failedCompletions.isNotEmpty ||
+      _processingPurchaseKeys.isNotEmpty;
+
+  void _handleStreamError(Object error) {
+    if (_disposed) return;
+    debugPrint('Purchase stream interrupted (${error.runtimeType})');
+    _restoreStreamInterrupted = _restoreResult != null;
+    _purchaseStreamInterrupted = true;
+    if (_buyOperation == null) _showUnconfirmedPurchase();
+    _scheduleRetry();
+  }
+
+  void _showUnconfirmedPurchase() {
+    if (_awaitingPurchase &&
+        _state.status == VehiclePackPurchaseStatus.purchaseInProgress) {
+      _setState(
+        _state.copyWith(
+          status: VehiclePackPurchaseStatus.purchaseUnconfirmed,
+          error: null,
+        ),
+      );
+    }
+  }
+
+  Future<void> _queuePurchaseWork(Future<void> Function() operation) {
+    return _purchaseUpdates = _purchaseUpdates
+        .then((_) => operation())
         .catchError((Object error) {
           _setState(
             _state.copyWith(
@@ -182,37 +226,39 @@ class VehiclePackPurchaseController extends ChangeNotifier {
     if (_disposed) return;
     _retryTimer?.cancel();
     try {
-      await _purchaseUpdates;
-      for (final purchase in _failedCompletions.values.toList()) {
-        if (_disposed) return;
-        await _handlePurchaseUpdates([purchase]);
-      }
+      await _queuePurchaseWork(
+        () => _handlePurchaseUpdates(
+          _failedCompletions.values.toList(),
+          _PurchaseUpdateSource.retry,
+        ),
+      );
+      if (_disposed) return;
       final client = _purchaseClient;
       if (client is IapPurchaseRecoveryClient) {
         final purchases = await (client as IapPurchaseRecoveryClient)
             .queryExistingPurchases();
         if (_disposed) return;
-        _queuePurchaseUpdates(purchases);
-        await _purchaseUpdates;
+        await _queuePurchaseWork(
+          () =>
+              _handlePurchaseUpdates(purchases, _PurchaseUpdateSource.recovery),
+        );
       }
     } catch (error) {
-      // A background store query must not revoke cached offline entitlement.
+      // A background query failure says nothing about ownership or the transaction.
       debugPrint('Unable to recover purchases: $error');
-      _setState(
-        _state.copyWith(
-          status: VehiclePackPurchaseStatus.error,
-          error: _controllerError('purchase_recovery_failed', '$error'),
-        ),
-      );
       _scheduleRetry();
     }
-    if (_failedCompletions.isNotEmpty || _unresolvedPurchase) {
+    if (_failedCompletions.isNotEmpty || _awaitingPurchase) {
       _scheduleRetry();
     }
   }
 
   void _scheduleRetry() {
     if (_disposed || (_retryTimer?.isActive ?? false)) return;
+    if (_failedCompletions.isEmpty &&
+        _purchaseClient is! IapPurchaseRecoveryClient) {
+      return;
+    }
     _retryTimer = Timer(
       const Duration(seconds: 30),
       () => unawaited(recoverPurchases()),
@@ -223,7 +269,8 @@ class VehiclePackPurchaseController extends ChangeNotifier {
     if (_disposed) return Future.value(null);
     if (_state.status == VehiclePackPurchaseStatus.purchaseInProgress ||
         _state.status == VehiclePackPurchaseStatus.pending ||
-        _restoreOperation != null) {
+        _state.status == VehiclePackPurchaseStatus.purchaseUnconfirmed ||
+        isRestoreRunning) {
       return Future.value(_state.product);
     }
     return _productOperation ??= _loadVehiclePackProduct().whenComplete(() {
@@ -313,9 +360,8 @@ class VehiclePackPurchaseController extends ChangeNotifier {
   Future<bool> buyVehiclePack({IapProductDetails? product}) {
     if (_disposed ||
         _state.vehiclePackUnlocked ||
-        _restoreOperation != null ||
-        _unresolvedPurchase ||
-        _failedCompletions.isNotEmpty ||
+        isRestoreRunning ||
+        hasUnresolvedPurchase ||
         _state.status == VehiclePackPurchaseStatus.purchaseInProgress ||
         _state.status == VehiclePackPurchaseStatus.pending) {
       return Future.value(false);
@@ -342,6 +388,7 @@ class VehiclePackPurchaseController extends ChangeNotifier {
     }
 
     _unresolvedPurchase = true;
+    _purchaseStreamInterrupted = false;
     _setState(
       _state.copyWith(
         status: VehiclePackPurchaseStatus.purchaseInProgress,
@@ -351,7 +398,8 @@ class VehiclePackPurchaseController extends ChangeNotifier {
 
     try {
       final didStart = await _purchaseClient.buyNonConsumable(productToBuy);
-      if (!didStart) {
+      if (!didStart &&
+          _state.status == VehiclePackPurchaseStatus.purchaseInProgress) {
         _unresolvedPurchase = false;
         _setState(
           _state.copyWith(
@@ -362,67 +410,95 @@ class VehiclePackPurchaseController extends ChangeNotifier {
             ),
           ),
         );
+      } else if (_purchaseStreamInterrupted) {
+        _showUnconfirmedPurchase();
       }
       return didStart;
     } catch (error) {
-      _unresolvedPurchase = false;
-      _setState(
-        _state.copyWith(
-          status: VehiclePackPurchaseStatus.error,
-          error: _controllerError('purchase_failed', '$error'),
-        ),
-      );
+      debugPrint('Native purchase invocation failed (${error.runtimeType})');
+      _showUnconfirmedPurchase();
+      _scheduleRetry();
       return false;
     }
   }
 
   Future<void> restoreVehiclePack() {
     if (_disposed ||
-        _unresolvedPurchase ||
+        _awaitingPurchase ||
+        _buyOperation != null ||
         _state.status == VehiclePackPurchaseStatus.purchaseInProgress ||
         _state.status == VehiclePackPurchaseStatus.pending) {
       return Future.value();
     }
-    return _restoreOperation ??= _restoreVehiclePack().whenComplete(() {
-      _restoreOperation = null;
-      _restoreResult = null;
-    });
+    final restoring = _restoreOperation;
+    if (restoring != null) return restoring;
+    if (_nativeRestoreOperation != null) return Future.value();
+    return _restoreOperation = Future<void>.microtask(_restoreVehiclePack)
+        .whenComplete(() {
+          _restoreOperation = null;
+          _restoreResult = null;
+          if (!_disposed) notifyListeners();
+        });
   }
 
   Future<void> _restoreVehiclePack() async {
+    if (_disposed) return;
     final result = _restoreResult = Completer<void>();
+    _restoreSawEmptyBatch = false;
+    _restoreSawPackUpdate = false;
+    _restoreStreamInterrupted = false;
     _setState(
       _state.copyWith(status: VehiclePackPurchaseStatus.restoring, error: null),
     );
     try {
-      await _purchaseClient.restorePurchases().timeout(restoreEventTimeout);
-      await _purchaseUpdates;
+      // A timeout ends the UI wait. It cannot cancel StoreKit's native request.
+      final invocation = _nativeRestoreOperation =
+          Future<void>.sync(_purchaseClient.restorePurchases).whenComplete(() {
+            _nativeRestoreOperation = null;
+            if (!_disposed && _restoreOperation == null) notifyListeners();
+          });
+      await invocation.timeout(restoreInvocationTimeout);
       if (!result.isCompleted && !_disposed) {
         await result.future.timeout(restoreEventTimeout, onTimeout: () {});
       }
-      await _purchaseUpdates;
       if (_state.status == VehiclePackPurchaseStatus.restoring) {
+        final storeReportedEmpty =
+            _restoreSawEmptyBatch &&
+            !_restoreSawPackUpdate &&
+            !_restoreStreamInterrupted;
         _setState(
           _state.copyWith(
-            status: _state.vehiclePackUnlocked
-                ? VehiclePackPurchaseStatus.restored
-                : VehiclePackPurchaseStatus.restoreNotFound,
-            entitlementLoaded: true,
-            error: null,
+            status: storeReportedEmpty
+                ? (_state.vehiclePackUnlocked
+                      ? VehiclePackPurchaseStatus.idle
+                      : VehiclePackPurchaseStatus.restoreNotFound)
+                : VehiclePackPurchaseStatus.restoreUnconfirmed,
+            entitlementLoaded: _state.entitlementLoaded || storeReportedEmpty,
           ),
         );
       }
+    } on TimeoutException {
+      if (_state.status == VehiclePackPurchaseStatus.restoring) {
+        _setState(
+          _state.copyWith(status: VehiclePackPurchaseStatus.restoreUnconfirmed),
+        );
+      }
     } catch (error) {
-      _setState(
-        _state.copyWith(
-          status: VehiclePackPurchaseStatus.error,
-          error: _controllerError('restore_failed', '$error'),
-        ),
-      );
+      if (_state.status == VehiclePackPurchaseStatus.restoring) {
+        _setState(
+          _state.copyWith(
+            status: VehiclePackPurchaseStatus.error,
+            error: _controllerError('restore_failed', '$error'),
+          ),
+        );
+      }
     }
   }
 
-  Future<void> _handlePurchaseUpdates(List<IapPurchaseUpdate> purchases) async {
+  Future<void> _handlePurchaseUpdates(
+    List<IapPurchaseUpdate> purchases,
+    _PurchaseUpdateSource source,
+  ) async {
     for (final purchase in purchases) {
       if (_disposed) return;
       if (purchase.productId != VehicleUnlockCatalog.vehiclePackProductId) {
@@ -431,7 +507,16 @@ class VehiclePackPurchaseController extends ChangeNotifier {
 
       switch (purchase.status) {
         case IapPurchaseStatus.pending:
-          _unresolvedPurchase = true;
+          final transaction = _transactionKey(purchase);
+          if (transaction != null) {
+            if (_terminalPurchaseKeys.contains(transaction)) continue;
+            _pendingPurchaseKeys.add(transaction);
+            if (source == _PurchaseUpdateSource.stream) {
+              _unresolvedPurchase = false;
+            }
+          } else {
+            _unresolvedPurchase = true;
+          }
           if (_purchaseClient is IapPurchaseRecoveryClient) {
             _scheduleRetry();
           }
@@ -442,41 +527,66 @@ class VehiclePackPurchaseController extends ChangeNotifier {
             ),
           );
         case IapPurchaseStatus.purchased:
-          _unresolvedPurchase = false;
+          if (source != _PurchaseUpdateSource.retry) {
+            _resolveTransaction(purchase);
+          }
           await _deliverVehiclePack(
             purchase,
             source: PurchaseEntitlementSource.storePurchase,
             successStatus: VehiclePackPurchaseStatus.purchased,
           );
         case IapPurchaseStatus.restored:
-          _unresolvedPurchase = false;
+          if (source != _PurchaseUpdateSource.retry) {
+            _resolveTransaction(purchase);
+          }
           await _deliverVehiclePack(
             purchase,
             source: PurchaseEntitlementSource.storeRestore,
             successStatus: VehiclePackPurchaseStatus.restored,
           );
         case IapPurchaseStatus.error:
-          _unresolvedPurchase = false;
-          _setState(
-            _state.copyWith(
-              status: VehiclePackPurchaseStatus.error,
-              error:
-                  purchase.error ??
-                  _controllerError('purchase_error', 'The purchase failed.'),
-            ),
-          );
-          await _completeTerminalPurchaseIfNeeded(purchase);
         case IapPurchaseStatus.canceled:
-          _unresolvedPurchase = false;
-          _setState(
-            _state.copyWith(
-              status: VehiclePackPurchaseStatus.canceled,
-              error: purchase.error,
-            ),
-          );
-          await _completeTerminalPurchaseIfNeeded(purchase);
+          if (source == _PurchaseUpdateSource.recovery) continue;
+          final resolved =
+              source == _PurchaseUpdateSource.stream &&
+              _resolveTransaction(purchase);
+          final completed = await _completeTerminalPurchaseIfNeeded(purchase);
+          final recoveredFailure =
+              source == _PurchaseUpdateSource.retry &&
+              _failedCompletions.isEmpty &&
+              _state.error?.code == 'purchase_completion_failed';
+          if (completed && (resolved || recoveredFailure)) {
+            final canceled = purchase.status == IapPurchaseStatus.canceled;
+            _setState(
+              _state.copyWith(
+                status: canceled
+                    ? VehiclePackPurchaseStatus.canceled
+                    : VehiclePackPurchaseStatus.error,
+                error:
+                    purchase.error ??
+                    (canceled
+                        ? null
+                        : _controllerError(
+                            'purchase_error',
+                            'The purchase failed.',
+                          )),
+              ),
+            );
+          }
       }
+      if (source == _PurchaseUpdateSource.stream) _completeRestoreWait();
     }
+  }
+
+  bool _resolveTransaction(IapPurchaseUpdate purchase) {
+    final transaction = _transactionKey(purchase);
+    if (transaction != null) {
+      if (!_terminalPurchaseKeys.add(transaction)) return false;
+      _pendingPurchaseKeys.remove(transaction);
+    }
+    if (_pendingPurchaseKeys.isNotEmpty) return false;
+    _unresolvedPurchase = false;
+    return true;
   }
 
   Future<void> _deliverVehiclePack(
@@ -489,6 +599,13 @@ class VehiclePackPurchaseController extends ChangeNotifier {
         (_completedPurchaseKeys.contains(purchaseKey) &&
             (!purchase.pendingCompletePurchase ||
                 _acknowledgedPurchaseKeys.contains(purchaseKey)))) {
+      final waitingForRestore =
+          _state.status == VehiclePackPurchaseStatus.restoring ||
+          (_state.status == VehiclePackPurchaseStatus.restoreUnconfirmed &&
+              purchase.status == IapPurchaseStatus.restored);
+      if (waitingForRestore && !_failedCompletions.containsKey(purchaseKey)) {
+        _setState(_state.copyWith(status: successStatus));
+      }
       return;
     }
 
@@ -519,7 +636,7 @@ class VehiclePackPurchaseController extends ChangeNotifier {
           _state.copyWith(
             entitlement: entitlement,
             entitlementLoaded: true,
-            status: successStatus,
+            status: _awaitingPurchase ? _state.status : successStatus,
             error: null,
           ),
         );
@@ -530,7 +647,12 @@ class VehiclePackPurchaseController extends ChangeNotifier {
         _acknowledgedPurchaseKeys.add(purchaseKey);
       }
       _failedCompletions.remove(purchaseKey);
-      _setState(_state.copyWith(status: successStatus, error: null));
+      _setState(
+        _state.copyWith(
+          status: _awaitingPurchase ? _state.status : successStatus,
+          error: null,
+        ),
+      );
     } catch (error) {
       _failedCompletions[purchaseKey] = purchase;
       _scheduleRetry();
@@ -545,31 +667,48 @@ class VehiclePackPurchaseController extends ChangeNotifier {
     }
   }
 
-  Future<void> _completeTerminalPurchaseIfNeeded(
+  Future<bool> _completeTerminalPurchaseIfNeeded(
     IapPurchaseUpdate purchase,
   ) async {
-    if (!purchase.pendingCompletePurchase) {
-      return;
+    final key = _purchaseKey(purchase);
+    if (!purchase.pendingCompletePurchase ||
+        _acknowledgedPurchaseKeys.contains(key)) {
+      return true;
     }
+    _processingPurchaseKeys.add(key);
     try {
       await _purchaseClient.completePurchase(purchase);
+      _acknowledgedPurchaseKeys.add(key);
+      _failedCompletions.remove(key);
+      return true;
     } catch (error) {
+      _failedCompletions[key] = purchase;
+      _scheduleRetry();
       _setState(
         _state.copyWith(
           status: VehiclePackPurchaseStatus.error,
           error: _controllerError('purchase_completion_failed', '$error'),
         ),
       );
+      return false;
+    } finally {
+      _processingPurchaseKeys.remove(key);
     }
   }
 
+  String? _transactionKey(IapPurchaseUpdate purchase) {
+    final id = purchase.storeTransactionId ?? purchase.purchaseId;
+    return id == null || id.isEmpty ? null : '${purchase.productId}|$id';
+  }
+
   String _purchaseKey(IapPurchaseUpdate purchase) {
-    return [
-      purchase.productId,
-      purchase.purchaseId ?? '',
-      purchase.transactionDate ?? '',
-      purchase.status.name,
-    ].join('|');
+    return _transactionKey(purchase) ??
+        [
+          purchase.productId,
+          purchase.purchaseId ?? '',
+          purchase.transactionDate ?? '',
+          purchase.status.name,
+        ].join('|');
   }
 
   IapPurchaseError _controllerError(String code, String message) {
@@ -583,23 +722,18 @@ class VehiclePackPurchaseController extends ChangeNotifier {
   void _setState(VehiclePackPurchaseState state) {
     if (_disposed) return;
     _state = state;
-    if (const {
-          VehiclePackPurchaseStatus.purchased,
-          VehiclePackPurchaseStatus.restored,
-          VehiclePackPurchaseStatus.error,
-          VehiclePackPurchaseStatus.canceled,
-        }.contains(state.status) &&
-        !(_restoreResult?.isCompleted ?? true)) {
-      _restoreResult!.complete();
-    }
     notifyListeners();
+  }
+
+  void _completeRestoreWait() {
+    if (!(_restoreResult?.isCompleted ?? true)) _restoreResult!.complete();
   }
 
   @override
   void dispose() {
     _disposed = true;
     _retryTimer?.cancel();
-    if (!(_restoreResult?.isCompleted ?? true)) _restoreResult!.complete();
+    _completeRestoreWait();
     unawaited(_purchaseSubscription.cancel());
     super.dispose();
   }

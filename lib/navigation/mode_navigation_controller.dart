@@ -23,7 +23,7 @@ class ModeNavigationController {
 
   Future<void> _enqueue(VoidCallback command) {
     final request = ++_request;
-    return _commands = _commands.then((_) async {
+    final next = _commands.then((_) async {
       if (_disposed ||
           !navigator.mounted ||
           request != _request ||
@@ -33,6 +33,8 @@ class ModeNavigationController {
       command();
       await WidgetsBinding.instance.endOfFrame;
     });
+    _commands = next.then<void>((_) {}, onError: (Object _, StackTrace _) {});
+    return next;
   }
 
   void _pushHome(AppMode mode, {bool replaceCurrentHome = false}) {

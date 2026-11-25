@@ -31,6 +31,9 @@ class JaPurchaseTexts implements PurchaseTextSet {
   String get vehiclePackPendingMessage => '購入承認を待っています。';
   String get vehiclePackRestoringMessage => '購入履歴を確認中です。';
   String get vehiclePackRestoreNotFoundMessage => '復元できるのりものパック購入が見つかりませんでした。';
+  String get vehiclePackPurchaseUnconfirmedMessage => 'この購入はストアでまだ確認できていません。';
+  String get vehiclePackRestoreUnconfirmedMessage =>
+      '復元結果はストアでまだ確認できていません。しばらくしてからもう一度ご確認ください。';
   String get vehiclePackPurchasedMessage => 'のりものパックをアンロックしました。';
   String get vehiclePackRestoredMessage => 'のりものパック購入を復元しました。';
   String get vehiclePackCanceledMessage => '購入をキャンセルしました。';

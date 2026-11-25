@@ -14,10 +14,13 @@ IapProductDetails sharedTestProduct() => IapProductDetails(
 IapPurchaseUpdate sharedTestPurchase({
   IapPurchaseStatus status = IapPurchaseStatus.purchased,
   bool needsAck = true,
+  String purchaseId = 'p4-purchase',
+  String? storeTransactionId,
 }) => IapPurchaseUpdate(
   productId: VehicleUnlockCatalog.vehiclePackProductId,
   status: status,
-  purchaseId: 'p4-purchase',
+  purchaseId: purchaseId,
+  storeTransactionId: storeTransactionId,
   transactionDate: '2026-11-14',
   pendingCompletePurchase: needsAck,
 );

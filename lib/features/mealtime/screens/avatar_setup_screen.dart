@@ -294,7 +294,6 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
             offsetY: _avatarOffsetY,
             rotationDegrees: _avatarRotationDegrees,
           );
-    setState(() => _avatarMode = AvatarImageMode.custom);
     if (!await _updateConfig(
       _config.copyWith(
         avatarMode: AvatarImageMode.custom,
@@ -321,7 +320,6 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
     final nextAvatarsByVehicle = Map<String, VehicleAvatarConfig>.from(
       _config.customAvatarsByVehicle,
     )..remove(_config.vehicleId);
-    setState(() => _avatarMode = AvatarImageMode.defaultImage);
     if (!await _updateConfig(
       _config.copyWith(
         avatarMode: nextAvatarsByVehicle.isEmpty

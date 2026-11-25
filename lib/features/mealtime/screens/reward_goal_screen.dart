@@ -1,3 +1,4 @@
+import '../../../widgets/activity_progress_error.dart';
 import '../../../shared/storage/storage_models.dart';
 import 'package:flutter/material.dart';
 
@@ -292,12 +293,19 @@ class _RewardGoalScreenState extends State<RewardGoalScreen> {
         child: FutureBuilder<MealProgressSnapshot>(
           future: _snapshotFuture,
           builder: (context, snapshot) {
-            final activeGoals =
-                snapshot.data?.activeRewardGoals ?? const <RewardGoal>[];
-            final earnedRewardGoals =
-                snapshot.data?.earnedRewardGoals ?? const <RewardGoal>[];
-            final usedRewardGoals =
-                snapshot.data?.usedRewardGoals ?? const <RewardGoal>[];
+            if (snapshot.connectionState != ConnectionState.done) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            if (snapshot.hasError) {
+              return ActivityProgressError(
+                error: snapshot.error,
+                onRetry: _refresh,
+              );
+            }
+            final progress = snapshot.requireData;
+            final activeGoals = progress.activeRewardGoals;
+            final earnedRewardGoals = progress.earnedRewardGoals;
+            final usedRewardGoals = progress.usedRewardGoals;
             final editingGoal = _editingGoal;
             final canCreate =
                 activeGoals.length <

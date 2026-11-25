@@ -92,7 +92,7 @@ class NoopTimerAudioService implements TimerAudioService {
 }
 
 class AudioplayersTimerAudioService implements TimerAudioService {
-  AudioplayersTimerAudioService()
+  AudioplayersTimerAudioService({this.propagateAlarmFailures = false})
     : _bgmPlayer = AudioPlayer(),
       _markerPlayer = AudioPlayer(),
       _courseLoadingPlayer = AudioPlayer(),
@@ -105,6 +105,7 @@ class AudioplayersTimerAudioService implements TimerAudioService {
         respectSilence: false,
       ).build();
 
+  final bool propagateAlarmFailures;
   final AudioPlayer _bgmPlayer;
   final AudioPlayer _markerPlayer;
   final AudioPlayer _courseLoadingPlayer;
@@ -331,7 +332,7 @@ class AudioplayersTimerAudioService implements TimerAudioService {
       return _alarmOperation;
     }
     _alarmRequested = true;
-    _alarmOperation = _alarmOperation.then((_) async {
+    final operation = _alarmOperation.then((_) async {
       if (!_alarmRequested || _disposed || _disposing || _alarmPlaying) return;
       try {
         await stopBgm();
@@ -348,27 +349,37 @@ class AudioplayersTimerAudioService implements TimerAudioService {
         );
         _alarmPlaying = true;
       } catch (error, stackTrace) {
+        if (propagateAlarmFailures) {
+          _alarmRequested = false;
+          rethrow;
+        }
         debugPrint('Timer end alarm playback failed: $error');
         debugPrintStack(stackTrace: stackTrace);
       }
     });
-    return _alarmOperation;
+    _alarmOperation = operation.catchError((Object _) {});
+    return operation;
   }
 
   @override
   Future<void> stopTimerEndAlarm() {
     _alarmRequested = false;
-    _alarmOperation = _alarmOperation.then((_) async {
+    final operation = _alarmOperation.then((_) async {
       if (_disposed) return;
       try {
         await _timerEndAlarmPlayer.stop();
         _alarmPlaying = false;
       } catch (error, stackTrace) {
+        if (propagateAlarmFailures) {
+          _alarmPlaying = false;
+          rethrow;
+        }
         debugPrint('Timer end alarm stop failed: $error');
         debugPrintStack(stackTrace: stackTrace);
       }
     });
-    return _alarmOperation;
+    _alarmOperation = operation.catchError((Object _) {});
+    return operation;
   }
 
   @override
@@ -390,7 +401,11 @@ class AudioplayersTimerAudioService implements TimerAudioService {
       return;
     }
     _disposing = true;
-    await stopAll();
+    try {
+      await stopAll();
+    } catch (error) {
+      debugPrint('Timer audio stop during disposal failed: $error');
+    }
     await Future.wait([
       _disposePlayer(_bgmPlayer, 'Timer BGM player dispose failed'),
       _disposePlayer(

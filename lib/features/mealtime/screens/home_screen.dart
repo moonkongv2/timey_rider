@@ -1,5 +1,6 @@
 import '../../../shared/session/session_navigation.dart';
 import '../../../shared/profile/shared_app_scope.dart';
+import '../../../shared/storage/storage_models.dart';
 import '../../../app_mode.dart';
 import '../../../shared/widgets/mode_home_header.dart';
 import '../mealtime_access.dart';
@@ -486,7 +487,7 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
     }
   }
 
-  Future<void> _cancelActiveTimer() async {
+  Future<void> _cancelActiveTimer(String sessionId) async {
     final texts = AppTexts.of(context);
     final confirmed = await showDialog<bool>(
       context: context,
@@ -512,9 +513,17 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
       return;
     }
 
-    await _activeSessionStore.clear();
-    if (mounted) {
-      _refreshHomeData();
+    try {
+      final sessions = SharedAppScope.read(context)?.sessions;
+      if (sessions == null) {
+        await _activeSessionStore.clear();
+      } else {
+        await sessions.cancel(SessionKey(AppMode.mealtime, sessionId));
+      }
+    } catch (_) {
+      if (mounted) showSessionSaveFailure(context);
+    } finally {
+      if (mounted) _refreshHomeData();
     }
   }
 
@@ -920,7 +929,8 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
                                 isRouteVisible: _isRouteVisible,
                                 onPressed: () =>
                                     _resumeActiveTimer(activeSession),
-                                onCancel: _cancelActiveTimer,
+                                onCancel: () =>
+                                    _cancelActiveTimer(activeSession.sessionId),
                               ),
                             );
                           },

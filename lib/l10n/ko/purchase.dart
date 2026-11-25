@@ -32,6 +32,10 @@ class PurchaseTexts implements PurchaseTextSet {
   String get vehiclePackPendingMessage => '구매 승인을 기다리고 있어요.';
   String get vehiclePackRestoringMessage => '구매 내역을 확인하고 있어요.';
   String get vehiclePackRestoreNotFoundMessage => '복원할 차량팩 구매 내역을 찾지 못했어요.';
+  String get vehiclePackPurchaseUnconfirmedMessage =>
+      '스토어에서 구매 결과를 아직 확인하지 못했어요.';
+  String get vehiclePackRestoreUnconfirmedMessage =>
+      '스토어에서 복원 결과를 아직 확인하지 못했어요. 잠시 후 다시 확인해 주세요.';
   String get vehiclePackPurchasedMessage => '차량팩이 열렸어요.';
   String get vehiclePackRestoredMessage => '차량팩 구매를 복원했어요.';
   String get vehiclePackCanceledMessage => '구매가 취소되었어요.';

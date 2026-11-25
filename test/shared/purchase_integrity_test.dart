@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:timey_rider/services/iap_purchase_client.dart';
 import 'package:timey_rider/models/purchase_entitlement.dart';
 import 'package:timey_rider/services/local_purchase_entitlement_store.dart';
 import 'package:timey_rider/services/vehicle_pack_purchase_controller.dart';
@@ -8,6 +9,7 @@ import '../support/progress_preferences_store.dart';
 
 class _Store implements PurchaseEntitlementStore {
   bool failLoad = false;
+  int saves = 0;
   PurchaseEntitlement value = const PurchaseEntitlement.locked();
   @override
   Future<PurchaseEntitlement> load() async {
@@ -17,11 +19,422 @@ class _Store implements PurchaseEntitlementStore {
 
   @override
   Future<void> save(PurchaseEntitlement entitlement) async {
+    saves++;
     value = entitlement;
   }
 }
 
+class _HeldAckClient extends SharedTestPurchaseClient {
+  final retryStarted = Completer<void>();
+  final releaseAck = Completer<void>();
+
+  @override
+  Future<void> completePurchase(IapPurchaseUpdate purchase) async {
+    await super.completePurchase(purchase);
+    if (completions == 2) {
+      retryStarted.complete();
+      await releaseAck.future;
+    }
+  }
+}
+
 void main() {
+  test(
+    'CD-08 stream error retains the buy guard until store evidence arrives',
+    () async {
+      final client = SharedTestPurchaseClient();
+      final controller = VehiclePackPurchaseController(
+        purchaseClient: client,
+        entitlementStore: _Store(),
+      );
+      addTearDown(() async {
+        controller.dispose();
+        await client.close();
+      });
+      expect(
+        await controller.buyVehiclePack(product: sharedTestProduct()),
+        isTrue,
+      );
+      client.updates.addError(StateError('stream interrupted'));
+      await pumpEventQueue();
+      expect(
+        controller.state.status,
+        VehiclePackPurchaseStatus.purchaseUnconfirmed,
+      );
+      expect(controller.state.error, isNull);
+      expect(controller.hasUnresolvedPurchase, isTrue);
+
+      await controller.recoverPurchases();
+      expect(controller.hasUnresolvedPurchase, isTrue);
+      expect(
+        await controller.buyVehiclePack(product: sharedTestProduct()),
+        isFalse,
+      );
+      expect(client.buys, 1);
+      await controller.restoreVehiclePack();
+      expect(client.restores, 0);
+
+      final purchase = sharedTestPurchase();
+      client.recovered = [purchase];
+      await controller.recoverPurchases();
+      client.emit(purchase);
+      await pumpEventQueue();
+      await controller.pendingUpdates;
+      expect(controller.hasUnresolvedPurchase, isFalse);
+      expect(controller.state.ownership, VehiclePackOwnership.owned);
+      expect(client.completions, 1);
+    },
+  );
+
+  test('CD-08 a late terminal event permits another purchase', () async {
+    final client = SharedTestPurchaseClient();
+    final controller = VehiclePackPurchaseController(
+      purchaseClient: client,
+      entitlementStore: _Store(),
+    );
+    addTearDown(() async {
+      controller.dispose();
+      await client.close();
+    });
+    await controller.buyVehiclePack(product: sharedTestProduct());
+    client.emit(
+      sharedTestPurchase(status: IapPurchaseStatus.pending, needsAck: false),
+    );
+    await pumpEventQueue();
+    await controller.pendingUpdates;
+    await controller.recoverPurchases();
+    expect(controller.state.status, VehiclePackPurchaseStatus.pending);
+    expect(controller.hasUnresolvedPurchase, isTrue);
+    client.emit(
+      sharedTestPurchase(status: IapPurchaseStatus.canceled, needsAck: false),
+    );
+    await pumpEventQueue();
+    await controller.pendingUpdates;
+    expect(controller.hasUnresolvedPurchase, isFalse);
+    expect(
+      await controller.buyVehiclePack(product: sharedTestProduct()),
+      isTrue,
+    );
+    expect(client.buys, 2);
+  });
+
+  testWidgets(
+    'CD-08 an interrupted native buy stays locked and automatically recovers',
+    (tester) async {
+      final client = SharedTestPurchaseClient();
+      final native = Completer<bool>();
+      client.buyAction = () => native.future;
+      final controller = VehiclePackPurchaseController(
+        purchaseClient: client,
+        entitlementStore: _Store(),
+      );
+      addTearDown(() async {
+        controller.dispose();
+        await client.close();
+      });
+      final buying = controller.buyVehiclePack(product: sharedTestProduct());
+      client.updates.addError(StateError('stream interrupted'));
+      await tester.pump();
+      expect(
+        controller.state.status,
+        VehiclePackPurchaseStatus.purchaseInProgress,
+      );
+      native.complete(true);
+      await tester.pump();
+      expect(await buying, isTrue);
+      expect(
+        controller.state.status,
+        VehiclePackPurchaseStatus.purchaseUnconfirmed,
+      );
+      expect(
+        await controller.buyVehiclePack(product: sharedTestProduct()),
+        isFalse,
+      );
+      expect(client.buys, 1);
+      expect(client.recoveries, 0);
+      client.recovered = [sharedTestPurchase()];
+      await tester.pump(const Duration(seconds: 30));
+      await tester.pump();
+      expect(client.recoveries, 1);
+      expect(client.completions, 1);
+      expect(controller.state.vehiclePackUnlocked, isTrue);
+    },
+  );
+
+  for (final status in [
+    VehiclePackPurchaseStatus.idle,
+    VehiclePackPurchaseStatus.purchased,
+    VehiclePackPurchaseStatus.purchaseInProgress,
+    VehiclePackPurchaseStatus.pending,
+  ]) {
+    test('CD-08 a background query error preserves ${status.name}', () async {
+      final client = SharedTestPurchaseClient();
+      final store = _Store();
+      if (status == VehiclePackPurchaseStatus.idle) {
+        store.value = const PurchaseEntitlement(vehiclePackUnlocked: true);
+      }
+      final controller = VehiclePackPurchaseController(
+        purchaseClient: client,
+        entitlementStore: store,
+      );
+      addTearDown(() async {
+        controller.dispose();
+        await client.close();
+      });
+      await controller.loadCachedEntitlement();
+      if (status != VehiclePackPurchaseStatus.idle) {
+        await controller.buyVehiclePack(product: sharedTestProduct());
+      }
+      if (status == VehiclePackPurchaseStatus.purchased ||
+          status == VehiclePackPurchaseStatus.pending) {
+        client.emit(
+          sharedTestPurchase(
+            status: status == VehiclePackPurchaseStatus.purchased
+                ? IapPurchaseStatus.purchased
+                : IapPurchaseStatus.pending,
+            needsAck: false,
+          ),
+        );
+        await pumpEventQueue();
+        await controller.pendingUpdates;
+      }
+      expect(controller.state.status, status);
+      final ownership = controller.state.ownership;
+      final unresolved = controller.hasUnresolvedPurchase;
+      client.recoveryError = StateError('offline query failed');
+      await controller.recoverPurchases();
+      expect(controller.state.ownership, ownership);
+      expect(controller.hasUnresolvedPurchase, unresolved);
+      expect(controller.state.status, status);
+    });
+  }
+
+  test('CD-08 an ack retry is serialized with stream delivery', () async {
+    final client = _HeldAckClient()..ackFailures = 1;
+    final controller = VehiclePackPurchaseController(
+      purchaseClient: client,
+      entitlementStore: _Store(),
+    );
+    addTearDown(() async {
+      controller.dispose();
+      await client.close();
+    });
+    client.emit(sharedTestPurchase());
+    await pumpEventQueue();
+    await controller.pendingUpdates;
+    expect(controller.state.error?.code, 'purchase_ack_failed');
+
+    final recovery = controller.recoverPurchases();
+    await client.retryStarted.future;
+    late VehiclePackPurchaseStatus duringAck;
+    try {
+      client.emit(
+        sharedTestPurchase(status: IapPurchaseStatus.pending, needsAck: false),
+      );
+      await pumpEventQueue();
+      duringAck = controller.state.status;
+    } finally {
+      client.releaseAck.complete();
+      await recovery;
+      await controller.pendingUpdates;
+    }
+    expect(client.completions, 2);
+    expect(duringAck, VehiclePackPurchaseStatus.error);
+  });
+
+  test(
+    'CD-08 pending survives a stream error and an unrelated cancellation',
+    () async {
+      final client = SharedTestPurchaseClient();
+      final store = _Store();
+      final controller = VehiclePackPurchaseController(
+        purchaseClient: client,
+        entitlementStore: store,
+      );
+      addTearDown(() async {
+        controller.dispose();
+        await client.close();
+      });
+      await controller.loadCachedEntitlement();
+      await controller.buyVehiclePack(product: sharedTestProduct());
+      client.emit(
+        sharedTestPurchase(
+          status: IapPurchaseStatus.pending,
+          purchaseId: 'pending-order',
+          storeTransactionId: 'stable-token',
+          needsAck: false,
+        ),
+      );
+      client.updates.addError(StateError('stream interrupted'));
+      client.emit(
+        sharedTestPurchase(
+          status: IapPurchaseStatus.canceled,
+          purchaseId: 'other-order',
+          needsAck: false,
+        ),
+      );
+      await pumpEventQueue();
+      await controller.pendingUpdates;
+      expect(controller.state.status, VehiclePackPurchaseStatus.pending);
+      expect(controller.state.ownership, VehiclePackOwnership.notOwned);
+      expect(controller.hasUnresolvedPurchase, isTrue);
+      expect(
+        await controller.buyVehiclePack(product: sharedTestProduct()),
+        isFalse,
+      );
+      expect(client.buys, 1);
+      expect(store.saves, 0);
+
+      client.emit(
+        sharedTestPurchase(
+          purchaseId: 'final-order',
+          storeTransactionId: 'stable-token',
+        ),
+      );
+      await pumpEventQueue();
+      await controller.pendingUpdates;
+      expect(controller.state.vehiclePackUnlocked, isTrue);
+      expect(controller.hasUnresolvedPurchase, isFalse);
+      expect(client.completions, 1);
+    },
+  );
+
+  test(
+    'CD-08 purchase and restore updates share a transaction ack during retry',
+    () async {
+      final client = _HeldAckClient()..ackFailures = 1;
+      final store = _Store();
+      final controller = VehiclePackPurchaseController(
+        purchaseClient: client,
+        entitlementStore: store,
+      );
+      addTearDown(() async {
+        controller.dispose();
+        await client.close();
+      });
+      client.emit(sharedTestPurchase(storeTransactionId: 'stable-token'));
+      await pumpEventQueue();
+      await controller.pendingUpdates;
+      expect(controller.state.error?.code, 'purchase_ack_failed');
+      final restore = sharedTestPurchase(
+        status: IapPurchaseStatus.restored,
+        storeTransactionId: 'stable-token',
+        purchaseId: 'different-display-id',
+      );
+      client.recovered = [restore];
+      final recovering = controller.recoverPurchases();
+      await client.retryStarted.future;
+      client.emit(restore);
+      await pumpEventQueue();
+      client.releaseAck.complete();
+      await recovering;
+      await controller.pendingUpdates;
+      expect(client.completions, 2); // One failed attempt, one success.
+      expect(store.saves, 1);
+      expect(controller.state.vehiclePackUnlocked, isTrue);
+      expect(controller.state.error, isNull);
+    },
+  );
+
+  test(
+    'CD-08 terminal acknowledgement retries without unlocking or repeating success',
+    () async {
+      final client = SharedTestPurchaseClient()..ackFailures = 1;
+      final controller = VehiclePackPurchaseController(
+        purchaseClient: client,
+        entitlementStore: _Store(),
+      );
+      addTearDown(() async {
+        controller.dispose();
+        await client.close();
+      });
+      final canceled = sharedTestPurchase(status: IapPurchaseStatus.canceled);
+      client.emit(canceled);
+      await pumpEventQueue();
+      await controller.pendingUpdates;
+      expect(controller.state.error?.code, 'purchase_completion_failed');
+      expect(controller.hasUnresolvedPurchase, isTrue);
+      await controller.recoverPurchases();
+      client.emit(canceled);
+      await pumpEventQueue();
+      await controller.pendingUpdates;
+      expect(client.completions, 2);
+      expect(controller.state.status, VehiclePackPurchaseStatus.canceled);
+      expect(controller.hasUnresolvedPurchase, isFalse);
+      expect(controller.state.vehiclePackUnlocked, isFalse);
+    },
+  );
+
+  test(
+    'HR-01 the event wait starts after the delayed native invocation',
+    () async {
+      final client = SharedTestPurchaseClient();
+      final native = Completer<void>();
+      client.restoreAction = () => native.future;
+      final controller = VehiclePackPurchaseController(
+        purchaseClient: client,
+        entitlementStore: _Store(),
+        restoreEventTimeout: const Duration(milliseconds: 10),
+      );
+      addTearDown(() async {
+        controller.dispose();
+        await client.close();
+      });
+      final restore = controller.restoreVehiclePack();
+      await Future<void>.delayed(const Duration(milliseconds: 30));
+      expect(controller.state.status, VehiclePackPurchaseStatus.restoring);
+      expect(client.restores, 1);
+      native.complete();
+      await restore;
+      expect(
+        controller.state.status,
+        VehiclePackPurchaseStatus.restoreUnconfirmed,
+      );
+      expect(controller.state.error, isNull);
+
+      client.emit(sharedTestPurchase(status: IapPurchaseStatus.restored));
+      await pumpEventQueue();
+      await controller.pendingUpdates;
+      expect(controller.state.status, VehiclePackPurchaseStatus.restored);
+      expect(controller.state.vehiclePackUnlocked, isTrue);
+      expect(client.completions, 1);
+    },
+  );
+
+  test(
+    'HR-01 only a successful restore with an empty stream batch reports no purchase',
+    () async {
+      final client = SharedTestPurchaseClient();
+      final controller = VehiclePackPurchaseController(
+        purchaseClient: client,
+        entitlementStore: _Store(),
+        restoreEventTimeout: const Duration(milliseconds: 10),
+      );
+      addTearDown(() async {
+        controller.dispose();
+        await client.close();
+      });
+      client.restoreAction = () async {
+        await controller
+            .recoverPurchases(); // An empty background query is not restore evidence.
+        client.updates.addError(StateError('stream interrupted'));
+        client.updates.add([]);
+      };
+      await controller.restoreVehiclePack();
+      expect(
+        controller.state.status,
+        VehiclePackPurchaseStatus.restoreUnconfirmed,
+      );
+      client.restoreAction = () async => client.updates.add([]);
+      await controller.restoreVehiclePack();
+      expect(
+        controller.state.status,
+        VehiclePackPurchaseStatus.restoreNotFound,
+      );
+      expect(controller.state.vehiclePackUnlocked, isFalse);
+    },
+  );
+
   test(
     'ownership explicitly distinguishes initial loading, cache error, not-owned and owned',
     () async {
@@ -82,7 +495,7 @@ void main() {
     },
   );
   test(
-    'native restore Future timeout preserves an owned pack and finishes with an error',
+    'HR-01 native restore wait expires without starting a duplicate request',
     () async {
       final client = SharedTestPurchaseClient();
       final store = _Store()
@@ -92,15 +505,32 @@ void main() {
       final controller = VehiclePackPurchaseController(
         purchaseClient: client,
         entitlementStore: store,
+        restoreInvocationTimeout: const Duration(milliseconds: 20),
         restoreEventTimeout: const Duration(milliseconds: 20),
       );
+      addTearDown(() async {
+        controller.dispose();
+        await client.close();
+      });
       await controller.loadCachedEntitlement();
       await controller.restoreVehiclePack();
       expect(controller.state.ownership, VehiclePackOwnership.owned);
-      expect(controller.state.status, VehiclePackPurchaseStatus.error);
+      expect(
+        controller.state.status,
+        VehiclePackPurchaseStatus.restoreUnconfirmed,
+      );
+      expect(controller.state.error, isNull);
+      expect(controller.isRestoreRunning, isTrue);
+      await controller.restoreVehiclePack();
+      expect(client.restores, 1);
       gate.complete();
-      controller.dispose();
-      await client.close();
+      client.emit(sharedTestPurchase(status: IapPurchaseStatus.restored));
+      await pumpEventQueue();
+      await controller.pendingUpdates;
+      expect(controller.isRestoreRunning, isFalse);
+      expect(controller.state.status, VehiclePackPurchaseStatus.restored);
+      expect(controller.state.ownership, VehiclePackOwnership.owned);
+      expect(client.completions, 1);
     },
   );
   for (final key in [

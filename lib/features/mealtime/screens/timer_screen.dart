@@ -272,6 +272,7 @@ class _TimerScreenState extends State<TimerScreen>
   Future<void>? _timerEndAlarmStopped;
   bool _exitPromptShown = false;
   bool _exitInFlight = false;
+  bool _startFailed = false;
   bool _allowExit = false;
   late final MotivationCueController _motivationCueController;
   Timer? _motivationVoiceTimer;
@@ -428,12 +429,14 @@ class _TimerScreenState extends State<TimerScreen>
   Future<void> _startPreviewSequence() async {
     final needsPreview = _timerConfig.duration.inMinutes > 5;
 
-    if (!mounted) return;
+    if (!mounted || _exitInFlight || _isStartupPreviewing) return;
     setState(() {
+      _startFailed = false;
       _coursePreviewMode = _CoursePreviewMode.startup;
     });
 
     if (needsPreview) {
+      _previewController?.dispose();
       _previewController = AnimationController(
         vsync: this,
         duration: const Duration(milliseconds: 2000),
@@ -494,9 +497,16 @@ class _TimerScreenState extends State<TimerScreen>
         );
       } catch (_) {
         if (mounted) {
+          _startFailed = true;
           showSessionSaveFailure(
             context,
-            onRetry: () => unawaited(_startPreviewSequence()),
+            onRetry: () {
+              if (mounted &&
+                  _startFailed &&
+                  ModalRoute.of(context)?.isCurrent == true) {
+                unawaited(_startPreviewSequence());
+              }
+            },
           );
         }
         return;
@@ -1427,8 +1437,11 @@ class _TimerScreenState extends State<TimerScreen>
     bool forExit = false,
   }) async {
     final handle = widget.sessionHandle;
-    if (_isCompleting || (forExit && handle?.preparing == true)) {
-      return TimerSessionSaveResult.busy;
+    if (_isCompleting) return TimerSessionSaveResult.busy;
+    if (forExit && handle?.preparing == true) {
+      return _startFailed
+          ? TimerSessionSaveResult.noSnapshot
+          : TimerSessionSaveResult.busy;
     }
     if (_pendingCompletionSession != null ||
         (handle?.owner.pending == true && handle?.owner.handle == handle) ||

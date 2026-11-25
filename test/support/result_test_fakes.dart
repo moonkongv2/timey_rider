@@ -103,6 +103,9 @@ class TestVideoPlayerPlatform extends VideoPlayerPlatform {
   }
 
   @override
+  Future<void> setMixWithOthers(bool mixWithOthers) async {}
+
+  @override
   Future<void> setLooping(int playerId, bool looping) async {
     calls.add('setLooping');
   }

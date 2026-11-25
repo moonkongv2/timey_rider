@@ -40,6 +40,10 @@ class EsPurchaseTexts implements PurchaseTextSet {
   String get vehiclePackRestoringMessage => 'Comprobando historial de compras.';
   String get vehiclePackRestoreNotFoundMessage =>
       'No se encontró ninguna compra del pack para restaurar.';
+  String get vehiclePackPurchaseUnconfirmedMessage =>
+      'La tienda aún no ha confirmado esta compra.';
+  String get vehiclePackRestoreUnconfirmedMessage =>
+      'La tienda aún no ha confirmado la restauración. Vuelve a comprobarlo en unos instantes.';
   String get vehiclePackPurchasedMessage => 'Pack de vehículos desbloqueado.';
   String get vehiclePackRestoredMessage => 'Compra del pack restaurada.';
   String get vehiclePackCanceledMessage => 'Compra cancelada.';

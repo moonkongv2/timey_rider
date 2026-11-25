@@ -284,7 +284,7 @@ void main() {
     controller.dispose();
   });
 
-  test('restore without purchase updates finishes as not found', () async {
+  test('restore without purchase updates finishes unconfirmed', () async {
     final client = _FakeIapPurchaseClient();
     final store = _FakePurchaseEntitlementStore();
     final controller = _controller(client: client, store: store);
@@ -292,7 +292,10 @@ void main() {
     await controller.restoreVehiclePack();
 
     expect(controller.state.vehiclePackUnlocked, isFalse);
-    expect(controller.state.status, VehiclePackPurchaseStatus.restoreNotFound);
+    expect(
+      controller.state.status,
+      VehiclePackPurchaseStatus.restoreUnconfirmed,
+    );
     expect(client.restoreCallCount, 1);
     expect(store.savedEntitlements, isEmpty);
 

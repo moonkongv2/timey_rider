@@ -174,6 +174,9 @@ class ActivityTimerController extends ChangeNotifier {
     if (_elapsed >= config.duration && _state == ActivityTimerState.running) {
       _state = ActivityTimerState.arrived;
       _ticker?.cancel();
+    } else if (_state == ActivityTimerState.arrived &&
+        _elapsed < config.duration) {
+      _elapsed = config.duration;
     }
   }
 

@@ -38,6 +38,10 @@ class EnPurchaseTexts implements PurchaseTextSet {
   String get vehiclePackRestoringMessage => 'Checking purchase history.';
   String get vehiclePackRestoreNotFoundMessage =>
       'No vehicle pack purchase was found to restore.';
+  String get vehiclePackPurchaseUnconfirmedMessage =>
+      'The store hasn’t confirmed this purchase yet.';
+  String get vehiclePackRestoreUnconfirmedMessage =>
+      'The store hasn’t confirmed the restore yet. Check again shortly.';
   String get vehiclePackPurchasedMessage => 'Vehicle pack unlocked.';
   String get vehiclePackRestoredMessage => 'Vehicle pack purchase restored.';
   String get vehiclePackCanceledMessage => 'Purchase canceled.';

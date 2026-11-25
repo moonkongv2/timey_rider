@@ -59,7 +59,10 @@ void main() {
     expect(controller.state.status, VehiclePackPurchaseStatus.restoring);
     await tester.pump(controller.restoreEventTimeout);
     await tester.pump();
-    expect(find.text('복원할 차량팩 구매 내역을 찾지 못했어요.'), findsOneWidget);
+    expect(
+      find.text('스토어에서 복원 결과를 아직 확인하지 못했어요. 잠시 후 다시 확인해 주세요.'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('vehicle pack purchase sheet disables actions while pending', (
@@ -140,6 +143,45 @@ void main() {
     expect(client.queryCount, 2);
     expect(client.buyCount, 1);
   });
+
+  testWidgets(
+    'CD-08 uncertain checkout can be dismissed without opening another',
+    (tester) async {
+      final client = _FakeIapPurchaseClient();
+      final controller = VehiclePackPurchaseController(
+        purchaseClient: client,
+        entitlementStore: _FakePurchaseEntitlementStore(),
+      );
+      addTearDown(controller.dispose);
+
+      await _pumpPurchaseSheetHost(tester, controller: controller);
+      await tester.tap(find.byKey(const ValueKey('openPurchaseSheetButton')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('vehiclePackPurchaseButton')));
+      await tester.pump();
+      client.interruptStream();
+      await tester.pump();
+
+      expect(
+        find.text('The store hasn’t confirmed this purchase yet.'),
+        findsOneWidget,
+      );
+      for (final key in [
+        'vehiclePackPurchaseButton',
+        'vehiclePackRestoreButton',
+      ]) {
+        expect(
+          tester.widget<AppBouncyButton>(find.byKey(ValueKey(key))).onPressed,
+          isNull,
+        );
+      }
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(find.byType(VehiclePackPurchaseSheet), findsNothing);
+      expect(controller.hasUnresolvedPurchase, isTrue);
+      expect(client.buyCount, 1);
+    },
+  );
 
   testWidgets(
     'vehicle pack purchase sheet shows success after purchase update',
@@ -290,5 +332,9 @@ class _FakeIapPurchaseClient implements IapPurchaseClient {
 
   void emitPurchase(IapPurchaseUpdate purchase) {
     _purchaseStreamController.add([purchase]);
+  }
+
+  void interruptStream() {
+    _purchaseStreamController.addError(StateError('stream interrupted'));
   }
 }

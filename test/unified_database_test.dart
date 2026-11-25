@@ -9,8 +9,11 @@ import 'package:timey_rider/models/active_activity_timer_session.dart';
 import 'package:timey_rider/models/activity_completion_status.dart';
 import 'package:timey_rider/models/activity_timer_config.dart';
 import 'package:timey_rider/models/activity_timer_preset.dart';
+import 'package:timey_rider/models/pending_activity_result.dart';
 import 'package:timey_rider/models/purchase_entitlement.dart';
 import 'package:timey_rider/services/local_activity_progress_service.dart';
+import 'package:timey_rider/services/timer_audio_service.dart';
+import 'package:timey_rider/shared/session/active_session_coordinator.dart';
 import 'package:timey_rider/shared/storage/local_state_database.dart';
 import 'package:timey_rider/shared/storage/sqlite_daily_services.dart';
 import 'package:timey_rider/shared/storage/storage_models.dart';
@@ -664,6 +667,161 @@ void main() {
       expect(recovered.pausedAt, old.pausedAt);
     },
   );
+
+  for (final receiveSticker in [true, false]) {
+    test('CD-01 runtime overlay survives reopening and atomic recovery '
+        'with sticker choice $receiveSticker', () async {
+      var services = SqliteDailyServices(db);
+      final result = dailyResult('runtime-choice', receiveSticker: null);
+      final session = ActiveActivityTimerSession(
+        sessionId: result.sessionId!,
+        startedAt: result.startedAt,
+        config: ActivityTimerConfig.defaults().copyWith(
+          activityId: result.activityId,
+          duration: result.targetDuration,
+          soundEnabled: true,
+          motivationVideoEnabled: false,
+          motivationVideoUseCustomInterval: false,
+        ),
+        state: ActiveActivityTimerSessionState.running,
+      );
+      await services.activeSessions.save(session);
+      final original = (await db.loadSession()).active!.config;
+      final runtime = session.config.copyWith(
+        soundEnabled: false,
+        motivationVideoEnabled: true,
+        motivationVideoUseCustomInterval: true,
+        motivationVideoInterval: const Duration(minutes: 2),
+      );
+      await services.activeSessions.save(
+        session.copyWith(
+          config: runtime,
+          shownMotivationMilestones: {1},
+          motivationScheduleStartedAt: const Duration(seconds: 20),
+        ),
+      );
+      final running = (await db.loadSession()).active!;
+      final pending = PendingActivityResult(
+        session: session.copyWith(
+          config: runtime,
+          state: ActiveActivityTimerSessionState.arrived,
+        ),
+        result: result,
+      );
+
+      await expectLater(
+        services.activeSessions.savePendingResult(
+          PendingActivityResult(
+            session: pending.session.copyWith(
+              config: runtime.copyWith(duration: const Duration(minutes: 8)),
+            ),
+            result: result,
+          ),
+        ),
+        throwsA(isA<StorageConflict>()),
+      );
+      db.onTransactionStage = (stage) {
+        if (stage == 'session') throw StateError('pending write rolled back');
+      };
+      await expectLater(
+        services.activeSessions.savePendingResult(pending),
+        throwsStateError,
+      );
+      expect((await db.loadSession()).active!.toJson(), running.toJson());
+      db.onTransactionStage = null;
+      await services.activeSessions.savePendingResult(pending);
+      await db.close();
+      db = await open();
+      services = SqliteDailyServices(db);
+
+      Future<void> expectStoredPending(bool? choice) async {
+        final active = (await db.loadSession()).active!;
+        final stored = active.pendingResult!['daily'] as Map;
+        expect(active.config, original);
+        expect((stored['session'] as Map)['config'], original);
+        expect(active.motivationState, running.motivationState);
+        expect(active.pendingResult!['confirmed'], choice != null);
+        expect(
+          active.phase,
+          choice == null
+              ? SessionPhase.awaitingStickerChoice
+              : SessionPhase.committing,
+        );
+        final decoded = (await services.activeSessions.loadPendingResult())!;
+        expect(decoded.result.receiveSticker, choice);
+        expect(
+          ActiveActivityTimerSession.encodeConfig(decoded.session.config),
+          ActiveActivityTimerSession.encodeConfig(runtime),
+        );
+      }
+
+      await expectStoredPending(null);
+      final chosen = result.copyWith(receiveSticker: receiveSticker);
+      expect(
+        await services.activeSessions.updatePendingResultIfSessionMatches(
+          session.sessionId,
+          chosen,
+        ),
+        isTrue,
+      );
+      await expectStoredPending(receiveSticker);
+      await expectLater(
+        services.activeSessions.updatePendingResultIfSessionMatches(
+          session.sessionId,
+          chosen.copyWith(receiveSticker: !receiveSticker),
+        ),
+        throwsA(isA<StorageConflict>()),
+      );
+      db.onTransactionStage = (stage) {
+        if (stage == 'completionOutcome') {
+          throw StateError('completion rolled back');
+        }
+      };
+      await expectLater(
+        services.progress.recordActivityResult(
+          chosen,
+          vehicleId: session.config.vehicleId,
+        ),
+        throwsStateError,
+      );
+      expect(await db.daily.outcome(session.sessionId), isNull);
+      final rolledBack = await services.progress.loadSnapshot();
+      expect(rolledBack.history, isEmpty);
+      expect(rolledBack.inventory, isEmpty);
+      await expectStoredPending(receiveSticker);
+
+      await db.close();
+      db = await open();
+      services = SqliteDailyServices(db);
+      await expectStoredPending(receiveSticker);
+      final owner = ActiveSessionCoordinator(
+        db,
+        audio: const NoopTimerAudioService(),
+      );
+      try {
+        await owner.initialize();
+        await owner.retryRecovery();
+      } finally {
+        await owner.close();
+      }
+      final committed = (await db.daily.outcome(session.sessionId))!;
+      expect(committed.status, OutcomeStatus.completed);
+      expect(committed.config, original);
+      expect((await db.loadSession()).active, isNull);
+      // Replaying the original command returns the outcome without a write.
+      await services.progress.recordActivityResult(
+        chosen,
+        vehicleId: session.config.vehicleId,
+      );
+      final progress = await services.progress.loadSnapshot();
+      expect(progress.history.single.id, session.sessionId);
+      if (receiveSticker) {
+        expect(progress.inventory.single.count, 1);
+      } else {
+        expect(progress.inventory, isEmpty);
+      }
+    });
+  }
 
   test(
     'entitlement write failure rolls back cache and leaves profile intact',

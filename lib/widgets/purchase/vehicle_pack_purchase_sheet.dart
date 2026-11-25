@@ -108,17 +108,23 @@ class _VehiclePackPurchaseSheetState extends State<VehiclePackPurchaseSheet> {
       VehiclePackPurchaseStatus.loadingProduct ||
       VehiclePackPurchaseStatus.purchaseInProgress ||
       VehiclePackPurchaseStatus.pending ||
+      VehiclePackPurchaseStatus.purchaseUnconfirmed ||
       VehiclePackPurchaseStatus.restoring => true,
       _ => false,
     };
   }
 
   bool get _canBuy {
-    return !_isBusy && !_purchaseState.vehiclePackUnlocked && !widget.controller.hasUnresolvedPurchase;
+    return !_isBusy &&
+        !_purchaseState.vehiclePackUnlocked &&
+        !widget.controller.hasUnresolvedPurchase &&
+        !widget.controller.isRestoreRunning;
   }
 
   bool get _canRestore {
-    return !_isBusy && !_purchaseState.vehiclePackUnlocked;
+    return !_isBusy &&
+        !_purchaseState.vehiclePackUnlocked &&
+        !widget.controller.isRestoreRunning;
   }
 
   String _statusMessage(BuildContext context) {
@@ -141,7 +147,11 @@ class _VehiclePackPurchaseSheetState extends State<VehiclePackPurchaseSheet> {
       VehiclePackPurchaseStatus.purchaseInProgress =>
         texts.vehiclePackPurchaseInProgressMessage,
       VehiclePackPurchaseStatus.pending => texts.vehiclePackPendingMessage,
+      VehiclePackPurchaseStatus.purchaseUnconfirmed =>
+        texts.vehiclePackPurchaseUnconfirmedMessage,
       VehiclePackPurchaseStatus.restoring => texts.vehiclePackRestoringMessage,
+      VehiclePackPurchaseStatus.restoreUnconfirmed =>
+        texts.vehiclePackRestoreUnconfirmedMessage,
       VehiclePackPurchaseStatus.restoreNotFound =>
         texts.vehiclePackRestoreNotFoundMessage,
       VehiclePackPurchaseStatus.canceled => texts.vehiclePackCanceledMessage,
@@ -275,8 +285,14 @@ class _VehiclePackPurchaseSheetState extends State<VehiclePackPurchaseSheet> {
                 ),
               const SizedBox(height: AppSpacing.sm),
               TextButton(
-                onPressed: _isBusy && _purchaseState.status != VehiclePackPurchaseStatus.pending
-                    ? null : () => Navigator.of(context).pop(),
+                onPressed:
+                    !_isBusy ||
+                        _purchaseState.status ==
+                            VehiclePackPurchaseStatus.pending ||
+                        _purchaseState.status ==
+                            VehiclePackPurchaseStatus.purchaseUnconfirmed
+                    ? () => Navigator.of(context).pop()
+                    : null,
                 child: Text(texts.common.cancel),
               ),
             ],

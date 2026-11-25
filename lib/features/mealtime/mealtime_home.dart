@@ -99,23 +99,27 @@ class _MealtimeHomeState extends State<MealtimeHome> {
     }
   }
 
+  Future<void> _persistConfig(MealTimerConfig config) async {
+    final shared = widget.sharedController;
+    if (shared == null) {
+      await _settings.saveConfig(config);
+      widget.onProfileChanged?.call({
+        for (final entry in _encode(config).entries)
+          if (profileFields.contains(entry.key)) entry.key: entry.value,
+      });
+    } else {
+      await shared.saveModeConfig(
+        AppMode.mealtime,
+        _encode(config),
+        baseline: _encode(_config!),
+      );
+    }
+    if (mounted) setState(() => _config = config);
+  }
+
   Future<void> _update(MealTimerConfig config) async {
     try {
-      final shared = widget.sharedController;
-      if (shared == null) {
-        await _settings.saveConfig(config);
-        widget.onProfileChanged?.call({
-          for (final entry in _encode(config).entries)
-            if (profileFields.contains(entry.key)) entry.key: entry.value,
-        });
-      } else {
-        await shared.saveModeConfig(
-          AppMode.mealtime,
-          _encode(config),
-          baseline: _encode(_config!),
-        );
-      }
-      if (mounted) setState(() => _config = config);
+      await _persistConfig(config);
     } catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -210,7 +214,8 @@ class _MealtimeHomeState extends State<MealtimeHome> {
     }
     if (current.childName.trim().isEmpty) {
       return ChildNameSetupScreen(
-        onNameSaved: (name) => _update(current.copyWith(childName: name)),
+        onNameSaved: (name) =>
+            _persistConfig(current.copyWith(childName: name)),
       );
     }
     return HomeScreen(

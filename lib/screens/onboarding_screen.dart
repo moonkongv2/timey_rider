@@ -40,9 +40,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       return;
     }
     setState(() => _isFinishing = true);
-    await widget.onFinished();
-    if (mounted) {
-      setState(() => _isFinishing = false);
+    try {
+      await widget.onFinished();
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppTexts.of(context).common.saveFailureMessage),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isFinishing = false);
     }
   }
 

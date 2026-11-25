@@ -14,6 +14,7 @@ void main() {
   Completer<void>? releaseModeBlocked;
   Completer<void>? releaseModeEntered;
   bool failPlayback = false;
+  Object? failingStopPlayer;
   late AudioplayersTimerAudioService service;
 
   setUp(() {
@@ -22,6 +23,7 @@ void main() {
     releaseModeBlocked = null;
     releaseModeEntered = null;
     failPlayback = false;
+    failingStopPlayer = null;
     AudioCache.instance.loadedFiles['audio/timer_end.mp3'] = File(
       'assets/audio/timer_end.mp3',
     ).absolute.uri;
@@ -54,6 +56,9 @@ void main() {
       }
       if (call.method == 'setPlayerMode' && failPlayback) {
         throw PlatformException(code: 'test-playback-failure');
+      }
+      if (call.method == 'stop' && id == failingStopPlayer) {
+        throw PlatformException(code: 'test-stop-failure');
       }
       if (call.method == 'setSourceUrl') {
         binding.channelBuffers.push(
@@ -177,4 +182,37 @@ void main() {
     expect(calls.where((c) => c.method == 'resume'), hasLength(1));
     await service.stopAll();
   });
+
+  test(
+    'CD-06 root alarm reports platform failures and accepts retries',
+    () async {
+      await service.dispose();
+      service = AudioplayersTimerAudioService(propagateAlarmFailures: true);
+      calls.clear();
+      failPlayback = true;
+      await expectLater(
+        service.startTimerEndAlarm(),
+        throwsA(isA<PlatformException>()),
+      );
+      failPlayback = false;
+      await service.startTimerEndAlarm();
+      final resumed = calls.singleWhere((call) => call.method == 'resume');
+      final alarmId = (resumed.arguments as Map)['playerId'];
+      failingStopPlayer = alarmId;
+      await expectLater(
+        service.stopTimerEndAlarm(),
+        throwsA(isA<PlatformException>()),
+      );
+      failingStopPlayer = null;
+      await service.stopTimerEndAlarm();
+      expect(
+        calls.where(
+          (call) =>
+              call.method == 'stop' &&
+              (call.arguments as Map)['playerId'] == alarmId,
+        ),
+        hasLength(2),
+      );
+    },
+  );
 }

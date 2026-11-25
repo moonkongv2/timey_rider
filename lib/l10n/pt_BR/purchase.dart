@@ -38,6 +38,10 @@ class PtBrPurchaseTexts implements PurchaseTextSet {
   String get vehiclePackRestoringMessage => 'Verificando histórico de compras.';
   String get vehiclePackRestoreNotFoundMessage =>
       'Nenhuma compra do pacote foi encontrada para restaurar.';
+  String get vehiclePackPurchaseUnconfirmedMessage =>
+      'A loja ainda não confirmou esta compra.';
+  String get vehiclePackRestoreUnconfirmedMessage =>
+      'A loja ainda não confirmou a restauração. Verifique novamente em instantes.';
   String get vehiclePackPurchasedMessage => 'Pacote de veículos desbloqueado.';
   String get vehiclePackRestoredMessage => 'Compra do pacote restaurada.';
   String get vehiclePackCanceledMessage => 'Compra cancelada.';

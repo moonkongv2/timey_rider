@@ -1,3 +1,4 @@
+import '../shared/profile/shared_purchase_status.dart';
 import '../shared/profile/shared_app_scope.dart';
 import '../app_mode.dart';
 import '../models/active_activity_timer_session.dart';
@@ -306,33 +307,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
       return;
     }
 
-    final message = _vehiclePackRestoreMessage(
+    final message = vehiclePackRestoreMessage(
       AppTexts.of(context).purchase,
       purchaseController.state,
     );
     ScaffoldMessenger.of(
       context,
     ).showSnackBar(SnackBar(content: Text(message)));
-  }
-
-  String _vehiclePackRestoreMessage(
-    PurchaseTextSet texts,
-    VehiclePackPurchaseState state,
-  ) {
-    if (state.vehiclePackUnlocked) {
-      return state.status == VehiclePackPurchaseStatus.restored
-          ? texts.vehiclePackRestoredMessage
-          : texts.vehiclePackPurchasedMessage;
-    }
-
-    return switch (state.status) {
-      VehiclePackPurchaseStatus.restoreNotFound =>
-        texts.vehiclePackRestoreNotFoundMessage,
-      VehiclePackPurchaseStatus.productUnavailable =>
-        texts.vehiclePackPurchaseUnavailableMessage,
-      VehiclePackPurchaseStatus.error => texts.vehiclePackErrorMessage,
-      _ => texts.vehiclePackRestoringMessage,
-    };
   }
 
   Widget _buildSettingsSection({
@@ -377,6 +358,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
         _normalizedMotivationVideoIntervalMinutes(
           _config.motivationVideoInterval,
         );
+    final purchaseStatusStyle = Theme.of(context).textTheme.bodyLarge?.copyWith(
+      color: AppColors.textPrimary,
+      fontWeight: FontWeight.w800,
+    );
     final sectionTitleStyle = Theme.of(context).textTheme.titleMedium?.copyWith(
       fontSize: 20,
       fontWeight: FontWeight.w700,
@@ -523,15 +508,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ],
                     ),
                     const SizedBox(height: 8),
-                    Text(
-                      purchaseState.vehiclePackUnlocked
-                          ? texts.settings.vehiclePackUnlockedState
-                          : texts.settings.vehiclePackLockedState,
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: AppColors.textPrimary,
-                        fontWeight: FontWeight.w800,
+                    if (vehiclePackOperationMessage(
+                          texts.purchase,
+                          purchaseState.status,
+                        ) !=
+                        null)
+                      SharedPurchaseStatus(
+                        state: purchaseState,
+                        style: purchaseStatusStyle,
+                      )
+                    else
+                      Text(
+                        purchaseState.vehiclePackUnlocked
+                            ? texts.settings.vehiclePackUnlockedState
+                            : texts.settings.vehiclePackLockedState,
+                        style: purchaseStatusStyle,
                       ),
-                    ),
                     const SizedBox(height: 6),
                     Text(
                       texts.settings.vehiclePackSettingsDescription,

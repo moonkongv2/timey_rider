@@ -232,7 +232,13 @@ void main() {
     );
     await tester.pump(purchaseController.restoreEventTimeout);
     await tester.pump();
-    expect(find.text('복원할 차량팩 구매 내역을 찾지 못했어요.'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(SnackBar),
+        matching: find.text('스토어에서 복원 결과를 아직 확인하지 못했어요. 잠시 후 다시 확인해 주세요.'),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('Settings screen opens support link after parent gate', (

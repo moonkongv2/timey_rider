@@ -381,6 +381,10 @@ void globalSessionScenarios(DatabaseFactory factory) {
         owner.cancel(h.key, expectedRevision: owner.revision),
         throwsA(isA<StorageConflict>()),
       );
+      await expectLater(
+        owner.cancel(h.key), // The home card resolves the latest revision.
+        throwsA(isA<StorageConflict>()),
+      );
       await owner.close();
       await db.close();
       await bind();

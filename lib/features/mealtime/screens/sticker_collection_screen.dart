@@ -1,3 +1,4 @@
+import '../../../widgets/activity_progress_error.dart';
 import 'package:flutter/material.dart';
 
 import '../../../catalogs/vehicle_catalog.dart';
@@ -11,10 +12,36 @@ import '../../../theme/app_spacing.dart';
 import '../widgets/reward_sticker_image.dart';
 import '../widgets/sticker_fountain_animation.dart';
 
-class StickerCollectionScreen extends StatelessWidget {
+class StickerCollectionScreen extends StatefulWidget {
   const StickerCollectionScreen({super.key, required this.mealProgressService});
 
   final LocalMealProgressService mealProgressService;
+
+  @override
+  State<StickerCollectionScreen> createState() =>
+      _StickerCollectionScreenState();
+}
+
+class _StickerCollectionScreenState extends State<StickerCollectionScreen> {
+  late Future<MealProgressSnapshot> _snapshotFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _snapshotFuture = widget.mealProgressService.loadSnapshot();
+  }
+
+  @override
+  void didUpdateWidget(covariant StickerCollectionScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.mealProgressService != oldWidget.mealProgressService) {
+      _snapshotFuture = widget.mealProgressService.loadSnapshot();
+    }
+  }
+
+  void _refresh() => setState(() {
+    _snapshotFuture = widget.mealProgressService.loadSnapshot();
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -24,9 +51,18 @@ class StickerCollectionScreen extends StatelessWidget {
       appBar: AppBar(title: Text(texts.rewards.collectionTitle)),
       body: SafeArea(
         child: FutureBuilder<MealProgressSnapshot>(
-          future: mealProgressService.loadSnapshot(),
+          future: _snapshotFuture,
           builder: (context, snapshot) {
-            final inventory = snapshot.data?.inventory ?? const [];
+            if (snapshot.connectionState != ConnectionState.done) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            if (snapshot.hasError) {
+              return ActivityProgressError(
+                error: snapshot.error,
+                onRetry: _refresh,
+              );
+            }
+            final inventory = snapshot.requireData.inventory;
 
             return LayoutBuilder(
               builder: (context, constraints) {

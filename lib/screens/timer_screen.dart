@@ -257,6 +257,7 @@ class _TimerScreenState extends State<TimerScreen>
   bool _screenAwakeEnabled = false;
   bool _exitPromptShown = false;
   bool _exitInFlight = false;
+  bool _startFailed = false;
   bool _allowExit = false;
   int? _activeMotivationMilestone;
   String? _activeMotivationVideoPath;
@@ -269,6 +270,7 @@ class _TimerScreenState extends State<TimerScreen>
   bool _isFinishDriving = false;
   bool _finishDriveArrivedHolding = false;
   bool _activeSessionFinalized = false;
+  bool _completionInFlight = false;
   Animation<double>? _finishDriveAnimation;
   ActivitySessionResult? _pendingFinishDriveResult;
   ActivitySessionResult? _completionAwaitingPersistence;
@@ -380,12 +382,13 @@ class _TimerScreenState extends State<TimerScreen>
   }
 
   Future<void> _startPreviewSequence() async {
+    if (!mounted || _exitInFlight || _isStartupPreviewing) return;
     try {
       final needsPreview = _timerConfig.duration > _longCoursePreviewThreshold;
       _readyStartBeepPlayed = false;
 
-      if (!mounted) return;
       setState(() {
+        _startFailed = false;
         _coursePreviewMode = _CoursePreviewMode.startup;
       });
 
@@ -439,9 +442,16 @@ class _TimerScreenState extends State<TimerScreen>
           );
         } catch (_) {
           if (mounted) {
+            _startFailed = true;
             showSessionSaveFailure(
               context,
-              onRetry: () => unawaited(_startPreviewSequence()),
+              onRetry: () {
+                if (mounted &&
+                    _startFailed &&
+                    ModalRoute.of(context)?.isCurrent == true) {
+                  unawaited(_startPreviewSequence());
+                }
+              },
             );
           }
           return;
@@ -1254,16 +1264,19 @@ class _TimerScreenState extends State<TimerScreen>
   }
 
   Future<void> _confirmComplete() async {
+    if (!mounted || _completionInFlight || _isFinishDriving) return;
     final pending = _completionAwaitingPersistence;
     if (pending != null) {
-      if (await _persistCompletedResult(pending) && mounted) {
-        _openResult(pending);
-      }
+      await _runCompletion(() async {
+        if (await _persistCompletedResult(pending) && mounted) {
+          _openResult(pending);
+        }
+      });
       return;
     }
-    if (_controller.startedAt == null ||
-        _isStartupPreviewing ||
-        _isFinishDriving) {
+    if (_activeSessionFinalized ||
+        _controller.startedAt == null ||
+        _isStartupPreviewing) {
       return;
     }
     _cancelCourseOverviewPreview();
@@ -1275,7 +1288,10 @@ class _TimerScreenState extends State<TimerScreen>
       return;
     }
     _arrivalPromptTimer?.cancel();
+    await _runCompletion(_confirmCompletionDialog);
+  }
 
+  Future<void> _confirmCompletionDialog() async {
     final texts = AppTexts.of(context);
     final activity = _activity;
     final languageCode = Localizations.localeOf(context).languageCode;
@@ -1317,18 +1333,7 @@ class _TimerScreenState extends State<TimerScreen>
     _activeSessionFinalized = true;
     final result = _controller.complete(completionStatus: completionStatus);
     _syncTimerBgm();
-    final alarmStopped = _timerEndAlarmStopped;
-    if (alarmStopped != null) {
-      await alarmStopped;
-      if (!mounted) return;
-    }
-    if (!await _persistCompletedResult(result)) return;
-    if (!mounted) return;
-    if (result.completedBeforeEnd) {
-      _startFinishDrive(result);
-      return;
-    }
-    _openResult(result);
+    await _saveCompletionAndContinue(result);
   }
 
   Future<void> _acknowledgeArrival() async {
@@ -1340,31 +1345,48 @@ class _TimerScreenState extends State<TimerScreen>
     await _completeArrivalFromPanel(completed: true);
   }
 
-  Future<void> _completeArrivalFromPanel({required bool completed}) async {
-    if (_isFinishDriving ||
-        _arrivalAcknowledged ||
-        _controller.state != ActivityTimerState.arrived) {
-      return;
+  Future<void> _completeArrivalFromPanel({required bool completed}) =>
+      _runCompletion(() async {
+        if (_activeSessionFinalized ||
+            _isFinishDriving ||
+            _arrivalAcknowledged ||
+            _controller.state != ActivityTimerState.arrived) {
+          return;
+        }
+
+        _acknowledgeTimerEndAlarm();
+        _cancelCourseOverviewPreview();
+        _arrivalPromptTimer?.cancel();
+        _captureArrivalSnapshot();
+        setState(() {
+          _arrivalAcknowledged = true;
+          _arrivalPanelVisible = false;
+        });
+
+        final completionStatus =
+            _activity.completionMode ==
+                ActivityCompletionMode.timeEndsAutomatically
+            ? ActivityCompletionStatus.timeEnded
+            : completed
+            ? ActivityCompletionStatus.completedAtEnd
+            : ActivityCompletionStatus.needsMoreTime;
+        _activeSessionFinalized = true;
+        final result = _completeArrival(completionStatus: completionStatus);
+        _syncTimerBgm();
+        await _saveCompletionAndContinue(result);
+      });
+
+  Future<void> _runCompletion(Future<void> Function() complete) async {
+    if (_completionInFlight || !mounted) return;
+    setState(() => _completionInFlight = true);
+    try {
+      await complete();
+    } finally {
+      if (mounted) setState(() => _completionInFlight = false);
     }
+  }
 
-    _acknowledgeTimerEndAlarm();
-    _cancelCourseOverviewPreview();
-    _arrivalPromptTimer?.cancel();
-    _captureArrivalSnapshot();
-    setState(() {
-      _arrivalAcknowledged = true;
-      _arrivalPanelVisible = false;
-    });
-
-    final completionStatus =
-        _activity.completionMode == ActivityCompletionMode.timeEndsAutomatically
-        ? ActivityCompletionStatus.timeEnded
-        : completed
-        ? ActivityCompletionStatus.completedAtEnd
-        : ActivityCompletionStatus.needsMoreTime;
-    _activeSessionFinalized = true;
-    final result = _completeArrival(completionStatus: completionStatus);
-    _syncTimerBgm();
+  Future<void> _saveCompletionAndContinue(ActivitySessionResult result) async {
     final alarmStopped = _timerEndAlarmStopped;
     if (alarmStopped != null) {
       await alarmStopped;
@@ -1372,7 +1394,11 @@ class _TimerScreenState extends State<TimerScreen>
     }
     if (!await _persistCompletedResult(result)) return;
     if (!mounted) return;
-    _openResult(result);
+    if (result.completedBeforeEnd) {
+      _startFinishDrive(result);
+    } else {
+      _openResult(result);
+    }
   }
 
   void _captureArrivalSnapshot() {
@@ -1479,7 +1505,6 @@ class _TimerScreenState extends State<TimerScreen>
   }
 
   Future<bool> _persistCompletedResult(ActivitySessionResult result) async {
-    _completionAwaitingPersistence = result;
     try {
       await _activeSessionStore.savePendingResult(
         PendingActivityResult(
@@ -1497,6 +1522,7 @@ class _TimerScreenState extends State<TimerScreen>
       _completionAwaitingPersistence = null;
       return true;
     } catch (error) {
+      _completionAwaitingPersistence = result;
       debugPrint('Unable to persist completed activity: $error');
       if (mounted) {
         final texts = AppTexts.of(context).common;
@@ -1579,8 +1605,13 @@ class _TimerScreenState extends State<TimerScreen>
   }) async {
     final handle = widget.sessionHandle;
     if (forExit &&
-        (handle?.preparing == true || _completionAwaitingPersistence != null)) {
+        (_completionInFlight || _completionAwaitingPersistence != null)) {
       return TimerSessionSaveResult.busy;
+    }
+    if (forExit && handle?.preparing == true) {
+      return _startFailed
+          ? TimerSessionSaveResult.noSnapshot
+          : TimerSessionSaveResult.busy;
     }
     if (_activeSessionFinalized ||
         (handle?.owner.pending == true && handle?.owner.handle == handle)) {
@@ -1782,9 +1813,13 @@ class _TimerScreenState extends State<TimerScreen>
         final completeLabel = isAwaitingArrivalAcknowledgement
             ? texts.timer.arrivalConfirmButton
             : texts.common.complete;
-        final handleComplete = !canUseTimerControls
+        final retryCompletion = _completionAwaitingPersistence != null;
+        final handleComplete =
+            !canUseTimerControls ||
+                _completionInFlight ||
+                (_activeSessionFinalized && !retryCompletion)
             ? null
-            : isAwaitingArrivalAcknowledgement
+            : isAwaitingArrivalAcknowledgement && !retryCompletion
             ? () {
                 _arrivalPromptTimer?.cancel();
                 setState(() {
@@ -1793,7 +1828,10 @@ class _TimerScreenState extends State<TimerScreen>
               }
             : _confirmComplete;
         final handlePauseResumeAction =
-            !canUseTimerControls || isAwaitingArrivalAcknowledgement
+            !canUseTimerControls ||
+                _completionInFlight ||
+                _activeSessionFinalized ||
+                isAwaitingArrivalAcknowledgement
             ? null
             : handlePauseResume;
         final handleMotivationSettings = widget.motivationMediaAvailable

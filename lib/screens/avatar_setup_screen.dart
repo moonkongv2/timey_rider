@@ -70,6 +70,7 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
   @override
   void initState() {
     super.initState();
+    widget.purchaseController?.addListener(_handlePurchaseStateChanged);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _showRiderGuide();
     });
@@ -92,6 +93,10 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
   @override
   void didUpdateWidget(covariant AvatarSetupScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.purchaseController != widget.purchaseController) {
+      oldWidget.purchaseController?.removeListener(_handlePurchaseStateChanged);
+      widget.purchaseController?.addListener(_handlePurchaseStateChanged);
+    }
     if (oldWidget.config != widget.config) {
       _config = widget.config;
     }
@@ -118,6 +123,14 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
       _avatarOffsetY = avatarConfig.offsetY;
       _avatarRotationDegrees = avatarConfig.rotationDegrees;
     }
+  }
+
+  void _handlePurchaseStateChanged() => setState(() {});
+
+  @override
+  void dispose() {
+    widget.purchaseController?.removeListener(_handlePurchaseStateChanged);
+    super.dispose();
   }
 
   Future<bool> _updateConfig(ActivityTimerConfig config) async {
@@ -314,7 +327,6 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
             offsetY: _avatarOffsetY,
             rotationDegrees: _avatarRotationDegrees,
           );
-    setState(() => _avatarMode = AvatarImageMode.custom);
     if (!await _updateConfig(
       _config.copyWith(
         avatarMode: AvatarImageMode.custom,
@@ -341,7 +353,6 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
     final nextAvatarsByVehicle = Map<String, VehicleAvatarConfig>.from(
       _config.customAvatarsByVehicle,
     )..remove(_config.vehicleId);
-    setState(() => _avatarMode = AvatarImageMode.defaultImage);
     if (!await _updateConfig(
       _config.copyWith(
         avatarMode: nextAvatarsByVehicle.isEmpty

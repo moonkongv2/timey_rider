@@ -7,6 +7,45 @@ import 'package:timey_rider/services/vehicle_pack_purchase_controller.dart';
 import 'support/avatar_test_harness.dart';
 
 void main() {
+  testWidgets(
+    'CD-16 Daily avatar vehicle locks refresh after a delayed purchase',
+    (t) async {
+      final client = TestIapPurchaseClient();
+      final controller = VehiclePackPurchaseController(
+        purchaseClient: client,
+        entitlementStore: TestPurchaseEntitlementStore(),
+      );
+      addTearDown(() async {
+        controller.dispose();
+        await client.close();
+      });
+      await pumpAvatarSetupScreen(
+        t,
+        ActivityTimerConfig.defaults(),
+        onConfigChanged: (_) {},
+        purchaseController: controller,
+      );
+      await dismissAvatarGuideIfVisible(t);
+      await selectCustomAvatarMode(t);
+      await scrollAvatarVehicleSelectionIntoView(t);
+      final lock = find.descendant(
+        of: vehicleChoiceFinder('fire_truck'),
+        matching: find.byIcon(Icons.lock_rounded),
+      );
+      expect(lock, findsOneWidget);
+      client.emitPurchase(
+        const IapPurchaseUpdate(
+          productId: 'vehicle_pack',
+          status: IapPurchaseStatus.purchased,
+          purchaseId: 'delayed-purchase',
+        ),
+      );
+      await t.pumpAndSettle();
+      expect(controller.state.vehiclePackUnlocked, isTrue);
+      expect(lock, findsNothing);
+    },
+  );
+
   testWidgets('Avatar setup does not select locked premium vehicles', (
     tester,
   ) async {
