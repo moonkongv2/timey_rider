@@ -18,6 +18,7 @@
 - Do not read or apply `CODEX_REVIEW_LOOP.md` for unrelated implementation, debugging, explanation, or commit requests.
 
 ## Communication
+- When mentioning a document or output file created for this project, provide both a clickable link and the exact absolute file path in visible text so the user can copy it.
 - Briefly summarize what changed, why it changed, and how it was verified.
 - After each implementation task, explicitly list the app areas or flows the user should manually check.
 
