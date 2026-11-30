@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:timey_rider/l10n/app_texts.dart';
 import 'package:timey_rider/models/active_activity_timer_session.dart';
 import 'package:timey_rider/models/activity_timer_config.dart';
 import 'package:timey_rider/screens/home_screen.dart';
 import 'package:timey_rider/screens/timer_screen.dart';
 import 'package:timey_rider/services/active_activity_timer_session_store.dart';
 import 'package:timey_rider/services/local_activity_progress_service.dart';
+import 'package:timey_rider/theme/app_theme.dart';
 import 'package:timey_rider/widgets/road_view.dart';
 
 import 'support/app_test_harness.dart';
@@ -100,8 +103,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        theme: AppTheme.light(),
         locale: const Locale('ko'),
-        supportedLocales: const [Locale('ko'), Locale('en')],
+        supportedLocales: AppTexts.supportedLocales,
         localizationsDelegates: const [
           GlobalMaterialLocalizations.delegate,
           GlobalCupertinoLocalizations.delegate,
@@ -122,17 +126,151 @@ void main() {
     expect(find.byKey(const ValueKey('activeTimerResumeCard')), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('activeTimerCancelButton')));
-    await tester.pump();
+    await tester.pumpAndSettle();
 
     expect(find.text('진행 중인 타이머를 취소할까요?'), findsOneWidget);
 
-    await tester.tap(find.byType(FilledButton).last);
-    await tester.pump();
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.byType(TextButton),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(await const ActiveActivityTimerSessionStore().load(), isNotNull);
+    expect(find.byKey(const ValueKey('activeTimerResumeCard')), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('activeTimerCancelButton')));
+    await tester.pumpAndSettle();
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.byType(FilledButton),
+      ),
+    );
+    await tester.pumpAndSettle();
 
     expect(await const ActiveActivityTimerSessionStore().load(), isNull);
-    await tester.pump();
     expect(find.byKey(const ValueKey('activeTimerResumeCard')), findsNothing);
   });
+
+  testWidgets(
+    'Active timer cancel button fits without truncation across locales, widths, and text scales',
+    (tester) async {
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      SharedPreferences.setMockInitialValues({
+        'savedActivityTimerPresetsInitialized': true,
+      });
+      addTearDown(() async {
+        await const ActiveActivityTimerSessionStore().clear();
+      });
+      final now = DateTime(2026, 6, 10, 8, 10);
+      await const ActiveActivityTimerSessionStore().save(
+        ActiveActivityTimerSession(
+          sessionId: 'active-session',
+          startedAt: DateTime(2026, 6, 10, 8),
+          config: ActivityTimerConfig.defaults().copyWith(childName: '지율'),
+          state: ActiveActivityTimerSessionState.running,
+        ),
+      );
+
+      const layoutCases = [
+        (size: Size(360, 800), scale: 1.0, expectStacked: false),
+        (size: Size(360, 800), scale: 1.3, expectStacked: true),
+        (size: Size(320, 800), scale: 1.0, expectStacked: true),
+        (size: Size(320, 800), scale: 1.3, expectStacked: true),
+      ];
+
+      for (final locale in AppTexts.supportedLocales) {
+        final expectedLabel = AppTexts.forLocale(locale).common.cancel;
+        for (final layoutCase in layoutCases) {
+          tester.view.physicalSize = layoutCase.size;
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: AppTheme.light(),
+              locale: locale,
+              supportedLocales: AppTexts.supportedLocales,
+              localizationsDelegates: GlobalMaterialLocalizations.delegates,
+              builder: (context, child) => MediaQuery(
+                data: MediaQuery.of(context).copyWith(
+                  textScaler: TextScaler.linear(layoutCase.scale),
+                ),
+                child: child!,
+              ),
+              home: HomeScreen(
+                config: ActivityTimerConfig.defaults().copyWith(
+                  childName: '지율',
+                ),
+                activityProgressService: LocalActivityProgressService(),
+                onConfigChanged: (_) {},
+                now: () => now,
+              ),
+            ),
+          );
+          for (int i = 0; i < 6; i++) {
+            await tester.pump(const Duration(milliseconds: 100));
+          }
+
+          final contextDesc =
+              '${locale.toLanguageTag()} ${layoutCase.size.width}x${layoutCase.size.height} @${layoutCase.scale}x';
+          expect(tester.takeException(), isNull, reason: contextDesc);
+
+          final cancelButton = find.byKey(
+            const ValueKey('activeTimerCancelButton'),
+          );
+          final resumeButton = find.byKey(
+            const ValueKey('activeTimerResumeButton'),
+          );
+          expect(cancelButton, findsOneWidget, reason: contextDesc);
+          expect(resumeButton, findsOneWidget, reason: contextDesc);
+          expect(
+            find.descendant(
+              of: cancelButton,
+              matching: find.text(expectedLabel),
+            ),
+            findsOneWidget,
+            reason: contextDesc,
+          );
+          expect(cancelButton.hitTestable(), findsOneWidget, reason: contextDesc);
+
+          final paragraph = tester.renderObject<RenderParagraph>(
+            find.descendant(
+              of: cancelButton,
+              matching: find.byType(RichText),
+            ),
+          );
+          expect(paragraph.didExceedMaxLines, isFalse, reason: contextDesc);
+
+          final cancelRect = tester.getRect(cancelButton);
+          final resumeRect = tester.getRect(resumeButton);
+          expect(
+            cancelRect.right,
+            lessThanOrEqualTo(layoutCase.size.width),
+            reason: contextDesc,
+          );
+          if (layoutCase.expectStacked) {
+            expect(
+              cancelRect.bottom,
+              lessThanOrEqualTo(resumeRect.top + 1),
+              reason: contextDesc,
+            );
+          } else {
+            expect(
+              (cancelRect.top - resumeRect.top).abs(),
+              lessThanOrEqualTo(4),
+              reason: contextDesc,
+            );
+          }
+        }
+      }
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+    },
+  );
 
   testWidgets('Home active timer remaining time updates every second', (
     tester,

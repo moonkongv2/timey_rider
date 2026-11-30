@@ -8,6 +8,7 @@ import 'dart:async';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -76,13 +77,18 @@ void main() {
   Future<void> mount(
     WidgetTester t, {
     Future<LocalStateDatabase> Function(LocalStateDatabase)? openOnLaunch,
+    Locale locale = const Locale('ko'),
+    Size size = const Size(1000, 1800),
+    double textScaleFactor = 1.0,
   }) async {
     SharedPreferences.setMockInitialValues({'legacySentinel': 'preserve'});
-    t.platformDispatcher.localeTestValue = const Locale('ko');
-    t.platformDispatcher.localesTestValue = const [Locale('ko')];
+    t.platformDispatcher.localeTestValue = locale;
+    t.platformDispatcher.localesTestValue = [locale];
+    t.platformDispatcher.textScaleFactorTestValue = textScaleFactor;
     addTearDown(t.platformDispatcher.clearLocaleTestValue);
     addTearDown(t.platformDispatcher.clearLocalesTestValue);
-    t.view.physicalSize = const Size(1000, 1800);
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    t.view.physicalSize = size;
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.resetPhysicalSize);
     addTearDown(t.view.resetDevicePixelRatio);
@@ -2354,6 +2360,108 @@ void main() {
       await finish(t);
     },
   );
+
+  for (final locale in const [
+    Locale('en'),
+    Locale('ja'),
+    Locale('es'),
+    Locale('pt', 'BR'),
+  ]) {
+    testWidgets(
+      'unified home cancel button fits without truncation for ${locale.toLanguageTag()} on narrow widths and large text',
+      (t) async {
+        const layoutCases = [
+          (size: Size(360, 800), scale: 1.0, expectStacked: false),
+          (size: Size(360, 800), scale: 1.3, expectStacked: true),
+          (size: Size(320, 800), scale: 1.0, expectStacked: true),
+          (size: Size(320, 800), scale: 1.3, expectStacked: true),
+        ];
+
+        await mount(t, locale: locale, size: const Size(360, 800));
+        try {
+          for (final mode in AppMode.values) {
+            final expectedLabel = mode == AppMode.daily
+                ? daily.AppTexts.forLocale(locale).common.cancel
+                : meal.AppTexts.forLocale(locale).common.cancel;
+            final h = await running(t, mode);
+            app.navigation!.selectMode(mode);
+            await drain(t);
+
+            for (final layoutCase in layoutCases) {
+              t.view.physicalSize = layoutCase.size;
+              t.platformDispatcher.textScaleFactorTestValue = layoutCase.scale;
+              await drain(t);
+
+              final contextDesc =
+                  '${mode.name} ${locale.toLanguageTag()} ${layoutCase.size.width}x${layoutCase.size.height} @${layoutCase.scale}x';
+              expect(t.takeException(), isNull, reason: contextDesc);
+
+              final cancelButton = find.byKey(
+                const ValueKey('activeTimerCancelButton'),
+              );
+              final resumeButton = find.byKey(
+                const ValueKey('activeTimerResumeButton'),
+              );
+              await t.ensureVisible(cancelButton);
+              await drain(t);
+              expect(cancelButton, findsOneWidget, reason: contextDesc);
+              expect(resumeButton, findsOneWidget, reason: contextDesc);
+              expect(
+                find.descendant(
+                  of: cancelButton,
+                  matching: find.text(expectedLabel),
+                ),
+                findsOneWidget,
+                reason: contextDesc,
+              );
+              expect(
+                cancelButton.hitTestable(),
+                findsOneWidget,
+                reason: contextDesc,
+              );
+
+              final paragraph = t.renderObject<RenderParagraph>(
+                find.descendant(
+                  of: cancelButton,
+                  matching: find.byType(RichText),
+                ),
+              );
+              expect(paragraph.didExceedMaxLines, isFalse, reason: contextDesc);
+
+              final cancelRect = t.getRect(cancelButton);
+              final resumeRect = t.getRect(resumeButton);
+              expect(
+                cancelRect.right,
+                lessThanOrEqualTo(layoutCase.size.width),
+                reason: contextDesc,
+              );
+              if (layoutCase.expectStacked) {
+                expect(
+                  cancelRect.bottom,
+                  lessThanOrEqualTo(resumeRect.top + 1),
+                  reason: contextDesc,
+                );
+              } else {
+                expect(
+                  (cancelRect.top - resumeRect.top).abs(),
+                  lessThanOrEqualTo(4),
+                  reason: contextDesc,
+                );
+              }
+            }
+
+            t.view.physicalSize = const Size(360, 800);
+            t.platformDispatcher.textScaleFactorTestValue = 1.0;
+            await drain(t);
+            await t.runAsync(() => app.sessions.cancel(h.key));
+            await drain(t);
+          }
+        } finally {
+          await finish(t);
+        }
+      },
+    );
+  }
 }
 
 class _AuditAlarmAudio extends NoopTimerAudioService {

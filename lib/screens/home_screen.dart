@@ -1379,39 +1379,61 @@ class _ActiveTimerResumeCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: AppSpacing.md),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    key: const ValueKey('activeTimerCancelButton'),
-                    onPressed: onCancel,
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: AppColors.textPrimary,
-                      side: const BorderSide(color: AppColors.borderSoft),
-                      shape: const StadiumBorder(),
-                      minimumSize: const Size.fromHeight(44),
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final stackButtons =
+                    constraints.maxWidth < 280 ||
+                    MediaQuery.textScalerOf(context).scale(14) >= 17.5;
+                final cancelButton = OutlinedButton(
+                  key: const ValueKey('activeTimerCancelButton'),
+                  onPressed: onCancel,
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.textPrimary,
+                    side: const BorderSide(color: AppColors.borderSoft),
+                    shape: const StadiumBorder(),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.md,
                     ),
-                    child: Text(
-                      texts.common.cancel,
-                      overflow: TextOverflow.ellipsis,
-                    ),
+                    minimumSize: const Size.fromHeight(46),
+                    textStyle:
+                        (textTheme.labelLarge ?? const TextStyle(fontSize: 14))
+                            .copyWith(fontWeight: FontWeight.w800),
                   ),
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: AppBouncyButton(
-                    key: const ValueKey('activeTimerResumeButton'),
-                    label: unified && hasArrived
-                        ? SessionTexts(context).openTimer
-                        : texts.home.activeTimerResumeButton,
-                    icon: Icons.play_arrow_rounded,
-                    onPressed: onPressed,
-                    variant: AppButtonVariant.primary,
-                    size: AppButtonSize.compact,
-                    fullWidth: true,
+                  child: Text(
+                    texts.common.cancel,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                ),
-              ],
+                );
+                final resumeButton = AppBouncyButton(
+                  key: const ValueKey('activeTimerResumeButton'),
+                  label: unified && hasArrived
+                      ? SessionTexts(context).openTimer
+                      : texts.home.activeTimerResumeButton,
+                  icon: Icons.play_arrow_rounded,
+                  onPressed: onPressed,
+                  variant: AppButtonVariant.primary,
+                  size: AppButtonSize.compact,
+                  fullWidth: true,
+                );
+                if (stackButtons) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      cancelButton,
+                      const SizedBox(height: AppSpacing.sm),
+                      resumeButton,
+                    ],
+                  );
+                }
+                return Row(
+                  children: [
+                    Expanded(child: cancelButton),
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(child: resumeButton),
+                  ],
+                );
+              },
             ),
           ],
         ),
