@@ -28,6 +28,7 @@ class EnHomeTexts implements HomeTextSet {
   String get avatarInlineCustomState => 'Custom rider ready';
   String get activeTimerTitle => 'Meal timer in progress';
   String get activeTimerResumeButton => 'Resume';
+  String get activeTimerKeepButton => 'Keep timer';
   String get activeTimerCancelButton => 'Cancel timer';
   String get activeTimerCancelDialogTitle => 'Cancel the timer in progress?';
   String get activeTimerCancelDialogMessage =>

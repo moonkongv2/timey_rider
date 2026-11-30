@@ -63,6 +63,7 @@ class EsHomeTexts implements HomeTextSet {
   String get avatarInlineCustomState => 'Rider personalizado listo';
   String get activeTimerTitle => 'Hay un temporizador en marcha';
   String get activeTimerResumeButton => 'Continuar';
+  String get activeTimerKeepButton => 'Mantener';
   String get activeTimerCancelButton => 'Cancelar temporizador';
   String get activeTimerCancelDialogTitle =>
       '¿Cancelar el temporizador en marcha?';

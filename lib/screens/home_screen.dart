@@ -550,7 +550,7 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(false),
-              child: Text(texts.common.cancel),
+              child: Text(texts.home.activeTimerKeepButton),
             ),
             FilledButton(
               onPressed: () => Navigator.of(context).pop(true),

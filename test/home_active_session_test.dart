@@ -129,13 +129,24 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('진행 중인 타이머를 취소할까요?'), findsOneWidget);
-
-    await tester.tap(
-      find.descendant(
-        of: find.byType(AlertDialog),
-        matching: find.byType(TextButton),
-      ),
+    final dismissButton = find.descendant(
+      of: find.byType(AlertDialog),
+      matching: find.byType(TextButton),
     );
+    final confirmButton = find.descendant(
+      of: find.byType(AlertDialog),
+      matching: find.byType(FilledButton),
+    );
+    expect(
+      find.descendant(of: dismissButton, matching: find.text('계속 유지')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: confirmButton, matching: find.text('취소하기')),
+      findsOneWidget,
+    );
+
+    await tester.tap(dismissButton);
     await tester.pumpAndSettle();
 
     expect(await const ActiveActivityTimerSessionStore().load(), isNotNull);
@@ -144,17 +155,106 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('activeTimerCancelButton')));
     await tester.pumpAndSettle();
 
-    await tester.tap(
-      find.descendant(
-        of: find.byType(AlertDialog),
-        matching: find.byType(FilledButton),
-      ),
-    );
+    await tester.tap(confirmButton);
     await tester.pumpAndSettle();
 
     expect(await const ActiveActivityTimerSessionStore().load(), isNull);
     expect(find.byKey(const ValueKey('activeTimerResumeCard')), findsNothing);
   });
+
+  testWidgets(
+    'Active timer cancel dialog shows distinct keep and cancel actions across locales',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      SharedPreferences.setMockInitialValues({
+        'savedActivityTimerPresetsInitialized': true,
+      });
+      addTearDown(() async {
+        await const ActiveActivityTimerSessionStore().clear();
+      });
+      final now = DateTime(2026, 6, 10, 8, 10);
+
+      for (final locale in AppTexts.supportedLocales) {
+        final texts = AppTexts.forLocale(locale);
+        await const ActiveActivityTimerSessionStore().save(
+          ActiveActivityTimerSession(
+            sessionId: 'active-session-${locale.toLanguageTag()}',
+            startedAt: DateTime(2026, 6, 10, 8),
+            config: ActivityTimerConfig.defaults().copyWith(childName: '지율'),
+            state: ActiveActivityTimerSessionState.running,
+          ),
+        );
+
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.light(),
+            locale: locale,
+            supportedLocales: AppTexts.supportedLocales,
+            localizationsDelegates: GlobalMaterialLocalizations.delegates,
+            home: HomeScreen(
+              config: ActivityTimerConfig.defaults().copyWith(childName: '지율'),
+              activityProgressService: LocalActivityProgressService(),
+              onConfigChanged: (_) {},
+              now: () => now,
+            ),
+          ),
+        );
+        for (int i = 0; i < 6; i++) {
+          await tester.pump(const Duration(milliseconds: 100));
+        }
+
+        final cancelCardButton = find.byKey(
+          const ValueKey('activeTimerCancelButton'),
+        );
+        await tester.tap(cancelCardButton);
+        await tester.pumpAndSettle();
+
+        final dismissButton = find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.byType(TextButton),
+        );
+        final confirmButton = find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.byType(FilledButton),
+        );
+        expect(
+          find.descendant(
+            of: dismissButton,
+            matching: find.text(texts.home.activeTimerKeepButton),
+          ),
+          findsOneWidget,
+          reason: locale.toLanguageTag(),
+        );
+        expect(
+          find.descendant(
+            of: confirmButton,
+            matching: find.text(texts.home.activeTimerCancelButton),
+          ),
+          findsOneWidget,
+          reason: locale.toLanguageTag(),
+        );
+
+        await tester.tap(dismissButton);
+        await tester.pumpAndSettle();
+        expect(await const ActiveActivityTimerSessionStore().load(), isNotNull);
+
+        await tester.tap(cancelCardButton);
+        await tester.pumpAndSettle();
+        await tester.tap(confirmButton);
+        await tester.pumpAndSettle();
+        expect(await const ActiveActivityTimerSessionStore().load(), isNull);
+        expect(
+          find.byKey(const ValueKey('activeTimerResumeCard')),
+          findsNothing,
+        );
+      }
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+    },
+  );
 
   testWidgets(
     'Active timer cancel button fits without truncation across locales, widths, and text scales',

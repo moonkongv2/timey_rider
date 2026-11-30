@@ -2383,7 +2383,13 @@ void main() {
             final expectedLabel = mode == AppMode.daily
                 ? daily.AppTexts.forLocale(locale).common.cancel
                 : meal.AppTexts.forLocale(locale).common.cancel;
-            final h = await running(t, mode);
+            final expectedKeepLabel = mode == AppMode.daily
+                ? daily.AppTexts.forLocale(locale).home.activeTimerKeepButton
+                : meal.AppTexts.forLocale(locale).home.activeTimerKeepButton;
+            final expectedConfirmLabel = mode == AppMode.daily
+                ? daily.AppTexts.forLocale(locale).home.activeTimerCancelButton
+                : meal.AppTexts.forLocale(locale).home.activeTimerCancelButton;
+            await running(t, mode);
             app.navigation!.selectMode(mode);
             await drain(t);
 
@@ -2453,8 +2459,56 @@ void main() {
             t.view.physicalSize = const Size(360, 800);
             t.platformDispatcher.textScaleFactorTestValue = 1.0;
             await drain(t);
-            await t.runAsync(() => app.sessions.cancel(h.key));
+            final cancelButton = find.byKey(
+              const ValueKey('activeTimerCancelButton'),
+            );
+            await t.ensureVisible(cancelButton);
             await drain(t);
+            await t.tap(cancelButton);
+            await t.pumpAndSettle();
+
+            final dismissButton = find.descendant(
+              of: find.byType(AlertDialog),
+              matching: find.byType(TextButton),
+            );
+            final confirmButton = find.descendant(
+              of: find.byType(AlertDialog),
+              matching: find.byType(FilledButton),
+            );
+            expect(
+              find.descendant(
+                of: dismissButton,
+                matching: find.text(expectedKeepLabel),
+              ),
+              findsOneWidget,
+              reason: '${mode.name} ${locale.toLanguageTag()}',
+            );
+            expect(
+              find.descendant(
+                of: confirmButton,
+                matching: find.text(expectedConfirmLabel),
+              ),
+              findsOneWidget,
+              reason: '${mode.name} ${locale.toLanguageTag()}',
+            );
+
+            await t.tap(dismissButton);
+            await t.pumpAndSettle();
+            expect(app.sessions.active, isNotNull);
+            expect(
+              find.byKey(const ValueKey('activeTimerResumeCard')),
+              findsOneWidget,
+            );
+
+            await t.tap(cancelButton);
+            await t.pumpAndSettle();
+            await t.tap(confirmButton);
+            await drain(t);
+            expect(app.sessions.active, isNull);
+            expect(
+              find.byKey(const ValueKey('activeTimerResumeCard')),
+              findsNothing,
+            );
           }
         } finally {
           await finish(t);

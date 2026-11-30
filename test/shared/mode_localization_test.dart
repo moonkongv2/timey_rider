@@ -59,6 +59,40 @@ void main() {
       expect(mealtime.avatarSetup.privacyNote, daily.avatarSetup.privacyNote);
       expect(mealtime.avatarSetup.uploadButton, daily.avatarSetup.uploadButton);
       expect(
+        mealtime.home.activeTimerCancelButton,
+        daily.home.activeTimerCancelButton,
+      );
+      expect(
+        mealtime.home.activeTimerKeepButton,
+        daily.home.activeTimerKeepButton,
+      );
+      expect(daily.home.activeTimerCancelButton, isNot(daily.common.cancel));
+      expect(daily.home.activeTimerKeepButton, isNot(daily.common.cancel));
+      expect(
+        daily.home.activeTimerKeepButton,
+        isNot(daily.home.activeTimerCancelButton),
+      );
+      expect(
+        daily.home.activeTimerKeepButton,
+        isNot(daily.home.activeTimerResumeButton),
+      );
+      expect(
+        mealtime.home.activeTimerCancelButton,
+        isNot(mealtime.common.cancel),
+      );
+      expect(
+        mealtime.home.activeTimerKeepButton,
+        isNot(mealtime.common.cancel),
+      );
+      expect(
+        mealtime.home.activeTimerKeepButton,
+        isNot(mealtime.home.activeTimerCancelButton),
+      );
+      expect(
+        mealtime.home.activeTimerKeepButton,
+        isNot(mealtime.home.activeTimerResumeButton),
+      );
+      expect(
         mealtime.userGuide.whatIsYamyamItems.first,
         contains('Timey Rider'),
       );
@@ -76,6 +110,10 @@ void main() {
         texts.openPausedTimer,
         texts.chooseSticker,
         texts.timeIsUp,
+        daily.home.activeTimerKeepButton,
+        daily.home.activeTimerCancelButton,
+        mealtime.home.activeTimerKeepButton,
+        mealtime.home.activeTimerCancelButton,
         ...texts.sharedModesGuideItems,
         ...texts.timerExitGuideItems,
       ];

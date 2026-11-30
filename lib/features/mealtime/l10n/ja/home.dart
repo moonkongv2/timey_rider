@@ -28,7 +28,8 @@ class JaHomeTexts implements HomeTextSet {
   String get avatarInlineCustomState => 'お子さまの顔で走行中';
   String get activeTimerTitle => '進行中の食事タイマー';
   String get activeTimerResumeButton => '続ける';
-  String get activeTimerCancelButton => 'キャンセル';
+  String get activeTimerKeepButton => 'タイマーを残す';
+  String get activeTimerCancelButton => 'タイマーをキャンセル';
   String get activeTimerCancelDialogTitle => '進行中のタイマーをキャンセルしますか？';
   String get activeTimerCancelDialogMessage => 'キャンセルすると、この食事タイマーは記録されません。';
   String get activeTimerNewTimerDialogTitle => '進行中のタイマーがあります';

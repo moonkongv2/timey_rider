@@ -28,7 +28,8 @@ class EsHomeTexts implements HomeTextSet {
   String get avatarInlineCustomState => 'El peque va a bordo';
   String get activeTimerTitle => 'Temporizador de comida en curso';
   String get activeTimerResumeButton => 'Continuar';
-  String get activeTimerCancelButton => 'Cancelar';
+  String get activeTimerKeepButton => 'Mantener';
+  String get activeTimerCancelButton => 'Cancelar temporizador';
   String get activeTimerCancelDialogTitle =>
       '¿Cancelar el temporizador en curso?';
   String get activeTimerCancelDialogMessage =>

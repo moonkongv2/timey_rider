@@ -15,7 +15,7 @@ void main() {
   setUp(resetMealTestServices);
 
   testWidgets(
-    'Standalone mealtime home dismiss preserves session and confirm clears it',
+    'Standalone mealtime home dialog shows distinct keep/cancel actions and preserves or clears session across locales',
     (tester) async {
       tester.view.physicalSize = const Size(390, 844);
       tester.view.devicePixelRatio = 1.0;
@@ -25,76 +25,113 @@ void main() {
 
       final now = DateTime(2026, 6, 10, 12, 10);
       final store = MemoryMealSessions();
-      await store.save(
-        ActiveMealTimerSession(
-          sessionId: 'meal-active-session',
-          startedAt: DateTime(2026, 6, 10, 12),
-          config: MealTimerConfig.defaults().copyWith(childName: '지율'),
-          state: ActiveMealTimerSessionState.running,
-        ),
-      );
 
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: AppTheme.light(),
-          locale: const Locale('en'),
-          supportedLocales: AppTexts.supportedLocales,
-          localizationsDelegates: GlobalMaterialLocalizations.delegates,
-          home: HomeScreen(
+      for (final locale in AppTexts.supportedLocales) {
+        final texts = AppTexts.forLocale(locale);
+        await store.save(
+          ActiveMealTimerSession(
+            sessionId: 'meal-active-session-${locale.toLanguageTag()}',
+            startedAt: DateTime(2026, 6, 10, 12),
             config: MealTimerConfig.defaults().copyWith(childName: '지율'),
-            mealProgressService: TestMealProgressService(),
-            activeSessionStore: store,
-            onConfigChanged: (_) {},
-            now: () => now,
+            state: ActiveMealTimerSessionState.running,
           ),
-        ),
-      );
-      for (int i = 0; i < 6; i++) {
-        await tester.pump(const Duration(milliseconds: 100));
-      }
+        );
 
-      final cancelButton = find.byKey(
-        const ValueKey('activeTimerCancelButton'),
-      );
-      expect(
-        find.byKey(const ValueKey('activeTimerResumeCard')),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(of: cancelButton, matching: find.text('Cancel')),
-        findsOneWidget,
-      );
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.light(),
+            locale: locale,
+            supportedLocales: AppTexts.supportedLocales,
+            localizationsDelegates: GlobalMaterialLocalizations.delegates,
+            home: HomeScreen(
+              config: MealTimerConfig.defaults().copyWith(childName: '지율'),
+              mealProgressService: TestMealProgressService(),
+              activeSessionStore: store,
+              onConfigChanged: (_) {},
+              now: () => now,
+            ),
+          ),
+        );
+        for (int i = 0; i < 6; i++) {
+          await tester.pump(const Duration(milliseconds: 100));
+        }
 
-      await tester.tap(cancelButton);
-      await tester.pumpAndSettle();
+        final cancelButton = find.byKey(
+          const ValueKey('activeTimerCancelButton'),
+        );
+        expect(
+          find.byKey(const ValueKey('activeTimerResumeCard')),
+          findsOneWidget,
+          reason: locale.toLanguageTag(),
+        );
+        expect(
+          find.descendant(
+            of: cancelButton,
+            matching: find.text(texts.common.cancel),
+          ),
+          findsOneWidget,
+          reason: locale.toLanguageTag(),
+        );
 
-      expect(find.text('Cancel the timer in progress?'), findsOneWidget);
-      await tester.tap(
-        find.descendant(
+        await tester.tap(cancelButton);
+        await tester.pumpAndSettle();
+
+        expect(
+          find.text(texts.home.activeTimerCancelDialogTitle),
+          findsOneWidget,
+          reason: locale.toLanguageTag(),
+        );
+        final dismissButton = find.descendant(
           of: find.byType(AlertDialog),
           matching: find.byType(TextButton),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      expect(await store.load(), isNotNull);
-      expect(
-        find.byKey(const ValueKey('activeTimerResumeCard')),
-        findsOneWidget,
-      );
-
-      await tester.tap(cancelButton);
-      await tester.pumpAndSettle();
-      await tester.tap(
-        find.descendant(
+        );
+        final confirmButton = find.descendant(
           of: find.byType(AlertDialog),
           matching: find.byType(FilledButton),
-        ),
-      );
-      await tester.pumpAndSettle();
+        );
+        expect(
+          find.descendant(
+            of: dismissButton,
+            matching: find.text(texts.home.activeTimerKeepButton),
+          ),
+          findsOneWidget,
+          reason: locale.toLanguageTag(),
+        );
+        expect(
+          find.descendant(
+            of: confirmButton,
+            matching: find.text(texts.home.activeTimerCancelButton),
+          ),
+          findsOneWidget,
+          reason: locale.toLanguageTag(),
+        );
 
-      expect(await store.load(), isNull);
-      expect(find.byKey(const ValueKey('activeTimerResumeCard')), findsNothing);
+        await tester.tap(dismissButton);
+        await tester.pumpAndSettle();
+
+        expect(
+          await store.load(),
+          isNotNull,
+          reason: locale.toLanguageTag(),
+        );
+        expect(
+          find.byKey(const ValueKey('activeTimerResumeCard')),
+          findsOneWidget,
+          reason: locale.toLanguageTag(),
+        );
+
+        await tester.tap(cancelButton);
+        await tester.pumpAndSettle();
+        await tester.tap(confirmButton);
+        await tester.pumpAndSettle();
+
+        expect(await store.load(), isNull, reason: locale.toLanguageTag());
+        expect(
+          find.byKey(const ValueKey('activeTimerResumeCard')),
+          findsNothing,
+          reason: locale.toLanguageTag(),
+        );
+      }
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump();
     },

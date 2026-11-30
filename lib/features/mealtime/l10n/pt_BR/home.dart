@@ -29,7 +29,8 @@ class PtBrHomeTexts implements HomeTextSet {
   String get avatarInlineCustomState => 'Criança a bordo';
   String get activeTimerTitle => 'Timer de refeição em andamento';
   String get activeTimerResumeButton => 'Continuar';
-  String get activeTimerCancelButton => 'Cancelar';
+  String get activeTimerKeepButton => 'Manter timer';
+  String get activeTimerCancelButton => 'Cancelar timer';
   String get activeTimerCancelDialogTitle => 'Cancelar o timer em andamento?';
   String get activeTimerCancelDialogMessage =>
       'Se cancelar, este timer de refeição não será salvo.';

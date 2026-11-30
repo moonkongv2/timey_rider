@@ -40,6 +40,7 @@ abstract interface class HomeTextSet {
   String get avatarInlineCustomState;
   String get activeTimerTitle;
   String get activeTimerResumeButton;
+  String get activeTimerKeepButton;
   String get activeTimerCancelButton;
   String get activeTimerCancelDialogTitle;
   String get activeTimerCancelDialogMessage;

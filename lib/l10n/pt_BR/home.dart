@@ -63,6 +63,7 @@ class PtBrHomeTexts implements HomeTextSet {
   String get avatarInlineCustomState => 'Rider personalizado pronto';
   String get activeTimerTitle => 'Há um timer em andamento';
   String get activeTimerResumeButton => 'Continuar';
+  String get activeTimerKeepButton => 'Manter timer';
   String get activeTimerCancelButton => 'Cancelar timer';
   String get activeTimerCancelDialogTitle => 'Cancelar o timer em andamento?';
   String get activeTimerCancelDialogMessage =>
