@@ -482,6 +482,9 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
     if (shared != null && shared.isReady) {
       return ModeSessionCard(
         owner: shared.sessions,
+        onRecovered: () {
+          if (mounted) _refreshHomeData();
+        },
         mode: AppMode.daily,
         builder: (context, session, handle, onOpen) => Padding(
           padding: const EdgeInsets.only(bottom: AppSpacing.xl),
@@ -562,15 +565,30 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
       return;
     }
 
+    final sessions = SharedAppScope.read(context)?.sessions;
+    final key = SessionKey(AppMode.daily, sessionId);
     try {
-      final sessions = SharedAppScope.read(context)?.sessions;
       if (sessions == null) {
         await widget.activeSessionStore.clear();
       } else {
-        await sessions.cancel(SessionKey(AppMode.daily, sessionId));
+        await sessions.cancel(key);
       }
-    } catch (_) {
-      if (mounted) showSessionSaveFailure(context);
+    } catch (error) {
+      if (mounted && (sessions == null || error is! StorageConflict)) {
+        showSessionSaveFailure(
+          context,
+          onRetry: sessions == null
+              ? null
+              : () {
+                  if (mounted &&
+                      ModalRoute.of(context)?.isCurrent == true &&
+                      sessions.active?.key == key &&
+                      !sessions.pending) {
+                    unawaited(_cancelActiveTimer(sessionId));
+                  }
+                },
+        );
+      }
     } finally {
       if (mounted) _refreshHomeData();
     }

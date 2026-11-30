@@ -69,7 +69,10 @@ void main() {
     motivationVideoEnabled: false,
   );
   Future<void> drain(WidgetTester t) => settleShared(t, () => true);
-  Future<void> mount(WidgetTester t) async {
+  Future<void> mount(
+    WidgetTester t, {
+    Future<LocalStateDatabase> Function(LocalStateDatabase)? openOnLaunch,
+  }) async {
     SharedPreferences.setMockInitialValues({'legacySentinel': 'preserve'});
     t.platformDispatcher.localeTestValue = const Locale('ko');
     t.platformDispatcher.localesTestValue = const [Locale('ko')];
@@ -113,8 +116,10 @@ void main() {
       clock = DateTime.utc(2026, 11, 15, 8);
       client = SharedTestPurchaseClient();
       alarm = _AuditAlarmAudio();
-      app = SharedAppController(
-        openDatabase: () async => db,
+      SharedAppController createApp(
+        Future<LocalStateDatabase> Function() openDatabase,
+      ) => SharedAppController(
+        openDatabase: openDatabase,
         documentsDirectory: () async => dir,
         purchaseClientFactory: () => client,
         restoreEventTimeout: const Duration(milliseconds: 20),
@@ -126,6 +131,7 @@ void main() {
               audio: alarm,
             ),
       );
+      app = createApp(() async => db);
       await app.initialize();
       await app.finishOnboarding();
       await app.finishMealtimeOnboarding();
@@ -139,6 +145,12 @@ void main() {
         ActiveMealTimerSession.encodeConfig(mealConfig),
         baseline: app.modeConfig(AppMode.mealtime),
       );
+      if (openOnLaunch != null) {
+        await app.close();
+        await client.close();
+        client = SharedTestPurchaseClient();
+        app = createApp(() => openOnLaunch(db));
+      }
     });
     await t.pumpWidget(
       TimeyRiderApp(
@@ -210,6 +222,51 @@ void main() {
       await finish(t);
     }
   }
+
+  testWidgets('selector retries initialization before enabling either mode', (
+    t,
+  ) async {
+    final release = Completer<void>();
+    var attempts = 0;
+    await mount(
+      t,
+      openOnLaunch: (db) async {
+        if (++attempts == 1)
+          throw StateError('injected initialization failure');
+        await release.future;
+        return db;
+      },
+    );
+    try {
+      final notice = find.byKey(const ValueKey('sessionInitializationRetry'));
+      final retry = find.descendant(
+        of: notice,
+        matching: find.byType(TextButton),
+      );
+      await settleShared(t, () => notice.evaluate().isNotEmpty);
+      for (final mode in AppMode.values) {
+        final card = find.byKey(ValueKey('selectMode_${mode.name}'));
+        expect(t.widget<Semantics>(card).properties.enabled, isFalse);
+      }
+      expect(attempts, 1);
+      final invoke = t.widget<TextButton>(retry).onPressed!;
+      invoke();
+      invoke();
+      await drain(t);
+      expect(attempts, 2);
+      expect(t.widget<TextButton>(retry).onPressed, isNull);
+      release.complete();
+      await settleShared(t, () => app.isReady);
+      await drain(t);
+      expect(notice, findsNothing);
+      await t.tap(find.byKey(const ValueKey('selectMode_daily')));
+      await drain(t);
+      expect(find.byType(daily.HomeScreen), findsOneWidget);
+    } finally {
+      if (!release.isCompleted) release.complete();
+      await finish(t);
+    }
+  });
 
   testWidgets('CD-13 disposing the selector clears its navigation reference', (
     t,
@@ -322,6 +379,93 @@ void main() {
     final resultType = mode == AppMode.daily
         ? daily.ResultScreen
         : meal.ResultScreen;
+    testWidgets('${mode.name} confirmed result retries only from its home', (
+      t,
+    ) async {
+      await auditWidget(t, () async {
+        final handle = await running(t, mode);
+        final store = mode == AppMode.daily ? db.daily : db.mealtime;
+        db.onTransactionStage = (stage) {
+          if (stage == 'completionProgress') {
+            throw StateError('injected result write failure');
+          }
+        };
+        await t.runAsync(() async {
+          if (mode == AppMode.daily) {
+            final result = handle.daily!.complete().copyWith(
+              sessionId: handle.key.sessionId,
+              receiveSticker: true,
+            );
+            final activeStore = CoordinatedDailyStore(app.sessions);
+            await activeStore.savePendingResult(
+              PendingActivityResult(
+                session: handle.dailySnapshot(),
+                result: result,
+              ),
+            );
+            await activeStore.updatePendingResultIfSessionMatches(
+              handle.key.sessionId,
+              result,
+            );
+          } else {
+            final result = handle.meal!
+                .complete(mealCompleted: true)
+                .copyWith(sessionId: handle.key.sessionId);
+            await CoordinatedMealStore(
+              app.sessions,
+            ).save(handle.mealSnapshot().copyWith(pendingCompletion: result));
+          }
+          await expectLater(
+            app.sessions.retryRecovery(expectedKey: handle.key),
+            throwsStateError,
+          );
+        });
+        expect(app.sessions.active?.pendingResult?['confirmed'], isTrue);
+        expect(await store.outcome(handle.key.sessionId), isNull);
+
+        final notice = find.byKey(ValueKey(handle.key));
+        expect(notice, findsNothing);
+        unawaited(
+          app.navigation!.selectMode(
+            mode == AppMode.daily ? AppMode.mealtime : AppMode.daily,
+          ),
+        );
+        await drain(t);
+        expect(notice, findsNothing);
+        await t.tap(find.byKey(const ValueKey('switchModeButton')));
+        await drain(t);
+        final retry = find.descendant(
+          of: notice,
+          matching: find.byType(TextButton),
+        );
+        await t.ensureVisible(retry);
+        await t.tap(retry);
+        await drain(t);
+        expect(notice, findsOneWidget);
+        expect(await store.outcome(handle.key.sessionId), isNull);
+
+        db.onTransactionStage = null;
+        await t.tap(retry);
+        await drain(t);
+        expect(notice, findsNothing);
+        expect(app.sessions.active, isNull);
+        expect(
+          (await store.outcome(handle.key.sessionId))?.status,
+          OutcomeStatus.completed,
+        );
+        await t.runAsync(() => app.sessions.retryRecovery());
+        if (mode == AppMode.daily) {
+          final snapshot = (await t.runAsync(app.dailyProgress.loadSnapshot))!;
+          expect(snapshot.history.single.id, handle.key.sessionId);
+          expect(snapshot.inventory, hasLength(1));
+        } else {
+          final snapshot = (await t.runAsync(app.mealProgress.loadSnapshot))!;
+          expect(snapshot.history.single.id, handle.key.sessionId);
+          expect(snapshot.inventory, hasLength(1));
+        }
+      });
+    });
+
     testWidgets('CD-11 ${mode.name} restart uses the latest entitled profile', (
       t,
     ) async {
@@ -700,7 +844,7 @@ void main() {
 
       expect((await db.loadSession()).active?.key, replacement.key);
       expect(await db.daily.outcome(replacement.key.sessionId), isNull);
-      expect(find.byType(SnackBar), findsOneWidget);
+      expect(find.byType(SnackBar), findsNothing);
     });
   });
 
@@ -1177,6 +1321,40 @@ void main() {
         },
       );
     }
+
+    testWidgets('${mode.name} failed pause stays on timer and retries pause', (
+      t,
+    ) async {
+      await auditWidget(t, () async {
+        final handle = await running(t, mode);
+        unawaited(reviewUnifiedSession(context(t), handle.key));
+        await drain(t);
+
+        sessions.writeFailure = StateError('injected pause save failure');
+        final pause = mode == AppMode.daily
+            ? t
+                  .widget<daily_controls.TimerControlBar>(
+                    find.byType(daily_controls.TimerControlBar),
+                  )
+                  .onPauseResume!
+            : t
+                  .widget<meal_controls.TimerControlBar>(
+                    find.byType(meal_controls.TimerControlBar),
+                  )
+                  .onPauseResume!;
+        pause();
+        await drain(t);
+        expect(app.sessions.active?.phase, SessionPhase.running);
+        expect(find.byKey(const ValueKey('timerHomeButton')), findsOneWidget);
+
+        sessions.writeFailure = null;
+        await t.tap(find.byType(SnackBarAction));
+        await drain(t);
+        expect(app.sessions.active?.key, handle.key);
+        expect(app.sessions.active?.phase, SessionPhase.paused);
+        expect(find.byType(SnackBarAction), findsNothing);
+      });
+    });
 
     testWidgets('${mode.name} exit preserves a durable paused session', (
       t,

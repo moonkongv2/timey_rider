@@ -4,6 +4,7 @@ import '../app_mode.dart';
 import '../services/vehicle_pack_purchase_controller.dart';
 import '../shared/profile/shared_app_scope.dart';
 import '../shared/l10n/mode_texts.dart';
+import '../shared/session/session_recovery_notice.dart';
 import '../shared/widgets/mode_brand_header.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
@@ -74,6 +75,22 @@ class ModeSelectionScreen extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: wide ? 28 : 20),
+                if (owner != null && !owner.isReady && owner.error != null)
+                  SessionRecoveryNotice(
+                    key: const ValueKey('sessionInitializationRetry'),
+                    onRetry: owner.initialize,
+                  ),
+                if (owner != null && owner.isReady)
+                  ListenableBuilder(
+                    listenable: owner.sessions,
+                    builder: (context, _) =>
+                        owner.sessions.needsUnscopedRecovery
+                        ? SessionRecoveryNotice(
+                            key: const ValueKey('sessionUnscopedRecoveryRetry'),
+                            onRetry: owner.sessions.retryRecovery,
+                          )
+                        : const SizedBox.shrink(),
+                  ),
                 if (wide)
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,

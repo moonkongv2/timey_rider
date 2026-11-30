@@ -42,6 +42,7 @@ class ActiveSessionCoordinator extends ChangeNotifier {
   // Null means the platform state is unknown after a failed audio command.
   bool? _alarmPlaying = false;
   bool _reloading = false;
+  bool _reloadFailed = false;
   bool _arrivalQueued = false;
   Future<void> _audioCommands = Future.value();
   Object? error;
@@ -50,6 +51,7 @@ class ActiveSessionCoordinator extends ChangeNotifier {
   SessionEnvelope? get active => _snapshot.active;
   int get revision => _snapshot.revision;
   bool get isTimerVisible => _handle?._visible ?? false;
+  bool get needsUnscopedRecovery => _reloadFailed && error is! StorageConflict;
   bool get pending => active?.pendingResult != null;
   Future<void> get pendingCommands => _commands;
 
@@ -69,6 +71,7 @@ class ActiveSessionCoordinator extends ChangeNotifier {
         try {
           await _reload(restore: true);
         } catch (reloadFailure) {
+          _reloadFailed = true;
           debugPrint('Unable to reload session after failure: $reloadFailure');
           if (!_disposed) notifyListeners();
         }
@@ -83,9 +86,12 @@ class ActiveSessionCoordinator extends ChangeNotifier {
     await _recoverConfirmed();
   });
 
-  Future<void> _recoverConfirmed() async {
+  Future<void> _recoverConfirmed({SessionKey? expectedKey}) async {
     final session = (await database.loadSession()).active;
-    if (session?.pendingResult?['confirmed'] != true) return;
+    if (session?.pendingResult?['confirmed'] != true ||
+        (expectedKey != null && session?.key != expectedKey)) {
+      return;
+    }
     if (session!.key.mode == AppMode.mealtime) {
       final meal = decodeMealSession(session, avatarImages: avatars);
       await LocalMealProgressService(database, avatars).recordMealResult(
@@ -107,7 +113,8 @@ class ActiveSessionCoordinator extends ChangeNotifier {
     }
   }
 
-  Future<void> retryRecovery() => command(_recoverConfirmed);
+  Future<void> retryRecovery({SessionKey? expectedKey}) =>
+      command(() => _recoverConfirmed(expectedKey: expectedKey));
 
   Future<void> _reload({bool restore = false}) async {
     _reloading = true;
@@ -128,6 +135,7 @@ class ActiveSessionCoordinator extends ChangeNotifier {
       }
       _snapshot = snapshot;
       outcomes = unreadOutcomes;
+      _reloadFailed = false;
       if (!replaceHandle && restore && session != null && !pending) {
         _handle?._restore(session);
       }

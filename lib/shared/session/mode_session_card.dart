@@ -9,6 +9,7 @@ import '../profile/shared_app_scope.dart';
 import '../storage/storage_models.dart';
 import 'active_session_coordinator.dart';
 import 'session_navigation.dart';
+import 'session_recovery_notice.dart';
 import 'session_texts.dart';
 
 class ModeSessionCard extends StatelessWidget {
@@ -17,10 +18,12 @@ class ModeSessionCard extends StatelessWidget {
     required this.owner,
     required this.mode,
     required this.builder,
+    required this.onRecovered,
   });
 
   final ActiveSessionCoordinator owner;
   final AppMode mode;
+  final VoidCallback onRecovered;
   final Widget Function(
     BuildContext context,
     SessionEnvelope session,
@@ -49,9 +52,20 @@ class ModeSessionCard extends StatelessWidget {
           : null;
       final pending = session.pendingResult;
       if (pending == null) return builder(context, session, handle, open);
-      if (mode != AppMode.daily || pending['confirmed'] == true) {
-        return const SizedBox.shrink();
+      if (pending['confirmed'] == true) {
+        return Padding(
+          padding: const EdgeInsets.only(bottom: AppSpacing.xl),
+          child: SessionRecoveryNotice(
+            key: ValueKey(key),
+            onRetry: () async {
+              if (owner.active?.key != key) return;
+              await owner.retryRecovery(expectedKey: key);
+              if (owner.active?.key != key) onRecovered();
+            },
+          ),
+        );
       }
+      if (mode != AppMode.daily) return const SizedBox.shrink();
       return Padding(
         padding: const EdgeInsets.only(bottom: AppSpacing.xl),
         child: Card(

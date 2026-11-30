@@ -56,11 +56,13 @@ void main() {
           })
           .then<Object?>((_) => null, onError: (Object error) => error);
       expect(factory.nextFailure, isNull);
+      expect(owner.needsUnscopedRecovery, isTrue);
 
       now = now.add(const Duration(minutes: 4));
       owner.refreshFromClock();
       await owner.pendingCommands;
       expect(reported, same(firstError));
+      expect(owner.needsUnscopedRecovery, isFalse);
       expect(
         (await database.loadSession()).active?.phase,
         SessionPhase.arrived,

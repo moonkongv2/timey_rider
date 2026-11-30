@@ -1,3 +1,4 @@
+import '../shared/storage/storage_models.dart';
 import '../shared/session/session_texts.dart';
 import '../shared/widgets/timer_home_button.dart';
 import '../shared/session/session_audio_lease.dart';
@@ -1150,7 +1151,7 @@ class _TimerScreenState extends State<TimerScreen>
       setState(() => _exitInFlight = true);
       try {
         final saved = await _persistActiveSession(forExit: true);
-        if (!mounted || !isCurrent()) return;
+        if (!isCurrent() || saved == TimerSessionSaveResult.conflict) return;
         if (saved == TimerSessionSaveResult.busy) {
           ScaffoldMessenger.of(
             context,
@@ -1602,6 +1603,7 @@ class _TimerScreenState extends State<TimerScreen>
 
   Future<TimerSessionSaveResult> _persistActiveSession({
     bool forExit = false,
+    bool? retryPaused,
   }) async {
     final handle = widget.sessionHandle;
     if (forExit &&
@@ -1623,8 +1625,24 @@ class _TimerScreenState extends State<TimerScreen>
       await _activeSessionStore.save(session);
       return TimerSessionSaveResult.saved;
     } catch (error, stackTrace) {
+      if (error is StorageConflict && handle != null) {
+        return TimerSessionSaveResult.conflict;
+      }
       if (!forExit && handle != null && mounted) {
-        showSessionSaveFailure(context);
+        showSessionSaveFailure(
+          context,
+          onRetry: () {
+            if (!mounted ||
+                ModalRoute.of(context)?.isCurrent != true ||
+                handle.owner.active?.key != handle.key ||
+                !handle.isCurrentView(_sessionGeneration!)) {
+              return;
+            }
+            if (retryPaused == true) _controller.pause();
+            if (retryPaused == false) _controller.resume();
+            unawaited(_persistActiveSession(retryPaused: retryPaused));
+          },
+        );
       }
       debugPrint('Unable to save active activity timer session: $error');
       debugPrintStack(stackTrace: stackTrace);
@@ -1761,12 +1779,13 @@ class _TimerScreenState extends State<TimerScreen>
             return;
           }
           _cancelCourseOverviewPreview();
-          if (_controller.isPaused) {
+          final wasPaused = _controller.isPaused;
+          if (wasPaused) {
             _controller.resume();
           } else {
             _controller.pause();
           }
-          unawaited(_persistActiveSession());
+          unawaited(_persistActiveSession(retryPaused: !wasPaused));
         }
 
         final isAwaitingArrivalAcknowledgement =

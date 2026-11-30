@@ -1005,7 +1005,7 @@ class _TimerScreenState extends State<TimerScreen>
       setState(() => _exitInFlight = true);
       try {
         final saved = await _persistActiveSession(forExit: true);
-        if (!mounted || !isCurrent()) return;
+        if (!isCurrent() || saved == TimerSessionSaveResult.conflict) return;
         if (saved == TimerSessionSaveResult.busy) {
           ScaffoldMessenger.of(
             context,
@@ -1435,6 +1435,7 @@ class _TimerScreenState extends State<TimerScreen>
   bool _sessionSaveFailed = false;
   Future<TimerSessionSaveResult> _persistActiveSession({
     bool forExit = false,
+    bool? retryPaused,
   }) async {
     final handle = widget.sessionHandle;
     if (_isCompleting) return TimerSessionSaveResult.busy;
@@ -1455,6 +1456,9 @@ class _TimerScreenState extends State<TimerScreen>
       }
       return TimerSessionSaveResult.saved;
     } catch (error) {
+      if (error is StorageConflict && handle != null) {
+        return TimerSessionSaveResult.conflict;
+      }
       if (forExit || !mounted) return TimerSessionSaveResult.failed;
       if (widget.sessionHandle == null) _controller.pause();
       setState(() => _sessionSaveFailed = true);
@@ -1466,7 +1470,19 @@ class _TimerScreenState extends State<TimerScreen>
           duration: const Duration(days: 1),
           action: SnackBarAction(
             label: texts.common.retry,
-            onPressed: () => unawaited(_persistActiveSession()),
+            onPressed: () {
+              if (handle != null) {
+                if (!mounted ||
+                    ModalRoute.of(context)?.isCurrent != true ||
+                    handle.owner.active?.key != handle.key ||
+                    !handle.isCurrentView(_sessionGeneration!)) {
+                  return;
+                }
+                if (retryPaused == true) _controller.pause();
+                if (retryPaused == false) _controller.resume();
+              }
+              unawaited(_persistActiveSession(retryPaused: retryPaused));
+            },
           ),
         ),
       );
@@ -1748,12 +1764,13 @@ class _TimerScreenState extends State<TimerScreen>
             return;
           }
           _cancelCourseOverview();
-          if (_controller.isPaused) {
+          final wasPaused = _controller.isPaused;
+          if (wasPaused) {
             _controller.resume();
           } else {
             _controller.pause();
           }
-          unawaited(_persistActiveSession());
+          unawaited(_persistActiveSession(retryPaused: !wasPaused));
         }
 
         final isScreenLandscape =

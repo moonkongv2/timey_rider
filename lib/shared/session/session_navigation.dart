@@ -26,7 +26,7 @@ import 'presentation_lease.dart';
 import 'session_texts.dart';
 import '../widgets/session_banner_actions.dart';
 
-enum TimerSessionSaveResult { saved, noSnapshot, busy, failed }
+enum TimerSessionSaveResult { saved, noSnapshot, busy, conflict, failed }
 
 void showSessionSaveFailure(BuildContext context, {VoidCallback? onRetry}) =>
     ScaffoldMessenger.of(context).showSnackBar(
@@ -83,7 +83,11 @@ Future<bool> startUnifiedTimer(
           TextButton(
             key: const ValueKey('sessionReview'),
             onPressed: () => Navigator.pop(dialog, 'review'),
-            child: Text(texts.resumeAction(before)),
+            child: Text(
+              before.pendingResult?['confirmed'] == true
+                  ? AppTexts.of(dialog).common.retry
+                  : texts.resumeAction(before),
+            ),
           ),
           if (before.pendingResult == null)
             FilledButton(
@@ -124,8 +128,28 @@ Future<bool> startUnifiedTimer(
       replacing: replacing,
       expectedRevision: revision,
     );
+  } on StorageConflict {
+    return false;
   } catch (_) {
-    if (context.mounted) showSessionSaveFailure(context);
+    if (context.mounted) {
+      showSessionSaveFailure(
+        context,
+        onRetry: () {
+          if (!context.mounted || ModalRoute.of(context)?.isCurrent == false) {
+            return;
+          }
+          unawaited(
+            startUnifiedTimer(
+              context,
+              mode,
+              config,
+              reuseCourseWithLatestProfile: reuseCourseWithLatestProfile,
+              onReserved: onReserved,
+            ),
+          );
+        },
+      );
+    }
     return false;
   }
   try {
@@ -221,7 +245,8 @@ Future<void> reviewUnifiedSession(
     }
     if (owner.active?.key == key &&
         owner.active!.pendingResult?['confirmed'] == true) {
-      await owner.retryRecovery();
+      await owner.retryRecovery(expectedKey: key);
+      if (onlyIfActive) return;
     }
     final store = key.mode == AppMode.daily
         ? app.database.daily
@@ -323,8 +348,21 @@ Future<void> reviewUnifiedSession(
         isCurrent: isCurrent,
       );
     }
+  } on StorageConflict {
+    // The coordinator reloaded the session.
   } catch (_) {
-    if (context.mounted) showSessionSaveFailure(context);
+    if (isCurrent()) {
+      showSessionSaveFailure(
+        context,
+        onRetry: () {
+          if (isCurrent()) {
+            unawaited(
+              reviewUnifiedSession(context, key, onlyIfActive: onlyIfActive),
+            );
+          }
+        },
+      );
+    }
   }
 }
 
@@ -343,19 +381,6 @@ class GlobalSessionBanner extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     children: [
       Expanded(child: child),
-      if (!app.isReady && app.error != null)
-        Material(
-          child: SessionBannerActions(
-            actions: [
-              TextButton(
-                key: const ValueKey('sessionRecoveryRetry'),
-                onPressed: () =>
-                    unawaited(app.initialize().catchError((Object _) {})),
-                child: Text(SessionTexts(context).saveError),
-              ),
-            ],
-          ),
-        ),
       if (app.isReady)
         AnimatedBuilder(
           animation: Listenable.merge([
@@ -364,21 +389,6 @@ class GlobalSessionBanner extends StatelessWidget {
           ]),
           builder: (context, _) {
             final owner = app.sessions;
-            if (owner.error != null && owner.error is! StorageConflict) {
-              return Material(
-                child: SessionBannerActions(
-                  actions: [
-                    TextButton(
-                      key: const ValueKey('sessionCommandRetry'),
-                      onPressed: () => unawaited(
-                        owner.retryRecovery().catchError((Object _) {}),
-                      ),
-                      child: Text(SessionTexts(context).saveError),
-                    ),
-                  ],
-                ),
-              );
-            }
             final active = owner.active;
             final navigationBusy =
                 app.purchases.state.status ==
