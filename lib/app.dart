@@ -1,5 +1,4 @@
 import 'navigation/unified_mode_shell.dart';
-import 'shared/session/session_navigation.dart';
 import 'shared/session/session_alarm_notice.dart';
 import 'dart:async';
 
@@ -267,12 +266,7 @@ class _TimeyRiderAppState extends State<TimeyRiderApp>
                     child: Stack(
                       fit: StackFit.expand,
                       children: [
-                        GlobalSessionBanner(
-                          app: shared,
-                          contextForNavigation: () =>
-                              _navigatorKey.currentState?.overlay?.context,
-                          child: navigator!,
-                        ),
+                        navigator!,
                         if (shared.isReady)
                           Positioned(
                             top: 0,

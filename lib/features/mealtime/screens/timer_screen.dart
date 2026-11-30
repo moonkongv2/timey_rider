@@ -1005,7 +1005,11 @@ class _TimerScreenState extends State<TimerScreen>
       setState(() => _exitInFlight = true);
       try {
         final saved = await _persistActiveSession(forExit: true);
-        if (!isCurrent() || saved == TimerSessionSaveResult.conflict) return;
+        if (!mounted ||
+            !isCurrent() ||
+            saved == TimerSessionSaveResult.conflict) {
+          return;
+        }
         if (saved == TimerSessionSaveResult.busy) {
           ScaffoldMessenger.of(
             context,
@@ -3040,6 +3044,21 @@ class _RemainingTimeCard extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final formattedRemaining = formatDuration(remaining);
 
+    final style = (isCompact ? textTheme.titleMedium : textTheme.titleLarge)
+        ?.copyWith(
+          color: AppColors.textStrong,
+          fontWeight: FontWeight.w900,
+          height: 1.04,
+        );
+    final labelText = Text(
+      label,
+      overflow: TextOverflow.ellipsis,
+      style: style,
+    );
+    final timeText = Text(formattedRemaining, style: style);
+    final spacing = isCompact ? AppSpacing.xs : AppSpacing.sm;
+    final largeText = MediaQuery.textScalerOf(context).scale(16) >= 24;
+
     return Semantics(
       label: semanticLabel,
       container: true,
@@ -3072,42 +3091,21 @@ class _RemainingTimeCard extends StatelessWidget {
                 ),
                 SizedBox(width: isCompact ? AppSpacing.sm : AppSpacing.md),
                 Flexible(
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Flexible(
-                        child: Text(
-                          label,
-                          overflow: TextOverflow.ellipsis,
-                          style:
-                              (isCompact
-                                      ? textTheme.titleMedium
-                                      : textTheme.titleLarge)
-                                  ?.copyWith(
-                                    color: AppColors.textStrong,
-                                    fontWeight: FontWeight.w900,
-                                    height: 1.04,
-                                  ),
+                  child: largeText
+                      ? Wrap(
+                          spacing: spacing,
+                          runSpacing: spacing,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [labelText, timeText],
+                        )
+                      : Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Flexible(child: labelText),
+                            SizedBox(width: spacing),
+                            timeText,
+                          ],
                         ),
-                      ),
-                      SizedBox(
-                        width: isCompact ? AppSpacing.xs : AppSpacing.sm,
-                      ),
-                      Text(
-                        formattedRemaining,
-                        style:
-                            (isCompact
-                                    ? textTheme.titleMedium
-                                    : textTheme.titleLarge)
-                                ?.copyWith(
-                                  color: AppColors.textStrong,
-                                  fontWeight: FontWeight.w900,
-                                  height: 1.04,
-                                ),
-                      ),
-                    ],
-                  ),
                 ),
               ],
             ),

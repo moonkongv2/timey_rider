@@ -27,14 +27,12 @@ class PtBrModeTexts implements ModeTextSet {
       "Voltar ao início sem cancelar o temporizador";
   String get wait => "Aguarde um instante.";
   String get active => "Já há um temporizador ativo";
-  String get review => "Ver temporizador ou resultado";
   String get openTimer => "Abrir cronômetro";
   String get openPausedTimer => "Abrir cronômetro pausado";
   String get chooseSticker => "Escolher um adesivo";
   String get timeIsUp => "O tempo acabou";
   String get replace => "Cancelar e iniciar outro";
   String get stay => "Ficar aqui";
-  String get arrived => "O tempo acabou. Confira o resultado.";
   String get mute => "Silenciar alarme";
   String get saveError => "Não foi possível salvar. Tente novamente.";
   String get sharedModesGuideTitle => "Dois modos, um só Timey Rider";
@@ -47,13 +45,9 @@ class PtBrModeTexts implements ModeTextSet {
 
   List<String> get timerExitGuideItems => const [
     "Toque em Início no temporizador para voltar à tela inicial do modo sem cancelar.",
-    "Se estiver em andamento, o tempo continua passando. Se estiver pausado, continua pausado. Abra novamente pelo aviso compartilhado do temporizador.",
+    "Se estiver em andamento, o tempo continua passando. Se estiver pausado, continua pausado. Você pode reabrir o cronômetro na tela inicial daquele modo.",
     "Se não for possível salvar, você fica na tela do temporizador. Tente novamente pela mensagem de erro. Sair não marca um resultado pendente como conferido.",
   ];
-
-  String results(int count) => count == 1
-      ? "1 resultado para conferir"
-      : "$count resultados para conferir";
 
   String switchTo(String mode) => "Mudar para $mode";
 

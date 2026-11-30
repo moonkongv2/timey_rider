@@ -1,7 +1,6 @@
 import '../../l10n/app_texts.dart';
 import '../storage/sqlite_activity_progress_service.dart';
 import '../../services/vehicle_pack_purchase_controller.dart';
-import '../../navigation/app_route_observer.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../app_mode.dart';
@@ -24,7 +23,6 @@ import 'active_session_coordinator.dart';
 import 'coordinated_services.dart';
 import 'presentation_lease.dart';
 import 'session_texts.dart';
-import '../widgets/session_banner_actions.dart';
 
 enum TimerSessionSaveResult { saved, noSnapshot, busy, conflict, failed }
 
@@ -72,7 +70,11 @@ Future<bool> startUnifiedTimer(
     final choice = await showDialog<String>(
       context: context,
       builder: (dialog) => AlertDialog(
-        title: Text(texts.active),
+        title: Text(
+          before.pendingResult == null && before.phase == SessionPhase.arrived
+              ? texts.timeIsUp
+              : texts.active,
+        ),
         content: Text(texts.modeTitle(before.key.mode)),
         actions: [
           TextButton(
@@ -351,7 +353,7 @@ Future<void> reviewUnifiedSession(
   } on StorageConflict {
     // The coordinator reloaded the session.
   } catch (_) {
-    if (isCurrent()) {
+    if (context.mounted && isCurrent()) {
       showSessionSaveFailure(
         context,
         onRetry: () {
@@ -366,88 +368,8 @@ Future<void> reviewUnifiedSession(
   }
 }
 
-/// Above the Navigator so selector and both real homes see recoverable sessions.
-class GlobalSessionBanner extends StatelessWidget {
-  const GlobalSessionBanner({
-    super.key,
-    required this.app,
-    required this.contextForNavigation,
-    required this.child,
-  });
-  final SharedAppController app;
-  final BuildContext? Function() contextForNavigation;
-  final Widget child;
-  @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      Expanded(child: child),
-      if (app.isReady)
-        AnimatedBuilder(
-          animation: Listenable.merge([
-            app.sessions,
-            appRouteObserver.currentRoute,
-          ]),
-          builder: (context, _) {
-            final owner = app.sessions;
-            final active = owner.active;
-            final navigationBusy =
-                app.purchases.state.status ==
-                VehiclePackPurchaseStatus.purchaseInProgress;
-            final key = active?.key ?? owner.outcomes.firstOrNull?.key;
-            final routeName =
-                appRouteObserver.currentRoute.value?.settings.name ?? '';
-            final visible =
-                routeName.endsWith('/timer') || routeName.endsWith('/result');
-            if (key == null || visible) return const SizedBox.shrink();
-            final texts = SessionTexts(context);
-            return Material(
-              key: const ValueKey('globalSessionBanner'),
-              color: Theme.of(context).colorScheme.surfaceContainer,
-              child: SessionBannerActions(
-                actions: [
-                  TextButton(
-                    key: const ValueKey('sessionBannerReview'),
-                    onPressed: navigationBusy
-                        ? null
-                        : () {
-                            final c = contextForNavigation();
-                            if (c != null) {
-                              unawaited(reviewUnifiedSession(c, key));
-                            }
-                          },
-                    child: Text(
-                      '${texts.modeTitle(key.mode)} · ${active?.phase == SessionPhase.arrived ? texts.arrived : texts.review}',
-                    ),
-                  ),
-                  if (active != null && owner.outcomes.isNotEmpty)
-                    TextButton(
-                      key: const ValueKey('sessionBannerResults'),
-                      onPressed: navigationBusy
-                          ? null
-                          : () {
-                              final c = contextForNavigation();
-                              if (c != null) {
-                                unawaited(
-                                  reviewUnifiedSession(
-                                    c,
-                                    owner.outcomes.first.key,
-                                  ),
-                                );
-                              }
-                            },
-                      child: Text(texts.results(owner.outcomes.length)),
-                    ),
-                ],
-              ),
-            );
-          },
-        ),
-    ],
-  );
-}
-
 /// A back gesture closes a committed result explicitly. An unconfirmed Daily
-/// choice remains pending and recoverable. Failed acknowledgement keeps its banner.
+/// choice remains pending and recoverable.
 class UnifiedResultBoundary extends StatefulWidget {
   const UnifiedResultBoundary({
     super.key,

@@ -38,6 +38,7 @@ class ModeHomeHeader extends StatelessWidget {
                 VehiclePackPurchaseStatus.purchaseInProgress);
     final texts = ModeTexts.of(context);
     final wide = MediaQuery.sizeOf(context).width >= 760;
+    final largeText = MediaQuery.textScalerOf(context).scale(15) >= 22.5;
     Widget segment(AppMode target) {
       final selected = mode == target;
       return MergeSemantics(
@@ -139,7 +140,7 @@ class ModeHomeHeader extends StatelessWidget {
             ),
             child: LayoutBuilder(
               builder: (context, constraints) {
-                if (MediaQuery.textScalerOf(context).scale(15) >= 22.5) {
+                if (largeText) {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -166,8 +167,8 @@ class ModeHomeHeader extends StatelessWidget {
           namesRoute: true,
           child: Text(
             heading ?? texts.title(mode),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
+            maxLines: largeText ? null : 2,
+            overflow: largeText ? null : TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: wide ? 28 : 23,
               fontWeight: FontWeight.w800,

@@ -16,6 +16,9 @@ import 'package:timey_rider/features/mealtime/models/meal_timer_config.dart';
 import 'package:timey_rider/models/active_activity_timer_session.dart';
 import 'package:timey_rider/models/activity_timer_config.dart';
 import 'package:timey_rider/screens/timer_screen.dart' as daily;
+import 'package:timey_rider/screens/home_screen.dart' as daily;
+import 'package:timey_rider/features/mealtime/screens/home_screen.dart' as meal;
+import 'package:timey_rider/screens/mode_selection_screen.dart';
 import 'package:timey_rider/features/mealtime/screens/timer_screen.dart'
     as meal;
 import 'package:timey_rider/services/local_activity_progress_service.dart';
@@ -30,14 +33,16 @@ import 'package:timey_rider/l10n/app_texts.dart';
 import 'package:timey_rider/shared/session/coordinated_services.dart';
 import 'package:timey_rider/models/pending_activity_result.dart';
 import 'package:timey_rider/services/iap_purchase_client.dart';
+import 'package:timey_rider/services/vehicle_pack_purchase_controller.dart';
 import 'package:timey_rider/shared/widgets/mode_home_header.dart';
+import 'package:timey_rider/widgets/app/app_bouncy_button.dart';
 
 /// P6-d matrix over real mode homes and native Flutter/SQLite with an isolated
 /// fixture and fake store events. Store events and sound use test doubles; no real purchase.
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   testWidgets(
-    'P6-d native layout, text scaling, session banner and timer probes',
+    'P6-d native layout, text scaling, session actions and timer probes',
     (t) async {
       final docs = await getApplicationDocumentsDirectory();
       final output = Directory('${docs.path}/p6d_visual')..createSync();
@@ -113,7 +118,7 @@ void main() {
         await t.pump(const Duration(milliseconds: 16));
       }
 
-      Future<void> transition() async {
+      Future<void> transition({String? to}) async {
         await settle();
         for (var i = 0; i < 90; i++) {
           await t.pump(const Duration(milliseconds: 16));
@@ -122,6 +127,8 @@ void main() {
           );
           final route = appRouteObserver.currentRoute.value;
           if (route is TransitionRoute &&
+              route.isCurrent &&
+              (to == null || route.settings.name == to) &&
               route.animation?.isCompleted == true) {
             await settle();
             return;
@@ -188,7 +195,9 @@ void main() {
           'modeEntryAction_mealtime',
           'modeEntryAction_daily',
           'timerHomeButton',
-          'globalSessionBanner',
+          'activeTimerResumeButton',
+          'sessionChooseSticker',
+          'sessionAlarmMute',
         ]) {
           final target = find.byKey(ValueKey(key));
           if (target.evaluate().isNotEmpty) {
@@ -278,7 +287,7 @@ void main() {
           reason:
               '$current route=${appRouteObserver.currentRoute.value?.settings.name} modes=${t.widgetList<ModeHomeHeader>(find.byType(ModeHomeHeader)).map((h) => h.mode)}',
         );
-        await t.ensureVisible(target.first);
+        await Scrollable.ensureVisible(t.element(target.first), alignment: .5);
         await settle();
       }
 
@@ -483,8 +492,8 @@ void main() {
           await transition();
           await record('reducedMotion/daily');
           t.platformDispatcher.clearAccessibilityFeaturesTestValue();
-          // Simultaneous active timer and unacknowledged outcome stress all banner actions.
-          debugPrint('P6D_PHASE banner');
+          // A past result may coexist with an active timer or sticker choice.
+          debugPrint('P6D_PHASE session actions');
           final past = await owner.sessions.prepare(
             AppMode.mealtime,
             ActiveMealTimerSession.encodeConfig(mealConfig),
@@ -505,7 +514,9 @@ void main() {
           );
           final active = await owner.sessions.prepare(
             AppMode.daily,
-            ActiveActivityTimerSession.encodeConfig(dailyConfig),
+            ActiveActivityTimerSession.encodeConfig(
+              dailyConfig.copyWith(soundEnabled: true),
+            ),
           );
           gen = active.attach();
           await owner.sessions.begin(active, gen);
@@ -520,7 +531,6 @@ void main() {
             if (state == 'pending') {
               final result = active.daily!.complete().copyWith(
                 sessionId: active.key.sessionId,
-                receiveSticker: false,
               );
               finalIntent = PendingActivityResult(
                 session: active.dailySnapshot(),
@@ -542,10 +552,13 @@ void main() {
                     await choose(AppMode.mealtime);
                   }
                   if (screen == 'daily') {
-                    await seek(switcher, upward: true);
-                    await t.tap(switcher);
-                    await transition();
-                    await settle();
+                    final mealSwitch = find.descendant(
+                      of: find.byType(meal.HomeScreen),
+                      matching: switcher,
+                    );
+                    await seek(mealSwitch, upward: true);
+                    await t.tap(mealSwitch);
+                    await transition(to: '/mode/daily/home');
                   }
                   final before = (await database.loadSession()).active!;
                   if (state == 'busy') {
@@ -555,7 +568,29 @@ void main() {
                     await settle();
                   }
                   final id =
-                      'banner/$state/${locale.toLanguageTag()}/$view/$screen';
+                      'session/$state/${locale.toLanguageTag()}/$view/$screen';
+                  current = id;
+                  final page = find.byType(switch (screen) {
+                    'daily' => daily.HomeScreen,
+                    'mealtime' => meal.HomeScreen,
+                    _ => ModeSelectionScreen,
+                  });
+                  final resume = find.descendant(
+                    of: page,
+                    matching: find.byKey(
+                      const ValueKey('activeTimerResumeButton'),
+                    ),
+                  );
+                  final chooseSticker = find.descendant(
+                    of: page,
+                    matching: find.byKey(
+                      const ValueKey('sessionChooseSticker'),
+                    ),
+                  );
+                  final mute = find.byKey(const ValueKey('sessionAlarmMute'));
+                  if (screen == 'daily') {
+                    await seek(state == 'pending' ? chooseSticker : resume);
+                  }
                   await record(
                     id,
                     screenshot:
@@ -563,22 +598,31 @@ void main() {
                         view == 'phone320' &&
                         locale.languageCode == 'pt',
                   );
-                  final banner = find.byKey(
-                    const ValueKey('globalSessionBanner'),
-                  );
-                  expect(banner, findsOneWidget);
                   expect(
-                    t.getSize(banner).height,
-                    lessThanOrEqualTo(sizes[view]!.height * .4 + 1),
+                    resume,
+                    screen == 'daily' && state != 'pending'
+                        ? findsOneWidget
+                        : findsNothing,
+                    reason: id,
                   );
-                  final actions = [
-                    'sessionBannerReview',
-                    'sessionBannerResults',
-                    if (state == 'arrived') 'sessionBannerMute',
-                  ];
-                  for (final key in actions) {
-                    final action = find.byKey(ValueKey(key));
-                    await t.ensureVisible(action);
+                  expect(
+                    chooseSticker,
+                    screen == 'daily' && state == 'pending'
+                        ? findsOneWidget
+                        : findsNothing,
+                    reason: id,
+                  );
+                  expect(
+                    mute,
+                    state == 'arrived' ? findsOneWidget : findsNothing,
+                    reason: id,
+                  );
+                  for (final action in [resume, chooseSticker, mute]) {
+                    if (action.evaluate().isEmpty) continue;
+                    await Scrollable.ensureVisible(
+                      t.element(action),
+                      alignment: .55,
+                    );
                     await settle();
                     final r = t.getRect(action);
                     expect(r.height, greaterThanOrEqualTo(47.99));
@@ -586,26 +630,41 @@ void main() {
                       r.bottom,
                       lessThanOrEqualTo(sizes[view]!.height + 1),
                     );
+                    if (state != 'busy') {
+                      expect(action.hitTestable(), findsOneWidget);
+                    }
                   }
                   if (state == 'busy') {
                     if (screen != 'selector') {
                       expect(t.widget<TextButton>(switcher).onPressed, isNull);
                     }
-                    expect(
-                      t
-                          .widget<TextButton>(
-                            find.byKey(const ValueKey('sessionBannerReview')),
-                          )
-                          .onPressed,
-                      isNull,
-                    );
+                    if (screen == 'daily') {
+                      expect(
+                        t.widget<AppBouncyButton>(resume).onPressed,
+                        isNull,
+                      );
+                    }
                     client.emit(
                       sharedTestPurchase(
                         status: IapPurchaseStatus.canceled,
                         needsAck: false,
+                        purchaseId: id,
+                        storeTransactionId: id,
                       ),
                     );
-                    await settle();
+                    for (
+                      var i = 0;
+                      i < 40 &&
+                          owner.purchases.state.status ==
+                              VehiclePackPurchaseStatus.purchaseInProgress;
+                      i++
+                    ) {
+                      await settle();
+                    }
+                    expect(
+                      owner.purchases.state.status,
+                      isNot(VehiclePackPurchaseStatus.purchaseInProgress),
+                    );
                   }
                   final after = (await database.loadSession()).active!;
                   expect(after.key, before.key);
@@ -616,14 +675,18 @@ void main() {
               }
             }
           }
+          final result = finalIntent!.result.copyWith(receiveSticker: false);
+          await CoordinatedDailyStore(
+            owner.sessions,
+          ).updatePendingResultIfSessionMatches(active.key.sessionId, result);
           await owner.dailyProgress.recordActivityResult(
-            finalIntent!.result,
+            result,
             vehicleId: dailyConfig.vehicleId,
           );
           for (final outcome in owner.sessions.outcomes.toList()) {
             await owner.sessions.acknowledge(outcome);
           }
-        } // matrix and banner pass
+        } // matrix and session actions pass
         debugPrint('P6D_PHASE timer');
         await configure(
           const Locale('ko'),

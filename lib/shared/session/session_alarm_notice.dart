@@ -94,6 +94,11 @@ class _AlarmActionState extends State<_AlarmAction> {
                     ),
                     TextButton(
                       key: const ValueKey('sessionAlarmMute'),
+                      style: TextButton.styleFrom(
+                        foregroundColor: Theme.of(
+                          context,
+                        ).colorScheme.onSurface,
+                      ),
                       onPressed: _muting ? null : () => unawaited(_mute()),
                       child: Text(texts.mute),
                     ),

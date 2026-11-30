@@ -9,7 +9,14 @@ import 'package:timey_rider/app_mode.dart';
 import 'package:timey_rider/l10n/app_texts.dart';
 import 'package:timey_rider/shared/widgets/mode_home_header.dart';
 import 'package:timey_rider/shared/widgets/timer_home_button.dart';
-import 'package:timey_rider/shared/widgets/session_banner_actions.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import 'package:timey_rider/models/active_activity_timer_session.dart';
+import 'package:timey_rider/models/activity_timer_config.dart';
+import 'package:timey_rider/navigation/app_route_observer.dart';
+import 'package:timey_rider/services/timer_audio_service.dart';
+import 'package:timey_rider/shared/session/active_session_coordinator.dart';
+import 'package:timey_rider/shared/session/session_alarm_notice.dart';
+import 'package:timey_rider/shared/storage/local_state_database.dart';
 import 'package:timey_rider/shared/l10n/mode_texts.dart';
 import 'package:timey_rider/theme/app_colors.dart';
 import 'package:timey_rider/theme/app_theme.dart';
@@ -124,6 +131,54 @@ void main() {
     },
   );
 
+  testWidgets('large localized Daily headings wrap on a narrow home', (
+    t,
+  ) async {
+    t.view.devicePixelRatio = 1;
+    t.view.physicalSize = const Size(320, 568);
+    addTearDown(t.view.resetDevicePixelRatio);
+    addTearDown(t.view.resetPhysicalSize);
+    for (final locale in [const Locale('es'), const Locale('pt', 'BR')]) {
+      final heading = AppTexts.forLocale(
+        locale,
+      ).home.dailyActivitiesTitle('하루');
+      await t.pumpWidget(
+        MaterialApp(
+          locale: locale,
+          supportedLocales: AppTexts.supportedLocales,
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: TextScaler.linear(2)),
+            child: child!,
+          ),
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: ModeHomeHeader(
+                  mode: AppMode.daily,
+                  onSwitchMode: () {},
+                  heading: heading,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+
+      final paragraph = t.renderObject<RenderParagraph>(
+        find.descendant(
+          of: find.text(heading),
+          matching: find.byType(RichText),
+        ),
+      );
+      expect(paragraph.didExceedMaxLines, isFalse, reason: heading);
+    }
+  });
+
   for (final platform in [TargetPlatform.iOS, TargetPlatform.android]) {
     for (final locale in AppTexts.supportedLocales) {
       testWidgets(
@@ -196,74 +251,105 @@ void main() {
 
   for (final locale in AppTexts.supportedLocales) {
     testWidgets(
-      '${locale.toLanguageTag()} banner contrast, bounded height and all recovery actions',
+      '${locale.toLanguageTag()} alarm action is readable and keyboard accessible',
       (t) async {
-        final texts = ModeTexts.forLocale(locale);
         t.view.devicePixelRatio = 1;
+        t.view.physicalSize = const Size(320, 568);
         addTearDown(t.view.resetDevicePixelRatio);
         addTearDown(t.view.resetPhysicalSize);
-        for (final size in [
-          const Size(320, 568),
-          const Size(834, 1194),
-          const Size(1194, 834),
-        ]) {
-          t.view.physicalSize = size;
-          var taps = 0;
-          await t.pumpWidget(
-            MaterialApp(
-              key: ValueKey(size),
-              theme: AppTheme.light(),
-              builder: (context, child) => MediaQuery(
-                data: MediaQuery.of(
-                  context,
-                ).copyWith(textScaler: TextScaler.linear(2)),
-                child: child!,
-              ),
-              home: Column(
+        late LocalStateDatabase database;
+        late ActiveSessionCoordinator owner;
+        var clock = DateTime.utc(2026, 11, 30);
+        await t.runAsync(() async {
+          sqfliteFfiInit();
+          database = await LocalStateDatabase.open(
+            path: inMemoryDatabasePath,
+            factory: databaseFactoryFfiNoIsolate,
+          );
+          owner = ActiveSessionCoordinator(
+            database,
+            now: () => clock,
+            audio: const NoopTimerAudioService(),
+          );
+          final session = await owner.prepare(
+            AppMode.daily,
+            ActiveActivityTimerSession.encodeConfig(
+              ActivityTimerConfig.defaults().copyWith(soundEnabled: true),
+            ),
+          );
+          final generation = session.attach();
+          await owner.begin(session, generation);
+          session.detach(generation);
+          clock = clock.add(const Duration(hours: 1));
+          owner.refreshFromClock();
+          await owner.pendingCommands;
+        });
+        addTearDown(() async {
+          await owner.close();
+          await database.close();
+        });
+
+        final theme = AppTheme.light();
+        await t.pumpWidget(
+          MaterialApp(
+            locale: locale,
+            supportedLocales: AppTexts.supportedLocales,
+            localizationsDelegates: GlobalMaterialLocalizations.delegates,
+            navigatorObservers: [appRouteObserver],
+            theme: theme,
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: TextScaler.linear(2)),
+              child: Stack(
                 children: [
-                  const Expanded(child: Placeholder()),
-                  Material(
-                    child: SessionBannerActions(
-                      actions: [
-                        for (final label in [
-                          '${texts.mealtimeTitle} · ${texts.arrived}',
-                          texts.results(3),
-                          texts.mute,
-                        ])
-                          TextButton(
-                            onPressed: () => taps++,
-                            child: Text(label),
-                          ),
-                      ],
-                    ),
+                  child!,
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    child: SessionAlarmNotice(owner: owner),
                   ),
                 ],
               ),
             ),
-          );
-          await t.pumpAndSettle();
-          expect(t.takeException(), isNull);
-          final panel = find.byType(SessionBannerActions);
+            home: const Scaffold(),
+          ),
+        );
+        await t.pumpAndSettle();
+
+        final semantics = t.ensureSemantics();
+        try {
+          final button = find.byKey(const ValueKey('sessionAlarmMute'));
+          final label = ModeTexts.forLocale(locale).mute;
+          expect(t.getSemantics(button).label, contains(label));
+          expect(button.hitTestable(), findsOneWidget);
+          final bounds = t.getRect(button);
+          expect(bounds.height, greaterThanOrEqualTo(48));
+          expect(bounds.right, lessThanOrEqualTo(320));
+          final foreground = t
+              .widget<TextButton>(button)
+              .style!
+              .foregroundColor!
+              .resolve({})!;
           expect(
-            t.getSize(panel).height,
-            lessThanOrEqualTo(size.height * .4 + 1),
+            contrast(foreground, theme.colorScheme.surfaceContainerHigh),
+            greaterThanOrEqualTo(4.5),
           );
-          final buttons = find.byType(TextButton);
-          for (var i = 0; i < 3; i++) {
-            await t.ensureVisible(buttons.at(i));
-            await t.pumpAndSettle();
-            final foreground = TextButtonTheme.of(
-              t.element(buttons.at(i)),
-            ).style!.foregroundColor!.resolve({})!;
-            expect(
-              contrast(foreground, AppColors.white),
-              greaterThanOrEqualTo(4.5),
-            );
-            expect(t.getSize(buttons.at(i)).height, greaterThanOrEqualTo(48));
-            await t.tap(buttons.at(i));
-            await t.pumpAndSettle();
-          }
-          expect(taps, 3);
+          final focus = Focus.of(t.element(find.text(label)));
+          focus.requestFocus();
+          await t.pump();
+          expect(focus.hasPrimaryFocus, isTrue);
+          await t.runAsync(() async {
+            await t.sendKeyEvent(LogicalKeyboardKey.enter);
+            await owner.pendingCommands;
+          });
+          await t.pumpAndSettle();
+          expect(owner.active?.alarmAcknowledged, isTrue);
+          expect(button, findsNothing);
+          expect(t.takeException(), isNull);
+        } finally {
+          semantics.dispose();
         }
       },
     );

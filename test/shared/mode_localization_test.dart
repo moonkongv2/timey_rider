@@ -50,8 +50,6 @@ void main() {
           contains(texts.title(mode)),
         );
       }
-      expect(texts.results(7), contains('7'));
-      expect(texts.results(1), contains('1'));
       expect(daily.purchase.parentGateQuestion(7, 9), contains('7'));
       expect(daily.purchase.parentGateQuestion(7, 9), contains('9'));
       const price = r'R$ 9,90';
@@ -142,7 +140,8 @@ void main() {
               expect(session.home, texts.timerHome);
               expect(session.saveError, texts.saveError);
               expect(session.wait, texts.wait);
-              expect(session.results(7), texts.results(7));
+              expect(session.timeIsUp, texts.timeIsUp);
+              expect(session.openTimer, texts.openTimer);
               return Scaffold(
                 body: ListView(
                   children: [
@@ -256,7 +255,5 @@ void main() {
   test('unknown locale falls back to English; pt resolves Brazilian copy', () {
     expect(ModeTexts.forLocale(const Locale('fr')), same(ModeTexts.en));
     expect(ModeTexts.forLocale(const Locale('pt')), same(ModeTexts.ptBr));
-    expect(ModeTexts.en.results(1), '1 result to review');
-    expect(ModeTexts.en.results(2), '2 results to review');
   });
 }

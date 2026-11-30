@@ -22,14 +22,12 @@ class JaModeTexts implements ModeTextSet {
   String get timerHomeSemantics => "タイマーを取り消さずにホームへ戻る";
   String get wait => "少々お待ちください。";
   String get active => "進行中のタイマーがあります";
-  String get review => "タイマー・結果を確認";
   String get openTimer => "タイマーを開く";
   String get openPausedTimer => "一時停止中のタイマーを開く";
   String get chooseSticker => "シールを選ぶ";
   String get timeIsUp => "時間になりました";
   String get replace => "取り消して新しく開始";
   String get stay => "ここにとどまる";
-  String get arrived => "時間になりました。結果を確認してください。";
   String get mute => "アラームを止める";
   String get saveError => "保存できませんでした。もう一度お試しください。";
   String get sharedModesGuideTitle => "2つのモード、1つのTimey Rider";
@@ -42,11 +40,9 @@ class JaModeTexts implements ModeTextSet {
 
   List<String> get timerExitGuideItems => const [
     "タイマーの「ホームへ」を押すと、取り消さずに元のモードのホームに戻れます。",
-    "実行中は時間が進み、一時停止中はそのまま止まります。共通のタイマー案内から開き直せます。",
+    "実行中は時間が進み、一時停止中はそのまま止まります。タイマーは、そのモードのホーム画面から開き直せます。",
     "保存できない場合はタイマー画面にとどまります。エラー案内から再試行してください。離れるだけでは未確認の結果を確認済みにしません。",
   ];
-
-  String results(int count) => "未確認の結果 $count件";
 
   String switchTo(String mode) => "$modeに切り替え";
 

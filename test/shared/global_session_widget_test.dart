@@ -14,6 +14,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:timey_rider/app.dart';
 import 'package:timey_rider/app_mode.dart';
+import 'package:timey_rider/l10n/app_texts.dart' as daily;
+import 'package:timey_rider/features/mealtime/l10n/app_texts.dart' as meal;
+import 'package:timey_rider/shared/l10n/mode_texts.dart';
+import 'package:timey_rider/screens/mode_selection_screen.dart';
 import 'package:timey_rider/models/active_activity_timer_session.dart';
 import 'package:timey_rider/models/activity_timer_config.dart';
 import 'package:timey_rider/models/activity_timer_preset.dart';
@@ -231,8 +235,9 @@ void main() {
     await mount(
       t,
       openOnLaunch: (db) async {
-        if (++attempts == 1)
+        if (++attempts == 1) {
           throw StateError('injected initialization failure');
+        }
         await release.future;
         return db;
       },
@@ -375,10 +380,177 @@ void main() {
     return h.key;
   }
 
+  for (final active in [false, true]) {
+    testWidgets(
+      'narrow selector uses the full viewport with ${active ? 'a timer' : 'past results'}',
+      (t) async {
+        await auditWidget(t, () async {
+          await completedResult(t, AppMode.daily);
+          if (active) await running(t, AppMode.mealtime);
+
+          const size = Size(320, 568);
+          t.view.physicalSize = size;
+          t.platformDispatcher.textScaleFactorTestValue = 2;
+          addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+          await drain(t);
+
+          final selector = find.byType(ModeSelectionScreen);
+          final list = find.descendant(
+            of: selector,
+            matching: find.byType(ListView),
+          );
+          expect(t.getRect(list), Offset.zero & size);
+          for (final mode in AppMode.values) {
+            final action = find.byKey(ValueKey('modeEntryAction_${mode.name}'));
+            await t.scrollUntilVisible(action, 160);
+            await t.pump();
+            final bounds = t.getRect(action);
+            expect(bounds.top, greaterThanOrEqualTo(0));
+            expect(bounds.bottom, lessThanOrEqualTo(size.height));
+          }
+          final footnote = find.text(ModeTexts.ko.selectorFootnote);
+          await t.scrollUntilVisible(footnote, 120);
+          await t.pump();
+          expect(t.getRect(footnote).bottom, lessThanOrEqualTo(size.height));
+          expect(find.textContaining('결과 확인'), findsNothing);
+          if (active) {
+            final mealEntry = find.byKey(
+              const ValueKey('modeEntryAction_mealtime'),
+            );
+            await t.scrollUntilVisible(mealEntry, -160);
+            await t.pump();
+            await t.tapAt(t.getCenter(mealEntry));
+            await drain(t);
+            clock = clock.add(const Duration(hours: 1));
+            app.sessions.refreshFromClock();
+            await drain(t);
+            final button = find.byKey(
+              const ValueKey('activeTimerResumeButton'),
+            );
+            final label = find.descendant(
+              of: button,
+              matching: find.text('타이머 열기'),
+            );
+            await t.ensureVisible(button);
+            await t.pump();
+            expect(t.getRect(button).bottom, lessThanOrEqualTo(size.height));
+            expect(
+              find.byKey(const ValueKey('sessionAlarmMute')),
+              findsNothing,
+            );
+            final focus = Focus.of(t.element(label));
+            final semantics = t.ensureSemantics();
+            try {
+              focus.requestFocus();
+              await t.pump();
+              expect(focus.hasPrimaryFocus, isTrue);
+              expect(t.getSemantics(label).label, contains('타이머 열기'));
+              await t.sendKeyEvent(LogicalKeyboardKey.enter);
+              await drain(t);
+              expect(find.byType(meal.TimerScreen), findsOneWidget);
+            } finally {
+              semantics.dispose();
+            }
+          }
+        });
+      },
+    );
+  }
+
   for (final mode in AppMode.values) {
     final resultType = mode == AppMode.daily
         ? daily.ResultScreen
         : meal.ResultScreen;
+    for (final exit in ['home', 'back']) {
+      testWidgets('${mode.name} committed result acknowledges only on $exit', (
+        t,
+      ) async {
+        await auditWidget(t, () async {
+          final key = await completedResult(t, mode);
+          final store = mode == AppMode.daily ? db.daily : db.mealtime;
+          expect((await store.outcome(key.sessionId))!.acknowledgedAt, isNull);
+          unawaited(reviewUnifiedSession(context(t), key));
+          await drain(t);
+          expect(find.byType(resultType), findsOneWidget);
+          expect((await store.outcome(key.sessionId))!.acknowledgedAt, isNull);
+          if (exit == 'home') {
+            final home = find.text('홈으로');
+            await t.ensureVisible(home.first);
+            await t.tap(home.hitTestable().first);
+          } else {
+            await t.binding.handlePopRoute();
+          }
+          await drain(t);
+          expect(
+            (await store.outcome(key.sessionId))!.acknowledgedAt,
+            isNotNull,
+          );
+          expect(app.sessions.outcomes, isEmpty);
+          expect(find.byType(resultType), findsNothing);
+          expect(
+            find.byKey(const ValueKey('activeTimerResumeCard')),
+            findsNothing,
+          );
+          await t.runAsync(() => app.sessions.retryRecovery());
+          unawaited(app.navigation!.showSelector());
+          await drain(t);
+          expect(find.byType(ModeSelectionScreen), findsOneWidget);
+          expect(find.byType(resultType), findsNothing);
+        });
+      });
+    }
+
+    testWidgets('${mode.name} shows both past results only in history', (
+      t,
+    ) async {
+      await auditWidget(t, () async {
+        final first = await completedResult(t, mode);
+        final second = await completedResult(t, mode);
+        final store = mode == AppMode.daily ? db.daily : db.mealtime;
+        const locale = Locale('ko');
+        final pastResultCopy = find.textContaining(
+          RegExp('결과 확인|확인할 결과|결과를 확인해 주세요'),
+        );
+        await drain(t);
+        expect(app.sessions.outcomes, hasLength(2));
+        expect(pastResultCopy, findsNothing);
+        unawaited(reviewUnifiedSession(context(t), second));
+        await drain(t);
+        expect(find.byType(resultType), findsOneWidget);
+        expect((await store.outcome(second.sessionId))!.acknowledgedAt, isNull);
+        await t.binding.handlePopRoute();
+        await drain(t);
+        expect(app.sessions.outcomes.single.key, first);
+        expect((await store.outcome(first.sessionId))!.acknowledgedAt, isNull);
+        expect(
+          (await store.outcome(second.sessionId))!.acknowledgedAt,
+          isNotNull,
+        );
+        expect(pastResultCopy, findsNothing);
+        expect(
+          find.byKey(const ValueKey('activeTimerResumeCard')),
+          findsNothing,
+        );
+
+        final history = find.text(
+          mode == AppMode.daily
+              ? daily.AppTexts.forLocale(locale).home.progressTitle('하루')
+              : meal.AppTexts.forLocale(locale).home.progressTitle('하루'),
+        );
+        await t.ensureVisible(history);
+        await t.tap(history);
+        await drain(t);
+        for (final key in [first, second]) {
+          final deletePrefix = mode == AppMode.daily
+              ? 'deleteActivityHistoryEntry'
+              : 'deleteMealHistoryEntry';
+          final entry = find.byKey(ValueKey('$deletePrefix-${key.sessionId}'));
+          await t.scrollUntilVisible(entry, 100);
+          expect(entry, findsOneWidget);
+        }
+      });
+    });
+
     testWidgets('${mode.name} confirmed result retries only from its home', (
       t,
     ) async {
@@ -1181,7 +1353,10 @@ void main() {
         findsOneWidget,
       );
       expect(find.byKey(const ValueKey('sessionAlarmMute')), findsOneWidget);
-      expect(find.byKey(const ValueKey('sessionCommandRetry')), findsNothing);
+      expect(
+        find.byKey(const ValueKey('sessionUnscopedRecoveryRetry')),
+        findsNothing,
+      );
     });
   });
 
@@ -1735,7 +1910,8 @@ void main() {
       expect(find.byType(Navigator), findsOneWidget);
       unawaited(app.navigation!.showSelector());
       await drain(t);
-      expect(find.byKey(const ValueKey('globalSessionBanner')), findsOneWidget);
+      expect(find.byType(ModeSelectionScreen), findsOneWidget);
+      expect(find.byKey(const ValueKey('activeTimerResumeCard')), findsNothing);
       expect((await SharedPreferences.getInstance()).getKeys(), {
         'legacySentinel',
       });
@@ -1826,7 +2002,7 @@ void main() {
     },
   );
   testWidgets(
-    'hidden target on selector shows banner without reward or forced navigation; restores real Daily pending result',
+    'selector stays in place and Daily home restores the pending sticker choice',
     (t) async {
       await mount(t);
       final h = await running(t, AppMode.daily);
@@ -1834,7 +2010,7 @@ void main() {
       app.sessions.refreshFromClock();
       await drain(t);
       expect(find.byKey(const ValueKey('modeSelectionScreen')), findsOneWidget);
-      expect(find.byKey(const ValueKey('globalSessionBanner')), findsOneWidget);
+      expect(find.byKey(const ValueKey('activeTimerResumeCard')), findsNothing);
       expect(app.sessions.outcomes, isEmpty);
       expect(
         (await t.runAsync(() => app.dailyProgress.loadSnapshot()))!.inventory,
@@ -1846,7 +2022,11 @@ void main() {
           PendingActivityResult(session: h.dailySnapshot(), result: result),
         );
       });
-      unawaited(reviewUnifiedSession(context(t), h.key));
+      await t.tap(find.byKey(const ValueKey('selectMode_daily')));
+      await drain(t);
+      final choose = find.byKey(const ValueKey('sessionChooseSticker'));
+      await t.ensureVisible(choose);
+      await t.tap(choose);
       await drain(t);
       expect(find.byType(daily.ResultScreen), findsOneWidget);
       // No automatic award while Daily awaits the explicit sticker choice.
@@ -1857,7 +2037,6 @@ void main() {
       );
       await t.binding.handlePopRoute();
       await drain(t);
-      final choose = find.byKey(const ValueKey('sessionChooseSticker'));
       expect(choose, findsOneWidget);
       expect(
         find.byKey(const ValueKey('activeTimerCancelButton')),
@@ -1908,6 +2087,13 @@ void main() {
         ),
       );
       await t.pumpAndSettle();
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('sessionReview')),
+          matching: find.text('스티커 선택하기'),
+        ),
+        findsOneWidget,
+      );
       expect(find.byKey(const ValueKey('sessionReplace')), findsNothing);
       await t.tap(find.byKey(const ValueKey('sessionStay')));
       await drain(t);
@@ -2109,7 +2295,7 @@ void main() {
       await settleShared(t, () => app.isReady);
       await drain(t);
       expect(find.byKey(const ValueKey('modeSelectionScreen')), findsOneWidget);
-      expect(find.byKey(const ValueKey('globalSessionBanner')), findsOneWidget);
+      expect(find.byKey(const ValueKey('activeTimerResumeCard')), findsNothing);
       expect(app.sessions.active!.key, old.key);
       expect(app.sessions.active!.phase, SessionPhase.arrived);
       expect(find.byType(meal.ResultScreen), findsNothing);
@@ -2117,6 +2303,15 @@ void main() {
         (await t.runAsync(() => app.mealProgress.loadSnapshot()))!.inventory,
         isEmpty,
       );
+      await t.tap(find.byKey(const ValueKey('selectMode_mealtime')));
+      await drain(t);
+      final resume = find.byKey(const ValueKey('activeTimerResumeButton'));
+      expect(find.text('시간이 끝났어요'), findsOneWidget);
+      await t.ensureVisible(resume);
+      await t.tap(resume);
+      await drain(t);
+      expect(find.byType(meal.TimerScreen), findsOneWidget);
+      expect(app.sessions.active!.key, old.key);
       await finish(t);
     },
   );

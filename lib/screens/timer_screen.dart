@@ -1151,7 +1151,11 @@ class _TimerScreenState extends State<TimerScreen>
       setState(() => _exitInFlight = true);
       try {
         final saved = await _persistActiveSession(forExit: true);
-        if (!isCurrent() || saved == TimerSessionSaveResult.conflict) return;
+        if (!mounted ||
+            !isCurrent() ||
+            saved == TimerSessionSaveResult.conflict) {
+          return;
+        }
         if (saved == TimerSessionSaveResult.busy) {
           ScaffoldMessenger.of(
             context,

@@ -27,14 +27,12 @@ class EnModeTexts implements ModeTextSet {
   String get timerHomeSemantics => "Go home without canceling the timer";
   String get wait => "Please wait a moment.";
   String get active => "A timer is already active";
-  String get review => "Review timer or result";
   String get openTimer => "Open timer";
   String get openPausedTimer => "Open paused timer";
   String get chooseSticker => "Choose a sticker";
   String get timeIsUp => "Time is up";
   String get replace => "Cancel it and start a new timer";
   String get stay => "Stay here";
-  String get arrived => "Time is up. Review your result.";
   String get mute => "Silence alarm";
   String get saveError => "Could not save. Please try again.";
   String get sharedModesGuideTitle => "Two modes, one Timey Rider";
@@ -47,12 +45,9 @@ class EnModeTexts implements ModeTextSet {
 
   List<String> get timerExitGuideItems => const [
     "Tap Home in a timer to return to its mode home without canceling it.",
-    "A running timer keeps counting. A paused timer stays paused. Open it again from the shared timer banner.",
+    "A running timer keeps counting. A paused timer stays paused. Open it again from that mode’s home screen.",
     "If saving fails, you stay on the timer screen. Use the error message to try again. Leaving does not mark an unreviewed result as reviewed.",
   ];
-
-  String results(int count) =>
-      count == 1 ? "1 result to review" : "$count results to review";
 
   String switchTo(String mode) => "Switch to $mode";
 

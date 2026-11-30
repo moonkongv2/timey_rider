@@ -28,14 +28,12 @@ class EsModeTexts implements ModeTextSet {
       "Volver a Inicio sin cancelar el temporizador";
   String get wait => "Espera un momento.";
   String get active => "Ya hay un temporizador activo";
-  String get review => "Ver temporizador o resultado";
   String get openTimer => "Abrir temporizador";
   String get openPausedTimer => "Abrir temporizador en pausa";
   String get chooseSticker => "Elegir una pegatina";
   String get timeIsUp => "Se acabó el tiempo";
   String get replace => "Cancelar e iniciar otro";
   String get stay => "Quedarme aquí";
-  String get arrived => "Se acabó el tiempo. Revisa el resultado.";
   String get mute => "Silenciar alarma";
   String get saveError => "No se pudo guardar. Inténtalo de nuevo.";
   String get sharedModesGuideTitle => "Dos modos, un solo Timey Rider";
@@ -48,12 +46,9 @@ class EsModeTexts implements ModeTextSet {
 
   List<String> get timerExitGuideItems => const [
     "Toca Inicio en el temporizador para volver al inicio de su modo sin cancelarlo.",
-    "Si está en marcha, el tiempo sigue avanzando. Si está en pausa, permanece en pausa. Puedes abrirlo desde el aviso compartido del temporizador.",
+    "Si está en marcha, el tiempo sigue avanzando. Si está en pausa, permanece en pausa. Puedes volver a abrirlo desde la pantalla de inicio de ese modo.",
     "Si no se puede guardar, sigues en el temporizador. Vuelve a intentarlo desde el mensaje de error. Salir no marca como revisado un resultado pendiente.",
   ];
-
-  String results(int count) =>
-      count == 1 ? "1 resultado pendiente" : "$count resultados pendientes";
 
   String switchTo(String mode) => "Cambiar a $mode";
 

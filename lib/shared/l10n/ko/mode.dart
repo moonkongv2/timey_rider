@@ -22,14 +22,12 @@ class KoModeTexts implements ModeTextSet {
   String get timerHomeSemantics => "타이머를 취소하지 않고 홈으로";
   String get wait => "잠시만 기다려 주세요.";
   String get active => "진행 중인 타이머가 있어요";
-  String get review => "타이머 · 결과 확인";
   String get openTimer => "타이머 열기";
   String get openPausedTimer => "일시정지한 타이머 열기";
   String get chooseSticker => "스티커 선택하기";
   String get timeIsUp => "시간이 끝났어요";
   String get replace => "기존 타이머 취소 후 새로 시작";
   String get stay => "여기에 머무르기";
-  String get arrived => "시간이 끝났어요. 결과를 확인해 주세요.";
   String get mute => "알람 끄기";
   String get saveError => "저장하지 못했어요. 다시 시도해 주세요.";
   String get sharedModesGuideTitle => "두 모드, 하나의 Timey Rider";
@@ -42,11 +40,9 @@ class KoModeTexts implements ModeTextSet {
 
   List<String> get timerExitGuideItems => const [
     "타이머에서 “홈으로”를 누르면 취소하지 않고 원래 모드의 홈으로 돌아가요.",
-    "실행 중인 시간은 계속 흐르고 일시정지한 타이머는 멈춘 상태를 유지해요. 공용 타이머 안내에서 다시 열 수 있어요.",
+    "실행 중인 시간은 계속 흐르고 일시정지한 타이머는 멈춘 상태를 유지해요. 해당 모드의 홈에서 타이머를 다시 열 수 있어요.",
     "저장하지 못하면 타이머 화면에 머물러요. 오류 안내에서 다시 시도해 주세요. 결과를 확인하지 않고 나가도 자동으로 확인 처리하지 않아요.",
   ];
-
-  String results(int count) => "확인할 결과 $count개";
 
   String switchTo(String mode) => "$mode 모드로 전환";
 
