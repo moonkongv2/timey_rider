@@ -275,10 +275,12 @@ class ActiveSessionCoordinator extends ChangeNotifier {
   }
 
   void setForeground(bool value) {
+    final changed = _foreground != value;
     _foreground = value;
     _handle?._setTicker();
     _syncAlarm();
     if (value) refreshFromClock();
+    if (changed && !_disposed) notifyListeners();
   }
 
   void refreshFromClock() {
@@ -372,16 +374,23 @@ class ActiveSessionCoordinator extends ChangeNotifier {
         .catchError(_reportAudioFailure);
   }
 
+  SessionKey? get unacknowledgedAlarmKey {
+    final session = active;
+    if (!_foreground ||
+        session == null ||
+        session.phase != SessionPhase.arrived ||
+        session.pendingResult != null ||
+        session.alarmAcknowledged) {
+      return null;
+    }
+    final settings = session.motivationState['runtimeSettings'] as Map?;
+    return (settings?['soundEnabled'] ?? session.config['soundEnabled']) == true
+        ? session.key
+        : null;
+  }
+
   Future<void> _applyAlarm() async {
-    final s = active;
-    final shouldPlay =
-        _foreground &&
-        s?.phase == SessionPhase.arrived &&
-        s?.pendingResult == null &&
-        s?.alarmAcknowledged == false &&
-        ((s?.motivationState['runtimeSettings'] as Map?)?['soundEnabled'] ??
-                s?.config['soundEnabled']) ==
-            true;
+    final shouldPlay = unacknowledgedAlarmKey != null;
     if (_alarmPlaying == shouldPlay) return;
     _alarmPlaying = null;
     if (shouldPlay) {

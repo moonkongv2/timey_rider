@@ -935,6 +935,16 @@ void main() {
     ) async {
       await auditWidget(t, () async {
         final h = await running(t, mode, sound: true);
+        if (mode == AppMode.daily) {
+          await t.tap(find.byKey(const ValueKey('selectMode_mealtime')));
+          await drain(t);
+          expect(find.byType(meal.HomeScreen), findsOneWidget);
+        } else {
+          expect(
+            find.byKey(const ValueKey('modeSelectionScreen')),
+            findsOneWidget,
+          );
+        }
         final start = clock;
         clock = start.add(const Duration(hours: 1));
         app.sessions.refreshFromClock();
@@ -943,12 +953,33 @@ void main() {
         expect(alarm.starts, 1);
         clock = start.add(const Duration(minutes: 1));
         app.sessions.refreshFromClock();
-        await t.tap(find.byKey(const ValueKey('sessionBannerMute')));
+        await t.tap(find.byKey(const ValueKey('sessionAlarmMute')));
         await drain(t);
 
         expect((await db.loadSession()).active?.key, h.key);
         expect((await db.loadSession()).active?.alarmAcknowledged, isTrue);
         expect(alarm.stops, 1);
+        final mute = find.byKey(const ValueKey('sessionAlarmMute'));
+        expect(mute, findsNothing);
+        expect(app.sessions.outcomes, isEmpty);
+        expect(
+          (await t.runAsync(app.dailyProgress.loadSnapshot))!.inventory,
+          isEmpty,
+        );
+        expect(
+          (await t.runAsync(app.mealProgress.loadSnapshot))!.inventory,
+          isEmpty,
+        );
+        unawaited(app.navigation!.selectMode(mode));
+        await drain(t);
+        final resume = find.byKey(const ValueKey('activeTimerResumeButton'));
+        await t.ensureVisible(resume);
+        await t.tap(resume);
+        await drain(t);
+        expect(app.sessions.active?.key, h.key);
+        expect(app.sessions.active?.phase, SessionPhase.arrived);
+        expect(find.byKey(const ValueKey('timerHomeButton')), findsOneWidget);
+        expect(mute, findsNothing);
       });
     });
   }
@@ -1001,9 +1032,63 @@ void main() {
       await t.tap(find.byKey(const ValueKey('selectMode_daily')));
       await drain(t);
 
-      expect(find.byKey(const ValueKey('sessionBannerReview')), findsOneWidget);
-      expect(find.byKey(const ValueKey('sessionBannerMute')), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('activeTimerResumeButton')),
+        findsOneWidget,
+      );
+      expect(find.byKey(const ValueKey('sessionAlarmMute')), findsOneWidget);
       expect(find.byKey(const ValueKey('sessionCommandRetry')), findsNothing);
+    });
+  });
+
+  testWidgets('alarm notice follows foreground, timer pages and session keys', (
+    t,
+  ) async {
+    await auditWidget(t, () async {
+      final mute = find.byKey(const ValueKey('sessionAlarmMute'));
+      final old = await running(t, AppMode.daily, sound: true);
+      unawaited(reviewUnifiedSession(context(t), old.key));
+      await drain(t);
+      final timerContext = t.element(find.byType(daily.TimerScreen));
+      unawaited(
+        showDialog<void>(
+          context: timerContext,
+          builder: (_) => const AlertDialog(content: Text('Timer dialog')),
+        ),
+      );
+      await drain(t);
+      clock = clock.add(const Duration(hours: 1));
+      app.sessions.refreshFromClock();
+      await drain(t);
+      expect(alarm.starts, 1);
+      expect(mute, findsNothing);
+      await t.binding.handlePopRoute();
+      await drain(t);
+      expect(mute, findsNothing);
+      unawaited(app.navigation!.showSelector());
+      await drain(t);
+
+      expect(mute, findsOneWidget);
+      app.sessions.setForeground(false);
+      await drain(t);
+      expect(mute, findsNothing);
+      app.sessions.setForeground(true);
+      await drain(t);
+      expect(mute, findsOneWidget);
+      await t.pump();
+      expect(mute, findsOneWidget);
+      final staleMute = t.widget<TextButton>(mute).onPressed!;
+      await t.runAsync(() => app.sessions.cancel(old.key));
+      await drain(t);
+      final next = await running(t, AppMode.mealtime, sound: true);
+      clock = clock.add(const Duration(hours: 1));
+      app.sessions.refreshFromClock();
+      await drain(t);
+      staleMute();
+      await drain(t);
+      expect(app.sessions.active?.key, next.key);
+      expect(app.sessions.active?.alarmAcknowledged, isFalse);
+      expect(mute, findsOneWidget);
     });
   });
 

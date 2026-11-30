@@ -427,18 +427,6 @@ class GlobalSessionBanner extends StatelessWidget {
                             },
                       child: Text(texts.results(owner.outcomes.length)),
                     ),
-                  if (active?.phase == SessionPhase.arrived &&
-                      active?.alarmAcknowledged == false)
-                    TextButton.icon(
-                      key: const ValueKey('sessionBannerMute'),
-                      label: Text(texts.mute),
-                      icon: const Icon(Icons.volume_off),
-                      onPressed: () => unawaited(
-                        owner
-                            .acknowledgeAlarm(expectedKey: key)
-                            .catchError((Object _) {}),
-                      ),
-                    ),
                 ],
               ),
             );
