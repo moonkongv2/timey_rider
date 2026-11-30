@@ -28,6 +28,10 @@ class EnModeTexts implements ModeTextSet {
   String get wait => "Please wait a moment.";
   String get active => "A timer is already active";
   String get review => "Review timer or result";
+  String get openTimer => "Open timer";
+  String get openPausedTimer => "Open paused timer";
+  String get chooseSticker => "Choose a sticker";
+  String get timeIsUp => "Time is up";
   String get replace => "Cancel it and start a new timer";
   String get stay => "Stay here";
   String get arrived => "Time is up. Review your result.";

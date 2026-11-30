@@ -74,6 +74,10 @@ void main() {
         texts.selectorFootnote,
         texts.mealtimeBadgeSemantics,
         texts.timerHomeSemantics,
+        texts.openTimer,
+        texts.openPausedTimer,
+        texts.chooseSticker,
+        texts.timeIsUp,
         ...texts.sharedModesGuideItems,
         ...texts.timerExitGuideItems,
       ];

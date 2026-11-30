@@ -39,6 +39,7 @@ import 'package:timey_rider/shared/session/active_session_coordinator.dart';
 import 'package:timey_rider/shared/session/coordinated_services.dart';
 import 'package:timey_rider/shared/session/presentation_lease.dart';
 import 'package:timey_rider/shared/session/session_navigation.dart';
+import 'package:timey_rider/widgets/app/app_bouncy_button.dart';
 import 'package:timey_rider/shared/storage/local_state_database.dart';
 import 'package:timey_rider/shared/storage/storage_models.dart';
 import 'package:timey_rider/shared/storage/sqlite_daily_services.dart';
@@ -777,6 +778,8 @@ void main() {
         await drain(t);
         expect(app.sessions.active?.phase, SessionPhase.arrived);
         expect(app.sessions.revision, greaterThan(before));
+        expect(find.text('시간이 끝났어요'), findsOneWidget);
+        expect(find.text('타이머 열기'), findsOneWidget);
 
         await t.ensureVisible(cancel);
         await t.tap(cancel);
@@ -844,7 +847,9 @@ void main() {
         final store = mode == AppMode.daily ? db.daily : db.mealtime;
         expect(await store.outcome(key.sessionId), isNull);
 
-        await t.tap(find.byKey(const ValueKey('sessionBannerReview')));
+        final resume = find.byKey(const ValueKey('activeTimerResumeButton'));
+        await t.ensureVisible(resume);
+        await t.tap(resume);
         await settleShared(
           t,
           () => app.sessions.active?.phase == SessionPhase.running,
@@ -1123,6 +1128,23 @@ void main() {
       expect(after.phase, SessionPhase.paused);
       expect(after.pausedAt, before.pausedAt);
       expect(app.sessions.handle, same(h));
+      await t.tap(find.byKey(const ValueKey('switchModeButton')));
+      await drain(t);
+      final resume = find.byKey(const ValueKey('activeTimerResumeButton'));
+      expect(resume, findsNothing);
+      await t.tap(find.byKey(const ValueKey('switchModeButton')));
+      await drain(t);
+      await t.ensureVisible(resume);
+      await t.tap(resume);
+      await drain(t);
+      expect(app.sessions.active?.key, h.key);
+      expect(app.sessions.active?.phase, SessionPhase.paused);
+      expect(
+        find.byType(
+          mode == AppMode.daily ? daily.TimerScreen : meal.TimerScreen,
+        ),
+        findsOneWidget,
+      );
       await finish(t);
     });
 
@@ -1457,6 +1479,37 @@ void main() {
       await finish(t);
     },
   );
+  testWidgets('stale home and conflict actions cannot open a replacement', (
+    t,
+  ) async {
+    await auditWidget(t, () async {
+      final previous = await running(t, AppMode.daily);
+      await t.tap(find.byKey(const ValueKey('selectMode_daily')));
+      await drain(t);
+      final resume = find.byKey(const ValueKey('activeTimerResumeButton'));
+      final oldOpen = t.widget<AppBouncyButton>(resume).onPressed!;
+      final home = t.element(find.byType(daily.HomeScreen));
+      unawaited(
+        startUnifiedTimer(
+          home,
+          AppMode.mealtime,
+          ActiveMealTimerSession.encodeConfig(mealConfig),
+        ),
+      );
+      await drain(t);
+      await t.runAsync(() => app.sessions.cancel(previous.key));
+      final next = await running(t, AppMode.mealtime);
+      await t.tap(find.byKey(const ValueKey('sessionReview')));
+      await drain(t);
+      oldOpen();
+      await drain(t);
+      expect(app.sessions.active?.key, next.key);
+      expect(find.byType(daily.HomeScreen), findsOneWidget);
+      expect(resume, findsNothing);
+      expect(find.byType(meal.TimerScreen), findsNothing);
+    });
+  });
+
   testWidgets(
     'conflict stay/return/cancel+new options and rapid starts preserve single slot',
     (t) async {
@@ -1538,6 +1591,37 @@ void main() {
       expect(
         (await t.runAsync(() => app.dailyProgress.loadSnapshot()))!.inventory,
         isEmpty,
+      );
+      await t.binding.handlePopRoute();
+      await drain(t);
+      final choose = find.byKey(const ValueKey('sessionChooseSticker'));
+      expect(choose, findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('activeTimerCancelButton')),
+        findsNothing,
+      );
+      await t.tap(find.byKey(const ValueKey('switchModeButton')));
+      await drain(t);
+      expect(choose, findsNothing);
+      await t.tap(find.byKey(const ValueKey('switchModeButton')));
+      await drain(t);
+      await t.ensureVisible(choose);
+      await t.tap(choose);
+      await drain(t);
+      expect(find.byType(daily.ResultScreen), findsOneWidget);
+      final sticker = find.byKey(const ValueKey('resultGetStickerButton'));
+      await t.ensureVisible(sticker);
+      await t.tap(sticker);
+      await drain(t);
+      final progress = (await t.runAsync(app.dailyProgress.loadSnapshot))!;
+      expect(progress.history.single.id, h.key.sessionId);
+      expect(progress.inventory, hasLength(1));
+      await t.binding.handlePopRoute();
+      await drain(t);
+      expect(choose, findsNothing);
+      expect(
+        find.byKey(const ValueKey('activeTimerResumeButton')),
+        findsNothing,
       );
       await finish(t);
     },

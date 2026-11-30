@@ -19,6 +19,10 @@ abstract interface class ModeTextSet {
   String get wait;
   String get active;
   String get review;
+  String get openTimer;
+  String get openPausedTimer;
+  String get chooseSticker;
+  String get timeIsUp;
   String get replace;
   String get stay;
   String get arrived;

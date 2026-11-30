@@ -23,6 +23,10 @@ class JaModeTexts implements ModeTextSet {
   String get wait => "少々お待ちください。";
   String get active => "進行中のタイマーがあります";
   String get review => "タイマー・結果を確認";
+  String get openTimer => "タイマーを開く";
+  String get openPausedTimer => "一時停止中のタイマーを開く";
+  String get chooseSticker => "シールを選ぶ";
+  String get timeIsUp => "時間になりました";
   String get replace => "取り消して新しく開始";
   String get stay => "ここにとどまる";
   String get arrived => "時間になりました。結果を確認してください。";

@@ -23,6 +23,10 @@ class KoModeTexts implements ModeTextSet {
   String get wait => "잠시만 기다려 주세요.";
   String get active => "진행 중인 타이머가 있어요";
   String get review => "타이머 · 결과 확인";
+  String get openTimer => "타이머 열기";
+  String get openPausedTimer => "일시정지한 타이머 열기";
+  String get chooseSticker => "스티커 선택하기";
+  String get timeIsUp => "시간이 끝났어요";
   String get replace => "기존 타이머 취소 후 새로 시작";
   String get stay => "여기에 머무르기";
   String get arrived => "시간이 끝났어요. 결과를 확인해 주세요.";

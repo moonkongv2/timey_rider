@@ -28,6 +28,10 @@ class PtBrModeTexts implements ModeTextSet {
   String get wait => "Aguarde um instante.";
   String get active => "Já há um temporizador ativo";
   String get review => "Ver temporizador ou resultado";
+  String get openTimer => "Abrir cronômetro";
+  String get openPausedTimer => "Abrir cronômetro pausado";
+  String get chooseSticker => "Escolher um adesivo";
+  String get timeIsUp => "O tempo acabou";
   String get replace => "Cancelar e iniciar outro";
   String get stay => "Ficar aqui";
   String get arrived => "O tempo acabou. Confira o resultado.";

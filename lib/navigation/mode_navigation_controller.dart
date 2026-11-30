@@ -107,8 +107,10 @@ class ModeNavigationController {
   /// Also models opening a result from the selector: selector → home → result.
   Future<void> showResult(
     AppMode mode,
-    Widget Function(VoidCallback onHome) resultBuilder,
-  ) => _enqueue(() {
+    Widget Function(VoidCallback onHome) resultBuilder, {
+    bool Function()? isCurrent,
+  }) => _enqueue(() {
+    if (isCurrent?.call() == false) return;
     navigator.popUntil((route) => route.isFirst);
     _pushHome(mode);
     final generation = _homeGeneration;
@@ -126,17 +128,21 @@ class ModeNavigationController {
   });
 
   /// All real timers use the same origin-home contract as recovered results.
-  Future<void> showTimer(AppMode mode, Widget Function() builder) =>
-      _enqueue(() {
-        navigator.popUntil((route) => route.isFirst);
-        _pushHome(mode);
-        navigator.push<void>(
-          MaterialPageRoute(
-            settings: RouteSettings(name: '/mode/${mode.name}/timer'),
-            builder: (_) => builder(),
-          ),
-        );
-      });
+  Future<void> showTimer(
+    AppMode mode,
+    Widget Function() builder, {
+    bool Function()? isCurrent,
+  }) => _enqueue(() {
+    if (isCurrent?.call() == false) return;
+    navigator.popUntil((route) => route.isFirst);
+    _pushHome(mode);
+    navigator.push<void>(
+      MaterialPageRoute(
+        settings: RouteSettings(name: '/mode/${mode.name}/timer'),
+        builder: (_) => builder(),
+      ),
+    );
+  });
 
   void dispose() {
     _disposed = true;

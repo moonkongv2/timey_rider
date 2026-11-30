@@ -1,4 +1,6 @@
 import '../../../shared/session/session_navigation.dart';
+import '../../../shared/session/mode_session_card.dart';
+import '../../../shared/session/session_texts.dart';
 import '../../../shared/profile/shared_app_scope.dart';
 import '../../../shared/storage/storage_models.dart';
 import '../../../app_mode.dart';
@@ -178,11 +180,8 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
   }
 
   Future<ActiveMealTimerSession?> _loadActiveSession() async {
-    final unified = SharedAppScope.read(context) != null;
+    if (SharedAppScope.read(context) != null) return null;
     final session = await _activeSessionStore.load();
-    if (unified) {
-      return session?.pendingCompletion == null ? session : null;
-    }
     if (session?.pendingCompletion != null) {
       try {
         await widget.mealProgressService.recordMealResult(
@@ -453,13 +452,54 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
     }
   }
 
-  Future<void> _resumeActiveTimer(ActiveMealTimerSession session) async {
-    final shared = SharedAppScope.read(context);
-    if (shared != null) {
-      final key = shared.sessions.active?.key;
-      if (key != null) await reviewUnifiedSession(context, key);
-      return;
+  Widget _buildActiveSessionCard() {
+    final shared = SharedAppScope.maybeOf(context);
+    if (shared != null && shared.isReady) {
+      return ModeSessionCard(
+        owner: shared.sessions,
+        mode: AppMode.mealtime,
+        builder: (context, session, handle, onOpen) => Padding(
+          padding: const EdgeInsets.only(bottom: AppSpacing.xl),
+          child: _ActiveTimerResumeCardContainer(
+            session: handle.mealSnapshot(),
+            now: shared.sessions.now,
+            isRouteVisible: _isRouteVisible,
+            onPressed: onOpen,
+            onCancel: () => _cancelActiveTimer(session.key.sessionId),
+            unified: true,
+          ),
+        ),
+      );
     }
+    return FutureBuilder<ActiveMealTimerSession?>(
+      future: _activeSessionFuture,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return TextButton(
+            onPressed: _refreshHomeData,
+            child: Text(AppTexts.of(context).common.completionSaveError),
+          );
+        }
+        final activeSession = snapshot.data;
+        if (activeSession == null) {
+          return const SizedBox.shrink();
+        }
+
+        return Padding(
+          padding: const EdgeInsets.only(bottom: AppSpacing.xl),
+          child: _ActiveTimerResumeCardContainer(
+            session: activeSession,
+            now: _now,
+            isRouteVisible: _isRouteVisible,
+            onPressed: () => _resumeActiveTimer(activeSession),
+            onCancel: () => _cancelActiveTimer(activeSession.sessionId),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _resumeActiveTimer(ActiveMealTimerSession session) async {
     if (_isOpeningTimer) return;
     _isOpeningTimer = true;
     try {
@@ -904,37 +944,7 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
                         ),
                       ],
                     );
-                    final activeSessionCard =
-                        FutureBuilder<ActiveMealTimerSession?>(
-                          future: _activeSessionFuture,
-                          builder: (context, snapshot) {
-                            if (snapshot.hasError) {
-                              return TextButton(
-                                onPressed: _refreshHomeData,
-                                child: Text(texts.common.completionSaveError),
-                              );
-                            }
-                            final activeSession = snapshot.data;
-                            if (activeSession == null) {
-                              return const SizedBox.shrink();
-                            }
-
-                            return Padding(
-                              padding: const EdgeInsets.only(
-                                bottom: AppSpacing.xl,
-                              ),
-                              child: _ActiveTimerResumeCardContainer(
-                                session: activeSession,
-                                now: _now,
-                                isRouteVisible: _isRouteVisible,
-                                onPressed: () =>
-                                    _resumeActiveTimer(activeSession),
-                                onCancel: () =>
-                                    _cancelActiveTimer(activeSession.sessionId),
-                              ),
-                            );
-                          },
-                        );
+                    final activeSessionCard = _buildActiveSessionCard();
 
                     if (constraints.maxWidth >= 700) {
                       return Column(
@@ -1076,12 +1086,14 @@ class _ActiveTimerResumeCard extends StatelessWidget {
     required this.hasArrived,
     required this.onPressed,
     required this.onCancel,
+    this.unified = false,
   });
 
   final Duration remaining;
   final bool hasArrived;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final VoidCallback onCancel;
+  final bool unified;
 
   @override
   Widget build(BuildContext context) {
@@ -1137,7 +1149,9 @@ class _ActiveTimerResumeCard extends StatelessWidget {
                       const SizedBox(height: 2),
                       Text(
                         hasArrived
-                            ? texts.home.activeTimerArrivedSubtitle
+                            ? (unified
+                                  ? SessionTexts(context).timeIsUp
+                                  : texts.home.activeTimerArrivedSubtitle)
                             : texts.home.activeTimerSubtitle(
                                 formattedRemaining,
                               ),
@@ -1175,7 +1189,10 @@ class _ActiveTimerResumeCard extends StatelessWidget {
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: AppBouncyButton(
-                    label: texts.home.activeTimerResumeButton,
+                    key: const ValueKey('activeTimerResumeButton'),
+                    label: unified && hasArrived
+                        ? SessionTexts(context).openTimer
+                        : texts.home.activeTimerResumeButton,
                     icon: Icons.play_arrow_rounded,
                     onPressed: onPressed,
                     variant: AppButtonVariant.primary,
@@ -1199,13 +1216,15 @@ class _ActiveTimerResumeCardContainer extends StatefulWidget {
     required this.isRouteVisible,
     required this.onPressed,
     required this.onCancel,
+    this.unified = false,
   });
 
   final ActiveMealTimerSession session;
   final DateTime Function() now;
   final bool isRouteVisible;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final VoidCallback onCancel;
+  final bool unified;
 
   @override
   State<_ActiveTimerResumeCardContainer> createState() =>
@@ -1286,6 +1305,7 @@ class _ActiveTimerResumeCardContainerState
       hasArrived: _hasActiveSessionArrived(widget.session, now: widget.now()),
       onPressed: widget.onPressed,
       onCancel: widget.onCancel,
+      unified: widget.unified,
     );
   }
 }

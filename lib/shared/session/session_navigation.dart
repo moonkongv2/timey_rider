@@ -83,7 +83,7 @@ Future<bool> startUnifiedTimer(
           TextButton(
             key: const ValueKey('sessionReview'),
             onPressed: () => Navigator.pop(dialog, 'review'),
-            child: Text(texts.review),
+            child: Text(texts.resumeAction(before)),
           ),
           if (before.pendingResult == null)
             FilledButton(
@@ -96,7 +96,7 @@ Future<bool> startUnifiedTimer(
     );
     if (!context.mounted) return false;
     if (choice == 'review') {
-      await reviewUnifiedSession(context, before.key);
+      await reviewUnifiedSession(context, before.key, onlyIfActive: true);
       return false;
     }
     if (choice != 'replace') return false;
@@ -141,7 +141,11 @@ Future<bool> startUnifiedTimer(
   return true;
 }
 
-Future<void> _openTimer(SharedAppController app, SessionKey key) async {
+Future<void> _openTimer(
+  SharedAppController app,
+  SessionKey key, {
+  bool Function()? isCurrent,
+}) async {
   app.sessions.refreshFromClock();
   final handle = app.sessions.handle;
   if (handle == null || handle.key != key) return;
@@ -180,10 +184,20 @@ Future<void> _openTimer(SharedAppController app, SessionKey key) async {
       );
     }
   }
-  await app.navigation!.showTimer(key.mode, () => screen);
+  await app.navigation!.showTimer(
+    key.mode,
+    () => screen,
+    isCurrent: () =>
+        app.sessions.active?.key == key && (isCurrent?.call() ?? true),
+  );
 }
 
-Future<void> reviewUnifiedSession(BuildContext context, SessionKey key) async {
+Future<void> reviewUnifiedSession(
+  BuildContext context,
+  SessionKey key, {
+  bool onlyIfActive = false,
+}) async {
+  if (!context.mounted) return;
   final app = SharedAppScope.of(context);
   if (app.purchases.state.status ==
       VehiclePackPurchaseStatus.purchaseInProgress) {
@@ -192,13 +206,17 @@ Future<void> reviewUnifiedSession(BuildContext context, SessionKey key) async {
   final owner = app.sessions;
   // Old finish-drive callbacks must not pull a user away from another route.
   final route = ModalRoute.of(context);
-  if (route != null && !route.isCurrent) return;
+  bool isCurrent() =>
+      context.mounted &&
+      (route == null || route.isCurrent) &&
+      (!onlyIfActive || owner.active?.key == key);
+  if (!isCurrent()) return;
   try {
     if (owner.active?.key == key && owner.active!.pendingResult == null) {
       if (owner.active?.phase == SessionPhase.arrived) {
         await owner.acknowledgeAlarm(expectedKey: key);
       }
-      await _openTimer(app, key);
+      if (isCurrent()) await _openTimer(app, key, isCurrent: isCurrent);
       return;
     }
     if (owner.active?.key == key &&
@@ -239,7 +257,7 @@ Future<void> reviewUnifiedSession(BuildContext context, SessionKey key) async {
           pending.session.config,
         );
       }
-      if (route != null && !route.isCurrent) return;
+      if (!isCurrent()) return;
       await app.navigation!.showResult(
         key.mode,
         (_) => UnifiedResultBoundary(
@@ -263,12 +281,13 @@ Future<void> reviewUnifiedSession(BuildContext context, SessionKey key) async {
             ),
           ),
         ),
+        isCurrent: isCurrent,
       );
     } else {
       if (outcome == null) return;
       final recorded = decodeRecordedMeal(outcome.result!);
       final e = recorded.entry;
-      if (route != null && !route.isCurrent) return;
+      if (!isCurrent()) return;
       await app.navigation!.showResult(
         key.mode,
         (_) => UnifiedResultBoundary(
@@ -301,6 +320,7 @@ Future<void> reviewUnifiedSession(BuildContext context, SessionKey key) async {
             ),
           ),
         ),
+        isCurrent: isCurrent,
       );
     }
   } catch (_) {

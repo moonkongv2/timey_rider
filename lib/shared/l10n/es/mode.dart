@@ -29,6 +29,10 @@ class EsModeTexts implements ModeTextSet {
   String get wait => "Espera un momento.";
   String get active => "Ya hay un temporizador activo";
   String get review => "Ver temporizador o resultado";
+  String get openTimer => "Abrir temporizador";
+  String get openPausedTimer => "Abrir temporizador en pausa";
+  String get chooseSticker => "Elegir una pegatina";
+  String get timeIsUp => "Se acabó el tiempo";
   String get replace => "Cancelar e iniciar otro";
   String get stay => "Quedarme aquí";
   String get arrived => "Se acabó el tiempo. Revisa el resultado.";
