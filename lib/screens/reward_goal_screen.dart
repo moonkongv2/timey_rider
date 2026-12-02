@@ -23,6 +23,7 @@ class RewardGoalScreen extends StatefulWidget {
 class _RewardGoalScreenState extends State<RewardGoalScreen> {
   late Future<ActivityProgressSnapshot> _snapshotFuture;
   final TextEditingController _rewardTextController = TextEditingController();
+  final ScrollController _scrollController = ScrollController();
   int _requiredStickerCount = 5;
   bool _isSaving = false;
   RewardGoal? _editingGoal;
@@ -38,6 +39,7 @@ class _RewardGoalScreenState extends State<RewardGoalScreen> {
   void dispose() {
     _rewardTextController.removeListener(_handleRewardTextChanged);
     _rewardTextController.dispose();
+    _scrollController.dispose();
     super.dispose();
   }
 
@@ -70,6 +72,21 @@ class _RewardGoalScreenState extends State<RewardGoalScreen> {
       _editingGoal = goal;
       _rewardTextController.text = goal.rewardText;
       _requiredStickerCount = goal.requiredStickerCount;
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_scrollController.hasClients) {
+        return;
+      }
+      final position = _scrollController.position;
+      if (!position.hasContentDimensions ||
+          position.pixels == position.minScrollExtent) {
+        return;
+      }
+      _scrollController.animateTo(
+        position.minScrollExtent,
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeOut,
+      );
     });
   }
 
@@ -320,6 +337,7 @@ class _RewardGoalScreenState extends State<RewardGoalScreen> {
                 editingGoal == null;
 
             return ListView(
+              controller: _scrollController,
               padding: const EdgeInsets.all(AppSpacing.xl),
               children: [
                 if (canCreate) ...[
