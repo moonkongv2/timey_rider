@@ -1705,6 +1705,87 @@ class _TimerScreenState extends State<TimerScreen>
     };
   }
 
+  ({AppBar appBar, Widget? titleBelow}) _buildPortraitHeader(
+    BuildContext context, {
+    required String title,
+    required List<Widget> actions,
+  }) {
+    final theme = Theme.of(context);
+    final appBarTheme = theme.appBarTheme;
+    final titleStyle = appBarTheme.titleTextStyle ?? theme.textTheme.titleLarge;
+    final textScaler = MediaQuery.textScalerOf(context);
+    final availableWidth =
+        MediaQuery.sizeOf(context).width -
+        MediaQuery.paddingOf(context).horizontal;
+    const actionWidth = kMinInteractiveDimension;
+    const titleSpacing = AppSpacing.sm;
+    final actionsWidth = actionWidth * actions.length;
+    final hasHomeButton = widget.sessionHandle != null;
+    final leadingWidth = hasHomeButton
+        ? kMinInteractiveDimension
+        : (ModalRoute.of(context)?.impliesAppBarDismissal ?? false)
+        ? appBarTheme.leadingWidth ?? kToolbarHeight
+        : 0.0;
+    final toolbarHeight = hasHomeButton
+        ? kToolbarHeight
+        : appBarTheme.toolbarHeight ?? kToolbarHeight;
+
+    final painter = TextPainter(
+      text: TextSpan(text: title, style: titleStyle),
+      textDirection: Directionality.of(context),
+      textScaler: textScaler,
+      locale: Localizations.localeOf(context),
+    )..layout();
+    final inlineWidth =
+        availableWidth - leadingWidth - actionsWidth - 2 * titleSpacing;
+    final showInline =
+        painter.width.ceilToDouble() <= inlineWidth &&
+        painter.height.ceilToDouble() <= toolbarHeight;
+    painter.dispose();
+
+    final titleText = Text(
+      title,
+      style: titleStyle,
+      textAlign: TextAlign.center,
+      textScaler: textScaler,
+      softWrap: !showInline,
+    );
+    return (
+      appBar: AppBar(
+        leading: hasHomeButton
+            ? TimerHomeButton(
+                onPressed: _confirmExit,
+                busy: _exitInFlight,
+                iconOnly: true,
+              )
+            : null,
+        leadingWidth: leadingWidth,
+        toolbarHeight: toolbarHeight,
+        titleSpacing: titleSpacing,
+        title: showInline ? titleText : null,
+        backgroundColor: AppColors.cream,
+        foregroundColor: AppColors.brown900,
+        elevation: 0,
+        actionsPadding: EdgeInsets.zero,
+        actions: [
+          for (final action in actions)
+            SizedBox(width: actionWidth, child: action),
+        ],
+      ),
+      titleBelow: showInline
+          ? null
+          : Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.xl,
+                AppSpacing.xs,
+                AppSpacing.xl,
+                AppSpacing.sm,
+              ),
+              child: Semantics(header: true, child: titleText),
+            ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final texts = AppTexts.of(context);
@@ -1792,6 +1873,35 @@ class _TimerScreenState extends State<TimerScreen>
             ? _startCourseOverview
             : null;
 
+        final portraitHeader = isScreenLandscape
+            ? null
+            : _buildPortraitHeader(
+                context,
+                title: texts.timer.courseTitle,
+                actions: [
+                  IconButton(
+                    key: const ValueKey('timerSoundToggleButton'),
+                    tooltip: texts.settings.soundEnabled,
+                    icon: Icon(soundToggleIcon),
+                    onPressed: _toggleSoundEnabled,
+                  ),
+                  if (_shouldShowCourseOverviewControl)
+                    IconButton(
+                      key: const ValueKey('courseOverviewButton'),
+                      tooltip: texts.timer.courseOverviewButton,
+                      icon: const Icon(Icons.route_rounded),
+                      onPressed: onCourseOverview,
+                    ),
+                  if (onMotivationSettings != null)
+                    IconButton(
+                      key: const ValueKey('motivationSettingsButton'),
+                      tooltip: texts.settings.motivationVideoEnabled,
+                      icon: const Icon(Icons.video_settings_rounded),
+                      onPressed: onMotivationSettings,
+                    ),
+                ],
+              );
+
         return PopScope(
           canPop: _allowExit,
           onPopInvokedWithResult: (didPop, result) {
@@ -1801,53 +1911,11 @@ class _TimerScreenState extends State<TimerScreen>
           },
           child: Scaffold(
             backgroundColor: AppColors.cream,
-            appBar: isScreenLandscape
-                ? null
-                : AppBar(
-                    leading: widget.sessionHandle == null
-                        ? null
-                        : TimerHomeButton(
-                            onPressed: _confirmExit,
-                            busy: _exitInFlight,
-                          ),
-                    toolbarHeight: widget.sessionHandle == null
-                        ? null
-                        : TimerHomeButton.preferredHeight(context),
-                    leadingWidth: widget.sessionHandle == null
-                        ? null
-                        : TimerHomeButton.preferredWidth(context),
-                    title: Text(texts.timer.courseTitle),
-                    backgroundColor: AppColors.cream,
-                    foregroundColor: AppColors.brown900,
-                    elevation: 0,
-                    actions: [
-                      IconButton(
-                        key: const ValueKey('timerSoundToggleButton'),
-                        tooltip: texts.settings.soundEnabled,
-                        icon: Icon(soundToggleIcon),
-                        onPressed: _toggleSoundEnabled,
-                      ),
-                      if (_shouldShowCourseOverviewControl)
-                        IconButton(
-                          key: const ValueKey('courseOverviewButton'),
-                          tooltip: texts.timer.courseOverviewButton,
-                          icon: const Icon(Icons.route_rounded),
-                          onPressed: onCourseOverview,
-                        ),
-                      if (onMotivationSettings != null)
-                        IconButton(
-                          key: const ValueKey('motivationSettingsButton'),
-                          tooltip: texts.settings.motivationVideoEnabled,
-                          icon: const Icon(Icons.video_settings_rounded),
-                          onPressed: onMotivationSettings,
-                        ),
-                    ],
-                  ),
+            appBar: portraitHeader?.appBar,
             body: SafeArea(
               child: LayoutBuilder(
                 builder: (context, constraints) {
-                  final isLandscape =
-                      constraints.maxWidth > constraints.maxHeight;
+                  final isLandscape = isScreenLandscape;
 
                   final reservesCompactControlsSpace =
                       isLandscape &&
@@ -2037,37 +2105,52 @@ class _TimerScreenState extends State<TimerScreen>
                     );
                   }
 
-                  return Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppSpacing.xl,
-                      AppSpacing.xs,
-                      AppSpacing.xl,
-                      AppSpacing.xl,
-                    ),
-                    child: Column(
-                      children: [
-                        _ProgressMessageCard(
-                          message: statusCopy.progressMessage,
-                          progress: displayProgress,
+                  final titleBelow = portraitHeader?.titleBelow;
+                  return CustomScrollView(
+                    primary: false,
+                    slivers: [
+                      if (titleBelow != null)
+                        SliverToBoxAdapter(child: titleBelow),
+                      SliverFillRemaining(
+                        hasScrollBody: false,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(
+                            AppSpacing.xl,
+                            AppSpacing.xs,
+                            AppSpacing.xl,
+                            AppSpacing.xl,
+                          ),
+                          child: Column(
+                            children: [
+                              _ProgressMessageCard(
+                                message: statusCopy.progressMessage,
+                                progress: displayProgress,
+                              ),
+                              const SizedBox(height: AppSpacing.lg),
+                              Expanded(
+                                // Give the scroll view a minimum road height
+                                // without asking RoadView for intrinsic size.
+                                child: SizedBox(height: 160, child: roadView),
+                              ),
+                              if (remainingTimeCard != null) ...[
+                                const SizedBox(height: AppSpacing.md),
+                                remainingTimeCard,
+                              ],
+                              const SizedBox(height: AppSpacing.md),
+                              TimerControlBar(
+                                isPaused: _controller.isPaused,
+                                onPauseResume: canUseTimerControls
+                                    ? handlePauseResume
+                                    : null,
+                                onComplete: canUseTimerControls
+                                    ? _confirmComplete
+                                    : null,
+                              ),
+                            ],
+                          ),
                         ),
-                        const SizedBox(height: AppSpacing.lg),
-                        Expanded(child: roadView),
-                        if (remainingTimeCard != null) ...[
-                          const SizedBox(height: AppSpacing.md),
-                          remainingTimeCard,
-                        ],
-                        const SizedBox(height: AppSpacing.md),
-                        TimerControlBar(
-                          isPaused: _controller.isPaused,
-                          onPauseResume: canUseTimerControls
-                              ? handlePauseResume
-                              : null,
-                          onComplete: canUseTimerControls
-                              ? _confirmComplete
-                              : null,
-                        ),
-                      ],
-                    ),
+                      ),
+                    ],
                   );
                 },
               ),

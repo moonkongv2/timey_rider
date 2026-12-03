@@ -26,6 +26,8 @@ import 'package:timey_rider/models/pending_activity_result.dart';
 import 'package:timey_rider/features/mealtime/models/active_meal_timer_session.dart';
 import 'package:timey_rider/features/mealtime/models/meal_timer_config.dart';
 import 'package:timey_rider/features/mealtime/models/meal_completion_status.dart';
+import 'package:timey_rider/features/mealtime/config/app_feature_flags.dart'
+    as meal;
 import 'package:timey_rider/features/mealtime/screens/timer_screen.dart'
     as meal;
 import 'package:timey_rider/screens/timer_screen.dart' as daily;
@@ -231,6 +233,119 @@ void main() {
     } finally {
       await finish(t);
     }
+  }
+
+  for (final locale in meal.AppTexts.supportedLocales) {
+    testWidgets(
+      'meal timer shows the full course title in ${locale.toLanguageTag()}',
+      (t) async {
+        await mount(t, locale: locale);
+        final semantics = t.ensureSemantics();
+        try {
+          final handle = await running(t, AppMode.mealtime);
+          unawaited(reviewUnifiedSession(context(t), handle.key));
+          await settleShared(
+            t,
+            () => find.byType(meal.TimerScreen).evaluate().isNotEmpty,
+          );
+
+          final title = meal.AppTexts.forLocale(locale).timer.courseTitle;
+          final titleFinder = find.text(title);
+          final homeButton = find.byKey(const ValueKey('timerHomeButton'));
+          final soundButton = find.byKey(
+            const ValueKey('timerSoundToggleButton'),
+          );
+          final courseButton = find.byKey(
+            const ValueKey('courseOverviewButton'),
+          );
+          final motivationButton = find.byKey(
+            const ValueKey('motivationSettingsButton'),
+          );
+          final localizedHome = ModeTexts.forLocale(locale);
+          expect(
+            find.descendant(
+              of: homeButton,
+              matching: find.text(localizedHome.timerHome),
+            ),
+            findsNothing,
+          );
+          expect(
+            find.descendant(
+              of: homeButton,
+              matching: find.byIcon(Icons.arrow_back_rounded),
+            ),
+            findsOneWidget,
+          );
+          expect(
+            t.getSemantics(homeButton).label,
+            localizedHome.timerHomeSemantics,
+          );
+          expect(
+            t.getRect(titleFinder).center.dy,
+            closeTo(t.getRect(soundButton).center.dy, 1),
+          );
+          expect(
+            t.getRect(titleFinder).center.dy,
+            closeTo(t.getRect(homeButton).center.dy, 1),
+          );
+
+          for (final (size, scale) in [
+            (const Size(375, 812), 1.0),
+            (const Size(320, 568), 2.0),
+            (const Size(430, 932), 2.0),
+          ]) {
+            t.view.physicalSize = size;
+            t.platformDispatcher.textScaleFactorTestValue = scale;
+            await t.pump();
+
+            final titleRect = t.getRect(titleFinder);
+            final homeRect = t.getRect(homeButton);
+            final soundRect = t.getRect(soundButton);
+            final appBarRect = t.getRect(find.byType(AppBar));
+            final paragraph = t.renderObject<RenderParagraph>(titleFinder);
+            expect(paragraph.didExceedMaxLines, isFalse);
+            expect(paragraph.textScaler.scale(22), 22 * scale);
+            expect(titleRect.left, greaterThanOrEqualTo(appBarRect.left));
+            expect(titleRect.right, lessThanOrEqualTo(appBarRect.right));
+            expect(homeRect.right, lessThanOrEqualTo(soundRect.left));
+            expect(homeRect.width, greaterThanOrEqualTo(48));
+            expect(homeRect.height, greaterThanOrEqualTo(48));
+            if (size.width == 320) {
+              expect(titleRect.top, greaterThanOrEqualTo(appBarRect.bottom));
+            }
+            expect(homeButton.hitTestable(), findsOneWidget);
+            expect(soundButton.hitTestable(), findsOneWidget);
+            expect(courseButton.hitTestable(), findsOneWidget);
+            expect(
+              motivationButton.hitTestable(),
+              meal.AppFeatureFlags.motivationMediaAvailable
+                  ? findsOneWidget
+                  : findsNothing,
+            );
+            final controls = find.byType(meal_controls.TimerControlBar);
+            await t.ensureVisible(controls);
+            await t.pump();
+            expect(controls.hitTestable(), findsOneWidget);
+            expect(t.takeException(), isNull);
+          }
+
+          await t.tap(homeButton);
+          final resumeButton = find.byKey(
+            const ValueKey('activeTimerResumeButton'),
+          );
+          await settleShared(t, () => resumeButton.evaluate().isNotEmpty);
+          expect(app.sessions.handle, same(handle));
+          await t.ensureVisible(resumeButton);
+          await t.pump();
+          await t.tap(resumeButton);
+          await settleShared(t, () => titleFinder.evaluate().isNotEmpty);
+          expect(homeButton.hitTestable(), findsOneWidget);
+        } finally {
+          semantics.dispose();
+          await finish(t);
+        }
+      },
+    );
   }
 
   testWidgets('selector retries initialization before enabling either mode', (
