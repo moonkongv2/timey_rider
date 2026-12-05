@@ -13,10 +13,78 @@ import 'package:timey_rider/widgets/road_view.dart';
 import 'package:timey_rider/widgets/timer_control_bar.dart';
 import 'package:timey_rider/widgets/vehicle_widget.dart';
 
+import 'support/road_test_fixtures.dart';
 import 'support/timer_test_harness.dart';
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
+  testWidgets(
+    'Timer course follows screen rotation even with keyboard insets',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 710);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetViewInsets);
+      final config = ActivityTimerConfig.defaults().copyWith(
+        duration: const Duration(minutes: 5),
+      );
+      final now = DateTime(2026);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: TimerScreen(
+            config: config,
+            restoredSession: ActiveActivityTimerSession(
+              sessionId: 'rotation-with-insets',
+              startedAt: now,
+              config: config,
+              state: ActiveActivityTimerSessionState.running,
+            ),
+            activityProgressService: LocalActivityProgressService(),
+            now: () => now,
+            timerAudioService: FakeTimerAudioService(),
+            onConfigChanged: (_) {},
+          ),
+        ),
+      );
+      await tester.pump();
+      final portrait = paintedRoadGeometry(tester);
+      expect(portrait.orientation, Orientation.portrait);
+      expect(portrait.rowCount, 9);
+
+      tester.view.viewInsets = const FakeViewPadding(bottom: 320);
+      await tester.pump();
+      final inset = paintedRoadGeometry(tester);
+      expect(inset.viewportSize.width, portrait.viewportSize.width);
+      expect(inset.viewportSize.height, lessThan(inset.viewportSize.width));
+      expect(inset.orientation, Orientation.portrait);
+      expect(inset.rowCount, 9);
+      expect(find.byType(RoadVehicleLayer), findsNothing);
+      expect(find.byType(VehicleWidget), findsOneWidget);
+
+      tester.view.resetViewInsets();
+      tester.view.physicalSize = const Size(710, 390);
+      await tester.pump();
+      final landscape = paintedRoadGeometry(tester);
+      expect(landscape.orientation, Orientation.landscape);
+      expect(landscape.rowCount, 5);
+      expect(landscape.viewportSize, const Size(1200, 520));
+      final vehicleLayer = find.byType(RoadVehicleLayer);
+      expect(
+        tester.widget<RoadVehicleLayer>(vehicleLayer).orientation,
+        landscape.orientation,
+      );
+      expect(tester.getSize(vehicleLayer), landscape.viewportSize);
+      expect(
+        find.descendant(of: vehicleLayer, matching: find.byType(VehicleWidget)),
+        findsOneWidget,
+      );
+      expect(find.byType(VehicleWidget), findsOneWidget);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+    },
+  );
   testWidgets('Timer screen keeps vehicle fixed when paused', (tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1.0;
@@ -107,6 +175,7 @@ void main() {
 
     final roadSize = tester.getSize(find.byType(RoadView));
     expect(roadSize, const Size(1200, 520));
+    expect(paintedRoadGeometry(tester).rowCount, 5);
     expect(roadSize.width, greaterThan(760));
     expect(roadSize.height, greaterThan(460));
     expect(roadSize.height, lessThanOrEqualTo(560));

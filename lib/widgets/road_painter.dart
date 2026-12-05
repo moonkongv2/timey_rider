@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui';
 import 'dart:ui' as ui;
 
@@ -12,12 +13,16 @@ class RoadCourseGeometry {
     required this.canvasSize,
     required this.roadBounds,
     required this.rowCount,
+    required this.orientation,
+    this.constrainStrokeToRowSpacing = false,
   });
 
   final Size viewportSize;
   final Size canvasSize;
   final Rect roadBounds;
   final int rowCount;
+  final Orientation orientation;
+  final bool constrainStrokeToRowSpacing;
 
   @override
   bool operator ==(Object other) {
@@ -26,17 +31,32 @@ class RoadCourseGeometry {
             other.viewportSize == viewportSize &&
             other.canvasSize == canvasSize &&
             other.roadBounds == roadBounds &&
-            other.rowCount == rowCount;
+            other.rowCount == rowCount &&
+            other.orientation == orientation &&
+            other.constrainStrokeToRowSpacing == constrainStrokeToRowSpacing;
   }
 
   @override
   int get hashCode {
-    return Object.hash(viewportSize, canvasSize, roadBounds, rowCount);
+    return Object.hash(
+      viewportSize,
+      canvasSize,
+      roadBounds,
+      rowCount,
+      orientation,
+      constrainStrokeToRowSpacing,
+    );
   }
 }
 
-Rect createRoadBounds(Size size) {
-  final isLandscape = size.width > size.height;
+Orientation _roadOrientationForSize(Size size) =>
+    size.width > size.height ? Orientation.landscape : Orientation.portrait;
+
+Rect createRoadBounds(Size size) =>
+    _createRoadBounds(size, _roadOrientationForSize(size));
+
+Rect _createRoadBounds(Size size, Orientation orientation) {
+  final isLandscape = orientation == Orientation.landscape;
   final horizontalPadding =
       (isLandscape ? size.width * 0.10 : size.width * 0.13)
           .clamp(isLandscape ? 84.0 : 46.0, isLandscape ? 118.0 : 62.0)
@@ -53,15 +73,63 @@ Rect createRoadBounds(Size size) {
 }
 
 Path createRoadPath(Size size) {
-  final bounds = createRoadBounds(size);
+  final orientation = _roadOrientationForSize(size);
+  return _createRoadPath(
+    _createRoadBounds(size, orientation),
+    _baselineRoadRowCount(orientation),
+  );
+}
+
+RoadCourseGeometry createRoadCourseGeometry({
+  required Size viewportSize,
+  required Duration duration,
+  Duration referenceDuration = const Duration(minutes: 5),
+  Orientation? orientation,
+}) {
+  final resolvedOrientation =
+      orientation ?? _roadOrientationForSize(viewportSize);
+  final baselineBounds = _createRoadBounds(viewportSize, resolvedOrientation);
+  final baselineRowCount = _baselineRoadRowCount(resolvedOrientation);
+  final baselineRowHeight = baselineBounds.height / baselineRowCount;
+  final factor = _roadDurationFactor(duration, referenceDuration);
+  final isExplicitPortrait = orientation == Orientation.portrait;
+  // Keep the route length in rows stable as panels and insets resize the view.
+  final scalingBounds = isExplicitPortrait
+      ? _createRoadBounds(const Size(420, 640), resolvedOrientation)
+      : baselineBounds;
+  final rowCount = _scaledRoadRowCount(
+    baselineBounds: scalingBounds,
+    baselineRowCount: baselineRowCount,
+    factor: factor,
+  );
+  final roadHeight = baselineRowHeight * rowCount;
+  final bottomPadding = viewportSize.height - baselineBounds.bottom;
+  final canvasHeight = baselineBounds.top + roadHeight + bottomPadding;
+
+  return RoadCourseGeometry(
+    viewportSize: viewportSize,
+    canvasSize: Size(viewportSize.width, canvasHeight),
+    roadBounds: Rect.fromLTWH(
+      baselineBounds.left,
+      baselineBounds.top,
+      baselineBounds.width,
+      roadHeight,
+    ),
+    rowCount: rowCount,
+    orientation: resolvedOrientation,
+    constrainStrokeToRowSpacing: isExplicitPortrait,
+  );
+}
+
+Path createRoadPathForGeometry(RoadCourseGeometry geometry) =>
+    _createRoadPath(geometry.roadBounds, geometry.rowCount);
+
+Path _createRoadPath(Rect bounds, int rowCount) {
   final left = bounds.left;
   final right = bounds.right;
   final top = bounds.top;
   final bottom = bounds.bottom;
-  final height = bounds.height;
-  final isLandscape = size.width > size.height;
-  final rowCount = isLandscape ? 5 : 9;
-  final rowHeight = height / rowCount;
+  final rowHeight = bounds.height / rowCount;
   final path = Path()..moveTo(left, bottom);
 
   for (var row = 0; row < rowCount; row += 1) {
@@ -79,64 +147,6 @@ Path createRoadPath(Size size) {
   }
 
   return path..lineTo(rowCount.isEven ? right : left, top);
-}
-
-RoadCourseGeometry createRoadCourseGeometry({
-  required Size viewportSize,
-  required Duration duration,
-  Duration referenceDuration = const Duration(minutes: 5),
-}) {
-  final baselineBounds = createRoadBounds(viewportSize);
-  final baselineRowCount = _baselineRoadRowCount(viewportSize);
-  final baselineRowHeight = baselineBounds.height / baselineRowCount;
-  final factor = _roadDurationFactor(duration, referenceDuration);
-  final rowCount = _scaledRoadRowCount(
-    baselineBounds: baselineBounds,
-    baselineRowCount: baselineRowCount,
-    baselineRowHeight: baselineRowHeight,
-    factor: factor,
-  );
-  final roadHeight = baselineRowHeight * rowCount;
-  final bottomPadding = viewportSize.height - baselineBounds.bottom;
-  final canvasHeight = baselineBounds.top + roadHeight + bottomPadding;
-
-  return RoadCourseGeometry(
-    viewportSize: viewportSize,
-    canvasSize: Size(viewportSize.width, canvasHeight),
-    roadBounds: Rect.fromLTWH(
-      baselineBounds.left,
-      baselineBounds.top,
-      baselineBounds.width,
-      roadHeight,
-    ),
-    rowCount: rowCount,
-  );
-}
-
-Path createRoadPathForGeometry(RoadCourseGeometry geometry) {
-  final bounds = geometry.roadBounds;
-  final left = bounds.left;
-  final right = bounds.right;
-  final top = bounds.top;
-  final bottom = bounds.bottom;
-  final rowHeight = bounds.height / geometry.rowCount;
-  final path = Path()..moveTo(left, bottom);
-
-  for (var row = 0; row < geometry.rowCount; row += 1) {
-    final currentY = bottom - (rowHeight * row);
-    final nextY = bottom - (rowHeight * (row + 1));
-    if (row.isEven) {
-      path
-        ..lineTo(right, currentY)
-        ..lineTo(right, nextY);
-    } else {
-      path
-        ..lineTo(left, currentY)
-        ..lineTo(left, nextY);
-    }
-  }
-
-  return path..lineTo(geometry.rowCount.isEven ? right : left, top);
 }
 
 PathMetric roadMetricForGeometry(RoadCourseGeometry geometry) {
@@ -213,8 +223,11 @@ Offset roadPointForProgress(Size size, double progress) {
   return roadTangentForProgress(size, progress).position;
 }
 
-double roadStrokeWidthForSize(Size size) {
-  final isLandscape = size.width > size.height;
+double roadStrokeWidthForSize(Size size) =>
+    _roadStrokeWidth(size, _roadOrientationForSize(size));
+
+double _roadStrokeWidth(Size size, Orientation orientation) {
+  final isLandscape = orientation == Orientation.landscape;
   return (isLandscape ? size.height * 0.085 : size.shortestSide * 0.058)
       .clamp(isLandscape ? 30.0 : 22.0, isLandscape ? 44.0 : 32.0)
       .toDouble();
@@ -238,9 +251,8 @@ bool roadIsFacingLeftForProgress(Size size, double progress) {
   return previousTangent.vector.dx < 0;
 }
 
-int _baselineRoadRowCount(Size size) {
-  return size.width > size.height ? 5 : 9;
-}
+int _baselineRoadRowCount(Orientation orientation) =>
+    orientation == Orientation.landscape ? 5 : 9;
 
 double _roadDurationFactor(Duration duration, Duration referenceDuration) {
   if (referenceDuration <= Duration.zero || duration <= Duration.zero) {
@@ -254,13 +266,13 @@ double _roadDurationFactor(Duration duration, Duration referenceDuration) {
 int _scaledRoadRowCount({
   required Rect baselineBounds,
   required int baselineRowCount,
-  required double baselineRowHeight,
   required double factor,
 }) {
   if (factor <= 1) {
     return baselineRowCount;
   }
 
+  final baselineRowHeight = baselineBounds.height / baselineRowCount;
   final targetLength =
       _roadPathLengthForRows(
         width: baselineBounds.width,
@@ -509,13 +521,14 @@ class RoadPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final visualStyle = RoadCourseVisualStyle.forCourseKind(courseKind);
-    final roadPath = geometry == null
+    final course = geometry;
+    final roadPath = course == null
         ? createRoadPath(size)
-        : createRoadPathForGeometry(geometry!);
-    final baseRoadWidth = roadStrokeWidthForSize(
-      geometry?.viewportSize ?? size,
-    );
-    final roadWidth = effectiveRoadStrokeWidthForCourseKind(
+        : createRoadPathForGeometry(course);
+    final baseRoadWidth = course == null
+        ? roadStrokeWidthForSize(size)
+        : _roadStrokeWidth(course.viewportSize, course.orientation);
+    final nominalRoadWidth = effectiveRoadStrokeWidthForCourseKind(
       courseKind,
       baseRoadWidth,
     );
@@ -532,26 +545,27 @@ class RoadPainter extends CustomPainter {
       _drawFieldDetails(canvas, size);
     }
 
-    final rimStrokeWidth = switch (courseKind) {
-      VehicleCourseKind.rail => roadWidth + 8,
-      VehicleCourseKind.road ||
-      VehicleCourseKind.field ||
-      VehicleCourseKind.sky ||
-      VehicleCourseKind.water => roadWidth + 5,
-    };
+    final rimWidth =
+        nominalRoadWidth + (courseKind == VehicleCourseKind.rail ? 8 : 5);
+    final maxStrokeWidth = course != null && course.constrainStrokeToRowSpacing
+        ? course.roadBounds.height / course.rowCount - 1
+        : double.infinity;
+    if (maxStrokeWidth <= 0) return;
+    final strokeScale = math.min(1.0, maxStrokeWidth / rimWidth);
+    final roadWidth = nominalRoadWidth * strokeScale;
     final softShadowPaint = Paint()
       ..color = visualStyle.softShadowColor
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round
-      ..strokeWidth = roadWidth + 8
+      ..strokeWidth = (nominalRoadWidth + 8) * strokeScale
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6);
     final rimPaint = Paint()
       ..color = visualStyle.rimColor
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round
-      ..strokeWidth = rimStrokeWidth;
+      ..strokeWidth = rimWidth * strokeScale;
     final roadPaint = Paint()
       ..color = visualStyle.pathColor
       ..style = PaintingStyle.stroke
@@ -569,7 +583,7 @@ class RoadPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round
-      ..strokeWidth = roadWidth + 6
+      ..strokeWidth = (nominalRoadWidth + 6) * strokeScale
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4);
 
     canvas.drawPath(roadPath.shift(const Offset(0, 10)), softShadowPaint);
@@ -584,14 +598,25 @@ class RoadPainter extends CustomPainter {
       ..color = visualStyle.laneColor
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
-      ..strokeWidth = laneDashStrokeWidth;
+      ..strokeWidth = laneDashStrokeWidth * strokeScale;
 
     if (courseKind == VehicleCourseKind.sky) {
-      _drawSkyPathClouds(canvas, roadPath, skyPathCloudPhase);
+      _drawSkyPathClouds(canvas, roadPath, skyPathCloudPhase, strokeScale);
     } else if (courseKind == VehicleCourseKind.water) {
-      _drawWaterFlow(canvas, roadPath, visualStyle.laneColor, laneDashPhase);
+      _drawWaterFlow(
+        canvas,
+        roadPath,
+        visualStyle.laneColor,
+        laneDashPhase,
+        strokeScale,
+      );
     } else if (courseKind == VehicleCourseKind.rail) {
-      _drawRailTrack(canvas, roadPath, laneDashPhase, roadWidth);
+      final halfLength = railSleeperHalfLengthForRoadWidth(nominalRoadWidth);
+      final sleeperScale = math.min(
+        strokeScale,
+        maxStrokeWidth / (2 * halfLength + railSleeperStrokeWidth),
+      );
+      _drawRailTrack(canvas, roadPath, laneDashPhase, halfLength, sleeperScale);
     } else if (courseKind == VehicleCourseKind.field) {
       _drawFieldFootprints(
         canvas,
@@ -599,6 +624,7 @@ class RoadPainter extends CustomPainter {
         visualStyle.laneColor,
         laneDashPhase,
         fieldFootprintImage,
+        math.min(strokeScale, maxStrokeWidth / _fieldFootprintImageSize),
       );
     } else {
       _drawDashedPath(canvas, roadPath, lanePaint, laneDashPhase);
@@ -667,6 +693,7 @@ class RoadPainter extends CustomPainter {
     Color color,
     double phase,
     ui.Image? footprintImage,
+    double scale,
   ) {
     final footprintPaint = Paint()
       ..color = color.withValues(alpha: 0.58)
@@ -693,15 +720,17 @@ class RoadPainter extends CustomPainter {
             if (footprintImage == null) {
               _drawFieldFootprint(
                 canvas,
-                center + (normal * 6) + leadOffset,
+                center + (normal * 6 + leadOffset) * scale,
                 direction,
                 footprintPaint,
+                scale,
               );
               _drawFieldFootprint(
                 canvas,
-                center - (normal * 6) - leadOffset,
+                center - (normal * 6 + leadOffset) * scale,
                 direction,
                 footprintPaint,
+                scale,
               );
             } else {
               _drawFieldFootprintImage(
@@ -710,6 +739,7 @@ class RoadPainter extends CustomPainter {
                 direction,
                 footprintImage,
                 footprintPaint,
+                scale,
               );
             }
           }
@@ -726,6 +756,7 @@ class RoadPainter extends CustomPainter {
     Offset center,
     Offset direction,
     Paint paint,
+    double scale,
   ) {
     canvas
       ..save()
@@ -734,13 +765,15 @@ class RoadPainter extends CustomPainter {
       ..drawOval(
         Rect.fromCenter(
           center: Offset.zero,
-          width: fieldFootprintHeight,
-          height: fieldFootprintWidth,
+          width: fieldFootprintHeight * scale,
+          height: fieldFootprintWidth * scale,
         ),
         paint,
       )
       ..restore();
   }
+
+  static const _fieldFootprintImageSize = 34.0;
 
   void _drawFieldFootprintImage(
     Canvas canvas,
@@ -748,8 +781,9 @@ class RoadPainter extends CustomPainter {
     Offset direction,
     ui.Image image,
     Paint paint,
+    double scale,
   ) {
-    const footprintSize = 34.0;
+    final footprintSize = _fieldFootprintImageSize * scale;
     final source = Rect.fromLTWH(
       0,
       0,
@@ -878,7 +912,12 @@ class RoadPainter extends CustomPainter {
     );
   }
 
-  void _drawSkyPathClouds(Canvas canvas, Path path, double phase) {
+  void _drawSkyPathClouds(
+    Canvas canvas,
+    Path path,
+    double phase,
+    double scale,
+  ) {
     final cloudPaint = Paint()
       ..color = AppColors.white.withValues(alpha: 0.42)
       ..style = PaintingStyle.fill;
@@ -886,6 +925,7 @@ class RoadPainter extends CustomPainter {
       ..color = AppColors.skyBlue.withValues(alpha: 0.18)
       ..style = PaintingStyle.fill;
     final normalizedPhase = phase % skyPathCloudGap;
+    final cloudWidth = skyPathCloudWidth * scale;
 
     for (final metric in path.computeMetrics()) {
       final startLimit = laneDashInset;
@@ -900,13 +940,12 @@ class RoadPainter extends CustomPainter {
           final tangent = metric.getTangentForOffset(distance);
           if (tangent != null && tangent.vector.distance > 0) {
             final direction = tangent.vector / tangent.vector.distance;
-            final center =
-                tangent.position - (direction * (skyPathCloudWidth * 0.16));
+            final center = tangent.position - (direction * (cloudWidth * 0.16));
             _drawSkyCloud(
               canvas: canvas,
               center: center,
-              width: skyPathCloudWidth,
-              height: skyPathCloudWidth * 0.38,
+              width: cloudWidth,
+              height: cloudWidth * 0.38,
               cloudPaint: cloudPaint,
               shadePaint: shadePaint,
             );
@@ -918,12 +957,18 @@ class RoadPainter extends CustomPainter {
     }
   }
 
-  void _drawWaterFlow(Canvas canvas, Path path, Color color, double phase) {
+  void _drawWaterFlow(
+    Canvas canvas,
+    Path path,
+    Color color,
+    double phase,
+    double scale,
+  ) {
     final wavePaint = Paint()
       ..color = color.withValues(alpha: 0.68)
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
-      ..strokeWidth = waterWaveStrokeWidth;
+      ..strokeWidth = waterWaveStrokeWidth * scale;
     final normalizedPhase = phase % waterWavePatternLength;
 
     for (final metric in path.computeMetrics()) {
@@ -941,7 +986,7 @@ class RoadPainter extends CustomPainter {
           if (tangent != null && tangent.vector.distance > 0) {
             final direction = tangent.vector / tangent.vector.distance;
             final normal = Offset(-direction.dy, direction.dx);
-            const amplitude = 4.8;
+            final amplitude = 4.8 * scale;
             final center = tangent.position;
             final start = center - (direction * (waterWaveWidth * 0.5));
             final end = center + (direction * (waterWaveWidth * 0.5));
@@ -985,14 +1030,15 @@ class RoadPainter extends CustomPainter {
     Canvas canvas,
     Path path,
     double phase,
-    double roadWidth,
+    double halfLength,
+    double scale,
   ) {
-    final sleeperHalfLength = railSleeperHalfLengthForRoadWidth(roadWidth);
+    final sleeperHalfLength = halfLength * scale;
     final sleeperPaint = Paint()
       ..color = AppColors.brown700.withValues(alpha: 0.38)
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
-      ..strokeWidth = railSleeperStrokeWidth;
+      ..strokeWidth = railSleeperStrokeWidth * scale;
     final normalizedPhase = phase % railSleeperPatternLength;
 
     for (final metric in path.computeMetrics()) {

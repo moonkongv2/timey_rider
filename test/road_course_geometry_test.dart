@@ -3,6 +3,77 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:timey_rider/widgets/road_painter.dart';
 
 void main() {
+  test('Explicit direction controls the route in a short viewport', () {
+    const size = Size(350, 301);
+    const duration = Duration(minutes: 5);
+    final portrait = createRoadCourseGeometry(
+      viewportSize: size,
+      duration: duration,
+      orientation: Orientation.portrait,
+    );
+    final landscape = createRoadCourseGeometry(
+      viewportSize: size,
+      duration: duration,
+      orientation: Orientation.landscape,
+    );
+
+    expect(portrait.orientation, Orientation.portrait);
+    expect(portrait.rowCount, 9);
+    expect(portrait.roadBounds.left, 46);
+    expect(portrait.roadBounds.top, closeTo(size.height * 0.14, 0.001));
+    expect(portrait.roadBounds.bottom, closeTo(size.height * 0.915, 0.001));
+    expect(landscape.rowCount, 5);
+    expect(landscape.roadBounds, createRoadBounds(size));
+    expect(
+      landscape,
+      createRoadCourseGeometry(viewportSize: size, duration: duration),
+    );
+  });
+
+  test('Explicit portrait keeps long course rows across viewport heights', () {
+    const tallSize = Size(350, 412);
+    const shortSize = Size(350, 301);
+    RoadCourseGeometry portrait(Size size, int minutes) =>
+        createRoadCourseGeometry(
+          viewportSize: size,
+          duration: Duration(minutes: minutes),
+          orientation: Orientation.portrait,
+        );
+
+    for (final minutes in [15, 25, 35, 50]) {
+      final reference = createRoadCourseGeometry(
+        viewportSize: const Size(420, 640),
+        duration: Duration(minutes: minutes),
+      );
+      expect(portrait(tallSize, minutes).rowCount, reference.rowCount);
+      expect(portrait(shortSize, minutes).rowCount, reference.rowCount);
+    }
+
+    final long = portrait(shortSize, 50);
+    final baseline = portrait(shortSize, 5);
+    expect(long.canvasSize.height, greaterThan(shortSize.height));
+    expect(
+      long.roadBounds.height / long.rowCount,
+      closeTo(baseline.roadBounds.height / baseline.rowCount, 0.001),
+    );
+    final startOffset = roadCameraOffsetForGeometryProgress(
+      geometry: long,
+      progress: 0,
+    );
+    final finishOffset = roadCameraOffsetForGeometryProgress(
+      geometry: long,
+      progress: 1,
+    );
+    expect(startOffset, greaterThan(finishOffset));
+    expect(
+      startOffset,
+      lessThanOrEqualTo(long.canvasSize.height - shortSize.height),
+    );
+    final finish =
+        roadPointForGeometryProgress(long, 1) - Offset(0, finishOffset);
+    expect((Offset.zero & shortSize).contains(finish), isTrue);
+  });
+
   test('RoadCourseGeometry keeps five minutes as the current route', () {
     const viewportSize = Size(420, 640);
     final baselinePathLength = createRoadPath(

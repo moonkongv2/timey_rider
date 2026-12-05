@@ -6,6 +6,75 @@ import 'package:timey_rider/widgets/road_painter.dart';
 import 'support/road_test_fixtures.dart';
 
 void main() {
+  test('RoadPainter leaves a gap between compact portrait road rims', () {
+    const size = Size(350, 301);
+    final geometry = createRoadCourseGeometry(
+      viewportSize: size,
+      duration: const Duration(minutes: 5),
+      orientation: Orientation.portrait,
+    );
+    final rowSpacing = geometry.roadBounds.height / geometry.rowCount;
+    for (final kind in VehicleCourseKind.values) {
+      final painter = RoadPainter(
+        progress: 1,
+        geometry: geometry,
+        courseKind: kind,
+      );
+      final pattern = paints
+        ..something(
+          (call, arguments) =>
+              call == #drawPath && (arguments[1] as Paint).maskFilter != null,
+        )
+        ..something((call, arguments) {
+          if (call != #drawPath) return false;
+          final paint = arguments[1] as Paint;
+          expect(
+            rowSpacing - paint.strokeWidth,
+            greaterThanOrEqualTo(1 - 1e-5),
+            reason: '${kind.name} rim',
+          );
+          return true;
+        });
+      if (kind == VehicleCourseKind.rail) {
+        pattern.something((call, arguments) {
+          if (call != #drawLine) return false;
+          final length =
+              ((arguments[0] as Offset) - (arguments[1] as Offset)).distance;
+          final paint = arguments[2] as Paint;
+          expect(
+            rowSpacing - length - paint.strokeWidth,
+            greaterThanOrEqualTo(1 - 1e-5),
+          );
+          return true;
+        });
+      }
+      expect((Canvas canvas) => painter.paint(canvas, size), pattern);
+    }
+  });
+
+  test('RoadPainter keeps normal portrait and landscape rim widths', () {
+    for (final (size, orientation) in const [
+      (Size(350, 412), Orientation.portrait),
+      (Size(1200, 520), Orientation.landscape),
+      (Size(350, 301), null),
+    ]) {
+      final geometry = createRoadCourseGeometry(
+        viewportSize: size,
+        duration: const Duration(minutes: 5),
+        orientation: orientation,
+      );
+      final painter = RoadPainter(progress: 1, geometry: geometry);
+      final expectedWidth = roadStrokeWidthForSize(size);
+      expect(
+        (Canvas canvas) => painter.paint(canvas, size),
+        paints
+          ..path(hasMaskFilter: true)
+          ..path(strokeWidth: expectedWidth + 5)
+          ..path(strokeWidth: expectedWidth),
+      );
+    }
+  });
+
   test('RoadPainter roadStrokeWidthForSize stays within expected clamps', () {
     expect(roadStrokeWidthForSize(const Size(100, 640)), 22);
     expect(roadStrokeWidthForSize(const Size(1000, 1200)), 32);

@@ -47,9 +47,11 @@ import 'package:timey_rider/shared/session/coordinated_services.dart';
 import 'package:timey_rider/shared/session/presentation_lease.dart';
 import 'package:timey_rider/shared/session/session_navigation.dart';
 import 'package:timey_rider/widgets/app/app_bouncy_button.dart';
+import 'package:timey_rider/widgets/road_view.dart';
 import 'package:timey_rider/shared/storage/local_state_database.dart';
 import 'package:timey_rider/shared/storage/storage_models.dart';
 import 'package:timey_rider/shared/storage/sqlite_daily_services.dart';
+import '../support/road_test_fixtures.dart';
 import '../support/shared_app_test_fakes.dart';
 import 'shared_modes_widget_test.dart' show settleShared;
 
@@ -182,6 +184,7 @@ void main() {
     WidgetTester t,
     AppMode mode, {
     bool sound = false,
+    Duration? dailyDuration,
   }) async {
     late UnifiedSessionHandle h;
     await t.runAsync(() async {
@@ -189,7 +192,10 @@ void main() {
         mode,
         mode == AppMode.daily
             ? ActiveActivityTimerSession.encodeConfig(
-                dailyConfig.copyWith(soundEnabled: sound),
+                dailyConfig.copyWith(
+                  soundEnabled: sound,
+                  duration: dailyDuration,
+                ),
               )
             : ActiveMealTimerSession.encodeConfig(
                 mealConfig.copyWith(soundEnabled: sound),
@@ -1453,6 +1459,46 @@ void main() {
         OutcomeStatus.completed,
       );
     });
+  });
+
+  testWidgets('Daily reopens the same arrived session with a portrait course', (
+    t,
+  ) async {
+    const duration = Duration(minutes: 5);
+    await mount(t, size: const Size(390, 710), locale: const Locale('en'));
+    try {
+      final handle = await running(t, AppMode.daily, dailyDuration: duration);
+      unawaited(reviewUnifiedSession(context(t), handle.key));
+      await drain(t);
+      expect(paintedRoadGeometry(t).rowCount, 9);
+
+      await t.tap(find.byKey(const ValueKey('timerHomeButton')));
+      await drain(t);
+      expect(find.byType(daily.HomeScreen), findsOneWidget);
+      expect(find.byType(daily.TimerScreen), findsNothing);
+
+      clock = clock.add(duration);
+      app.sessions.refreshFromClock();
+      await drain(t);
+      expect(app.sessions.active?.phase, SessionPhase.arrived);
+      final open = find.byKey(const ValueKey('activeTimerResumeButton'));
+      expect(
+        find.descendant(of: open, matching: find.text('Open timer')),
+        findsOneWidget,
+      );
+      await t.ensureVisible(open);
+      await t.tap(open);
+      await drain(t);
+
+      final timer = t.widget<daily.TimerScreen>(find.byType(daily.TimerScreen));
+      expect(timer.sessionHandle?.key, handle.key);
+      expect((await db.loadSession()).active?.key, handle.key);
+      expect(paintedRoadGeometry(t).rowCount, 9);
+      expect(t.widget<RoadView>(find.byType(RoadView)).vehicleProgress, 1);
+      expect(find.byKey(const ValueKey('arrivalActionPanel')), findsOneWidget);
+    } finally {
+      await finish(t);
+    }
   });
 
   testWidgets('CD-06 a failed alarm leaves the session review action visible', (

@@ -37,6 +37,7 @@ class RoadView extends StatelessWidget {
     this.onCourseMarkerPassed,
     this.isRoadMotionActive = false,
     this.courseDuration = const Duration(minutes: 5),
+    this.orientation,
   }) : cameraProgress = cameraProgress ?? progress ?? 0,
        vehicleProgress = vehicleProgress ?? progress ?? 0;
 
@@ -57,6 +58,7 @@ class RoadView extends StatelessWidget {
   final ValueChanged<int>? onCourseMarkerPassed;
   final bool isRoadMotionActive;
   final Duration courseDuration;
+  final Orientation? orientation;
   static const double _portraitVehicleSize = 164;
   static const double _landscapeVehicleSize = 176;
 
@@ -70,8 +72,9 @@ class RoadView extends StatelessWidget {
         final geometry = createRoadCourseGeometry(
           viewportSize: viewportSize,
           duration: courseDuration,
+          orientation: orientation,
         );
-        final isLandscape = viewportSize.width > viewportSize.height;
+        final isLandscape = geometry.orientation == Orientation.landscape;
         final vehicleSize = math
             .min(
               isLandscape ? _landscapeVehicleSize : _portraitVehicleSize,
@@ -121,7 +124,6 @@ class RoadView extends StatelessWidget {
           vehicle: vehicle,
           vehicleSize: vehicleSize,
           cameraOffsetY: cameraOffsetY,
-          isLandscape: isLandscape,
         );
         final clearProgress = (markerClearProgress ?? clampedVehicleProgress)
             .clamp(0.0, 1.0)
@@ -761,6 +763,7 @@ class RoadVehicleLayer extends StatelessWidget {
     this.avatar = VehicleAvatarPresentation.defaultImage,
     this.avatarImageBuilder,
     this.courseDuration = const Duration(minutes: 5),
+    this.orientation,
   }) : cameraProgress = cameraProgress ?? progress ?? 0,
        vehicleProgress = vehicleProgress ?? progress ?? 0;
 
@@ -771,6 +774,7 @@ class RoadVehicleLayer extends StatelessWidget {
   final Widget Function(BuildContext context, String imagePath)?
   avatarImageBuilder;
   final Duration courseDuration;
+  final Orientation? orientation;
 
   @override
   Widget build(BuildContext context) {
@@ -784,8 +788,9 @@ class RoadVehicleLayer extends StatelessWidget {
           final geometry = createRoadCourseGeometry(
             viewportSize: viewportSize,
             duration: courseDuration,
+            orientation: orientation,
           );
-          final isLandscape = viewportSize.width > viewportSize.height;
+          final isLandscape = geometry.orientation == Orientation.landscape;
           final vehicleSize = math
               .min(
                 isLandscape
@@ -813,7 +818,6 @@ class RoadVehicleLayer extends StatelessWidget {
             vehicle: vehicle,
             vehicleSize: vehicleSize,
             cameraOffsetY: cameraOffsetY,
-            isLandscape: isLandscape,
           );
 
           return Stack(
@@ -854,7 +858,6 @@ _RoadVehiclePlacement _roadVehiclePlacementForGeometryProgress({
   required VehicleDefinition vehicle,
   required double vehicleSize,
   required double cameraOffsetY,
-  required bool isLandscape,
 }) {
   final isVehicleFacingLeft = roadIsFacingLeftForGeometryProgress(
     geometry,
@@ -865,7 +868,7 @@ _RoadVehiclePlacement _roadVehiclePlacementForGeometryProgress({
   final anchorOffset = _vehicleRoadAnchorOffset(
     vehicle: vehicle,
     vehicleSize: vehicleSize,
-    isLandscape: isLandscape,
+    isLandscape: geometry.orientation == Orientation.landscape,
     isFacingLeft: isVehicleFacingLeft,
   );
 

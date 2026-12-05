@@ -1874,8 +1874,8 @@ class _TimerScreenState extends State<TimerScreen>
             ? null
             : _startCourseOverviewPreview;
 
-        final isScreenLandscape =
-            MediaQuery.orientationOf(context) == Orientation.landscape;
+        final orientation = MediaQuery.orientationOf(context);
+        final isLandscape = orientation == Orientation.landscape;
         final displayedRemaining = _isFinishDriving
             ? Duration.zero
             : _controller.remaining;
@@ -1889,7 +1889,7 @@ class _TimerScreenState extends State<TimerScreen>
           },
           child: Scaffold(
             backgroundColor: AppColors.cream,
-            appBar: isScreenLandscape
+            appBar: isLandscape
                 ? null
                 : AppBar(
                     leading: widget.sessionHandle == null
@@ -1938,8 +1938,6 @@ class _TimerScreenState extends State<TimerScreen>
             body: SafeArea(
               child: LayoutBuilder(
                 builder: (context, constraints) {
-                  final isLandscape =
-                      constraints.maxWidth > constraints.maxHeight;
                   final reservesCompactControlsSpace =
                       isLandscape &&
                       constraints.maxHeight - AppSpacing.xs - AppSpacing.md <
@@ -1965,6 +1963,7 @@ class _TimerScreenState extends State<TimerScreen>
                         _isFinishDriving ||
                         _controller.state == ActivityTimerState.running,
                     courseDuration: _timerConfig.duration,
+                    orientation: orientation,
                   );
 
                   final roadView = Stack(
@@ -2015,6 +2014,7 @@ class _TimerScreenState extends State<TimerScreen>
                           vehicle: vehicle,
                           avatar: vehicleAvatar,
                           courseDuration: _timerConfig.duration,
+                          orientation: orientation,
                         )
                       : null;
                   final landscapeMotivationVideoLayer =

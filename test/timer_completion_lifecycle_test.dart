@@ -10,13 +10,101 @@ import 'package:timey_rider/screens/result_screen.dart';
 import 'package:timey_rider/screens/timer_screen.dart';
 import 'package:timey_rider/services/active_activity_timer_session_store.dart';
 import 'package:timey_rider/services/local_activity_progress_service.dart';
+import 'package:timey_rider/widgets/road_painter.dart';
 import 'package:timey_rider/widgets/road_view.dart';
 import 'package:timey_rider/widgets/timer_control_bar.dart';
+import 'package:timey_rider/widgets/vehicle_widget.dart';
 
+import 'support/road_test_fixtures.dart';
 import 'support/timer_test_harness.dart';
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
+  for (final reopen in [true, false]) {
+    testWidgets(
+      'Portrait course keeps nine rows on arrival (reopen: $reopen)',
+      (tester) async {
+        tester.view.physicalSize = const Size(390, 710);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        final startedAt = DateTime(2026);
+        const duration = Duration(minutes: 5);
+        final config = ActivityTimerConfig.defaults().copyWith(
+          duration: duration,
+        );
+        final session = ActiveActivityTimerSession(
+          sessionId: 'portrait-arrival',
+          startedAt: startedAt,
+          config: config,
+          state: ActiveActivityTimerSessionState.running,
+        );
+        var now = startedAt.add(const Duration(minutes: 4));
+
+        Future<void> openTimer() async {
+          await tester.pumpWidget(
+            MaterialApp(
+              home: TimerScreen(
+                config: config,
+                restoredSession: session,
+                activityProgressService: LocalActivityProgressService(),
+                timerAudioService: FakeTimerAudioService(),
+                now: () => now,
+                onConfigChanged: (_) {},
+              ),
+            ),
+          );
+          await tester.pump();
+        }
+
+        await openTimer();
+        final running = paintedRoadGeometry(tester);
+        expect(running.rowCount, 9);
+        expect(
+          running.viewportSize.height,
+          greaterThan(running.viewportSize.width),
+        );
+
+        if (reopen) await tester.pumpWidget(const SizedBox.shrink());
+        now = startedAt.add(duration);
+        if (reopen) await openTimer();
+        await tester.pump(const Duration(milliseconds: 250));
+        await tester.pump(const Duration(milliseconds: 1100));
+
+        expect(
+          find.byKey(const ValueKey('arrivalActionPanel')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(const ValueKey('arrivalPrimaryButton')),
+          findsOneWidget,
+        );
+        expect(find.text('Done'), findsOneWidget);
+        expect(find.text('Not yet'), findsOneWidget);
+        expect(find.text('00:00'), findsOneWidget);
+        expect(
+          tester.widget<RoadView>(find.byType(RoadView)).vehicleProgress,
+          1,
+        );
+        final arrived = paintedRoadGeometry(tester);
+        expect(
+          arrived.viewportSize.height,
+          lessThan(arrived.viewportSize.width),
+        );
+        expect(arrived.rowCount, 9);
+        final finish =
+            tester.getTopLeft(find.byType(RoadView)) +
+            roadPointForGeometryProgress(arrived, 1);
+        expect(
+          tester.getRect(find.byType(VehicleWidget)).contains(finish),
+          isTrue,
+        );
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+      },
+    );
+  }
   testWidgets(
     'TimerScreen restores arrived sessions at the finish until acknowledged',
     (tester) async {

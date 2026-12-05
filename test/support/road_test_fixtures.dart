@@ -4,6 +4,20 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:timey_rider/widgets/road_painter.dart';
+import 'package:timey_rider/widgets/road_view.dart';
+
+RoadCourseGeometry paintedRoadGeometry(WidgetTester tester) => tester
+    .widgetList<CustomPaint>(
+      find.descendant(
+        of: find.byType(RoadView),
+        matching: find.byType(CustomPaint),
+      ),
+    )
+    .map((paint) => paint.painter)
+    .whereType<RoadPainter>()
+    .single
+    .geometry!;
 
 Future<ui.Image> createTestFootprintImage() async {
   final recorder = ui.PictureRecorder();
