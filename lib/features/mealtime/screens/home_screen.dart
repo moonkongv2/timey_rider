@@ -35,6 +35,7 @@ import '../../../theme/app_radius.dart';
 import '../../../theme/app_shadows.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../utils/duration_format.dart';
+import '../utils/text_layout.dart';
 import '../utils/vehicle_entitlement_config.dart';
 import '../../../widgets/app/app_bouncy_button.dart';
 import '../../../widgets/app/app_metric_tile.dart';
@@ -939,28 +940,24 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
                     );
                     final quickCourses = _QuickCourseSection(
                       title: texts.home.quickCourseTitle,
-                      children: [
+                      presets: [
                         for (final minutes in alternateCourseMinutes)
                           _QuickCourseButton(
-                            label: texts.home.alternateCourse(minutes),
-                            subtitle: texts.home.alternateCourseSubtitle(
-                              minutes,
-                            ),
+                            label: texts.home.minuteLabel(minutes),
                             emoji: _quickCourseEmoji(minutes),
                             onPressed: () => _startTimer(minutes),
                           ),
-                        _QuickCourseButton(
-                          label: texts.home.customSheetTitle,
-                          subtitle: texts.home.recentCustomMinutes(
-                            MealTimerPolicy.normalizeMinutes(
-                              _customMinutes.round(),
-                            ),
-                          ),
-                          icon: Icons.tune_rounded,
-                          isFullWidthOnNarrow: true,
-                          onPressed: _openCustomMinutesSheet,
-                        ),
                       ],
+                      customCourse: _QuickCourseButton(
+                        label: texts.home.customSheetTitle,
+                        recentTime: texts.home.recentCustomMinutes(
+                          MealTimerPolicy.normalizeMinutes(
+                            _customMinutes.round(),
+                          ),
+                        ),
+                        icon: Icons.tune_rounded,
+                        onPressed: _openCustomMinutesSheet,
+                      ),
                     );
                     final activeSessionCard = _buildActiveSessionCard();
 
@@ -1689,10 +1686,15 @@ class _HeroMissionCard extends StatelessWidget {
 }
 
 class _QuickCourseSection extends StatelessWidget {
-  const _QuickCourseSection({required this.title, required this.children});
+  const _QuickCourseSection({
+    required this.title,
+    required this.presets,
+    required this.customCourse,
+  });
 
   final String title;
-  final List<Widget> children;
+  final List<_QuickCourseButton> presets;
+  final _QuickCourseButton customCourse;
 
   @override
   Widget build(BuildContext context) {
@@ -1721,30 +1723,36 @@ class _QuickCourseSection extends StatelessWidget {
             LayoutBuilder(
               builder: (context, constraints) {
                 const spacing = AppSpacing.sm;
-                final textScale = MediaQuery.textScalerOf(context).scale(1.0);
-                final useSingleColumn =
-                    constraints.maxWidth < 300 || textScale >= 1.25;
-                final columns = useSingleColumn
-                    ? 1
-                    : constraints.maxWidth >= 520
+                double itemWidth(int columns) =>
+                    (constraints.maxWidth - spacing * (columns - 1)) / columns;
+
+                bool fits(int columns) => presets.every(
+                  (preset) => mealTextFits(
+                    context,
+                    preset.label,
+                    _QuickCourseButton.labelStyle(context),
+                    itemWidth(columns) - _QuickCourseButton.leadingWidth,
+                  ),
+                );
+
+                final columns = presets.length == 3 && fits(3)
                     ? 3
-                    : 2;
-                final itemWidth =
-                    (constraints.maxWidth - (spacing * (columns - 1))) /
-                    columns;
+                    : fits(2)
+                    ? 2
+                    : 1;
 
                 return Wrap(
                   spacing: spacing,
                   runSpacing: spacing,
                   children: [
-                    for (final child in children) ...[
+                    for (var index = 0; index < presets.length; index++)
                       SizedBox(
-                        width: !_fillsNarrowWidth(child) || columns == 3
-                            ? itemWidth
-                            : constraints.maxWidth,
-                        child: child,
+                        width: columns == 2 && index == 2
+                            ? constraints.maxWidth
+                            : itemWidth(columns),
+                        child: presets[index],
                       ),
-                    ],
+                    SizedBox(width: constraints.maxWidth, child: customCourse),
                   ],
                 );
               },
@@ -1754,32 +1762,41 @@ class _QuickCourseSection extends StatelessWidget {
       ),
     );
   }
-
-  bool _fillsNarrowWidth(Widget child) {
-    return child is _QuickCourseButton && child.isFullWidthOnNarrow;
-  }
 }
 
 class _QuickCourseButton extends StatelessWidget {
   const _QuickCourseButton({
     required this.label,
-    required this.subtitle,
     required this.onPressed,
+    this.recentTime,
     this.emoji,
     this.icon,
-    this.isFullWidthOnNarrow = false,
   });
 
+  static const _iconSize = 34.0;
+  static const _chevronSize = 22.0;
+  static const _horizontalPadding = AppSpacing.sm;
+  static const _iconGap = AppSpacing.xs;
+  static const leadingWidth = _horizontalPadding * 2 + _iconSize + _iconGap;
+
+  static TextStyle? labelStyle(BuildContext context) =>
+      Theme.of(context).textTheme.labelLarge?.copyWith(
+        color: AppColors.textStrong,
+        fontWeight: FontWeight.w800,
+        height: 1.15,
+      );
+
   final String label;
-  final String subtitle;
+  final String? recentTime;
   final VoidCallback onPressed;
   final String? emoji;
   final IconData? icon;
-  final bool isFullWidthOnNarrow;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final style = labelStyle(context);
+    final recentTime = this.recentTime;
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -1796,7 +1813,7 @@ class _QuickCourseButton extends StatelessWidget {
           borderRadius: AppRadius.compactCard,
           child: Padding(
             padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.md,
+              horizontal: _horizontalPadding,
               vertical: AppSpacing.sm,
             ),
             child: ConstrainedBox(
@@ -1810,8 +1827,8 @@ class _QuickCourseButton extends StatelessWidget {
                       borderRadius: AppRadius.pill,
                     ),
                     child: SizedBox(
-                      width: 34,
-                      height: 34,
+                      width: _iconSize,
+                      height: _iconSize,
                       child: Center(
                         child: emoji != null
                             ? Text(
@@ -1827,55 +1844,46 @@ class _QuickCourseButton extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(width: AppSpacing.sm),
+                  const SizedBox(width: _iconGap),
                   Expanded(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        if (isFullWidthOnNarrow)
-                          Text(
-                            '$label · $subtitle',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: textTheme.labelLarge?.copyWith(
-                              color: AppColors.textStrong,
-                              fontWeight: FontWeight.w800,
-                              height: 1.15,
-                            ),
-                          )
-                        else ...[
-                          Text(
-                            label,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: textTheme.labelLarge?.copyWith(
-                              color: AppColors.textStrong,
-                              fontWeight: FontWeight.w800,
-                              height: 1.15,
-                            ),
+                    child: recentTime == null
+                        ? Text(label, style: style)
+                        : LayoutBuilder(
+                            builder: (context, constraints) {
+                              final combined = '$label · $recentTime';
+                              if (mealTextFits(
+                                context,
+                                combined,
+                                style,
+                                constraints.maxWidth,
+                              )) {
+                                return Text(combined, style: style);
+                              }
+                              return Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(label, style: style),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    recentTime,
+                                    style: textTheme.bodySmall?.copyWith(
+                                      color: AppColors.textSecondary,
+                                      fontWeight: FontWeight.w600,
+                                      height: 1.2,
+                                    ),
+                                  ),
+                                ],
+                              );
+                            },
                           ),
-                          const SizedBox(height: 2),
-                          Text(
-                            subtitle,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: textTheme.bodySmall?.copyWith(
-                              color: AppColors.textSecondary,
-                              fontWeight: FontWeight.w600,
-                              height: 1.2,
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
                   ),
-                  if (isFullWidthOnNarrow) ...[
-                    const SizedBox(width: AppSpacing.sm),
+                  if (recentTime != null) ...[
+                    const SizedBox(width: _iconGap),
                     const Icon(
                       Icons.chevron_right_rounded,
                       color: AppColors.brown700,
-                      size: 22,
+                      size: _chevronSize,
                     ),
                   ],
                 ],
@@ -2092,35 +2100,72 @@ class _MealHistorySummaryButton extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: AppSpacing.md),
-              Row(
-                children: [
-                  Expanded(
-                    child: AppMetricTile(
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final tiles = [
+                    AppMetricTile(
                       icon: Icons.restaurant_rounded,
                       label: texts.home.mealSummaryLabel,
                       value: mealValue,
                       backgroundColor: AppColors.surfaceMint,
                     ),
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
-                  Expanded(
-                    child: AppMetricTile(
+                    AppMetricTile(
                       icon: Icons.auto_awesome_rounded,
                       label: texts.home.stickerKindSummaryLabel,
                       value: stickerKindValue,
                       backgroundColor: AppColors.surfaceBlue,
                     ),
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
-                  Expanded(
-                    child: AppMetricTile(
+                    AppMetricTile(
                       icon: Icons.stars_rounded,
                       label: texts.home.stickerSummaryLabel,
                       value: stickerValue,
                       backgroundColor: AppColors.surfacePink,
                     ),
-                  ),
-                ],
+                  ];
+                  // Use the label, value and padding from AppMetricTile.
+                  final tileWidth =
+                      (constraints.maxWidth - AppSpacing.sm * 2) / tiles.length;
+                  final textWidth = tileWidth - AppSpacing.md * 2;
+                  final labelStyle = textTheme.bodySmall?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    height: 1.28,
+                  );
+                  final valueStyle = textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w900,
+                  );
+                  final fitsRow = tiles.every(
+                    (tile) =>
+                        mealTextFits(
+                          context,
+                          tile.label,
+                          labelStyle,
+                          textWidth,
+                          maxLines: 2,
+                        ) &&
+                        mealTextFits(
+                          context,
+                          tile.value,
+                          valueStyle,
+                          textWidth,
+                        ),
+                  );
+                  if (!fitsRow) {
+                    return Column(
+                      spacing: AppSpacing.sm,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: tiles,
+                    );
+                  }
+                  return IntrinsicHeight(
+                    child: Row(
+                      spacing: AppSpacing.sm,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (final tile in tiles) Expanded(child: tile),
+                      ],
+                    ),
+                  );
+                },
               ),
             ],
           ),

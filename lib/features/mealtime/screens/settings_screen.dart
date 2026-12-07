@@ -18,6 +18,7 @@ import '../models/meal_timer_config.dart';
 import '../../../models/purchase_entitlement.dart';
 import '../services/app_version_service.dart';
 import '../services/external_link_launcher.dart';
+import '../utils/text_layout.dart';
 import '../../../theme/app_colors.dart';
 import '../../../widgets/app/app_help_sheet.dart';
 import '../widgets/purchases/guardian_gate_sheet.dart';
@@ -223,6 +224,59 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
+  Widget _buildDurationSelector(SettingsTextSet texts) {
+    const presets = MealCourseCatalog.presetMinutes;
+    final labels = presets.map(texts.durationSegmentLabel).toList();
+    final textStyle = Theme.of(context).textTheme.labelLarge;
+    const padding = EdgeInsets.symmetric(horizontal: 8);
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final labelWidth =
+            constraints.maxWidth / presets.length - padding.horizontal;
+        final fitsHorizontally = labels.every(
+          (label) => mealTextFits(context, label, textStyle, labelWidth),
+        );
+
+        return SizedBox(
+          width: constraints.maxWidth,
+          child: SegmentedButton<int>(
+            direction: fitsHorizontally ? Axis.horizontal : Axis.vertical,
+            showSelectedIcon: false,
+            style: ButtonStyle(
+              padding: const WidgetStatePropertyAll(padding),
+              shape: fitsHorizontally
+                  ? null
+                  : const WidgetStatePropertyAll(
+                      RoundedRectangleBorder(
+                        borderRadius: BorderRadius.all(Radius.circular(12)),
+                      ),
+                    ),
+            ),
+            segments: [
+              for (var index = 0; index < presets.length; index++)
+                ButtonSegment(
+                  value: presets[index],
+                  label: Text(labels[index], maxLines: 1, softWrap: false),
+                ),
+            ],
+            selected: {
+              if (MealCourseCatalog.isPresetMinutes(_config.duration.inMinutes))
+                _config.duration.inMinutes,
+            },
+            emptySelectionAllowed: true,
+            onSelectionChanged: (selected) {
+              if (selected.isEmpty) return;
+              _update(
+                _config.copyWith(duration: Duration(minutes: selected.first)),
+              );
+            },
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final texts = AppTexts.of(context);
@@ -281,34 +335,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     style: sectionTitleStyle,
                   ),
                   const SizedBox(height: 12),
-                  SegmentedButton<int>(
-                    segments: [
-                      for (final minutes in MealCourseCatalog.presetMinutes)
-                        ButtonSegment(
-                          value: minutes,
-                          label: Text(
-                            texts.settings.durationSegmentLabel(minutes),
-                          ),
-                        ),
-                    ],
-                    selected: {
-                      if (MealCourseCatalog.isPresetMinutes(
-                        _config.duration.inMinutes,
-                      ))
-                        _config.duration.inMinutes,
-                    },
-                    emptySelectionAllowed: true,
-                    onSelectionChanged: (selected) {
-                      if (selected.isEmpty) {
-                        return;
-                      }
-                      _update(
-                        _config.copyWith(
-                          duration: Duration(minutes: selected.first),
-                        ),
-                      );
-                    },
-                  ),
+                  _buildDurationSelector(texts.settings),
                 ],
               ),
             ),

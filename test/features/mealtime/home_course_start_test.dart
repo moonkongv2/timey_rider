@@ -524,9 +524,9 @@ void main() {
     await tester.pump();
 
     expect(find.textContaining('15분 보통 코스'), findsOneWidget);
-    expect(find.text('15분 코스'), findsNothing);
-    expect(find.text('25분 코스'), findsOneWidget);
-    expect(find.text('35분 코스'), findsOneWidget);
+    expect(find.text('15분'), findsNothing);
+    expect(find.text('25분'), findsOneWidget);
+    expect(find.text('35분'), findsOneWidget);
   });
 
   testWidgets('Quick courses do not overwrite default meal duration', (
@@ -557,9 +557,7 @@ void main() {
     await tester.pump();
 
     final quickCourseButton = tester.widget<InkWell>(
-      find
-          .ancestor(of: find.text('25분 코스'), matching: find.byType(InkWell))
-          .first,
+      find.ancestor(of: find.text('25분'), matching: find.byType(InkWell)).first,
     );
     quickCourseButton.onTap!();
     await tester.pump();
@@ -615,7 +613,7 @@ void main() {
 
       final quickCourseButton = tester.widget<InkWell>(
         find
-            .ancestor(of: find.text('25분 코스'), matching: find.byType(InkWell))
+            .ancestor(of: find.text('25분'), matching: find.byType(InkWell))
             .first,
       );
       quickCourseButton.onTap!();
