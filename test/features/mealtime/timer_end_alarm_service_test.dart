@@ -197,4 +197,88 @@ void main() {
       containsPair('volume', 0.37),
     );
   });
+
+  test(
+    'pauseBgm followed by startOrResumeBgm resumes without reloading source',
+    () async {
+      await service.startOrResumeBgm();
+      expect(calls.where((c) => c.method == 'setSourceUrl'), hasLength(1));
+      expect(calls.where((c) => c.method == 'resume'), hasLength(1));
+
+      await service.pauseBgm();
+      expect(calls.where((c) => c.method == 'pause'), hasLength(1));
+
+      await service.startOrResumeBgm();
+      expect(calls.where((c) => c.method == 'setSourceUrl'), hasLength(1));
+      expect(calls.where((c) => c.method == 'resume'), hasLength(2));
+    },
+  );
+
+  test(
+    'consecutive startOrResumeBgm calls do not duplicate playback',
+    () async {
+      await Future.wait([
+        service.startOrResumeBgm(),
+        service.startOrResumeBgm(),
+        service.startOrResumeBgm(),
+      ]);
+      await service.startOrResumeBgm();
+
+      expect(calls.where((c) => c.method == 'setSourceUrl'), hasLength(1));
+      expect(calls.where((c) => c.method == 'resume'), hasLength(1));
+    },
+  );
+
+  for (final action in ['pause', 'stop', 'dispose']) {
+    test(
+      'in-flight startOrResumeBgm cancelled by $action converges without playback',
+      () async {
+        releaseModeBlocked = Completer<void>();
+        releaseModeEntered = Completer<void>();
+
+        final starting = service.startOrResumeBgm();
+        await releaseModeEntered!.future;
+
+        final interrupt = switch (action) {
+          'pause' => service.pauseBgm(),
+          'stop' => service.stopBgm(),
+          _ => service.dispose(),
+        };
+        releaseModeBlocked!.complete();
+        await Future.wait([starting, interrupt]);
+
+        expect(calls.where((c) => c.method == 'resume'), isEmpty);
+      },
+    );
+  }
+
+  test('startOrResumeBgm failure does not block subsequent retry', () async {
+    failPlayback = true;
+    await service.startOrResumeBgm();
+    expect(calls.where((c) => c.method == 'resume'), isEmpty);
+
+    failPlayback = false;
+    await service.startOrResumeBgm();
+    expect(calls.where((c) => c.method == 'resume'), hasLength(1));
+  });
+
+  test(
+    'queued pauseBgm followed immediately by startOrResumeBgm executes both pause and resume',
+    () async {
+      await service.startOrResumeBgm();
+      calls.clear();
+
+      final pausing = service.pauseBgm();
+      final resuming = service.startOrResumeBgm();
+      await Future.wait([pausing, resuming]);
+
+      expect(
+        calls
+            .where((c) => c.method == 'pause' || c.method == 'resume')
+            .map((c) => c.method)
+            .toList(),
+        ['pause', 'resume'],
+      );
+    },
+  );
 }

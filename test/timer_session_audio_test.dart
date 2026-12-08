@@ -1,15 +1,25 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import 'package:timey_rider/app_mode.dart';
 import 'package:timey_rider/catalogs/activity_marker_catalog.dart';
 import 'package:timey_rider/models/active_activity_timer_session.dart';
 import 'package:timey_rider/models/activity_timer_config.dart';
 import 'package:timey_rider/screens/timer_screen.dart';
 import 'package:timey_rider/services/active_activity_timer_session_store.dart';
 import 'package:timey_rider/services/local_activity_progress_service.dart';
+import 'package:timey_rider/shared/audio/audio_interruption_monitor.dart';
+import 'package:timey_rider/shared/session/active_session_coordinator.dart';
+import 'package:timey_rider/shared/storage/local_state_database.dart';
 import 'package:timey_rider/widgets/road_view.dart';
 import 'package:timey_rider/widgets/timer_control_bar.dart';
 
+import 'support/fake_audio_interruption_monitor.dart';
 import 'support/timer_test_harness.dart';
 
 void main() {
@@ -1069,4 +1079,893 @@ void main() {
       await tester.pump(const Duration(milliseconds: 250));
     }
   });
+
+  group('BGM lifecycle policy, interruptions, and async race safety', () {
+    Future<void> pumpRunningDaily(
+      WidgetTester tester, {
+      required FakeTimerAudioService audio,
+      AudioInterruptionMonitor? monitor,
+      DateTime Function()? now,
+      ActivityTimerConfig? config,
+      ActiveActivityTimerSessionState state =
+          ActiveActivityTimerSessionState.running,
+      DateTime? startedAt,
+      bool restored = true,
+      UnifiedSessionHandle? sessionHandle,
+    }) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(
+        () => tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        ),
+      );
+      final effectiveStart = startedAt ?? DateTime(2026, 6, 10, 8);
+      final effectiveConfig =
+          config ??
+          ActivityTimerConfig.defaults().copyWith(
+            duration: const Duration(minutes: 5),
+          );
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('ko'),
+          home: TimerScreen(
+            config: effectiveConfig,
+            restoredSession: restored
+                ? ActiveActivityTimerSession(
+                    sessionId: 'bgm-policy-daily',
+                    startedAt: effectiveStart,
+                    config: effectiveConfig,
+                    state: state,
+                    pausedAt: state == ActiveActivityTimerSessionState.paused
+                        ? effectiveStart.add(const Duration(seconds: 10))
+                        : null,
+                  )
+                : null,
+            activityProgressService: LocalActivityProgressService(),
+            timerAudioService: sessionHandle == null ? audio : null,
+            audioInterruptionMonitor: monitor,
+            sessionHandle: sessionHandle,
+            now: now ?? () => effectiveStart.add(const Duration(seconds: 10)),
+            onConfigChanged: (_) {},
+          ),
+        ),
+      );
+      await tester.pump();
+    }
+
+    testWidgets(
+      'inactive keeps running BGM active without pause or duplicate resume',
+      (tester) async {
+        final audio = FakeTimerAudioService();
+        await pumpRunningDaily(tester, audio: audio);
+        expect(audio.calls, ['startOrResumeBgm']);
+        audio.calls.clear();
+
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.inactive,
+        );
+        await tester.pump();
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+
+        expect(audio.calls, isEmpty);
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+      },
+    );
+
+    testWidgets(
+      'background pauses once on hidden and only resumes on resumed',
+      (tester) async {
+        final audio = FakeTimerAudioService();
+        await pumpRunningDaily(tester, audio: audio);
+        audio.calls.clear();
+
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.inactive,
+        );
+        await tester.pump();
+        expect(audio.calls, isEmpty);
+
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+        await tester.pump();
+        expect(audio.calls, ['pauseBgm']);
+
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        await tester.pump();
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+        await tester.pump();
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.inactive,
+        );
+        await tester.pump();
+        expect(audio.calls, ['pauseBgm']);
+
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+        expect(audio.calls, ['pauseBgm', 'startOrResumeBgm']);
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+      },
+    );
+
+    testWidgets(
+      'timer expiring while inactive stops BGM immediately and defers alarm until resumed',
+      (tester) async {
+        final startedAt = DateTime(2026, 6, 10, 8);
+        var now = startedAt.add(const Duration(seconds: 10));
+        final audio = FakeTimerAudioService();
+        await pumpRunningDaily(
+          tester,
+          audio: audio,
+          startedAt: startedAt,
+          now: () => now,
+          config: ActivityTimerConfig.defaults().copyWith(
+            duration: const Duration(seconds: 30),
+          ),
+        );
+        audio.calls.clear();
+
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.inactive,
+        );
+        await tester.pump();
+        expect(audio.calls, isEmpty);
+
+        now = startedAt.add(const Duration(seconds: 35));
+        await tester.pump(const Duration(milliseconds: 250));
+        expect(audio.calls, ['stopBgm']);
+
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+        expect(audio.calls, ['stopBgm', 'startTimerEndAlarm']);
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+      },
+    );
+
+    testWidgets('rapid lifecycle transitions avoid duplicate BGM commands', (
+      tester,
+    ) async {
+      final audio = FakeTimerAudioService();
+      await pumpRunningDaily(tester, audio: audio);
+      audio.calls.clear();
+
+      for (final state in [
+        AppLifecycleState.inactive,
+        AppLifecycleState.resumed,
+        AppLifecycleState.inactive,
+        AppLifecycleState.hidden,
+        AppLifecycleState.paused,
+        AppLifecycleState.hidden,
+        AppLifecycleState.inactive,
+        AppLifecycleState.resumed,
+      ]) {
+        tester.binding.handleAppLifecycleStateChanged(state);
+        await tester.pump();
+      }
+
+      expect(audio.calls, ['pauseBgm', 'startOrResumeBgm']);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+    });
+
+    testWidgets(
+      'background arrival, user pause, or sound off prevents resume on resumed',
+      (tester) async {
+        final startedAt = DateTime(2026, 6, 10, 8);
+        var now = startedAt.add(const Duration(seconds: 5));
+        final audio = FakeTimerAudioService();
+        await pumpRunningDaily(
+          tester,
+          audio: audio,
+          startedAt: startedAt,
+          now: () => now,
+          config: ActivityTimerConfig.defaults().copyWith(
+            duration: const Duration(seconds: 30),
+          ),
+        );
+        audio.calls.clear();
+
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        await tester.pump();
+        now = startedAt.add(const Duration(seconds: 35));
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+
+        expect(audio.calls, ['pauseBgm', 'stopBgm', 'startTimerEndAlarm']);
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+      },
+    );
+
+    testWidgets(
+      'initial inactive mount and preview ending during inactive wait until resumed',
+      (tester) async {
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.inactive,
+        );
+        final audio = FakeTimerAudioService();
+        await pumpRunningDaily(tester, audio: audio);
+        expect(audio.calls.where((c) => c == 'startOrResumeBgm'), isEmpty);
+
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+        expect(audio.calls.where((c) => c == 'startOrResumeBgm'), hasLength(1));
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+
+        // Preview ending while inactive must not start BGM until resumed.
+        final previewAudio = FakeTimerAudioService();
+        await pumpRunningDaily(tester, audio: previewAudio, restored: false);
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.inactive,
+        );
+        for (var i = 0; i < 10; i++) {
+          await tester.pump(const Duration(milliseconds: 250));
+        }
+        expect(
+          previewAudio.calls.where((c) => c == 'startOrResumeBgm'),
+          isEmpty,
+        );
+
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+        expect(
+          previewAudio.calls.where((c) => c == 'startOrResumeBgm'),
+          hasLength(1),
+        );
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+      },
+    );
+
+    testWidgets(
+      'normal background resume checks queryState and suppresses when other audio plays',
+      (tester) async {
+        final audio = FakeTimerAudioService();
+        final monitor = FakeAudioInterruptionMonitor(
+          initialState: const AudioSystemState(isOtherAudioPlaying: true),
+        );
+        addTearDown(monitor.dispose);
+        await pumpRunningDaily(tester, audio: audio, monitor: monitor);
+        audio.calls.clear();
+
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        await tester.pump();
+        expect(audio.calls, ['pauseBgm']);
+
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+        expect(monitor.calls, ['queryState']);
+        expect(audio.calls, ['pauseBgm']);
+
+        // When other audio stops and user returns from background, BGM resumes.
+        monitor.state = const AudioSystemState(isOtherAudioPlaying: false);
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        await tester.pump();
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+
+        expect(audio.calls, ['pauseBgm', 'startOrResumeBgm']);
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+      },
+    );
+
+    testWidgets(
+      'interruptionBegan pauses, active interruption blocks resumed, ended(shouldResume:true) resumes after activation',
+      (tester) async {
+        final audio = FakeTimerAudioService();
+        final monitor = FakeAudioInterruptionMonitor(reactivationResult: false);
+        addTearDown(monitor.dispose);
+        await pumpRunningDaily(tester, audio: audio, monitor: monitor);
+        audio.calls.clear();
+
+        monitor.emitBegan();
+        await tester.pump();
+        expect(audio.calls, ['pauseBgm']);
+
+        // Resumed while interruption still rejects session activation.
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.inactive,
+        );
+        await tester.pump();
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+        expect(audio.calls, ['pauseBgm']);
+
+        // Subsequent ticks do not trigger retry loop.
+        final attemptsBeforeTicks = monitor.reactivatedIds.length;
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(monitor.reactivatedIds.length, attemptsBeforeTicks);
+
+        // Interruption ends with shouldResume=true and activation succeeds.
+        monitor.reactivationResult = true;
+        monitor.emitEnded(shouldResume: true);
+        await tester.pump();
+        expect(audio.calls, ['pauseBgm', 'startOrResumeBgm']);
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+      },
+    );
+
+    testWidgets(
+      'missed interruptionEnded uses two-step verification on resumed',
+      (tester) async {
+        final audio = FakeTimerAudioService();
+        final monitor = FakeAudioInterruptionMonitor(
+          initialState: const AudioSystemState(
+            secondaryAudioShouldBeSilencedHint: true,
+          ),
+        );
+        addTearDown(monitor.dispose);
+        await pumpRunningDaily(tester, audio: audio, monitor: monitor);
+        audio.calls.clear();
+
+        monitor.emitBegan();
+        await tester.pump();
+        expect(audio.calls, ['pauseBgm']);
+
+        // Step 1 sees silenced hint == true -> must NOT call reactivateAudioSession.
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        await tester.pump();
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+        expect(monitor.reactivatedIds, isEmpty);
+        expect(audio.calls, ['pauseBgm']);
+
+        // Step 1 sees both false, Step 2 fails -> stays interrupted & paused.
+        monitor.state = const AudioSystemState(
+          isOtherAudioPlaying: false,
+          secondaryAudioShouldBeSilencedHint: false,
+        );
+        monitor.reactivationResult = false;
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        await tester.pump();
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+        expect(monitor.reactivatedIds, [1]);
+        expect(audio.calls, ['pauseBgm']);
+
+        // Next valid resumed succeeds -> confirms end & resumes.
+        monitor.reactivationResult = true;
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        await tester.pump();
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+        expect(monitor.reactivatedIds, [1, 2]);
+        expect(audio.calls, ['pauseBgm', 'startOrResumeBgm']);
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+      },
+    );
+
+    testWidgets(
+      'interruptionEnded(shouldResume:false) suppresses auto-resume until user escape hatch',
+      (tester) async {
+        final audio = FakeTimerAudioService();
+        final monitor = FakeAudioInterruptionMonitor();
+        addTearDown(monitor.dispose);
+        await pumpRunningDaily(tester, audio: audio, monitor: monitor);
+        audio.calls.clear();
+
+        monitor.emitBegan();
+        await tester.pump();
+        monitor.emitEnded(shouldResume: false);
+        await tester.pump();
+        expect(audio.calls, ['pauseBgm']);
+        expect(monitor.reactivatedIds, isEmpty);
+
+        // User pause -> resume escape hatch reactivates and resumes BGM.
+        tester
+            .widget<TimerControlBar>(find.byType(TimerControlBar))
+            .onPauseResume!();
+        await tester.pump();
+        tester
+            .widget<TimerControlBar>(find.byType(TimerControlBar))
+            .onPauseResume!();
+        await tester.pump();
+        expect(monitor.reactivatedIds, [1]);
+        expect(audio.calls, ['pauseBgm', 'startOrResumeBgm']);
+
+        // Sound toggle OFF -> ON escape hatch also recovers after shouldResume=false.
+        audio.calls.clear();
+        monitor.emitBegan();
+        await tester.pump();
+        monitor.emitEnded(shouldResume: false);
+        await tester.pump();
+        expect(audio.calls, ['pauseBgm']);
+
+        await tester.tap(find.byKey(const ValueKey('timerSoundToggleButton')));
+        await tester.pump();
+        await tester.tap(find.byKey(const ValueKey('timerSoundToggleButton')));
+        await tester.pump();
+        expect(monitor.reactivatedIds, [1, 2]);
+        expect(audio.calls, ['pauseBgm', 'stopBgm', 'startOrResumeBgm']);
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+      },
+    );
+
+    testWidgets(
+      'interruptionEnded does not resume when timer is paused, arrived, or muted',
+      (tester) async {
+        final audio = FakeTimerAudioService();
+        final monitor = FakeAudioInterruptionMonitor();
+        addTearDown(monitor.dispose);
+        await pumpRunningDaily(tester, audio: audio, monitor: monitor);
+        audio.calls.clear();
+
+        monitor.emitBegan();
+        await tester.pump();
+        // User pauses timer before interruption ends.
+        tester
+            .widget<TimerControlBar>(find.byType(TimerControlBar))
+            .onPauseResume!();
+        await tester.pump();
+        monitor.emitEnded(shouldResume: true);
+        await tester.pump();
+        expect(audio.calls, ['pauseBgm']);
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+      },
+    );
+
+    testWidgets(
+      'timer ticks while awaiting queryState and reactivateAudioSession do not invalidate generation',
+      (tester) async {
+        final startedAt = DateTime(2026, 6, 10, 8);
+        var now = startedAt.add(const Duration(seconds: 10));
+        final audio = FakeTimerAudioService();
+        final monitor = FakeAudioInterruptionMonitor()
+          ..holdQueries = true
+          ..holdReactivations = true;
+        addTearDown(monitor.dispose);
+        await pumpRunningDaily(
+          tester,
+          audio: audio,
+          monitor: monitor,
+          startedAt: startedAt,
+          now: () => now,
+        );
+        audio.calls.clear();
+
+        monitor.emitBegan();
+        await tester.pump();
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        await tester.pump();
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+        expect(monitor.pendingQueries, hasLength(1));
+
+        // Multiple timer ticks while queryState is pending.
+        for (var i = 0; i < 4; i++) {
+          now = now.add(const Duration(seconds: 1));
+          await tester.pump(const Duration(seconds: 1));
+        }
+        expect(monitor.pendingQueries, hasLength(1));
+
+        monitor.pendingQueries.single.complete(const AudioSystemState());
+        await tester.pump();
+        expect(monitor.pendingReactivations, hasLength(1));
+
+        // Multiple timer ticks while reactivateAudioSession is pending.
+        for (var i = 0; i < 4; i++) {
+          now = now.add(const Duration(seconds: 1));
+          await tester.pump(const Duration(seconds: 1));
+        }
+        monitor.pendingReactivations.single.completer.complete(true);
+        await tester.pump();
+
+        expect(audio.calls.where((c) => c.contains('Bgm')), [
+          'pauseBgm',
+          'startOrResumeBgm',
+        ]);
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+      },
+    );
+
+    testWidgets(
+      'second interruptionBegan during in-flight recovery invalidates generation via interruptionEpoch',
+      (tester) async {
+        final audio = FakeTimerAudioService();
+        final monitor = FakeAudioInterruptionMonitor()
+          ..holdQueries = true
+          ..holdReactivations = true;
+        addTearDown(monitor.dispose);
+        await pumpRunningDaily(tester, audio: audio, monitor: monitor);
+        audio.calls.clear();
+
+        monitor.emitBegan();
+        await tester.pump();
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        await tester.pump();
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+        expect(monitor.pendingQueries, hasLength(1));
+
+        // Second interruptionBegan arrives while _isBgmInterrupted is already true.
+        monitor.emitBegan();
+        await tester.pump();
+
+        monitor.pendingQueries.single.complete(const AudioSystemState());
+        await tester.pump();
+        expect(monitor.pendingReactivations, isEmpty);
+        expect(audio.calls, ['pauseBgm']);
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+      },
+    );
+
+    testWidgets(
+      'out-of-order queryState responses and late interruptionBegan do not corrupt state',
+      (tester) async {
+        final audio = FakeTimerAudioService();
+        final monitor = FakeAudioInterruptionMonitor()..holdQueries = true;
+        addTearDown(monitor.dispose);
+        await pumpRunningDaily(tester, audio: audio, monitor: monitor);
+        audio.calls.clear();
+
+        // resumed #1 starts query #1 (delayed).
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        await tester.pump();
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+        expect(monitor.pendingQueries, hasLength(1));
+
+        // paused -> resumed #2 starts query #2 and completes first.
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        await tester.pump();
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+        expect(monitor.pendingQueries, hasLength(2));
+
+        monitor.pendingQueries[1].complete(
+          const AudioSystemState(isOtherAudioPlaying: false),
+        );
+        await tester.pump();
+        expect(audio.calls, ['pauseBgm', 'startOrResumeBgm']);
+
+        // Late query #1 arrives claiming other audio is playing -> must be discarded.
+        monitor.pendingQueries[0].complete(
+          const AudioSystemState(isOtherAudioPlaying: true),
+        );
+        await tester.pump();
+        expect(audio.calls, ['pauseBgm', 'startOrResumeBgm']);
+
+        // Query #3 starts, interruptionBegan arrives before query #3 completes.
+        audio.calls.clear();
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        await tester.pump();
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+        expect(monitor.pendingQueries, hasLength(3));
+
+        monitor.emitBegan();
+        await tester.pump();
+        monitor.pendingQueries[2].complete(
+          const AudioSystemState(isOtherAudioPlaying: false),
+        );
+        await tester.pump();
+        expect(audio.calls, ['pauseBgm']);
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+      },
+    );
+
+    testWidgets(
+      'stale reactivateAudioSession compensates safely when idle, skips on alarm or newer activation',
+      (tester) async {
+        final startedAt = DateTime(2026, 6, 10, 8);
+        var now = startedAt.add(const Duration(seconds: 5));
+        final audio = FakeTimerAudioService();
+        final monitor = FakeAudioInterruptionMonitor()
+          ..holdReactivations = true;
+        addTearDown(monitor.dispose);
+        await pumpRunningDaily(
+          tester,
+          audio: audio,
+          monitor: monitor,
+          startedAt: startedAt,
+          now: () => now,
+          config: ActivityTimerConfig.defaults().copyWith(
+            duration: const Duration(seconds: 30),
+          ),
+        );
+        audio.calls.clear();
+
+        // Case 1: paused invalidates id:1 while idle -> compensates id:1.
+        monitor.emitBegan();
+        await tester.pump();
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        await tester.pump();
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+        expect(monitor.pendingReactivations, hasLength(1));
+
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        await tester.pump();
+        monitor.pendingReactivations[0].completer.complete(true);
+        await tester.pump();
+        expect(audio.calls, ['pauseBgm']);
+        expect(monitor.deactivatedIds, [1]);
+
+        // Case 2: id:2 in flight, then paused -> resumed starts id:3; late id:2 does NOT deactivate id:3.
+        monitor.deactivatedIds.clear();
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+        expect(monitor.pendingReactivations, hasLength(2));
+
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        await tester.pump();
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+        expect(monitor.pendingReactivations, hasLength(3));
+
+        monitor.pendingReactivations[1].completer.complete(true);
+        await tester.pump();
+        expect(monitor.deactivatedIds, isEmpty);
+
+        // Case 3: Timer expires (alarm starts) while id:3 is in flight -> skips compensation.
+        now = startedAt.add(const Duration(seconds: 35));
+        await tester.pump(const Duration(milliseconds: 250));
+        expect(audio.calls, contains('startTimerEndAlarm'));
+
+        monitor.pendingReactivations[2].completer.complete(true);
+        await tester.pump();
+        expect(monitor.deactivatedIds, isEmpty);
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+      },
+    );
+
+    testWidgets(
+      'unified SessionAudioLease preserves inactive BGM, resumes from background, and blocks late disposed callbacks',
+      (tester) async {
+        sqfliteFfiInit();
+        tester.binding.defaultBinaryMessenger.setMockMessageHandler(
+          'dev.flutter.pigeon.wakelock_plus_platform_interface.WakelockPlusApi.toggle',
+          (_) async => const StandardMessageCodec().encodeMessage([null]),
+        );
+        addTearDown(() {
+          tester.binding.defaultBinaryMessenger.setMockMessageHandler(
+            'dev.flutter.pigeon.wakelock_plus_platform_interface.WakelockPlusApi.toggle',
+            null,
+          );
+        });
+        late Directory directory;
+        late LocalStateDatabase database;
+        final startedAt = DateTime(2026, 6, 10, 8);
+        var now = startedAt;
+        final rootAudio = FakeTimerAudioService();
+        late ActiveSessionCoordinator owner;
+        late UnifiedSessionHandle handle;
+        final config = ActivityTimerConfig.defaults().copyWith(
+          duration: const Duration(minutes: 5),
+        );
+        await tester.runAsync(() async {
+          directory = await Directory.systemTemp.createTemp('timey-bgm-lease-');
+          database = await LocalStateDatabase.open(
+            path: '${directory.path}/session.db',
+            factory: databaseFactoryFfiNoIsolate,
+          );
+          owner = ActiveSessionCoordinator(
+            database,
+            now: () => now,
+            audio: rootAudio,
+          );
+          handle = await owner.prepare(
+            AppMode.daily,
+            ActiveActivityTimerSession.encodeConfig(config),
+          );
+          final gen = handle.attach();
+          await owner.begin(handle, gen);
+          handle.detach(gen);
+        });
+
+        try {
+          final monitor1 = FakeAudioInterruptionMonitor()..holdQueries = true;
+          addTearDown(monitor1.dispose);
+          await pumpRunningDaily(
+            tester,
+            audio: rootAudio,
+            monitor: monitor1,
+            sessionHandle: handle,
+            startedAt: startedAt,
+            now: () => now,
+            config: config,
+          );
+          await tester.pump();
+          expect(rootAudio.calls, contains('startOrResumeBgm'));
+          rootAudio.calls.clear();
+
+          // inactive keeps BGM playing even though root coordinator foreground becomes false.
+          owner.setForeground(false);
+          tester.binding.handleAppLifecycleStateChanged(
+            AppLifecycleState.inactive,
+          );
+          await tester.pump();
+          expect(rootAudio.calls, isEmpty);
+
+          // hidden pauses BGM.
+          tester.binding.handleAppLifecycleStateChanged(
+            AppLifecycleState.hidden,
+          );
+          await tester.pump();
+          expect(rootAudio.calls, ['pauseBgm']);
+
+          // resumed triggers queryState #1, then screen is disposed before query completes.
+          owner.setForeground(true);
+          tester.binding.handleAppLifecycleStateChanged(
+            AppLifecycleState.resumed,
+          );
+          await tester.pump();
+          expect(monitor1.pendingQueries, hasLength(1));
+
+          await tester.pumpWidget(const SizedBox.shrink());
+          await tester.pump();
+          rootAudio.calls.clear();
+
+          // Late query response and interruption event on disposed screen cannot affect root audio.
+          monitor1.pendingQueries.single.complete(const AudioSystemState());
+          monitor1.emitBegan();
+          monitor1.emitEnded(shouldResume: true);
+          await tester.pump();
+          expect(rootAudio.calls, isEmpty);
+        } finally {
+          var closed = false;
+          unawaited(
+            owner.close().then((_) {
+              closed = true;
+            }),
+          );
+          for (var i = 0; i < 40 && !closed; i++) {
+            await tester.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 10)),
+            );
+            await tester.pump(const Duration(milliseconds: 20));
+          }
+          expect(closed, isTrue);
+          await tester.runAsync(() async {
+            await database.close();
+            await directory.delete(recursive: true);
+          });
+        }
+      },
+    );
+
+    testWidgets(
+      'background resume during an active call without interruptionBegan suppresses BGM',
+      (tester) async {
+        final audio = FakeTimerAudioService();
+        final monitor = FakeAudioInterruptionMonitor(
+          initialState: const AudioSystemState(
+            isOtherAudioPlaying: false,
+            secondaryAudioShouldBeSilencedHint: false,
+            isCallActive: true,
+          ),
+        );
+        addTearDown(monitor.dispose);
+        await pumpRunningDaily(tester, audio: audio, monitor: monitor);
+        audio.calls.clear();
+
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        await tester.pump();
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+
+        expect(monitor.calls, ['queryState']);
+        expect(audio.calls, ['pauseBgm']);
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+      },
+    );
+
+    testWidgets(
+      'rapid paused-to-resumed waits for queued pauseBgm before calling queryState',
+      (tester) async {
+        final pauseGate = Completer<void>();
+        final audio = _DelayedPauseTimerAudioService(pauseGate);
+        final monitor = FakeAudioInterruptionMonitor();
+        addTearDown(monitor.dispose);
+        await pumpRunningDaily(tester, audio: audio, monitor: monitor);
+        audio.calls.clear();
+
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        await tester.pump();
+        expect(audio.calls, ['pauseBgm']);
+
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+        // queryState must not run while pauseBgm is still completing.
+        expect(monitor.calls, isEmpty);
+
+        pauseGate.complete();
+        await tester.pump();
+        expect(monitor.calls, ['queryState']);
+        expect(audio.calls, ['pauseBgm', 'startOrResumeBgm']);
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+      },
+    );
+  });
+}
+
+class _DelayedPauseTimerAudioService extends FakeTimerAudioService {
+  _DelayedPauseTimerAudioService(this.pauseGate);
+
+  final Completer<void> pauseGate;
+
+  @override
+  Future<void> pauseBgm() async {
+    calls.add('pauseBgm');
+    await pauseGate.future;
+  }
 }

@@ -1,0 +1,188 @@
+import 'dart:async';
+import 'dart:io' show Platform;
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+
+enum AudioInterruptionEventType { began, ended }
+
+class AudioInterruptionEvent {
+  const AudioInterruptionEvent({required this.type, this.shouldResume = false});
+
+  final AudioInterruptionEventType type;
+  final bool shouldResume;
+}
+
+class AudioSystemState {
+  const AudioSystemState({
+    this.isOtherAudioPlaying = false,
+    this.secondaryAudioShouldBeSilencedHint = false,
+    this.isCallActive = false,
+    this.supportsSessionReactivation = true,
+  });
+
+  final bool isOtherAudioPlaying;
+  final bool secondaryAudioShouldBeSilencedHint;
+  final bool isCallActive;
+  final bool supportsSessionReactivation;
+
+  bool get isOtherAudioActive =>
+      isOtherAudioPlaying || secondaryAudioShouldBeSilencedHint;
+}
+
+abstract class AudioInterruptionMonitor {
+  int _lastActivationId = 0;
+
+  Stream<AudioInterruptionEvent> get events;
+
+  bool get isSupported;
+
+  int nextActivationId() => ++_lastActivationId;
+
+  Future<AudioSystemState> queryState();
+
+  Future<bool> reactivateAudioSession(int activationId);
+
+  Future<void> deactivateAudioSessionIfMatching(int activationId);
+}
+
+class NoopAudioInterruptionMonitor extends AudioInterruptionMonitor {
+  @override
+  Stream<AudioInterruptionEvent> get events =>
+      const Stream<AudioInterruptionEvent>.empty();
+
+  @override
+  bool get isSupported => false;
+
+  @override
+  Future<AudioSystemState> queryState() async =>
+      const AudioSystemState(supportsSessionReactivation: false);
+
+  @override
+  Future<bool> reactivateAudioSession(int activationId) async => true;
+
+  @override
+  Future<void> deactivateAudioSessionIfMatching(int activationId) async {}
+}
+
+class PlatformAudioInterruptionMonitor extends AudioInterruptionMonitor {
+  PlatformAudioInterruptionMonitor({
+    MethodChannel? methodChannel,
+    EventChannel? eventChannel,
+    @visibleForTesting bool? isIOSOverride,
+    @visibleForTesting bool? isAndroidOverride,
+  }) : _methodChannel =
+           methodChannel ??
+           const MethodChannel('com.timeyrider.app/audio_interruption'),
+       _eventChannel =
+           eventChannel ??
+           const EventChannel('com.timeyrider.app/audio_interruption_events'),
+       _isIOS = isIOSOverride ?? (!kIsWeb && Platform.isIOS),
+       _isAndroid = isAndroidOverride ?? (!kIsWeb && Platform.isAndroid);
+
+  static final PlatformAudioInterruptionMonitor instance =
+      PlatformAudioInterruptionMonitor();
+
+  final MethodChannel _methodChannel;
+  final EventChannel _eventChannel;
+  final bool _isIOS;
+  final bool _isAndroid;
+  Stream<AudioInterruptionEvent>? _broadcastEvents;
+
+  @override
+  bool get isSupported => _isIOS || _isAndroid;
+
+  @override
+  Stream<AudioInterruptionEvent> get events {
+    if (!_isIOS) {
+      return const Stream<AudioInterruptionEvent>.empty();
+    }
+    return _broadcastEvents ??= _eventChannel
+        .receiveBroadcastStream()
+        .map(_parseEvent)
+        .where((event) => event != null)
+        .cast<AudioInterruptionEvent>()
+        .handleError((Object error, StackTrace stackTrace) {
+          debugPrint('Audio interruption event stream error: $error');
+          debugPrintStack(stackTrace: stackTrace);
+        });
+  }
+
+  @override
+  Future<AudioSystemState> queryState() async {
+    if (!isSupported) {
+      return const AudioSystemState(supportsSessionReactivation: false);
+    }
+    try {
+      final result = await _methodChannel.invokeMapMethod<String, dynamic>(
+        'queryState',
+      );
+      if (result == null) {
+        return AudioSystemState(supportsSessionReactivation: _isIOS);
+      }
+      return AudioSystemState(
+        isOtherAudioPlaying: result['isOtherAudioPlaying'] == true,
+        secondaryAudioShouldBeSilencedHint:
+            result['secondaryAudioShouldBeSilencedHint'] == true,
+        isCallActive: result['isCallActive'] == true,
+        supportsSessionReactivation:
+            result['supportsSessionReactivation'] == true,
+      );
+    } catch (error, stackTrace) {
+      debugPrint('Unable to query native audio state: $error');
+      debugPrintStack(stackTrace: stackTrace);
+      return AudioSystemState(supportsSessionReactivation: _isIOS);
+    }
+  }
+
+  @override
+  Future<bool> reactivateAudioSession(int activationId) async {
+    if (!_isIOS) {
+      return true;
+    }
+    try {
+      final result = await _methodChannel.invokeMethod<bool>(
+        'reactivateAudioSession',
+        {'activationId': activationId},
+      );
+      return result == true;
+    } catch (error, stackTrace) {
+      debugPrint('Unable to reactivate native audio session: $error');
+      debugPrintStack(stackTrace: stackTrace);
+      return false;
+    }
+  }
+
+  @override
+  Future<void> deactivateAudioSessionIfMatching(int activationId) async {
+    if (!_isIOS) {
+      return;
+    }
+    try {
+      await _methodChannel.invokeMethod<bool>(
+        'deactivateAudioSessionIfMatching',
+        {'activationId': activationId},
+      );
+    } catch (error, stackTrace) {
+      debugPrint('Unable to deactivate stale native audio session: $error');
+      debugPrintStack(stackTrace: stackTrace);
+    }
+  }
+
+  AudioInterruptionEvent? _parseEvent(dynamic raw) {
+    if (raw is! Map) return null;
+    final type = raw['type'];
+    if (type == 'began') {
+      return const AudioInterruptionEvent(
+        type: AudioInterruptionEventType.began,
+      );
+    }
+    if (type == 'ended') {
+      return AudioInterruptionEvent(
+        type: AudioInterruptionEventType.ended,
+        shouldResume: raw['shouldResume'] == true,
+      );
+    }
+    return null;
+  }
+}

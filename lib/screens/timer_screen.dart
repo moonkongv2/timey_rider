@@ -1,3 +1,5 @@
+import '../shared/audio/audio_interruption_monitor.dart';
+import '../shared/audio/timer_bgm_lifecycle_coordinator.dart';
 import '../shared/storage/storage_models.dart';
 import '../shared/session/session_texts.dart';
 import '../shared/widgets/timer_home_button.dart';
@@ -182,6 +184,7 @@ class TimerScreen extends StatefulWidget {
     this.activeSessionStore = const ActiveActivityTimerSessionStore(),
     this.motivationAudioService,
     this.timerAudioService,
+    this.audioInterruptionMonitor,
     this.motivationMediaAvailable = AppFeatureFlags.motivationMediaAvailable,
     this.restoredSession,
     this.now,
@@ -196,6 +199,7 @@ class TimerScreen extends StatefulWidget {
   final ActiveActivityTimerSessionStore activeSessionStore;
   final MotivationAudioService? motivationAudioService;
   final TimerAudioService? timerAudioService;
+  final AudioInterruptionMonitor? audioInterruptionMonitor;
   final bool motivationMediaAvailable;
   final ActiveActivityTimerSession? restoredSession;
   final UnifiedSessionHandle? sessionHandle;
@@ -218,8 +222,6 @@ class _TimerStatusCopy {
   final IconData icon;
   final Color iconBackgroundColor;
 }
-
-enum _TimerBgmTarget { stopped, paused, playing }
 
 enum _CoursePreviewMode { none, startup, overview }
 
@@ -285,7 +287,8 @@ class _TimerScreenState extends State<TimerScreen>
   bool _courseLoadingAudioPlaying = false;
   bool _readyStartBeepPlayed = false;
   bool _readyStartBeepPlaying = false;
-  _TimerBgmTarget _lastTimerBgmTarget = _TimerBgmTarget.stopped;
+  bool _motivationPlaybackInFlight = false;
+  late final TimerBgmLifecycleCoordinator _bgmLifecycle;
   int _highestHandledCourseMarkerIndex = -1;
   late final String _activeSessionId;
 
@@ -375,6 +378,23 @@ class _TimerScreenState extends State<TimerScreen>
     unawaited(_persistActiveSession());
     unawaited(_orientationService.allowTimerOrientations());
     _applyScreenAwakeSetting();
+    _bgmLifecycle = TimerBgmLifecycleCoordinator(
+      monitor:
+          widget.audioInterruptionMonitor ??
+          PlatformAudioInterruptionMonitor.instance,
+      initialLifecycleState: WidgetsBinding.instance.lifecycleState,
+      startOrResumeBgm: () => _timerAudioService.startOrResumeBgm(),
+      pauseBgm: () => _timerAudioService.pauseBgm(),
+      stopBgm: () => _timerAudioService.stopBgm(),
+      readConditions: _readTimerBgmConditions,
+      canDeactivateAudioSessionSafely: _canDeactivateAudioSessionSafely,
+      serializeCompensation: widget.sessionHandle == null
+          ? null
+          : (action) => widget.sessionHandle!.owner.presentationAudio(
+              _presentationLease!,
+              (_) => action(),
+            ),
+    );
     _syncTimerBgm();
   }
 
@@ -703,6 +723,7 @@ class _TimerScreenState extends State<TimerScreen>
     _courseLoadingPreviewActive = false;
     unawaited(_stopStartupPreviewAudio());
     _syncTimerBgm();
+    _bgmLifecycle.dispose();
     WidgetsBinding.instance.removeObserver(this);
     _cancelPreviewDelay();
     _motivationVoiceTimer?.cancel();
@@ -738,6 +759,7 @@ class _TimerScreenState extends State<TimerScreen>
     switch (state) {
       case AppLifecycleState.resumed:
         _isAppResumed = true;
+        _bgmLifecycle.onAppLifecycleStateChanged(state);
         _controller.refreshFromClock();
         unawaited(_persistActiveSession());
         _syncTimerBgm();
@@ -748,6 +770,7 @@ class _TimerScreenState extends State<TimerScreen>
       case AppLifecycleState.paused:
       case AppLifecycleState.detached:
         _isAppResumed = false;
+        _bgmLifecycle.onAppLifecycleStateChanged(state);
         unawaited(_persistActiveSession());
         _syncTimerBgm();
         _syncCourseLoadingAudio();
@@ -833,42 +856,53 @@ class _TimerScreenState extends State<TimerScreen>
 
   void _syncTimerBgm() {
     _syncTimerEndAlarm();
-    final target = _timerBgmTarget();
-    if (target == _lastTimerBgmTarget) {
-      return;
-    }
-    _lastTimerBgmTarget = target;
-
-    switch (target) {
-      case _TimerBgmTarget.playing:
-        unawaited(_timerAudioService.startOrResumeBgm());
-        break;
-      case _TimerBgmTarget.paused:
-        unawaited(_timerAudioService.pauseBgm());
-        break;
-      case _TimerBgmTarget.stopped:
-        unawaited(_timerAudioService.stopBgm());
-        break;
-    }
+    _bgmLifecycle.sync();
   }
 
-  _TimerBgmTarget _timerBgmTarget() {
-    if (_isDisposing ||
-        !_timerConfig.soundEnabled ||
-        _isStartupPreviewing ||
-        _isFinishDriving ||
-        _activeSessionFinalized ||
-        _controller.state == ActivityTimerState.arrived ||
+  TimerBgmConditions _readTimerBgmConditions() {
+    final state = _controller.state;
+    return TimerBgmConditions(
+      isDisposing: _isDisposing,
+      soundEnabled: _timerConfig.soundEnabled,
+      isStartupPreviewing: _isStartupPreviewing,
+      isFinishDriving: _isFinishDriving,
+      isFinalized: _activeSessionFinalized,
+      isRunning: state == ActivityTimerState.running,
+      isPaused: state == ActivityTimerState.paused,
+      isStoppedState:
+          state == ActivityTimerState.idle ||
+          state == ActivityTimerState.arrived ||
+          state == ActivityTimerState.completed,
+    );
+  }
+
+  bool _canDeactivateAudioSessionSafely() {
+    if (!mounted || _isDisposing) return false;
+    if (_controller.state == ActivityTimerState.arrived ||
         _controller.state == ActivityTimerState.completed) {
-      return _TimerBgmTarget.stopped;
+      return false;
     }
-    if (_controller.state == ActivityTimerState.paused || !_isAppResumed) {
-      return _TimerBgmTarget.paused;
+    if (_timerEndAlarmPending || _timerEndAlarmRequested) {
+      return false;
     }
-    if (_controller.state == ActivityTimerState.running) {
-      return _TimerBgmTarget.playing;
+    if (_isStartupPreviewing ||
+        _courseLoadingAudioPlaying ||
+        _readyStartBeepPlaying ||
+        _isFinishDriving ||
+        _motivationVoiceTimer?.isActive == true ||
+        _motivationPlaybackInFlight) {
+      return false;
     }
-    return _TimerBgmTarget.stopped;
+    final handle = widget.sessionHandle;
+    if (handle != null) {
+      final lease = _presentationLease;
+      if (lease == null || !lease.isCurrent) return false;
+      if (handle.owner.unacknowledgedAlarmKey != null ||
+          handle.owner.active?.phase == SessionPhase.arrived) {
+        return false;
+      }
+    }
+    return true;
   }
 
   void _applyScreenAwakeSetting() {
@@ -1007,11 +1041,14 @@ class _TimerScreenState extends State<TimerScreen>
   }
 
   Future<void> _playMotivationVoice(String voicePath) async {
+    _motivationPlaybackInFlight = true;
     try {
       await _motivationAudioService.playAsset(voicePath);
     } catch (error, stackTrace) {
       debugPrint('Unable to play motivation voice $voicePath: $error');
       debugPrintStack(stackTrace: stackTrace);
+    } finally {
+      _motivationPlaybackInFlight = false;
     }
   }
 
@@ -1069,6 +1106,9 @@ class _TimerScreenState extends State<TimerScreen>
     }
     widget.onConfigChanged(nextConfig);
     unawaited(_persistActiveSession());
+    if (nextConfig.soundEnabled) {
+      _bgmLifecycle.onExplicitUserResume();
+    }
     _syncTimerBgm();
     _syncCourseLoadingAudio();
   }
@@ -1784,6 +1824,7 @@ class _TimerScreenState extends State<TimerScreen>
           _cancelCourseOverviewPreview();
           final wasPaused = _controller.isPaused;
           if (wasPaused) {
+            _bgmLifecycle.onExplicitUserResume();
             _controller.resume();
           } else {
             _controller.pause();

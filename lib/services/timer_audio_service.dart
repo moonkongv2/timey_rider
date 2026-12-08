@@ -91,6 +91,8 @@ class NoopTimerAudioService implements TimerAudioService {
   Future<void> dispose() async {}
 }
 
+enum _BgmDesiredState { stopped, paused, playing }
+
 class AudioplayersTimerAudioService implements TimerAudioService {
   AudioplayersTimerAudioService({this.propagateAlarmFailures = false})
     : _bgmPlayer = AudioPlayer(),
@@ -117,6 +119,8 @@ class AudioplayersTimerAudioService implements TimerAudioService {
 
   bool _bgmSourceLoaded = false;
   bool _bgmPlaying = false;
+  _BgmDesiredState _bgmDesiredState = _BgmDesiredState.stopped;
+  int _bgmRequestId = 0;
   bool _disposed = false;
   Future<void> _bgmOperation = Future.value();
   Future<void> _alarmOperation = Future.value();
@@ -126,15 +130,31 @@ class AudioplayersTimerAudioService implements TimerAudioService {
 
   @override
   Future<void> startOrResumeBgm() {
+    if (_disposed || _disposing) {
+      return _bgmOperation;
+    }
+    _bgmDesiredState = _BgmDesiredState.playing;
+    final requestId = ++_bgmRequestId;
     _bgmOperation = _bgmOperation.then((_) async {
-      if (_disposed || _bgmPlaying) {
+      if (_disposed ||
+          _disposing ||
+          _bgmDesiredState != _BgmDesiredState.playing ||
+          requestId != _bgmRequestId ||
+          _bgmPlaying) {
         return;
       }
       try {
         if (_bgmSourceLoaded) {
           await _bgmPlayer.resume();
+          _bgmPlaying = true;
         } else {
           await _bgmPlayer.setReleaseMode(ReleaseMode.loop);
+          if (_disposed ||
+              _disposing ||
+              _bgmDesiredState != _BgmDesiredState.playing ||
+              requestId != _bgmRequestId) {
+            return;
+          }
           await _bgmPlayer.play(
             AssetSource(_assetSourcePath(TimerAudioAssetCatalog.bgmPath)),
             volume: TimerAudioAssetCatalog.bgmVolume,
@@ -142,9 +162,10 @@ class AudioplayersTimerAudioService implements TimerAudioService {
             mode: PlayerMode.mediaPlayer,
           );
           _bgmSourceLoaded = true;
+          _bgmPlaying = true;
         }
-        _bgmPlaying = true;
       } catch (error, stackTrace) {
+        _bgmPlaying = false;
         debugPrint('Timer BGM playback failed: $error');
         debugPrintStack(stackTrace: stackTrace);
       }
@@ -154,6 +175,11 @@ class AudioplayersTimerAudioService implements TimerAudioService {
 
   @override
   Future<void> pauseBgm() {
+    if (_disposed) {
+      return _bgmOperation;
+    }
+    _bgmDesiredState = _BgmDesiredState.paused;
+    ++_bgmRequestId;
     _bgmOperation = _bgmOperation.then((_) async {
       if (_disposed || !_bgmPlaying) {
         return;
@@ -171,6 +197,11 @@ class AudioplayersTimerAudioService implements TimerAudioService {
 
   @override
   Future<void> stopBgm() {
+    if (_disposed) {
+      return _bgmOperation;
+    }
+    _bgmDesiredState = _BgmDesiredState.stopped;
+    ++_bgmRequestId;
     _bgmOperation = _bgmOperation.then((_) async {
       if (_disposed || (!_bgmPlaying && !_bgmSourceLoaded)) {
         return;
@@ -401,6 +432,8 @@ class AudioplayersTimerAudioService implements TimerAudioService {
       return;
     }
     _disposing = true;
+    _bgmDesiredState = _BgmDesiredState.stopped;
+    ++_bgmRequestId;
     try {
       await stopAll();
     } catch (error) {

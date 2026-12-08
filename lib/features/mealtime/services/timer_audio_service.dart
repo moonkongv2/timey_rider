@@ -91,6 +91,8 @@ class NoOpTimerAudioService implements TimerAudioService {
   Future<void> dispose() async {}
 }
 
+enum _BgmDesiredState { stopped, paused, playing }
+
 class AudioplayersTimerAudioService implements TimerAudioService {
   AudioplayersTimerAudioService({
     this._bgmAssetPath = TimerAudioAssetCatalog.bgmAssetPath,
@@ -153,6 +155,8 @@ class AudioplayersTimerAudioService implements TimerAudioService {
   Future<void>? _bgmTransition;
   var _bgmPrepared = false;
   var _bgmPlaying = false;
+  var _bgmDesiredState = _BgmDesiredState.stopped;
+  var _bgmRequestId = 0;
   var _disposed = false;
   var _disposing = false;
   var _alarmRequested = false;
@@ -161,29 +165,55 @@ class AudioplayersTimerAudioService implements TimerAudioService {
 
   @override
   Future<void> startOrResumeBgm() {
+    if (_disposed || _disposing) {
+      return _bgmTransition ?? Future<void>.value();
+    }
+    _bgmDesiredState = _BgmDesiredState.playing;
+    final requestId = ++_bgmRequestId;
     return _enqueueBgmTransition(() async {
-      if (_disposed || _bgmPlaying) {
+      if (_disposed ||
+          _disposing ||
+          _bgmDesiredState != _BgmDesiredState.playing ||
+          requestId != _bgmRequestId ||
+          _bgmPlaying) {
         return;
       }
 
-      if (_bgmPrepared) {
-        await _bgmPlayer.resume();
-      } else {
-        await _bgmPlayer.setReleaseMode(ReleaseMode.loop);
-        await _bgmPlayer.play(
-          AssetSource(_assetSourcePath(_bgmAssetPath)),
-          volume: _bgmVolume,
-          ctx: _audioContext,
-          mode: PlayerMode.mediaPlayer,
-        );
-        _bgmPrepared = true;
+      try {
+        if (_bgmPrepared) {
+          await _bgmPlayer.resume();
+          _bgmPlaying = true;
+        } else {
+          await _bgmPlayer.setReleaseMode(ReleaseMode.loop);
+          if (_disposed ||
+              _disposing ||
+              _bgmDesiredState != _BgmDesiredState.playing ||
+              requestId != _bgmRequestId) {
+            return;
+          }
+          await _bgmPlayer.play(
+            AssetSource(_assetSourcePath(_bgmAssetPath)),
+            volume: _bgmVolume,
+            ctx: _audioContext,
+            mode: PlayerMode.mediaPlayer,
+          );
+          _bgmPrepared = true;
+          _bgmPlaying = true;
+        }
+      } catch (_) {
+        _bgmPlaying = false;
+        rethrow;
       }
-      _bgmPlaying = true;
     }, 'Timer BGM start/resume failed');
   }
 
   @override
   Future<void> pauseBgm() {
+    if (_disposed) {
+      return _bgmTransition ?? Future<void>.value();
+    }
+    _bgmDesiredState = _BgmDesiredState.paused;
+    ++_bgmRequestId;
     return _enqueueBgmTransition(() async {
       if (_disposed || !_bgmPlaying) {
         return;
@@ -195,6 +225,11 @@ class AudioplayersTimerAudioService implements TimerAudioService {
 
   @override
   Future<void> stopBgm() {
+    if (_disposed) {
+      return _bgmTransition ?? Future<void>.value();
+    }
+    _bgmDesiredState = _BgmDesiredState.stopped;
+    ++_bgmRequestId;
     return _enqueueBgmTransition(() async {
       if (_disposed || (!_bgmPrepared && !_bgmPlaying)) {
         return;
@@ -440,6 +475,8 @@ class AudioplayersTimerAudioService implements TimerAudioService {
     }
 
     _disposing = true;
+    _bgmDesiredState = _BgmDesiredState.stopped;
+    ++_bgmRequestId;
     await stopAll();
     _disposed = true;
     await Future.wait([
