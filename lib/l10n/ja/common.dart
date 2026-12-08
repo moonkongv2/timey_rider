@@ -14,7 +14,6 @@ class JaCommonTexts implements CommonTextSet {
   String get home => 'ホームへ';
   String get locked => 'ロック中';
   String get notYet => 'まだ';
-  String get restartRide => 'もう一度';
   String get settings => '設定';
   String get start => 'スタート';
   String get saveFailureMessage => '記録を保存できませんでした。もう一度お試しください。';

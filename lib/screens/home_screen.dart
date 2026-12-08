@@ -413,7 +413,6 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
             config: pending.session.config,
             activeSessionStore: widget.activeSessionStore,
             activityProgressService: widget.activityProgressService,
-            onConfigChanged: _updateTimerRuntimeConfig,
           ),
         ),
       );

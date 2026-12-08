@@ -15,7 +15,6 @@ class CommonTexts implements CommonTextSet {
   String get finishPointSemanticLabel => '도착 지점';
   String get home => '홈으로';
   String get notYet => '아직이야';
-  String get restartRide => '다시 출발';
   String get settings => '설정';
   String get start => '출발';
 }

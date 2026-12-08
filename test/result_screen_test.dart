@@ -49,7 +49,6 @@ void main() {
           config: ActivityTimerConfig.defaults(),
           activityProgressService: service,
           resultAudioService: TestResultAudioService(),
-          onConfigChanged: (_) {},
           introControllerFactory: (assetPath) {
             introVideoPaths.add(assetPath);
             return VideoPlayerController.asset(assetPath);
@@ -119,7 +118,6 @@ void main() {
           config: ActivityTimerConfig.defaults(),
           activityProgressService: LocalActivityProgressService(),
           resultAudioService: TestResultAudioService(),
-          onConfigChanged: (_) {},
           introControllerFactory: (assetPath) {
             introVideoPaths.add(assetPath);
             return VideoPlayerController.asset(assetPath);
@@ -160,7 +158,6 @@ void main() {
           config: ActivityTimerConfig.defaults(),
           activityProgressService: service,
           resultAudioService: TestResultAudioService(),
-          onConfigChanged: (_) {},
         ),
       ),
     );
@@ -169,6 +166,7 @@ void main() {
     }
 
     expect(find.text('이번 활동을 확인했나요?'), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, '홈으로'), findsNothing);
     expect(find.text('차량 스티커 받기'), findsOneWidget);
     expect(find.text('이번엔 차량 스티커 받지 않기'), findsOneWidget);
     expect((await service.loadSnapshot()).history, isEmpty);
@@ -214,7 +212,6 @@ void main() {
           ),
           activityProgressService: service,
           resultAudioService: TestResultAudioService(),
-          onConfigChanged: (_) {},
         ),
       ),
     );

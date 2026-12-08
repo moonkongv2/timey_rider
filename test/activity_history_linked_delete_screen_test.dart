@@ -121,7 +121,6 @@ void main() {
                 videoCount++;
                 throw StateError('Must not create media');
               },
-              onConfigChanged: (_) {},
             ),
           ),
         );
@@ -163,7 +162,6 @@ void main() {
               media++;
               throw StateError('Must not create media');
             },
-            onConfigChanged: (_) {},
           ),
         ),
       );
@@ -208,7 +206,6 @@ void main() {
               activeSessionStore: store,
               orientationService: TestOrientationService(),
               resultAudioService: TestResultAudioService(),
-              onConfigChanged: (_) {},
             ),
           ),
         );
@@ -490,7 +487,6 @@ void main() {
               media++;
               throw StateError('Disposed screen created media');
             },
-            onConfigChanged: (_) {},
           ),
         ),
       );

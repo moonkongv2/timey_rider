@@ -161,16 +161,6 @@ class _MealtimeHomeState extends State<MealtimeHome> {
           mealProgressService: _progress,
           recordedSession: recorded,
           resultAudioService: widget.resultAudioServiceFactory?.call(),
-          onConfigChanged: (config) => unawaited(
-            _update(
-              _config!.copyWith(
-                motivationVideoEnabled: config.motivationVideoEnabled,
-                motivationVideoUseCustomInterval:
-                    config.motivationVideoUseCustomInterval,
-                motivationVideoInterval: config.motivationVideoInterval,
-              ),
-            ),
-          ),
         ),
       ),
     );

@@ -59,7 +59,7 @@ P0에서 각 앱의 `flutter test`, `flutter analyze` 결과를 분리 보관한
 | W03 | home switch100회 | P6 직접 양방향 1탭·selector 중간 노출0, stack 누적0, 실행 ID 불변, listener 중복0 |
 | W04 | 각 history/sticker/goal | 자기 mode 저장 facade만 주입 |
 | W05 | 실행 중 새 start | return/cancel+start/stay 계약, 조용한 취소0 |
-| W06 | 미확정 result back/restart | banner와 동일 intent 복구, 새 start는 확인 우선 |
+| W06 | 스티커 미선택 결과에서 뒤로 이동 후 앱 재실행 | banner와 동일 intent 복구, 새 start는 확인 우선 |
 | W07 | 공용 구매 성공/pending/restore | 양 mode 차량 일치, 재구매 command0 |
 | W08 | purchase inactive/resumed | fresh selector로 강제 전환0, timer 유지 |
 | W09 | result home·deleted cleanup·selector 결과 banner | origin home back, 잘못 route.isFirst pop0 |

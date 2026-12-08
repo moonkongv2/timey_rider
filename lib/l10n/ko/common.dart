@@ -14,7 +14,6 @@ class CommonTexts implements CommonTextSet {
   String get home => '홈으로';
   String get locked => '잠김';
   String get notYet => '아직이야';
-  String get restartRide => '다시 출발';
   String get settings => '설정';
   String get start => '출발';
   String get saveFailureMessage => '기록을 저장하지 못했어요. 다시 시도해 주세요.';

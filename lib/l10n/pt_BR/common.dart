@@ -14,7 +14,6 @@ class PtBrCommonTexts implements CommonTextSet {
   String get home => 'Início';
   String get locked => 'Bloqueado';
   String get notYet => 'Ainda não';
-  String get restartRide => 'Começar de novo';
   String get settings => 'Configurações';
   String get start => 'Começar';
   String get saveFailureMessage =>

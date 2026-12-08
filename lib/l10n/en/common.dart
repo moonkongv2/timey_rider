@@ -14,7 +14,6 @@ class EnCommonTexts implements CommonTextSet {
   String get home => 'Home';
   String get locked => 'Locked';
   String get notYet => 'Not yet';
-  String get restartRide => 'Start again';
   String get settings => 'Settings';
   String get start => 'Start';
   String get saveFailureMessage =>

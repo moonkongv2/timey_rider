@@ -15,7 +15,6 @@ class JaCommonTexts implements CommonTextSet {
   String get finishPointSemanticLabel => 'ゴール地点';
   String get home => 'ホームへ';
   String get notYet => 'まだ';
-  String get restartRide => 'もう一度出発';
   String get settings => '設定';
   String get start => 'スタート';
 }

@@ -143,6 +143,8 @@ void main() {
         );
         await t.pump();
         expect(audio.calls, contains('playCrowdCheering'));
+        expect(find.byKey(const ValueKey('resultIntroScreen')), findsOneWidget);
+        expect(find.widgetWithText(FilledButton, 'Home'), findsNothing);
         audio.calls.clear();
         video.calls.clear();
         if (lifecycle) {
@@ -213,7 +215,6 @@ Widget _mealResult(_MealAudio audio, {_DelayedIntro? video}) =>
       result: mealResult().copyWith(sessionId: 'intro-test'),
       config: MealTimerConfig.defaults().copyWith(soundEnabled: true),
       mealProgressService: TestMealProgressService(),
-      onConfigChanged: (_) {},
       resultAudioService: audio,
       introControllerFactory: video == null ? null : (_) => video,
     );

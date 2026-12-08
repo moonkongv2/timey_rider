@@ -474,14 +474,18 @@ void main() {
     });
   });
 
-  Future<SessionKey> completedResult(WidgetTester t, AppMode mode) async {
+  Future<SessionKey> completedResult(
+    WidgetTester t,
+    AppMode mode, {
+    bool awardSticker = false,
+  }) async {
     final h = await running(t, mode);
     await t.runAsync(() async {
       if (mode == AppMode.daily) {
         final snapshot = h.dailySnapshot();
         final result = h.daily!.complete().copyWith(
           sessionId: h.key.sessionId,
-          receiveSticker: false,
+          receiveSticker: awardSticker,
         );
         await CoordinatedDailyStore(app.sessions).savePendingResult(
           PendingActivityResult(session: snapshot, result: result),
@@ -493,7 +497,7 @@ void main() {
       } else {
         final snapshot = h.mealSnapshot();
         final result = h.meal!
-            .complete(mealCompleted: false)
+            .complete(mealCompleted: awardSticker)
             .copyWith(sessionId: h.key.sessionId);
         await CoordinatedMealStore(
           app.sessions,
@@ -601,9 +605,9 @@ void main() {
           expect(find.byType(resultType), findsOneWidget);
           expect((await store.outcome(key.sessionId))!.acknowledgedAt, isNull);
           if (exit == 'home') {
-            final home = find.text('홈으로');
-            await t.ensureVisible(home.first);
-            await t.tap(home.hitTestable().first);
+            final home = find.widgetWithText(FilledButton, '홈으로').hitTestable();
+            expect(home, findsOneWidget);
+            await t.tap(home);
           } else {
             await t.binding.handlePopRoute();
           }
@@ -765,57 +769,99 @@ void main() {
       });
     });
 
-    testWidgets('CD-11 ${mode.name} restart uses the latest entitled profile', (
-      t,
-    ) async {
-      await auditWidget(t, () async {
-        final key = await completedResult(t, mode);
-        final store = mode == AppMode.daily ? db.daily : db.mealtime;
-        final history = (await store.outcome(key.sessionId))!;
-        await t.runAsync(
-          () => app.saveProfile({
-            'childName': '새 이름',
-            'vehicleId': 'bus',
-          }, baseline: app.presentationProfile),
-        );
-        // Daily uses an owned bus. Meal must fall back from the same locked vehicle.
-        if (mode == AppMode.daily) {
-          client.emit(sharedTestPurchase());
+    testWidgets(
+      'CD-11 ${mode.name} Home then new start uses the latest entitled profile',
+      (t) async {
+        await auditWidget(t, () async {
+          final key = await completedResult(t, mode, awardSticker: true);
+          final store = mode == AppMode.daily ? db.daily : db.mealtime;
+          final history = (await store.outcome(key.sessionId))!;
+          await t.runAsync(
+            () => app.saveProfile({
+              'childName': '새 이름',
+              'vehicleId': 'bus',
+            }, baseline: app.presentationProfile),
+          );
+          // Daily uses an owned bus. Meal must fall back from the same locked vehicle.
+          if (mode == AppMode.daily) {
+            client.emit(sharedTestPurchase());
+            await drain(t);
+            expect(app.purchases.state.vehiclePackUnlocked, isTrue);
+          }
+          unawaited(reviewUnifiedSession(context(t), key));
           await drain(t);
-          expect(app.purchases.state.vehiclePackUnlocked, isTrue);
-        }
-        unawaited(reviewUnifiedSession(context(t), key));
-        await drain(t);
-        expect(find.byType(resultType), findsOneWidget);
-        final restart = find.text('다시 출발').hitTestable();
-        if (restart.evaluate().isEmpty) {
-          await t.ensureVisible(find.text('다시 출발').first);
-        }
-        await t.tap(restart.first);
-        await settleShared(t, () => app.sessions.active != null);
-        final active = (await db.loadSession()).active!;
-        expect(active.key, isNot(key));
-        expect(active.key.mode, mode);
-        expect(active.config['childName'], '새 이름');
-        expect(
-          active.config['vehicleId'],
-          mode == AppMode.daily ? 'bus' : 'motorcycle',
-        );
-        final courseKeys = mode == AppMode.daily
-            ? ['activityId', 'durationMs', 'markerMode', 'selectedMarkerIds']
-            : [
-                'durationMs',
-                'courseIngredientMode',
-                'selectedCourseIngredientIds',
-              ];
-        for (final field in courseKeys) {
-          expect(active.config[field], history.config![field], reason: field);
-        }
-        final original = (await store.outcome(key.sessionId))!;
-        expect(original.config, history.config);
-        expect(original.result, history.result);
-      });
-    });
+          expect(find.byType(resultType), findsOneWidget);
+          final home = find.widgetWithText(FilledButton, '홈으로').hitTestable();
+          expect(home, findsOneWidget);
+          await t.tap(home);
+          await drain(t);
+          expect(find.byType(resultType), findsNothing);
+          expect(
+            find.byType(
+              mode == AppMode.daily ? daily.HomeScreen : meal.HomeScreen,
+            ),
+            findsOneWidget,
+          );
+          expect(app.sessions.active, isNull);
+          expect(app.sessions.outcomes, isEmpty);
+
+          if (mode == AppMode.daily) {
+            final create = find.byKey(const ValueKey('createTimerButton'));
+            await t.ensureVisible(create);
+            await t.tap(create);
+            await drain(t);
+            final start = find.byKey(const ValueKey('timerBuilderStartButton'));
+            await t.ensureVisible(start);
+            await t.tap(start);
+          } else {
+            final course = find.text('15분');
+            await t.ensureVisible(course);
+            await t.tap(course);
+            await drain(t);
+            final start = find.byKey(
+              const ValueKey('randomStartMealIngredientsButton'),
+            );
+            await t.ensureVisible(start);
+            await t.tap(start);
+          }
+          await settleShared(t, () => app.sessions.active != null);
+          final active = (await db.loadSession()).active!;
+          expect(active.key, isNot(key));
+          expect(active.key.mode, mode);
+          expect(active.config['childName'], '새 이름');
+          expect(
+            active.config['vehicleId'],
+            mode == AppMode.daily ? 'bus' : 'motorcycle',
+          );
+          if (mode == AppMode.daily) {
+            final selected = (await SqliteDailyServices(
+              db,
+            ).recentTimer.load())!;
+            expect(active.config['activityId'], selected.activityId);
+            expect(
+              active.config['durationMs'],
+              selected.duration.inMilliseconds,
+            );
+            expect(
+              (await app.dailyProgress.loadSnapshot()).inventory.single.count,
+              1,
+            );
+          } else {
+            expect(
+              active.config['durationMs'],
+              const Duration(minutes: 15).inMilliseconds,
+            );
+            expect(
+              (await app.mealProgress.loadSnapshot()).inventory.single.count,
+              1,
+            );
+          }
+          final original = (await store.outcome(key.sessionId))!;
+          expect(original.config, history.config);
+          expect(original.result, history.result);
+        });
+      },
+    );
 
     testWidgets('HR-02 ${mode.name} result rebuild retains its lease', (
       t,

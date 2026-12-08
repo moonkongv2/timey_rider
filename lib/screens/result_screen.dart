@@ -1,5 +1,3 @@
-import '../shared/storage/storage_models.dart';
-import '../models/active_activity_timer_session.dart';
 import '../shared/profile/shared_app_scope.dart';
 import '../shared/session/session_navigation.dart';
 import '../app_mode.dart';
@@ -30,7 +28,6 @@ import '../widgets/flying_sticker_animation.dart';
 import '../widgets/result_sticker_album_button.dart';
 import '../widgets/result_sticker_album_sheet.dart';
 import 'reward_goal_screen.dart';
-import 'timer_screen.dart';
 
 const _fallbackSuccessVideoPath = 'assets/videos/result_motorcycle_success.mp4';
 const _failedResultBackgroundLandscapePath =
@@ -124,7 +121,6 @@ class ResultScreen extends StatefulWidget {
     required this.result,
     required this.config,
     required this.activityProgressService,
-    required this.onConfigChanged,
     this.introControllerFactory,
     this.orientationService = const SystemOrientationService(),
     this.resultAudioService,
@@ -136,7 +132,6 @@ class ResultScreen extends StatefulWidget {
   final ActivitySessionResult result;
   final ActivityTimerConfig config;
   final LocalActivityProgressService activityProgressService;
-  final ValueChanged<ActivityTimerConfig> onConfigChanged;
   final ResultIntroControllerFactory? introControllerFactory;
   final OrientationService orientationService;
   final ResultAudioService? resultAudioService;
@@ -163,7 +158,7 @@ class _ResultScreenState extends State<ResultScreen>
   bool? _receiveSticker;
   bool _introFinished = false;
   bool _introFallback = false;
-  bool _handoffOrientation = false;
+  bool _returningHome = false;
   bool _flyingAnimationFinished = false;
   bool _isAppResumed = true;
   late final ResultAudioService _resultAudioService;
@@ -450,9 +445,7 @@ class _ResultScreenState extends State<ResultScreen>
       controller.dispose();
     }
     unawaited(_disposeResultAudioService());
-    if (!_handoffOrientation) {
-      unawaited(widget.orientationService.lockPortrait());
-    }
+    unawaited(widget.orientationService.lockPortrait());
     super.dispose();
   }
 
@@ -463,64 +456,33 @@ class _ResultScreenState extends State<ResultScreen>
     }
   }
 
-  Future<void> _restart(BuildContext context) async {
-    try {
-      await _recordedSession;
-    } catch (_) {
+  Future<void> _goHome(BuildContext context) async {
+    if (!mounted ||
+        _returningHome ||
+        ModalRoute.isCurrentOf(context) == false) {
       return;
     }
-    if (!context.mounted) return;
-    if (SharedAppScope.read(context) != null) {
-      final app = SharedAppScope.read(context)!;
-      final id = widget.result.sessionId;
-      try {
-        if (id != null) {
-          await acknowledgeUnifiedResult(app, SessionKey(AppMode.daily, id));
-        }
-      } catch (_) {
-        if (context.mounted) showSessionSaveFailure(context);
+    setState(() => _returningHome = true);
+    try {
+      final shared = SharedAppScope.read(context);
+      if (shared == null) {
+        Navigator.of(context).popUntil((route) => route.isFirst);
         return;
       }
-      if (!context.mounted) return;
-      await startUnifiedTimer(
-        context,
-        AppMode.daily,
-        ActiveActivityTimerSession.encodeConfig(widget.config),
-        reuseCourseWithLatestProfile: true,
-      );
-      return;
-    }
-    _handoffOrientation = true;
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(
-        builder: (_) => TimerScreen(
-          config: widget.config,
-          activeSessionStore: widget.activeSessionStore,
-          activityProgressService: widget.activityProgressService,
-          onConfigChanged: widget.onConfigChanged,
-          orientationService: widget.orientationService,
-        ),
-      ),
-    );
-  }
-
-  void _goHome(BuildContext context) async {
-    final shared = SharedAppScope.read(context);
-    if (shared != null) {
-      try {
-        final id = widget.result.sessionId;
-        if (id != null) {
-          await shared.sessions.command(
-            () => shared.database.daily.acknowledge(id, DateTime.now()),
-          );
-        }
-        if (context.mounted) await returnToSessionHome(context, AppMode.daily);
-      } catch (_) {
-        if (context.mounted) showSessionSaveFailure(context);
+      final id = widget.result.sessionId;
+      if (id != null) {
+        await shared.sessions.command(
+          () => shared.database.daily.acknowledge(id, DateTime.now()),
+        );
       }
-      return;
+      if (context.mounted) await returnToSessionHome(context, AppMode.daily);
+    } catch (_) {
+      if (context.mounted) {
+        showSessionSaveFailure(context, onRetry: () => _goHome(context));
+      }
+    } finally {
+      if (mounted) setState(() => _returningHome = false);
     }
-    Navigator.of(context).popUntil((route) => route.isFirst);
   }
 
   void _showResultHelp(ActivityCompletionStatus status) {
@@ -578,7 +540,7 @@ class _ResultScreenState extends State<ResultScreen>
                       child: Text(texts.common.retry),
                     ),
                   TextButton(
-                    onPressed: () => _goHome(context),
+                    onPressed: _returningHome ? null : () => _goHome(context),
                     child: Text(texts.activityHistory.goHomeLabel),
                   ),
                 ],
@@ -617,6 +579,12 @@ class _ResultScreenState extends State<ResultScreen>
       );
     }
 
+    final homeButton = FilledButton.icon(
+      onPressed: _returningHome ? null : () => _goHome(context),
+      icon: const Icon(Icons.home_rounded),
+      label: Text(texts.common.home),
+    );
+
     return Scaffold(
       body: Stack(
         children: [
@@ -641,155 +609,142 @@ class _ResultScreenState extends State<ResultScreen>
                       orientationService: widget.orientationService,
                       failureRiderAssetPath: failureRiderAssetPath,
                       vehicleId: widget.config.vehicleId,
-                      onRestart: () => _restart(context),
-                      onHome: () => _goHome(context),
+                      homeButton: homeButton,
                     );
                   }
 
-                  return SingleChildScrollView(
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(
-                        minHeight: constraints.maxHeight,
-                      ),
-                      child: IntrinsicHeight(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            const Spacer(),
-                            Card(
-                              color: AppColors.transparent,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: AppRadius.card,
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.all(AppSpacing.xxl),
-                                child: Column(
-                                  children: [
-                                    if (!isPositive) ...[
-                                      _FailureRiderImage(
-                                        assetPath: failureRiderAssetPath,
-                                        maxSize: 240,
-                                        fallbackIconSize: 96,
-                                      ),
-                                      const SizedBox(height: AppSpacing.lg),
-                                    ] else if (!receiveSticker) ...[
-                                      const _NeutralResultIcon(),
-                                      const SizedBox(height: AppSpacing.lg),
-                                    ],
-                                    Text(
-                                      texts.result.title(completionStatus),
-                                      textAlign: TextAlign.center,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .headlineMedium
-                                          ?.copyWith(
-                                            fontWeight: FontWeight.w900,
-                                          ),
-                                    ),
-                                    if (receiveSticker) ...[
-                                      SizedBox(
-                                        height: isPortraitSuccess
-                                            ? AppSpacing.lg
-                                            : AppSpacing.xl,
-                                      ),
-                                      FutureBuilder<RecordedActivitySession>(
-                                        future: recordedSession,
-                                        builder: (context, snapshot) {
-                                          final recordedSession = snapshot.data;
-
-                                          return Column(
-                                            children: [
-                                              _RewardResultBox(
-                                                rewards: recordedSession
-                                                    ?.awardedRewards,
-                                                isCondensed: isPortraitSuccess,
-                                              ),
-                                              if (recordedSession != null &&
-                                                  (recordedSession
-                                                          .updatedRewardGoals
-                                                          .isNotEmpty ||
-                                                      recordedSession
-                                                          .earnedRewardGoals
-                                                          .isNotEmpty)) ...[
-                                                const SizedBox(
-                                                  height: AppSpacing.md,
-                                                ),
-                                                _RewardGoalResultBox(
-                                                  updatedGoals: recordedSession
-                                                      .updatedRewardGoals,
-                                                  earnedGoals: recordedSession
-                                                      .earnedRewardGoals,
-                                                  activityProgressService: widget
-                                                      .activityProgressService,
-                                                  orientationService:
-                                                      widget.orientationService,
-                                                ),
-                                              ],
-                                            ],
-                                          );
-                                        },
-                                      ),
-                                      SizedBox(
-                                        height: isPortraitSuccess
-                                            ? AppSpacing.lg
-                                            : AppSpacing.xl,
-                                      ),
-                                    ] else
-                                      const SizedBox(height: AppSpacing.lg),
-                                    Text(
-                                      texts.result.primaryMessage(
-                                        completionStatus,
-                                        vehicleId: widget.config.vehicleId,
-                                      ),
-                                      textAlign: TextAlign.center,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .titleMedium
-                                          ?.copyWith(height: 1.4),
-                                    ),
-                                    const SizedBox(height: AppSpacing.sm),
-                                    Text(
-                                      texts.result.secondaryMessage(
-                                        completionStatus,
-                                      ),
-                                      textAlign: TextAlign.center,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .titleMedium
-                                          ?.copyWith(
-                                            fontWeight: FontWeight.w800,
-                                          ),
-                                    ),
-                                  ],
+                  final content = IntrinsicHeight(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const Spacer(),
+                        Card(
+                          color: AppColors.transparent,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: AppRadius.card,
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(AppSpacing.xxl),
+                            child: Column(
+                              children: [
+                                if (!isPositive) ...[
+                                  _FailureRiderImage(
+                                    assetPath: failureRiderAssetPath,
+                                    maxSize: 240,
+                                    fallbackIconSize: 96,
+                                  ),
+                                  const SizedBox(height: AppSpacing.lg),
+                                ] else if (!receiveSticker) ...[
+                                  const _NeutralResultIcon(),
+                                  const SizedBox(height: AppSpacing.lg),
+                                ],
+                                Text(
+                                  texts.result.title(completionStatus),
+                                  textAlign: TextAlign.center,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headlineMedium
+                                      ?.copyWith(fontWeight: FontWeight.w900),
                                 ),
+                                if (receiveSticker) ...[
+                                  SizedBox(
+                                    height: isPortraitSuccess
+                                        ? AppSpacing.lg
+                                        : AppSpacing.xl,
+                                  ),
+                                  FutureBuilder<RecordedActivitySession>(
+                                    future: recordedSession,
+                                    builder: (context, snapshot) {
+                                      final recordedSession = snapshot.data;
+
+                                      return Column(
+                                        children: [
+                                          _RewardResultBox(
+                                            rewards:
+                                                recordedSession?.awardedRewards,
+                                            isCondensed: isPortraitSuccess,
+                                          ),
+                                          if (recordedSession != null &&
+                                              (recordedSession
+                                                      .updatedRewardGoals
+                                                      .isNotEmpty ||
+                                                  recordedSession
+                                                      .earnedRewardGoals
+                                                      .isNotEmpty)) ...[
+                                            const SizedBox(
+                                              height: AppSpacing.md,
+                                            ),
+                                            _RewardGoalResultBox(
+                                              updatedGoals: recordedSession
+                                                  .updatedRewardGoals,
+                                              earnedGoals: recordedSession
+                                                  .earnedRewardGoals,
+                                              activityProgressService: widget
+                                                  .activityProgressService,
+                                              orientationService:
+                                                  widget.orientationService,
+                                            ),
+                                          ],
+                                        ],
+                                      );
+                                    },
+                                  ),
+                                  SizedBox(
+                                    height: isPortraitSuccess
+                                        ? AppSpacing.lg
+                                        : AppSpacing.xl,
+                                  ),
+                                ] else
+                                  const SizedBox(height: AppSpacing.lg),
+                                Text(
+                                  texts.result.primaryMessage(
+                                    completionStatus,
+                                    vehicleId: widget.config.vehicleId,
+                                  ),
+                                  textAlign: TextAlign.center,
+                                  style: Theme.of(context).textTheme.titleMedium
+                                      ?.copyWith(height: 1.4),
+                                ),
+                                const SizedBox(height: AppSpacing.sm),
+                                Text(
+                                  texts.result.secondaryMessage(
+                                    completionStatus,
+                                  ),
+                                  textAlign: TextAlign.center,
+                                  style: Theme.of(context).textTheme.titleMedium
+                                      ?.copyWith(fontWeight: FontWeight.w800),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.lg),
+                        _ResultGuardianTipCard(
+                          completionStatus: completionStatus,
+                          onPressed: () => _showResultHelp(completionStatus),
+                        ),
+                        Spacer(flex: isPortraitSuccess ? 2 : 1),
+                      ],
+                    ),
+                  );
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        child: LayoutBuilder(
+                          builder: (context, viewport) => SingleChildScrollView(
+                            child: ConstrainedBox(
+                              constraints: BoxConstraints(
+                                minHeight: viewport.maxHeight,
                               ),
+                              child: content,
                             ),
-                            const SizedBox(height: AppSpacing.lg),
-                            _ResultGuardianTipCard(
-                              completionStatus: completionStatus,
-                              onPressed: () =>
-                                  _showResultHelp(completionStatus),
-                            ),
-                            Spacer(flex: isPortraitSuccess ? 2 : 1),
-                            FilledButton.icon(
-                              onPressed: () => _restart(context),
-                              icon: const Icon(Icons.two_wheeler_rounded),
-                              label: Text(texts.common.restartRide),
-                            ),
-                            const SizedBox(height: AppSpacing.md),
-                            OutlinedButton.icon(
-                              onPressed: () => _goHome(context),
-                              style: OutlinedButton.styleFrom(
-                                backgroundColor: AppColors.white,
-                                side: BorderSide.none,
-                              ),
-                              icon: const Icon(Icons.home_rounded),
-                              label: Text(texts.common.home),
-                            ),
-                          ],
+                          ),
                         ),
                       ),
-                    ),
+                      const SizedBox(height: AppSpacing.lg),
+                      homeButton,
+                    ],
                   );
                 },
               ),
@@ -1089,82 +1044,6 @@ class _CompactLandscapeResultTipCard extends StatelessWidget {
   }
 }
 
-class _CompactLandscapeResultActions extends StatelessWidget {
-  const _CompactLandscapeResultActions({
-    required this.onRestart,
-    required this.onHome,
-  });
-
-  final VoidCallback onRestart;
-  final VoidCallback onHome;
-
-  @override
-  Widget build(BuildContext context) {
-    final texts = AppTexts.of(context);
-
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        const leftFlex = 5;
-        const rightFlex = 6;
-        const columnGap = AppSpacing.xxl;
-        const buttonGap = AppSpacing.xxl;
-        const maxButtonWidth = 340.0;
-        final contentWidth = constraints.maxWidth - columnGap;
-        final leftColumnWidth =
-            contentWidth * leftFlex / (leftFlex + rightFlex);
-        final rightColumnWidth =
-            contentWidth * rightFlex / (leftFlex + rightFlex);
-        final rewardWidth = [
-          leftColumnWidth,
-          _compactLandscapeRewardWidth,
-        ].reduce((a, b) => a < b ? a : b);
-        final messageWidth = [
-          rightColumnWidth,
-          _compactLandscapeMessageWidth,
-        ].reduce((a, b) => a < b ? a : b);
-        final leftInset = (leftColumnWidth - rewardWidth) / 2;
-        final rightInset = (rightColumnWidth - messageWidth) / 2;
-        final actionWidth =
-            constraints.maxWidth - leftInset - rightInset - buttonGap;
-        final buttonWidth = [
-          maxButtonWidth,
-          actionWidth > 0 ? actionWidth / 2 : 0.0,
-        ].reduce((a, b) => a < b ? a : b);
-
-        return Row(
-          children: [
-            SizedBox(width: leftInset),
-            SizedBox(
-              width: buttonWidth,
-              height: 54,
-              child: FilledButton.icon(
-                onPressed: onRestart,
-                icon: const Icon(Icons.two_wheeler_rounded),
-                label: Text(texts.common.restartRide),
-              ),
-            ),
-            const Spacer(),
-            SizedBox(
-              width: buttonWidth,
-              height: 54,
-              child: OutlinedButton.icon(
-                onPressed: onHome,
-                style: OutlinedButton.styleFrom(
-                  backgroundColor: AppColors.white,
-                  side: BorderSide.none,
-                ),
-                icon: const Icon(Icons.home_rounded),
-                label: Text(texts.common.home),
-              ),
-            ),
-            SizedBox(width: rightInset),
-          ],
-        );
-      },
-    );
-  }
-}
-
 class _CompactLandscapeFailureRewardBox extends StatelessWidget {
   const _CompactLandscapeFailureRewardBox({required this.assetPath});
 
@@ -1234,14 +1113,20 @@ class _CompactLandscapeRewardResult extends StatelessWidget {
           return Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              _RewardResultBox(
-                rewards: session?.awardedRewards,
-                isCompact: true,
-                compactBadgeWidth: (constraints.maxWidth - AppSpacing.lg * 2)
-                    .clamp(0.0, 220.0),
-                compactBadgeHeight: (rewardHeight - AppSpacing.md * 2).clamp(
-                  0.0,
-                  220.0,
+              ConstrainedBox(
+                constraints: BoxConstraints(maxHeight: rewardHeight),
+                child: SingleChildScrollView(
+                  child: _RewardResultBox(
+                    rewards: session?.awardedRewards,
+                    isCompact: true,
+                    compactBadgeWidth:
+                        (constraints.maxWidth - AppSpacing.lg * 2).clamp(
+                          0.0,
+                          220.0,
+                        ),
+                    compactBadgeHeight: (rewardHeight - AppSpacing.md * 2)
+                        .clamp(0.0, 220.0),
+                  ),
                 ),
               ),
               if (hasGoals) ...[
@@ -1535,8 +1420,7 @@ class _CompactLandscapeResultLayout extends StatelessWidget {
     required this.orientationService,
     required this.failureRiderAssetPath,
     required this.vehicleId,
-    required this.onRestart,
-    required this.onHome,
+    required this.homeButton,
   });
 
   final ActivityCompletionStatus completionStatus;
@@ -1546,8 +1430,7 @@ class _CompactLandscapeResultLayout extends StatelessWidget {
   final OrientationService orientationService;
   final String failureRiderAssetPath;
   final String vehicleId;
-  final VoidCallback onRestart;
-  final VoidCallback onHome;
+  final Widget homeButton;
 
   @override
   Widget build(BuildContext context) {
@@ -1576,10 +1459,7 @@ class _CompactLandscapeResultLayout extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: AppSpacing.md),
-              _CompactLandscapeResultActions(
-                onRestart: onRestart,
-                onHome: onHome,
-              ),
+              SizedBox(width: 340, child: homeButton),
             ],
           ),
         ),

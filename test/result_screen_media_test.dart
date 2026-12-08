@@ -38,7 +38,6 @@ void main() {
           result: activityResult(completedBeforeEnd: true),
           config: ActivityTimerConfig.defaults(),
           activityProgressService: LocalActivityProgressService(),
-          onConfigChanged: (_) {},
           introControllerFactory: (assetPath) {
             introVideoPaths.add(assetPath);
             return VideoPlayerController.asset(assetPath);
@@ -80,11 +79,12 @@ void main() {
           config: ActivityTimerConfig.defaults(),
           activityProgressService: LocalActivityProgressService(),
           resultAudioService: resultAudioService,
-          onConfigChanged: (_) {},
         ),
       ),
     );
     await tester.pump();
+    expect(find.byKey(const ValueKey('resultIntroScreen')), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, '홈으로'), findsNothing);
 
     expect(videoPlatform.calls, contains('play'));
     expect(resultAudioService.calls, ['playCrowdCheering']);
@@ -120,7 +120,6 @@ void main() {
           config: ActivityTimerConfig.defaults().copyWith(soundEnabled: false),
           activityProgressService: LocalActivityProgressService(),
           resultAudioService: resultAudioService,
-          onConfigChanged: (_) {},
         ),
       ),
     );
@@ -155,7 +154,6 @@ void main() {
           config: ActivityTimerConfig.defaults(),
           activityProgressService: LocalActivityProgressService(),
           resultAudioService: resultAudioService,
-          onConfigChanged: (_) {},
         ),
       ),
     );
@@ -197,7 +195,6 @@ void main() {
           config: ActivityTimerConfig.defaults(),
           activityProgressService: LocalActivityProgressService(),
           resultAudioService: resultAudioService,
-          onConfigChanged: (_) {},
         ),
       ),
     );
@@ -236,7 +233,6 @@ void main() {
           result: activityResult(completedBeforeEnd: false),
           config: ActivityTimerConfig.defaults(),
           activityProgressService: LocalActivityProgressService(),
-          onConfigChanged: (_) {},
           introControllerFactory: (assetPath) {
             introVideoPaths.add(assetPath);
             return VideoPlayerController.asset(assetPath);

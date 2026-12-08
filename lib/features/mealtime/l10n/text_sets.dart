@@ -11,7 +11,6 @@ abstract interface class CommonTextSet {
   String get finishPointSemanticLabel;
   String get home;
   String get notYet;
-  String get restartRide;
   String get settings;
   String get start;
 }

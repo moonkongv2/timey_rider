@@ -16,7 +16,6 @@ class EnCommonTexts implements CommonTextSet {
   String get finishPointSemanticLabel => 'finish point';
   String get home => 'Home';
   String get notYet => 'Not yet';
-  String get restartRide => 'Start again';
   String get settings => 'Settings';
   String get start => 'Start';
 }

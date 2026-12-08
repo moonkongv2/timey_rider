@@ -14,7 +14,6 @@ class EsCommonTexts implements CommonTextSet {
   String get home => 'Inicio';
   String get locked => 'Bloqueado';
   String get notYet => 'Todavía no';
-  String get restartRide => 'Empezar de nuevo';
   String get settings => 'Ajustes';
   String get start => 'Empezar';
   String get saveFailureMessage =>

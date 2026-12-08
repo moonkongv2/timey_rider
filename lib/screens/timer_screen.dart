@@ -1562,7 +1562,6 @@ class _TimerScreenState extends State<TimerScreen>
           activeSessionStore: _activeSessionStore,
           config: _timerConfig,
           activityProgressService: widget.activityProgressService,
-          onConfigChanged: widget.onConfigChanged,
           orientationService: _orientationService,
         ),
       ),

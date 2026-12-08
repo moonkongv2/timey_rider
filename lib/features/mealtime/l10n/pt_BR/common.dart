@@ -16,7 +16,6 @@ class PtBrCommonTexts implements CommonTextSet {
   String get finishPointSemanticLabel => 'ponto de chegada';
   String get home => 'Início';
   String get notYet => 'Ainda não';
-  String get restartRide => 'Começar de novo';
   String get settings => 'Ajustes';
   String get start => 'Começar';
 }

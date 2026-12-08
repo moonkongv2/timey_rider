@@ -16,17 +16,17 @@
 | Q08 | Daily 끝까지 기다리기 | 자동 종료 활동과 확인형 활동을 각각 완료/더 필요함으로 종료. 결과 시간과 명시한 스티커 선택 확인 | T04; CD-05 | Not Tested | Not Tested | — |
 | Q09 | Meal 완료 네 가지 | 5분 이상 코스로 조기 완료·도착 완료·30초 초과 완료·미완료를 별도 실행. 완료만1장, Daily 변화0 확인 | T05; I01 | Not Tested | Not Tested | — |
 | Q10 | 설정 반복 토글 | 양 모드에서 OFF→ON→OFF와 ON→OFF→ON 저장 → 홈·재진입·재실행. 마지막 값 유지 확인 | T06; CD-07 | Not Tested | Not Tested | — |
-| Q11 | 실행 중 프로필 변경·다시 출발 | 실행 중 이름·차량 변경 → 기존 세션 복귀 → 완료 → 다시 출발. 기존 세션·기록은 원래 값, 새 세션은 최신 프로필·이전 코스 확인 | U03/T07/R02; CD-07/CD-11 | Not Tested | Not Tested | — |
+| Q11 | 실행 중 프로필 변경·결과에서 홈 복귀 | 실행 중 이름·차량 변경 → 기존 세션 복귀 → 완료 → 스크롤 없이 홈으로 → 홈에서 코스를 골라 새 타이머 시작. 기존 기록은 원래 값, 새 세션은 최신 프로필·유효 차량과 선택한 코스 확인 | U03/T07/R02; CD-07/CD-11 | Not Tested | Not Tested | — |
 | Q12 | 프리셋·즐겨찾기·최근 | Daily 1/60분, 프리셋6개·즐겨찾기4개 시도 → 삭제·재실행. 저장5·즐겨찾기3 상한, 삭제 유지 확인 | T08; CD-12 | Not Tested | Not Tested | — |
 | Q13 | 새 타이머 충돌과 취소 | Meal 실행 중 Daily 시작 → 유지·기존 확인·창 닫기 → 명시 교체. recent 보존/성공 후 갱신 확인. 양 모드 도착 카드 취소 확인 | T09/T10; CD-03/CD-12 | Not Tested | Not Tested | — |
-| Q14 | 미선택 결과 복구 | Daily 완료 후 스티커 선택 전 홈·다른 모드·종료·재실행 → 배너에서 받기. 별도 실행은 건너뛰기. 중복 지급 없음 | R01; CD-01/CD-14 | Not Tested | Not Tested | — |
+| Q14 | 미선택 결과 복구 | Daily 완료 후 스티커 선택 전 시스템 뒤로 → 다른 모드 → 앱 종료·재실행 → 배너에서 받기. 별도 실행은 건너뛰기. 중복 지급 없음 | R01; CD-01/CD-14 | Not Tested | Not Tested | — |
 | Q15 | 목표·기록·컬렉션 | 양 모드 목표 생성·달성·사용 → 기록만 삭제·연결 보상 삭제 → 재실행. 모드별 수량·사용 상태·삭제 범위 유지 | R03/R04; CD-10 | Not Tested | Not Tested | — |
 | Q16 | 실행·정지 중 잠금과 종료 | 양 모드 running/paused에서 홈·다른 모드·잠금·앱 전환·OS 종료 후 복귀. cold S0+동일 복구, paused 시간 유지 | L01/L02/L04/A05; M05 | Not Tested | Not Tested | — |
 | Q17 | 다른 모드에서 도착 | 다른 홈에서 목표 시간 경과 → 도착 배너 음소거 → 재진입·완료. 한 세션·확인 전 지급0·알람 제어 확인 | L03; CD-03/CD-05/CD-06 | Not Tested | Not Tested | — |
 | Q18 | 준비 프리뷰와 저장 직후 종료 | 프리뷰에서 홈/뒤로 정책 확인 → 실행. 별도 테스트 데이터의 저장 성공 직후 종료·재실행, 저장값 보존 확인. 정밀 DB 실패는 엔지니어 F02/F03 | L05/L07; CD-04 | Not Tested | Not Tested | — |
 | Q19 | Meal 결과 영상·화면 회전 | Meal 성공 결과에서 페이지·모달 이동·잠금·복귀·닫기 → 새 타이머. 영상 일시정지/복귀·환호 중복 없음·방향 복원 확인 | L08/L09; CD-15/HR-02 | Not Tested | Not Tested | — |
 | Q20 | 이어폰·Bluetooth | 양 타이머 소리 ON 실행/도착 → 이어폰·Bluetooth 전환·알림/통화 → 복귀·음소거. 누출·중복 소리와 배너 손상 없음 | L10; CD-06/CD-15 | Not Tested | Not Tested | — |
-| Q21 | 폰의 5언어·최대 글자 | ko/en/ja/es/pt_BR에서 S0·양 홈·배너·설정·결과를 최대 글자로 조작하고 문구 검수. 잘림·버튼 접근 불가 없음 | A03/A04; M03/M04 | Not Tested | Not Tested | — |
+| Q21 | 폰의 5언어·최대 글자 | ko/en/ja/es/pt_BR에서 S0·양 홈·배너·설정·결과를 최대 글자로 조작하고 문구 검수. 잘림이나 접근 불가 없음. 작은 폰의 세로·가로 결과에서 스크롤 없이 홈으로 버튼을 누를 수 있고 부모 팁까지 스크롤 가능 | A03/A04/R02; M03/M04 | Not Tested | Not Tested | — |
 | Q22 | 폰 화면 읽기·동작 감소 | iPhone VoiceOver/Android TalkBack과 동작 감소로 S0·S1·설정·배너·타이머 홈 조작. 목적·비활성 사유·focus 확인 | A01/A06; M01 | Not Tested | Not Tested | — |
 | Q23 | iPad 회전·Split View | 양 홈·타이머·결과·복구 배너를 세로/가로·Split View에서 조작. 글자·목적 화면·세션 유지 | L09/A03/A05; M03/M05 | 해당 없음 | 해당 없음 | iPad Not Tested / Android 태블릿 Not Tested |
 | Q24 | iPad 키보드·VoiceOver | 외부 키보드 Tab/Shift-Tab/Enter/뒤로, VoiceOver를 회전·Split View 전후 조작. focus·대상 접근 확인 | A01/A02; M01/M02 | 해당 없음 | 해당 없음 | iPad Not Tested / Android 태블릿 Not Tested |

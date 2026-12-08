@@ -16,7 +16,6 @@ class EsCommonTexts implements CommonTextSet {
   String get finishPointSemanticLabel => 'punto de llegada';
   String get home => 'Inicio';
   String get notYet => 'Todavía no';
-  String get restartRide => 'Empezar otra vez';
   String get settings => 'Ajustes';
   String get start => 'Empezar';
 }

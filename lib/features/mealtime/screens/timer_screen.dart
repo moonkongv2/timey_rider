@@ -1424,12 +1424,10 @@ class _TimerScreenState extends State<TimerScreen>
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
         builder: (_) => ResultScreen(
-          activeSessionStore: _activeSessionStore,
           recordedSession: _recordedCompletion,
           result: recordableResult,
           config: _timerConfig,
           mealProgressService: widget.mealProgressService,
-          onConfigChanged: widget.onConfigChanged,
           orientationService: _orientationService,
         ),
       ),

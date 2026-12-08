@@ -72,7 +72,6 @@ void main() {
             config: pending.session.config,
             activeSessionStore: store,
             activityProgressService: progress,
-            onConfigChanged: (_) {},
           ),
         ),
       );

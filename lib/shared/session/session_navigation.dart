@@ -4,8 +4,6 @@ import '../../services/vehicle_pack_purchase_controller.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../app_mode.dart';
-import '../../catalogs/vehicle_catalog.dart';
-import '../../catalogs/vehicle_unlock_catalog.dart';
 import '../../models/active_activity_timer_session.dart';
 import '../../models/activity_history_entry.dart';
 import '../../models/activity_session_result.dart';
@@ -53,7 +51,6 @@ Future<bool> startUnifiedTimer(
   BuildContext context,
   AppMode mode,
   JsonMap config, {
-  bool reuseCourseWithLatestProfile = false,
   Future<void> Function()? onReserved,
 }) async {
   final app = SharedAppScope.of(context);
@@ -112,21 +109,11 @@ Future<bool> startUnifiedTimer(
       VehiclePackPurchaseStatus.purchaseInProgress) {
     return false;
   }
-  final newConfig = reuseCourseWithLatestProfile
-      ? {...config, ...app.presentationProfile}
-      : config;
-  if (reuseCourseWithLatestProfile &&
-      !VehicleUnlockCatalog.isVehicleUnlocked(
-        newConfig['vehicleId'] as String? ?? VehicleCatalog.motorcycle.id,
-        app.purchases.state.entitlement,
-      )) {
-    newConfig['vehicleId'] = VehicleCatalog.motorcycle.id;
-  }
   final UnifiedSessionHandle handle;
   try {
     handle = await owner.prepare(
       mode,
-      newConfig,
+      config,
       replacing: replacing,
       expectedRevision: revision,
     );
@@ -141,13 +128,7 @@ Future<bool> startUnifiedTimer(
             return;
           }
           unawaited(
-            startUnifiedTimer(
-              context,
-              mode,
-              config,
-              reuseCourseWithLatestProfile: reuseCourseWithLatestProfile,
-              onReserved: onReserved,
-            ),
+            startUnifiedTimer(context, mode, config, onReserved: onReserved),
           );
         },
       );
@@ -299,13 +280,6 @@ Future<void> reviewUnifiedSession(
             activityProgressService: app.dailyProgress,
             activeSessionStore: activeStore,
             orientationService: lease,
-            onConfigChanged: (next) => unawaited(
-              app.saveModeConfig(
-                AppMode.daily,
-                ActiveActivityTimerSession.encodeConfig(next),
-                baseline: config,
-              ),
-            ),
           ),
         ),
         isCurrent: isCurrent,
@@ -338,13 +312,6 @@ Future<void> reviewUnifiedSession(
             ),
             mealProgressService: app.mealProgress,
             orientationService: lease,
-            onConfigChanged: (next) => unawaited(
-              app.saveModeConfig(
-                AppMode.mealtime,
-                ActiveMealTimerSession.encodeConfig(next),
-                baseline: app.avatars.resolveProfilePaths(outcome.config!),
-              ),
-            ),
           ),
         ),
         isCurrent: isCurrent,

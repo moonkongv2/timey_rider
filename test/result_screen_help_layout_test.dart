@@ -1,15 +1,25 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timey_rider/catalogs/vehicle_catalog.dart';
+import 'package:timey_rider/features/mealtime/models/meal_timer_config.dart';
+import 'package:timey_rider/features/mealtime/screens/result_screen.dart'
+    as meal;
+import 'package:timey_rider/features/mealtime/services/result_audio_service.dart'
+    as meal;
 import 'package:timey_rider/l10n/app_texts.dart';
 import 'package:timey_rider/models/activity_timer_config.dart';
 import 'package:timey_rider/models/reward_item.dart';
 import 'package:timey_rider/screens/result_screen.dart';
 import 'package:timey_rider/services/local_activity_progress_service.dart';
+import 'package:timey_rider/theme/app_theme.dart';
 import 'package:video_player/video_player.dart';
 
+import 'features/mealtime/helpers/meal_result_fixture.dart';
+import 'features/mealtime/helpers/meal_test_services.dart';
 import 'support/activity_result_test_data.dart';
 import 'support/result_test_fakes.dart';
 
@@ -45,7 +55,6 @@ void main() {
           config: ActivityTimerConfig.defaults(),
           activityProgressService: LocalActivityProgressService(),
           resultAudioService: TestResultAudioService(),
-          onConfigChanged: (_) {},
           introControllerFactory: (_) {
             return VideoPlayerController.asset(
               'assets/videos/missing_result_success.mp4',
@@ -103,7 +112,6 @@ void main() {
           config: ActivityTimerConfig.defaults(),
           activityProgressService: LocalActivityProgressService(),
           resultAudioService: TestResultAudioService(),
-          onConfigChanged: (_) {},
           introControllerFactory: (_) {
             return VideoPlayerController.asset(
               'assets/videos/missing_result_success.mp4',
@@ -164,7 +172,6 @@ void main() {
           config: ActivityTimerConfig.defaults(),
           activityProgressService: LocalActivityProgressService(),
           resultAudioService: TestResultAudioService(),
-          onConfigChanged: (_) {},
         ),
       ),
     );
@@ -220,7 +227,6 @@ void main() {
           config: ActivityTimerConfig.defaults(),
           activityProgressService: LocalActivityProgressService(),
           resultAudioService: TestResultAudioService(),
-          onConfigChanged: (_) {},
           introControllerFactory: (_) {
             return VideoPlayerController.asset(
               'assets/videos/missing_result_success.mp4',
@@ -281,7 +287,6 @@ void main() {
           config: ActivityTimerConfig.defaults(),
           activityProgressService: LocalActivityProgressService(),
           resultAudioService: TestResultAudioService(),
-          onConfigChanged: (_) {},
         ),
       ),
     );
@@ -329,7 +334,6 @@ void main() {
           config: ActivityTimerConfig.defaults().copyWith(vehicleId: 'bus'),
           activityProgressService: LocalActivityProgressService(),
           resultAudioService: TestResultAudioService(),
-          onConfigChanged: (_) {},
         ),
       ),
     );
@@ -343,8 +347,11 @@ void main() {
       find.byKey(const ValueKey('incompleteResultGuardianTipButton')),
       findsOneWidget,
     );
-    expect(find.widgetWithText(FilledButton, '다시 출발'), findsOneWidget);
-    expect(find.widgetWithText(OutlinedButton, '홈으로'), findsOneWidget);
+    expect(find.text('다시 출발'), findsNothing);
+    expect(
+      find.widgetWithText(FilledButton, '홈으로').hitTestable(),
+      findsOneWidget,
+    );
     expect(find.text('이번 활동에는 시간이 조금 더 필요했어.'), findsOneWidget);
     expect(
       _assetImage('assets/images/result_failed_bg_landscape.webp'),
@@ -387,7 +394,6 @@ void main() {
           config: ActivityTimerConfig.defaults(),
           activityProgressService: LocalActivityProgressService(),
           resultAudioService: TestResultAudioService(),
-          onConfigChanged: (_) {},
           introControllerFactory: (_) {
             return VideoPlayerController.asset(
               'assets/videos/missing_result_success.mp4',
@@ -401,8 +407,7 @@ void main() {
     final cardRect = tester.getRect(
       find.byKey(const ValueKey('compactLandscapeResultCard')),
     );
-    final restartButton = find.widgetWithText(FilledButton, '다시 출발');
-    final homeButton = find.widgetWithText(OutlinedButton, '홈으로');
+    final homeButton = find.widgetWithText(FilledButton, '홈으로');
     final guardianTipButton = find.byKey(
       const ValueKey('completedResultGuardianTipButton'),
     );
@@ -427,28 +432,16 @@ void main() {
       ),
       const Size.square(160),
     );
-    expect(restartButton, findsOneWidget);
-    expect(homeButton, findsOneWidget);
-    final rewardRect = tester.getRect(rewardBox);
+    expect(find.text('다시 출발'), findsNothing);
+    expect(homeButton.hitTestable(), findsOneWidget);
     final messageRect = tester.getRect(messageBox);
-    final restartRect = tester.getRect(restartButton);
     final homeRect = tester.getRect(homeButton);
     final tipRect = tester.getRect(guardianTipButton);
 
-    expect(restartRect.left, closeTo(rewardRect.left, 0.1));
-    expect(homeRect.right, closeTo(messageRect.right, 0.1));
-    expect(
-      tester.getSize(restartButton).width,
-      closeTo(tester.getSize(homeButton).width, 0.1),
-    );
+    expect(homeRect.center.dx, closeTo(cardRect.center.dx, 0.1));
     expect(tipRect.left, closeTo(messageRect.left, 0.1));
     expect(tipRect.right, closeTo(messageRect.right, 0.1));
-    expect(cardRect.contains(tester.getCenter(restartButton)), isTrue);
-    expect(cardRect.contains(tester.getCenter(homeButton)), isTrue);
-    expect(
-      tester.getRect(restartButton).bottom,
-      lessThanOrEqualTo(tester.view.physicalSize.height),
-    );
+    expect(cardRect.contains(homeRect.center), isTrue);
     expect(
       tester.getRect(homeButton).bottom,
       lessThanOrEqualTo(tester.view.physicalSize.height),
@@ -505,7 +498,6 @@ void main() {
               ),
               activityProgressService: service,
               resultAudioService: TestResultAudioService(),
-              onConfigChanged: (_) {},
               introControllerFactory: (_) => VideoPlayerController.asset(
                 'assets/videos/missing_result_success.mp4',
               ),
@@ -538,18 +530,136 @@ void main() {
           expect(rect.left, greaterThanOrEqualTo(rewardRect.left));
           expect(rect.right, lessThanOrEqualTo(rewardRect.right));
         }
-        final restartRect = tester.getRect(
-          find.widgetWithText(FilledButton, '다시 출발'),
+        final homeRect = tester.getRect(
+          find.widgetWithText(FilledButton, '홈으로'),
         );
-        expect(rewardRect.bottom, lessThan(restartRect.top));
-        expect(
-          restartRect.bottom,
-          lessThanOrEqualTo(layoutCase.size.height - 21),
-        );
+        expect(rewardRect.bottom, lessThan(homeRect.top));
+        expect(homeRect.bottom, lessThanOrEqualTo(layoutCase.size.height - 21));
         expect(tester.takeException(), isNull);
       },
     );
   }
+
+  for (final isMeal in [false, true]) {
+    for (final size in [const Size(320, 568), const Size(568, 320)]) {
+      testWidgets(
+        '${isMeal ? 'Meal' : 'Daily'} keeps Home visible at ${size.width}×${size.height} with large text',
+        (tester) async {
+          tester.view.physicalSize = size;
+          tester.view.devicePixelRatio = 1;
+          tester.view.padding = const FakeViewPadding(top: 20, bottom: 21);
+          addTearDown(tester.view.resetPhysicalSize);
+          addTearDown(tester.view.resetDevicePixelRatio);
+          addTearDown(tester.view.resetPadding);
+          SharedPreferences.setMockInitialValues({});
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: AppTheme.light(),
+              localizationsDelegates: GlobalMaterialLocalizations.delegates,
+              supportedLocales: AppTexts.supportedLocales,
+              locale: const Locale('en'),
+              builder: (context, child) => MediaQuery(
+                data: MediaQuery.of(
+                  context,
+                ).copyWith(textScaler: TextScaler.linear(2)),
+                child: child!,
+              ),
+              home: isMeal
+                  ? meal.ResultScreen(
+                      result: mealResult(
+                        actualDuration: const Duration(minutes: 20),
+                      ).copyWith(sessionId: 'meal-layout'),
+                      config: MealTimerConfig.defaults(),
+                      mealProgressService: TestMealProgressService(),
+                      resultAudioService: const meal.NoOpResultAudioService(),
+                      introControllerFactory: (_) =>
+                          VideoPlayerController.asset(
+                            'assets/videos/missing_result_success.mp4',
+                          ),
+                    )
+                  : ResultScreen(
+                      result: activityResult(completedBeforeEnd: true),
+                      config: ActivityTimerConfig.defaults(),
+                      activityProgressService: LocalActivityProgressService(),
+                      resultAudioService: TestResultAudioService(),
+                      introControllerFactory: (_) =>
+                          VideoPlayerController.asset(
+                            'assets/videos/missing_result_success.mp4',
+                          ),
+                    ),
+            ),
+          );
+          await tester.pumpAndSettle();
+
+          final home = find.widgetWithText(FilledButton, 'Home');
+          expect(home, findsOneWidget);
+          expect(home.hitTestable(), findsOneWidget);
+          expect(find.text('Start again'), findsNothing);
+          final homeRect = tester.getRect(home);
+          expect(homeRect.bottom, lessThanOrEqualTo(size.height - 21));
+          final tip = find.byKey(
+            ValueKey(
+              size.width > size.height
+                  ? 'completedResultGuardianTipButton'
+                  : 'completedResultGuardianTipCard',
+            ),
+          );
+          await tester.ensureVisible(tip);
+          await tester.pumpAndSettle();
+          expect(tip.hitTestable(), findsOneWidget);
+          expect(tester.getRect(home), homeRect);
+        },
+      );
+    }
+  }
+
+  testWidgets('Meal Home ignores repeated taps and can retry acknowledgment', (
+    tester,
+  ) async {
+    final progress = _RetryMealAcknowledgment();
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        home: Builder(
+          builder: (context) => TextButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => meal.ResultScreen(
+                  result: mealResult(
+                    mealCompleted: false,
+                  ).copyWith(sessionId: 'meal-retry'),
+                  config: MealTimerConfig.defaults(),
+                  mealProgressService: progress,
+                  resultAudioService: const meal.NoOpResultAudioService(),
+                ),
+              ),
+            ),
+            child: const Text('Open result'),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Open result'));
+    await tester.pumpAndSettle();
+    final home = find.widgetWithText(FilledButton, 'Home');
+
+    await tester.tap(home);
+    await tester.tap(home);
+    await tester.pump();
+    expect(progress.attempts, 1);
+    expect(tester.widget<FilledButton>(home).onPressed, isNull);
+
+    progress.firstAttempt.completeError(StateError('acknowledgment failed'));
+    await tester.pumpAndSettle();
+    expect(find.byType(meal.ResultScreen), findsOneWidget);
+    expect(find.byType(SnackBar), findsOneWidget);
+
+    await tester.tap(find.byType(SnackBarAction));
+    await tester.pumpAndSettle();
+    expect(progress.attempts, 2);
+    expect(find.byType(meal.ResultScreen), findsNothing);
+    expect(find.text('Open result'), findsOneWidget);
+  });
 
   testWidgets('Result screen allows landscape until disposed', (tester) async {
     tester.view.physicalSize = const Size(390, 844);
@@ -575,7 +685,6 @@ void main() {
           config: ActivityTimerConfig.defaults(),
           activityProgressService: LocalActivityProgressService(),
           resultAudioService: TestResultAudioService(),
-          onConfigChanged: (_) {},
           orientationService: orientationService,
         ),
       ),
@@ -609,4 +718,14 @@ Finder _assetImage(String assetName) {
         widget.image is AssetImage &&
         (widget.image as AssetImage).assetName == assetName;
   });
+}
+
+class _RetryMealAcknowledgment extends TestMealProgressService {
+  final firstAttempt = Completer<void>();
+  int attempts = 0;
+
+  @override
+  Future<void> acknowledgeResult(String sessionId) async {
+    if (++attempts == 1) await firstAttempt.future;
+  }
 }
