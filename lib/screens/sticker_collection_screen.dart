@@ -14,10 +14,13 @@ import '../widgets/sticker_fountain_animation.dart';
 class StickerCollectionScreen extends StatefulWidget {
   const StickerCollectionScreen({
     super.key,
+    this.soundEnabled = true,
     required this.activityProgressService,
   });
 
   final LocalActivityProgressService activityProgressService;
+
+  final bool soundEnabled;
 
   @override
   State<StickerCollectionScreen> createState() =>
@@ -75,7 +78,11 @@ class _StickerCollectionScreenState extends State<StickerCollectionScreen> {
                 final sticker = RewardCatalog.all[index];
                 final item = _inventoryItemFor(inventory, sticker.id);
 
-                return _StickerCard(sticker: sticker, count: item?.count ?? 0);
+                return _StickerCard(
+                  soundEnabled: widget.soundEnabled,
+                  sticker: sticker,
+                  count: item?.count ?? 0,
+                );
               },
             );
           },
@@ -98,10 +105,15 @@ class _StickerCollectionScreenState extends State<StickerCollectionScreen> {
 }
 
 class _StickerCard extends StatelessWidget {
-  const _StickerCard({required this.sticker, required this.count});
+  const _StickerCard({
+    required this.sticker,
+    required this.count,
+    required this.soundEnabled,
+  });
 
   final RewardDefinition sticker;
   final int count;
+  final bool soundEnabled;
 
   bool get _isCollected => count > 0;
 
@@ -160,6 +172,7 @@ class _StickerCard extends StatelessWidget {
       onTapUp: _isCollected
           ? (details) {
               showStickerFountain(
+                soundEnabled: soundEnabled,
                 context: context,
                 reward: sticker,
                 count: count,

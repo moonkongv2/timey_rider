@@ -114,7 +114,11 @@ class TimerBgmLifecycleCoordinator {
     required this.readConditions,
     required this.canDeactivateAudioSessionSafely,
     this.serializeCompensation,
-  }) : _lifecycleState = initialLifecycleState ?? AppLifecycleState.resumed,
+    this.prepareQuietPlaybackCheck,
+    bool initialExternalAudioYield = false,
+    this.onExternalAudioYieldChanged,
+  }) : _yieldedToExternalAudio = initialExternalAudioYield,
+       _lifecycleState = initialLifecycleState ?? AppLifecycleState.resumed,
        _isBgmBackgrounded =
            initialLifecycleState != null &&
            initialLifecycleState != AppLifecycleState.resumed {
@@ -126,6 +130,8 @@ class TimerBgmLifecycleCoordinator {
   }
 
   final AudioInterruptionMonitor monitor;
+  final Future<bool> Function()? prepareQuietPlaybackCheck;
+  final void Function(bool)? onExternalAudioYieldChanged;
   final Future<void> Function() startOrResumeBgm;
   final Future<void> Function() pauseBgm;
   final Future<void> Function() stopBgm;
@@ -138,6 +144,8 @@ class TimerBgmLifecycleCoordinator {
   bool _isBgmBackgrounded;
   bool _isBgmInterrupted = false;
   bool _bgmAutoResumeSuppressed = false;
+  bool _yieldedToExternalAudio;
+  Future<AudioSystemState>? _preStartAudioCheck;
   bool _needsSessionReactivation = false;
   int _interruptionEpoch = 0;
   int _bgmSyncGeneration = 0;
@@ -154,7 +162,8 @@ class TimerBgmLifecycleCoordinator {
   TimerBgmTarget get currentTarget => _currentTarget;
   bool get isBgmBackgrounded => _isBgmBackgrounded;
   bool get isBgmInterrupted => _isBgmInterrupted;
-  bool get isAutoResumeSuppressed => _bgmAutoResumeSuppressed;
+  bool get isAutoResumeSuppressed =>
+      _bgmAutoResumeSuppressed || _yieldedToExternalAudio;
 
   void onAppLifecycleStateChanged(AppLifecycleState state) {
     if (_disposed) return;
@@ -167,7 +176,7 @@ class TimerBgmLifecycleCoordinator {
         if (wasBackgrounded) {
           _bgmAutoResumeSuppressed = false;
           _pendingLifecycleResumeCheck = true;
-        } else if (wasNotResumed && _currentTarget != TimerBgmTarget.playing) {
+        } else if (wasNotResumed) {
           _pendingLifecycleResumeCheck = true;
         }
         break;
@@ -189,9 +198,24 @@ class TimerBgmLifecycleCoordinator {
   void onExplicitUserResume() {
     if (_disposed) return;
     _bgmAutoResumeSuppressed = false;
+    _setExternalAudioYield(false);
+    _preStartAudioCheck = null;
+    _bgmSyncGeneration += 1;
     _pendingLifecycleResumeCheck = false;
     _pendingExplicitUserResume = true;
     _attemptedResumeGeneration = null;
+  }
+
+  void _setExternalAudioYield(bool yielded) {
+    if (_yieldedToExternalAudio == yielded) return;
+    _yieldedToExternalAudio = yielded;
+    onExternalAudioYieldChanged?.call(yielded);
+  }
+
+  void checkBeforeStartupAudio() {
+    if (!_disposed && monitor.requiresQuietPlaybackCheck) {
+      _preStartAudioCheck = monitor.queryStateWithAppAudioStopped();
+    }
   }
 
   void markStopped() {
@@ -243,7 +267,7 @@ class TimerBgmLifecycleCoordinator {
       return;
     }
 
-    if (_bgmAutoResumeSuppressed) {
+    if (isAutoResumeSuppressed) {
       _pendingLifecycleResumeCheck = false;
       _pendingExplicitUserResume = false;
       _transitionTo(TimerBgmTarget.paused);
@@ -266,7 +290,8 @@ class TimerBgmLifecycleCoordinator {
     if (_currentTarget == TimerBgmTarget.playing &&
         !_isBgmInterrupted &&
         !_needsSessionReactivation &&
-        !_pendingLifecycleResumeCheck) {
+        !_pendingLifecycleResumeCheck &&
+        !_pendingExplicitUserResume) {
       _pendingExplicitUserResume = false;
       return;
     }
@@ -281,44 +306,22 @@ class TimerBgmLifecycleCoordinator {
       return;
     }
 
-    if (_pendingExplicitUserResume) {
-      _pendingExplicitUserResume = false;
-      if (!_isBgmInterrupted && !_needsSessionReactivation) {
-        _transitionTo(TimerBgmTarget.playing);
-        return;
-      }
-      _launchAsyncVerification(
-        generation: _bgmSyncGeneration,
-        queryOtherAudioFirst: false,
-        requireSessionReactivation: true,
-      );
-      return;
-    }
+    if (_attemptedResumeGeneration == _bgmSyncGeneration) return;
 
-    if (_isBgmInterrupted && !_pendingLifecycleResumeCheck) {
+    if (_isBgmInterrupted &&
+        !_pendingLifecycleResumeCheck &&
+        !_pendingExplicitUserResume) {
       _transitionTo(TimerBgmTarget.paused);
       return;
     }
 
-    if (_attemptedResumeGeneration == _bgmSyncGeneration) {
-      return;
-    }
-
-    final needsAsyncGate =
-        _pendingLifecycleResumeCheck ||
-        _isBgmInterrupted ||
-        _needsSessionReactivation;
-    if (!needsAsyncGate) {
-      _transitionTo(TimerBgmTarget.playing);
-      return;
-    }
-
-    if (_isBgmInterrupted && _currentTarget == TimerBgmTarget.playing) {
+    if (monitor.requiresQuietPlaybackCheck &&
+        _currentTarget == TimerBgmTarget.playing) {
       _transitionTo(TimerBgmTarget.paused);
     }
+    _pendingExplicitUserResume = false;
     _launchAsyncVerification(
       generation: _bgmSyncGeneration,
-      queryOtherAudioFirst: true,
       requireSessionReactivation:
           _isBgmInterrupted || _needsSessionReactivation,
     );
@@ -339,6 +342,10 @@ class TimerBgmLifecycleCoordinator {
     if (_disposed) return;
     _interruptionEpoch += 1;
     switch (event.type) {
+      case AudioInterruptionEventType.externalAudioBegan:
+        if (!readConditions().canPlayIfActive) return;
+        _setExternalAudioYield(true);
+        break;
       case AudioInterruptionEventType.began:
         _isBgmInterrupted = true;
         _needsSessionReactivation = true;
@@ -356,7 +363,6 @@ class TimerBgmLifecycleCoordinator {
 
   void _launchAsyncVerification({
     required int generation,
-    required bool queryOtherAudioFirst,
     required bool requireSessionReactivation,
   }) {
     if (_attemptedResumeGeneration == generation) {
@@ -366,7 +372,6 @@ class TimerBgmLifecycleCoordinator {
     unawaited(
       _verifyAndResumeAsync(
         generation: generation,
-        queryOtherAudioFirst: queryOtherAudioFirst,
         requireSessionReactivation: requireSessionReactivation,
       ),
     );
@@ -374,46 +379,56 @@ class TimerBgmLifecycleCoordinator {
 
   Future<void> _verifyAndResumeAsync({
     required int generation,
-    required bool queryOtherAudioFirst,
     required bool requireSessionReactivation,
   }) async {
-    var shouldReactivate = requireSessionReactivation;
+    await _lastBgmCommand;
+    if (!_canContinueVerification(generation)) return;
 
-    if (queryOtherAudioFirst) {
-      await _lastBgmCommand;
-      if (_disposed || generation != _bgmSyncGeneration) {
-        return;
+    AudioSystemState state;
+    if (monitor.requiresQuietPlaybackCheck) {
+      final appAudioStopped = await prepareQuietPlaybackCheck?.call() ?? false;
+      if (!_canContinueVerification(generation)) return;
+      state = appAudioStopped
+          ? await monitor.queryStateWithAppAudioStopped()
+          : await monitor.queryState();
+      if (!_canContinueVerification(generation)) return;
+      if (!state.isOtherAudioKnown && !state.isCallActive) {
+        // An unfinished local clip can make the first sample ambiguous.
+        final quietOnRetry = await prepareQuietPlaybackCheck?.call() ?? false;
+        if (!_canContinueVerification(generation)) return;
+        state = quietOnRetry
+            ? await monitor.queryStateWithAppAudioStopped()
+            : await monitor.queryState();
       }
-      final preQueryConditions = readConditions();
-      if (!_canResumeWithConditions(preQueryConditions)) {
-        return;
+      if (!_canContinueVerification(generation)) return;
+      final preStartCheck = _preStartAudioCheck;
+      _preStartAudioCheck = null;
+      if (!state.isOtherAudioKnown &&
+          !state.isCallActive &&
+          preStartCheck != null) {
+        final initial = await preStartCheck;
+        if (!_canContinueVerification(generation)) return;
+        if (initial.isOtherAudioActive) state = initial;
       }
-      final state = await monitor.queryState();
-      if (_disposed || generation != _bgmSyncGeneration) {
-        return;
-      }
-      final conditions = readConditions();
-      if (!_canResumeWithConditions(conditions)) {
-        return;
-      }
-      if (state.isOtherAudioActive || state.isCallActive) {
-        _pendingLifecycleResumeCheck = false;
-        _bgmAutoResumeSuppressed = true;
-        if (state.supportsSessionReactivation) {
-          _needsSessionReactivation = true;
-        }
-        _lastSnapshot = _buildSnapshot(conditions);
-        _bgmSyncGeneration += 1;
-        _attemptedResumeGeneration = null;
-        _transitionTo(TimerBgmTarget.paused);
-        return;
-      }
-      shouldReactivate =
-          (requireSessionReactivation ||
-              _isBgmInterrupted ||
-              _needsSessionReactivation) &&
-          state.supportsSessionReactivation;
+    } else {
+      state = await monitor.queryState();
     }
+    if (!_canContinueVerification(generation)) return;
+    if (state.isOtherAudioActive || state.isCallActive) {
+      _pendingLifecycleResumeCheck = false;
+      _setExternalAudioYield(state.isOtherAudioActive);
+      _bgmAutoResumeSuppressed = state.isCallActive;
+      if (state.supportsSessionReactivation) {
+        _needsSessionReactivation = true;
+      }
+      _lastSnapshot = _buildSnapshot(readConditions());
+      _bgmSyncGeneration += 1;
+      _attemptedResumeGeneration = null;
+      _transitionTo(TimerBgmTarget.paused);
+      return;
+    }
+    final shouldReactivate =
+        requireSessionReactivation && state.supportsSessionReactivation;
 
     if (shouldReactivate) {
       final activationId = monitor.nextActivationId();
@@ -485,10 +500,15 @@ class TimerBgmLifecycleCoordinator {
     return canDeactivateAudioSessionSafely();
   }
 
+  bool _canContinueVerification(int generation) =>
+      !_disposed &&
+      generation == _bgmSyncGeneration &&
+      _canResumeWithConditions(readConditions());
+
   bool _canResumeWithConditions(TimerBgmConditions conditions) {
     return _lifecycleState == AppLifecycleState.resumed &&
         !_isBgmBackgrounded &&
-        !_bgmAutoResumeSuppressed &&
+        !isAutoResumeSuppressed &&
         conditions.canPlayIfActive;
   }
 
@@ -498,7 +518,7 @@ class TimerBgmLifecycleCoordinator {
       isBgmBackgrounded: _isBgmBackgrounded,
       isBgmInterrupted: _isBgmInterrupted,
       interruptionEpoch: _interruptionEpoch,
-      bgmAutoResumeSuppressed: _bgmAutoResumeSuppressed,
+      bgmAutoResumeSuppressed: isAutoResumeSuppressed,
       isDisposing: conditions.isDisposing,
       soundEnabled: conditions.soundEnabled,
       isStartupPreviewing: conditions.isStartupPreviewing,

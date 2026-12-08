@@ -420,23 +420,26 @@ void main() {
     await h.close(tester);
   });
 
-  testWidgets('Sound toggle and parent config synchronize unconfirmed alarm', (
+  testWidgets('Ride mute and parent alarm settings stay independent', (
     tester,
   ) async {
     final h = _Harness();
-    h.config = h.config.copyWith(soundEnabled: false);
+    h.config = h.config.copyWith(endAlarmEnabled: false);
     await h.mount(tester);
     await h.expire(tester);
+    final toggle = find.byKey(const ValueKey('timerSoundToggleButton'));
+    await tester.tap(toggle);
+    await tester.pump();
+    h.config = h.config.copyWith(endAlarmEnabled: true);
+    await h.mount(tester);
     expect(h.audio.starts, 0);
-    await tester.tap(find.byKey(const ValueKey('timerSoundToggleButton')));
+
+    await tester.tap(toggle);
     await tester.pump();
     expect(h.audio.starts, 1);
-    h.config = h.config.copyWith(soundEnabled: false);
+    h.config = h.config.copyWith(endAlarmEnabled: false);
     await h.mount(tester);
     expect(h.audio.stops, 1);
-    h.config = h.config.copyWith(soundEnabled: true);
-    await h.mount(tester);
-    expect(h.audio.starts, 2);
     await h.close(tester);
   });
 
@@ -601,7 +604,7 @@ void main() {
             AppLifecycleState.paused,
           );
         } else {
-          h.config = h.config.copyWith(soundEnabled: false);
+          h.config = h.config.copyWith(endAlarmEnabled: false);
           await h.mount(tester);
         }
         h.motivation.playGate!.complete();
@@ -613,7 +616,7 @@ void main() {
           );
           await tester.pump();
         } else {
-          h.config = h.config.copyWith(soundEnabled: true);
+          h.config = h.config.copyWith(endAlarmEnabled: true);
           await h.mount(tester);
         }
         expect(h.audio.starts, 1);

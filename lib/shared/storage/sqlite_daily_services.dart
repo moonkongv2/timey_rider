@@ -171,14 +171,6 @@ class SqliteSavedTimerPresetService extends LocalSavedTimerPresetService {
 class SqliteActiveActivityTimerSessionStore
     extends ActiveActivityTimerSessionStore {
   SqliteActiveActivityTimerSessionStore(this.database, {this.avatarImages});
-  static const _runtimeSettingKeys = {
-    'soundEnabled',
-    'showRemainingTime',
-    'motivationVideoEnabled',
-    'motivationVideoUseCustomInterval',
-    'motivationVideoIntervalMs',
-    'keepScreenAwake',
-  };
   final LocalStateDatabase database;
   final UnifiedAvatarImageService? avatarImages;
   SessionSnapshot? _observed;
@@ -190,13 +182,7 @@ class SqliteActiveActivityTimerSessionStore
   }
 
   JsonMap _displayConfig(SessionEnvelope session) {
-    final runtime = session.motivationState['runtimeSettings'] as JsonMap?;
-    final config = {
-      ...session.config,
-      if (runtime != null)
-        for (final entry in runtime.entries)
-          if (_runtimeSettingKeys.contains(entry.key)) entry.key: entry.value,
-    };
+    final config = session.effectiveConfig;
     return avatarImages?.resolveProfilePaths(config) ?? config;
   }
 
@@ -220,10 +206,17 @@ class SqliteActiveActivityTimerSessionStore
     return avatarImages?.encodeProfilePaths(encoded) ?? encoded;
   }
 
-  JsonMap _runtimeSettings(JsonMap original, JsonMap config) {
-    final runtime = <String, Object?>{};
+  JsonMap _runtimeSettings(
+    JsonMap original,
+    JsonMap config,
+    ActivityTimerConfig rideConfig,
+  ) {
+    final runtime = <String, Object?>{
+      'rideMuted': rideConfig.rideMuted,
+      'bgmYielded': rideConfig.bgmYielded,
+    };
     for (final entry in config.entries) {
-      if (_runtimeSettingKeys.contains(entry.key)) {
+      if (sessionRuntimeSettingKeys.contains(entry.key)) {
         runtime[entry.key] = entry.value;
       } else if (!sameJson(original[entry.key], entry.value)) {
         throw const StorageConflict('Daily session configuration is immutable');
@@ -245,6 +238,10 @@ class SqliteActiveActivityTimerSessionStore
       pausedAt: session.pausedAt,
       totalPausedDurationMs: session.totalPausedDuration.inMilliseconds,
       motivationState: {
+        'runtimeSettings': {
+          'rideMuted': session.config.rideMuted,
+          'bgmYielded': session.config.bgmYielded,
+        },
         for (final key in [
           'shownMotivationMilestones',
           'lastMotivationVideoShownAtMs',
@@ -275,7 +272,11 @@ class SqliteActiveActivityTimerSessionStore
         'config': original.config,
         'motivationState': {
           ...value.motivationState,
-          'runtimeSettings': _runtimeSettings(original.config, value.config),
+          'runtimeSettings': _runtimeSettings(
+            original.config,
+            value.config,
+            session.config,
+          ),
         },
       });
     }
@@ -351,6 +352,7 @@ class SqliteActiveActivityTimerSessionStore
     final runtime = _runtimeSettings(
       active.config,
       _encodeConfig(result.session.config),
+      result.session.config,
     );
     await database.updateSession(
       _withPending(

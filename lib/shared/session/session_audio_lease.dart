@@ -50,6 +50,8 @@ class SessionAudioLease implements TimerAudioService, meal.TimerAudioService {
   @override
   Future<void> stopTimerEndAlarm() async {}
   @override
+  Future<void> stopEffects() => _run((a) => a.stopEffects());
+  @override
   Future<void> stopAll() => owner.stopPresentationAudio(lease);
   @override
   Future<void> dispose() async {} // Borrowed group is disposed by root only.

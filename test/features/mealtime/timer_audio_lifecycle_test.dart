@@ -239,13 +239,13 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('timerSoundToggleButton')));
     await tester.pump();
 
-    expect(changedConfigs.last.soundEnabled, isFalse);
+    expect(changedConfigs, isEmpty);
     expect(audioService.stopBgmCount, 1);
 
     await tester.tap(find.byKey(const ValueKey('timerSoundToggleButton')));
     await tester.pump();
 
-    expect(changedConfigs.last.soundEnabled, isTrue);
+    expect(changedConfigs, isEmpty);
     expect(audioService.startOrResumeBgmCount, 2);
   });
 
@@ -265,7 +265,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('timerSoundToggleButton')));
     await tester.pump();
 
-    expect((await store.load())?.config.soundEnabled, isFalse);
+    expect((await store.load())?.config.rideMuted, isTrue);
   });
 
   testWidgets('course overview keeps running BGM active', (tester) async {
@@ -587,6 +587,50 @@ void main() {
       },
     );
 
+    testWidgets('Mealtime skips startup BGM with external audio', (
+      tester,
+    ) async {
+      final audio = _FakeTimerAudioService();
+      final monitor = FakeAudioInterruptionMonitor(
+        initialState: const AudioSystemState(isOtherAudioPlaying: true),
+      );
+      addTearDown(monitor.dispose);
+      await _pumpTimer(
+        tester,
+        timerAudioService: audio,
+        audioInterruptionMonitor: monitor,
+      );
+      await _finishCoursePreview(tester);
+      expect(audio.playReadyStartBeepCount, 1);
+      expect(audio.startOrResumeBgmCount, 0);
+      expect(find.byIcon(Icons.pause_rounded), findsOneWidget);
+    });
+
+    for (final alarmEnabled in [true, false]) {
+      testWidgets(
+        'Meal alarm and BGM are independent, alarm enabled: $alarmEnabled',
+        (tester) async {
+          final audio = _FakeTimerAudioService();
+          var now = DateTime(2026, 6, 10, 8);
+          await _pumpTimer(
+            tester,
+            now: () => now,
+            timerAudioService: audio,
+            config: _timerConfig(soundEnabled: false).copyWith(
+              bgmEnabled: !alarmEnabled,
+              endAlarmEnabled: alarmEnabled,
+            ),
+          );
+          await _finishCoursePreview(tester);
+          expect(audio.playReadyStartBeepCount, 0);
+          expect(audio.startOrResumeBgmCount, alarmEnabled ? 0 : 1);
+          now = now.add(const Duration(hours: 1));
+          await tester.pump(const Duration(seconds: 1));
+          expect(audio.startTimerEndAlarmCount, alarmEnabled ? 1 : 0);
+        },
+      );
+    }
+
     testWidgets(
       'normal background resume checks queryState and suppresses when other audio plays',
       (tester) async {
@@ -596,9 +640,7 @@ void main() {
           ),
         );
         final audioService = _FakeTimerAudioService();
-        final monitor = FakeAudioInterruptionMonitor(
-          initialState: const AudioSystemState(isOtherAudioPlaying: true),
-        );
+        final monitor = FakeAudioInterruptionMonitor();
         addTearDown(monitor.dispose);
         await _pumpTimer(
           tester,
@@ -608,6 +650,8 @@ void main() {
         await _finishCoursePreview(tester);
         expect(audioService.startOrResumeBgmCount, 1);
 
+        monitor.calls.clear();
+        monitor.state = const AudioSystemState(isOtherAudioPlaying: true);
         tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
         await tester.pump();
         tester.binding.handleAppLifecycleStateChanged(
@@ -625,7 +669,7 @@ void main() {
           AppLifecycleState.resumed,
         );
         await tester.pump();
-        expect(audioService.startOrResumeBgmCount, 2);
+        expect(audioService.startOrResumeBgmCount, 1);
       },
     );
 
@@ -700,7 +744,6 @@ void main() {
         var now = DateTime(2026, 1, 1, 8);
         final audioService = _FakeTimerAudioService();
         final monitor = FakeAudioInterruptionMonitor()
-          ..holdQueries = true
           ..holdReactivations = true;
         addTearDown(monitor.dispose);
         await _pumpTimer(
@@ -712,6 +755,7 @@ void main() {
         await _finishCoursePreview(tester);
         expect(audioService.startOrResumeBgmCount, 1);
 
+        monitor.holdQueries = true;
         monitor.emitBegan();
         await tester.pump();
         tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
@@ -770,6 +814,8 @@ MealTimerConfig _timerConfig({
   return MealTimerConfig.defaults().copyWith(
     duration: duration,
     soundEnabled: soundEnabled,
+    bgmEnabled: soundEnabled,
+    endAlarmEnabled: soundEnabled,
   );
 }
 
@@ -927,6 +973,9 @@ class _FakeTimerAudioService implements TimerAudioService {
   Future<void> stopTimerEndAlarm() async {
     stopTimerEndAlarmCount += 1;
   }
+
+  @override
+  Future<void> stopEffects() async {}
 
   @override
   Future<void> stopAll() async {

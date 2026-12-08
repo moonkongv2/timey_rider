@@ -391,8 +391,8 @@ class ActiveSessionCoordinator extends ChangeNotifier {
         session.alarmAcknowledged) {
       return null;
     }
-    final settings = session.motivationState['runtimeSettings'] as Map?;
-    return (settings?['soundEnabled'] ?? session.config['soundEnabled']) == true
+    final config = session.effectiveConfig;
+    return config['endAlarmEnabled'] == true && config['rideMuted'] != true
         ? session.key
         : null;
   }
@@ -479,6 +479,13 @@ class UnifiedSessionHandle {
   bool get preparing => owner.active?.motivationState['preparing'] == true;
   bool isCurrentView(int generation) =>
       _visible && !_released && generation == _generation;
+  Future<void> setRideMuted(int generation, bool muted) =>
+      owner.command(() async {
+        if (isCurrentView(generation)) {
+          await owner.database.setRideMuted(key, muted);
+        }
+      });
+
   int attach() {
     _visible = true;
     ++_generation;
@@ -511,8 +518,8 @@ class UnifiedSessionHandle {
       'sessionId': key.sessionId,
       'startedAt': s.startedAt.toIso8601String(),
       'config': {
-        ...(owner.avatars?.resolveProfilePaths(s.config) ?? s.config),
-        ...?s.motivationState['runtimeSettings'] as Map?,
+        ...(owner.avatars?.resolveProfilePaths(s.effectiveConfig) ??
+            s.effectiveConfig),
       },
       'state': s.phase == SessionPhase.paused
           ? 'paused'

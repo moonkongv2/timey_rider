@@ -147,6 +147,11 @@ class LocalStateDatabase {
       final payload = Map<String, Object?>.from(
         jsonDecode(row['payload_json'] as String) as Map,
       );
+      if (scope == 'daily' || scope == 'mealtime') {
+        payload['settings'] = withInheritedAudioSettings(
+          Map<String, Object?>.from(payload['settings'] as Map),
+        );
+      }
       _validateState(scope, payload);
       return StateSnapshot(revision, payload);
     } on UnifiedDataException {
@@ -210,6 +215,15 @@ class LocalStateDatabase {
       }
       if (status == OutcomeStatus.completed) {
         _validateConfig(key.mode, config!);
+        final audioSettings = result?['audioSettings'] as Map?;
+        if (audioSettings?.entries.any(
+              (entry) =>
+                  !resultAudioSettingKeys.contains(entry.key) ||
+                  entry.value is! bool,
+            ) ==
+            true) {
+          throw const FormatException('Invalid result audio settings');
+        }
         if (key.mode == AppMode.daily) {
           if ((result!['entry'] as Map)['id'] != key.sessionId ||
               result['intent'] is! Map) {
@@ -274,6 +288,43 @@ class LocalStateDatabase {
     onTransactionStage?.call('session');
   });
 
+  Future<void> setRideMuted(SessionKey key, bool muted) =>
+      _database.transaction((txn) async {
+        final row = await _read(txn, 'session');
+        final session = _active(row);
+        if (session?.key == key) {
+          final active = session!.toJson();
+          final motivation = active['motivationState'] as JsonMap;
+          motivation['runtimeSettings'] = {
+            ...?motivation['runtimeSettings'] as JsonMap?,
+            'rideMuted': muted,
+          };
+          await _write(txn, 'session', row, {'active': active});
+          return;
+        }
+
+        final outcome = await _outcome(txn, key);
+        if (outcome?.status != OutcomeStatus.completed ||
+            outcome!.acknowledgedAt != null) {
+          return;
+        }
+        final result = outcome.result!;
+        await txn.update(
+          'session_outcomes',
+          {
+            'result_json': jsonEncode({
+              ...result,
+              'audioSettings': {
+                ...?result['audioSettings'] as JsonMap?,
+                'rideMuted': muted,
+              },
+            }),
+          },
+          where: 'mode = ? AND session_id = ?',
+          whereArgs: [key.mode.name, key.sessionId],
+        );
+      });
+
   Future<void> updateSession(
     SessionEnvelope session, {
     required int expectedRevision,
@@ -281,7 +332,10 @@ class LocalStateDatabase {
     final row = await _read(txn, 'session');
     _expectSession(row, session.key, expectedRevision);
     final current = _active(row)!;
-    if (!sameJson(current.config, session.config) ||
+    if (!sameJson(
+          withInheritedAudioSettings(current.config),
+          withInheritedAudioSettings(session.config),
+        ) ||
         current.startedAt != session.startedAt) {
       throw const StorageConflict('Session config is immutable');
     }
@@ -401,15 +455,16 @@ class ModeStateStore {
         );
       });
 
-  Future<void> saveSettings(JsonMap settings) =>
-      _owner._database.transaction((txn) async {
-        if (settings.keys.any(profileFields.contains)) {
-          throw ArgumentError('Profile belongs to shared scope');
-        }
-        final row = await _owner._read(txn, _scope);
-        row.payload['settings'] = copyJson(settings);
-        await _owner._write(txn, _scope, row, row.payload);
-      });
+  Future<void> saveSettings(JsonMap settings) => _owner._database.transaction((
+    txn,
+  ) async {
+    if (settings.keys.any(profileFields.contains)) {
+      throw ArgumentError('Profile belongs to shared scope');
+    }
+    final row = await _owner._read(txn, _scope);
+    row.payload['settings'] = copyJson(withInheritedAudioSettings(settings));
+    await _owner._write(txn, _scope, row, row.payload);
+  });
 
   Future<void> saveOnboardingSeen(bool value) => _owner._database.transaction((
     txn,
@@ -494,12 +549,23 @@ class ModeStateStore {
     }
     await _owner._write(txn, _scope, row, row.payload);
     _owner.onTransactionStage?.call('completionProgress');
+    final effectiveConfig = session.effectiveConfig;
+    final startConfig = withInheritedAudioSettings(session.config);
+    final audioSettings = {
+      for (final key in resultAudioSettingKeys)
+        if (effectiveConfig.containsKey(key) &&
+            effectiveConfig[key] != (startConfig[key] ?? false))
+          key: effectiveConfig[key],
+    };
     await _owner._putOutcome(
       txn,
       key,
       OutcomeStatus.completed,
-      result: change.result,
-      config: session.config,
+      result: {
+        ...change.result,
+        if (audioSettings.isNotEmpty) 'audioSettings': audioSettings,
+      },
+      config: startConfig,
     );
     _owner.onTransactionStage?.call('completionOutcome');
     await _owner._write(txn, 'session', sessionRow, {'active': null});
@@ -938,6 +1004,17 @@ void _validateProfile(Object? value) {
 
 void _validateSession(SessionEnvelope session) {
   _validateConfig(session.key.mode, session.config);
+  final runtime = session.motivationState['runtimeSettings'] as Map?;
+  for (final key in [
+    'bgmYielded',
+    'soundEnabled',
+    ...independentAudioSettingKeys,
+    'rideMuted',
+  ]) {
+    if (runtime?.containsKey(key) == true && runtime![key] is! bool) {
+      throw const FormatException('Invalid runtime audio setting');
+    }
+  }
   final pending = session.pendingResult;
   if ((session.phase == SessionPhase.committing) !=
       (pending?['confirmed'] == true)) {
@@ -966,7 +1043,7 @@ void _validateSession(SessionEnvelope session) {
         decoded.session.startedAt != session.startedAt ||
         !sameJson(
           ActiveActivityTimerSession.encodeConfig(decoded.session.config),
-          session.config,
+          withInheritedAudioSettings(session.config),
         )) {
       throw const FormatException('Pending config mismatch');
     }
@@ -980,11 +1057,17 @@ void _validateSession(SessionEnvelope session) {
 
 void _validateConfig(AppMode mode, JsonMap config) {
   _validateSettings(mode, config);
+  if (config.containsKey('rideMuted') && config['rideMuted'] is! bool) {
+    throw const FormatException('Invalid ride mute setting');
+  }
   _validateProfile({for (final key in profileFields) key: config[key]});
 }
 
 void _validateSettings(AppMode mode, JsonMap config) {
-  _validateShape(config, _defaults()[mode.name]!['settings']);
+  _validateShape(
+    withInheritedAudioSettings(config),
+    _defaults()[mode.name]!['settings'],
+  );
   for (final key in [
     'markerIds',
     'selectedMarkerIds',

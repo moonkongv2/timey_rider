@@ -13,9 +13,15 @@ import '../widgets/reward_sticker_image.dart';
 import '../widgets/sticker_fountain_animation.dart';
 
 class StickerCollectionScreen extends StatefulWidget {
-  const StickerCollectionScreen({super.key, required this.mealProgressService});
+  const StickerCollectionScreen({
+    super.key,
+    this.soundEnabled = true,
+    required this.mealProgressService,
+  });
 
   final LocalMealProgressService mealProgressService;
+
+  final bool soundEnabled;
 
   @override
   State<StickerCollectionScreen> createState() =>
@@ -108,6 +114,7 @@ class _StickerCollectionScreenState extends State<StickerCollectionScreen> {
                       return SizedBox(
                         width: cardWidth,
                         child: _StickerCard(
+                          soundEnabled: widget.soundEnabled,
                           sticker: sticker,
                           count: item?.count ?? 0,
                         ),
@@ -137,10 +144,15 @@ class _StickerCollectionScreenState extends State<StickerCollectionScreen> {
 }
 
 class _StickerCard extends StatelessWidget {
-  const _StickerCard({required this.sticker, required this.count});
+  const _StickerCard({
+    required this.sticker,
+    required this.count,
+    required this.soundEnabled,
+  });
 
   final RewardDefinition sticker;
   final int count;
+  final bool soundEnabled;
 
   bool get _isCollected => count > 0;
 
@@ -203,6 +215,7 @@ class _StickerCard extends StatelessWidget {
       onTapUp: _isCollected
           ? (details) {
               showStickerFountain(
+                soundEnabled: soundEnabled,
                 context: context,
                 reward: sticker,
                 count: count,

@@ -5,6 +5,9 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:timey_rider/services/timer_audio_service.dart';
+import 'package:timey_rider/shared/audio/mixing_audio_player.dart';
+
+import 'support/fake_audio_interruption_monitor.dart';
 
 void main() {
   final binding = TestWidgetsFlutterBinding.ensureInitialized();
@@ -85,6 +88,30 @@ void main() {
     }
     binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, null);
     AudioCache.instance.loadedFiles.clear();
+  });
+
+  test('iOS playback waits for the mixed session before playing', () async {
+    final monitor = FakeAudioInterruptionMonitor()..holdReactivations = true;
+    addTearDown(monitor.dispose);
+    final player = IosMixingAudioPlayer(monitor);
+    addTearDown(player.dispose);
+
+    final play = player.play(AssetSource('audio/timer_end.mp3'));
+    await pumpEventQueue();
+    expect(calls.where((call) => call.method == 'setSourceUrl'), hasLength(1));
+    expect(calls.where((call) => call.method == 'resume'), isEmpty);
+    monitor.pendingReactivations.single.completer.complete(true);
+    await play;
+    expect(calls.where((call) => call.method == 'resume'), hasLength(1));
+
+    await player.pause();
+    final resume = player.resume();
+    await pumpEventQueue();
+    expect(monitor.reactivatedIds, [1, 2]);
+    await player.stop();
+    monitor.pendingReactivations.last.completer.complete(true);
+    await resume;
+    expect(calls.where((call) => call.method == 'resume'), hasLength(1));
   });
 
   test('Alarm uses loop/mediaPlayer once and stops before disposal', () async {

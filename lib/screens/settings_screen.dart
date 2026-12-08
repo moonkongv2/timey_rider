@@ -561,10 +561,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 SwitchListTile(
                   title: Text(texts.settings.soundEnabled),
-                  subtitle: Text(texts.settings.savedOnlySubtitle),
                   value: _config.soundEnabled,
                   onChanged: (value) {
                     _update(_config.copyWith(soundEnabled: value));
+                  },
+                ),
+                SwitchListTile(
+                  title: Text(texts.settings.bgmEnabled),
+                  value: _config.bgmEnabled,
+                  onChanged: (value) {
+                    _update(_config.copyWith(bgmEnabled: value));
+                  },
+                ),
+                SwitchListTile(
+                  title: Text(texts.settings.endAlarmEnabled),
+                  value: _config.endAlarmEnabled,
+                  onChanged: (value) {
+                    _update(_config.copyWith(endAlarmEnabled: value));
                   },
                 ),
                 SwitchListTile(

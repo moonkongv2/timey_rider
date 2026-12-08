@@ -160,6 +160,9 @@ class FakeTimerAudioService implements TimerAudioService {
   Future<void> stopTimerEndAlarm() async => calls.add('stopTimerEndAlarm');
 
   @override
+  Future<void> stopEffects() async {}
+
+  @override
   Future<void> stopAll() async => calls.add('stopAll');
 
   @override

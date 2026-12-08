@@ -5,6 +5,31 @@ import '../../app_mode.dart';
 
 typedef JsonMap = Map<String, Object?>;
 
+const independentAudioSettingKeys = {'bgmEnabled', 'endAlarmEnabled'};
+const resultAudioSettingKeys = {
+  'soundEnabled',
+  ...independentAudioSettingKeys,
+  'rideMuted',
+};
+
+JsonMap withInheritedAudioSettings(JsonMap config) => {
+  ...config,
+  for (final key in independentAudioSettingKeys)
+    if (!config.containsKey(key)) key: config['soundEnabled'],
+};
+
+const sessionRuntimeSettingKeys = {
+  'soundEnabled',
+  ...independentAudioSettingKeys,
+  'rideMuted',
+  'bgmYielded',
+  'showRemainingTime',
+  'motivationVideoEnabled',
+  'motivationVideoUseCustomInterval',
+  'motivationVideoIntervalMs',
+  'keepScreenAwake',
+};
+
 JsonMap copyJson(JsonMap value) =>
     Map<String, Object?>.from(jsonDecode(jsonEncode(value)) as Map);
 
@@ -88,6 +113,20 @@ class SessionEnvelope {
   final bool alarmAcknowledged;
   final JsonMap? pendingResult;
 
+  JsonMap get effectiveConfig {
+    final runtime = motivationState['runtimeSettings'] as JsonMap? ?? {};
+    return {
+      ...withInheritedAudioSettings(config),
+      // Older rides could change the single sound switch at runtime.
+      for (final key in independentAudioSettingKeys)
+        if (!config.containsKey(key) && runtime.containsKey('soundEnabled'))
+          key: runtime['soundEnabled'],
+      for (final entry in runtime.entries)
+        if (sessionRuntimeSettingKeys.contains(entry.key))
+          entry.key: entry.value,
+    };
+  }
+
   JsonMap toJson() => copyJson({
     'mode': key.mode.name,
     'sessionId': key.sessionId,
@@ -152,6 +191,10 @@ class StoredOutcome {
   final JsonMap? result;
   final JsonMap? config;
   final DateTime? acknowledgedAt;
+  JsonMap get presentationConfig => {
+    ...withInheritedAudioSettings(config!),
+    ...?result?['audioSettings'] as JsonMap?,
+  };
 }
 
 /// A synchronous mode-domain calculation, evaluated against the latest row in

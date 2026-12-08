@@ -1,5 +1,6 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
+import '../shared/audio/mixing_audio_player.dart';
 
 abstract interface class MotivationAudioService {
   Future<void> playAsset(String assetPath);
@@ -24,9 +25,9 @@ class NoopMotivationAudioService implements MotivationAudioService {
 
 class AudioplayersMotivationAudioService implements MotivationAudioService {
   AudioplayersMotivationAudioService()
-    : _player = AudioPlayer(),
+    : _player = createMixingAudioPlayer(),
       _audioContext = AudioContextConfig(
-        focus: AudioContextConfigFocus.gain,
+        focus: AudioContextConfigFocus.mixWithOthers,
         respectSilence: false,
       ).build();
 

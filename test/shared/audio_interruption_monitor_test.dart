@@ -70,10 +70,20 @@ void main() {
       );
       await Future<void>.delayed(Duration.zero);
 
-      expect(events, hasLength(2));
+      binding.channelBuffers.push(
+        eventChannel.name,
+        const StandardMethodCodec().encodeSuccessEnvelope({
+          'type': 'externalAudioBegan',
+        }),
+        (_) {},
+      );
+      await Future<void>.delayed(Duration.zero);
+
+      expect(events, hasLength(3));
       expect(events[0].type, AudioInterruptionEventType.began);
       expect(events[1].type, AudioInterruptionEventType.ended);
       expect(events[1].shouldResume, isTrue);
+      expect(events[2].type, AudioInterruptionEventType.externalAudioBegan);
 
       final state = await monitor.queryState();
       expect(state.isOtherAudioPlaying, isTrue);
@@ -102,8 +112,11 @@ void main() {
         call,
       ) async {
         calls.add(call);
+        final appAudioStopped =
+            (call.arguments as Map)['appAudioStopped'] == true;
         return {
-          'isOtherAudioPlaying': false,
+          'isOtherAudioPlaying': appAudioStopped,
+          'isOtherAudioKnown': appAudioStopped,
           'secondaryAudioShouldBeSilencedHint': false,
           'isCallActive': true,
           'supportsSessionReactivation': false,
@@ -118,12 +131,34 @@ void main() {
 
       final state = await monitor.queryState();
       expect(state.isCallActive, isTrue);
+      expect(state.isOtherAudioKnown, isFalse);
+      expect(state.isOtherAudioActive, isFalse);
+      final quietState = await monitor.queryStateWithAppAudioStopped();
+      expect(quietState.isOtherAudioKnown, isTrue);
+      expect(quietState.isOtherAudioActive, isTrue);
       expect(state.supportsSessionReactivation, isFalse);
 
       expect(await monitor.reactivateAudioSession(1), isTrue);
       await monitor.deactivateAudioSessionIfMatching(1);
 
-      expect(calls.map((c) => c.method).toList(), ['queryState']);
+      expect(calls.map((c) => c.method).toList(), ['queryState', 'queryState']);
+    },
+  );
+  test(
+    'Failed lookup stays unknown and leaves iOS activation available',
+    () async {
+      binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        methodChannel,
+        (call) async => throw PlatformException(code: 'unavailable'),
+      );
+      final monitor = PlatformAudioInterruptionMonitor(
+        isIOSOverride: true,
+        isAndroidOverride: false,
+      );
+      final state = await monitor.queryState();
+      expect(state.isOtherAudioKnown, isFalse);
+      expect(state.isOtherAudioActive, isFalse);
+      expect(state.supportsSessionReactivation, isTrue);
     },
   );
 }

@@ -50,7 +50,10 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   Future<void> _initializeVideo() async {
-    final controller = VideoPlayerController.asset(widget.assetPath);
+    final controller = VideoPlayerController.asset(
+      widget.assetPath,
+      videoPlayerOptions: VideoPlayerOptions(mixWithOthers: true),
+    );
     _controller = controller;
     controller.addListener(_handleVideoChanged);
 

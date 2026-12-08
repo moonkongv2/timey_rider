@@ -7,7 +7,13 @@ class EnSettingsTexts implements SettingsTextSet {
 
   String get title => 'Settings';
   String get showRemainingTime => 'Show remaining time';
-  String get soundEnabled => 'Timer sounds';
+  String get soundEnabled => 'Sound effects and cheers';
+  @override
+  String get bgmEnabled => 'Background music';
+  @override
+  String get endAlarmEnabled => 'Timer end alarm';
+  @override
+  String get rideSound => 'Ride audio';
   String get motivationVideoEnabled => 'Motivation videos';
   String get motivationVideoCustomInterval => 'Use custom video interval';
   String get motivationVideoInterval => 'Motivation video interval';
@@ -27,8 +33,6 @@ class EnSettingsTexts implements SettingsTextSet {
     'The app spaces videos out so they do not overlap too frequently.',
   ];
   String get keepScreenAwake => 'Keep screen awake';
-  String get savedOnlySubtitle =>
-      'Turns timer music and sound effects on or off.';
   String get keepScreenAwakeSubtitle =>
       'Applies while the meal timer is running.';
   String get courseIngredientModeTitle => 'Road ingredients';

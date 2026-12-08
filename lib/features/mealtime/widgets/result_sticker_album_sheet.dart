@@ -12,6 +12,7 @@ import 'sticker_fountain_animation.dart';
 void showResultStickerAlbumSheet(
   BuildContext context, {
   required List<RewardInventoryItem> inventory,
+  bool soundEnabled = true,
 }) {
   showModalBottomSheet<void>(
     context: context,
@@ -20,12 +21,19 @@ void showResultStickerAlbumSheet(
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
     ),
-    builder: (context) => _ResultStickerAlbumSheet(inventory: inventory),
+    builder: (context) => _ResultStickerAlbumSheet(
+      inventory: inventory,
+      soundEnabled: soundEnabled,
+    ),
   );
 }
 
 class _ResultStickerAlbumSheet extends StatelessWidget {
-  const _ResultStickerAlbumSheet({required this.inventory});
+  const _ResultStickerAlbumSheet({
+    required this.inventory,
+    required this.soundEnabled,
+  });
+  final bool soundEnabled;
 
   final List<RewardInventoryItem> inventory;
 
@@ -112,6 +120,7 @@ class _ResultStickerAlbumSheet extends StatelessWidget {
                           final item = _inventoryItemFor(sticker.id);
 
                           return _AlbumStickerCard(
+                            soundEnabled: soundEnabled,
                             sticker: sticker,
                             count: item?.count ?? 0,
                             compact: isLandscape,
@@ -132,6 +141,7 @@ class _ResultStickerAlbumSheet extends StatelessWidget {
 
 class _AlbumStickerCard extends StatelessWidget {
   const _AlbumStickerCard({
+    required this.soundEnabled,
     required this.sticker,
     required this.count,
     required this.compact,
@@ -139,6 +149,7 @@ class _AlbumStickerCard extends StatelessWidget {
 
   final RewardDefinition sticker;
   final int count;
+  final bool soundEnabled;
   final bool compact;
 
   bool get _isCollected => count > 0;
@@ -219,6 +230,7 @@ class _AlbumStickerCard extends StatelessWidget {
       onTapUp: _isCollected
           ? (details) {
               showStickerFountain(
+                soundEnabled: soundEnabled,
                 context: context,
                 reward: sticker,
                 count: count,

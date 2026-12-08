@@ -7,7 +7,13 @@ class EsSettingsTexts implements SettingsTextSet {
 
   String get title => 'Ajustes';
   String get showRemainingTime => 'Mostrar tiempo restante';
-  String get soundEnabled => 'Sonidos del temporizador';
+  String get soundEnabled => 'Efectos de sonido y ánimos';
+  @override
+  String get bgmEnabled => 'Música de fondo';
+  @override
+  String get endAlarmEnabled => 'Alarma de fin del temporizador';
+  @override
+  String get rideSound => 'Sonido del recorrido';
   String get motivationVideoEnabled => 'Videos de ánimo';
   String get motivationVideoCustomInterval =>
       'Intervalo de video personalizado';
@@ -27,8 +33,6 @@ class EsSettingsTexts implements SettingsTextSet {
     'La app separa los videos para que no aparezcan demasiado seguido.',
   ];
   String get keepScreenAwake => 'Mantener pantalla encendida';
-  String get savedOnlySubtitle =>
-      'Activa o desactiva la música y los efectos de sonido del temporizador.';
   String get keepScreenAwakeSubtitle =>
       'Se aplica mientras el temporizador está en marcha.';
   String get markerModeTitle => 'Marcadores de ruta';

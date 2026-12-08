@@ -73,7 +73,10 @@ void main() {
   test('Settings copy is localized for Korean Spanish Portuguese and Japanese', () {
     const englishCopy = [
       'Show remaining time',
-      'Timer sounds',
+      'Sound effects and cheers',
+      'Background music',
+      'Timer end alarm',
+      'Ride audio',
       'Use custom video interval',
       'Motivation video interval',
       'Motivation video guide',
@@ -114,7 +117,9 @@ void main() {
           locale,
         ).settings.motivationVideoHelpBodyParagraphs,
         ...AppTexts.forLocale(locale).settings.motivationVideoHelpBulletItems,
-        AppTexts.forLocale(locale).settings.savedOnlySubtitle,
+        AppTexts.forLocale(locale).settings.bgmEnabled,
+        AppTexts.forLocale(locale).settings.endAlarmEnabled,
+        AppTexts.forLocale(locale).settings.rideSound,
         AppTexts.forLocale(locale).settings.keepScreenAwakeSubtitle,
         AppTexts.forLocale(locale).settings.markerModeDescription,
         AppTexts.forLocale(locale).settings.avatarSettingsTitle,

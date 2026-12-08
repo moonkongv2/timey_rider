@@ -31,6 +31,14 @@ class FakeAudioInterruptionMonitor extends AudioInterruptionMonitor {
   @override
   Stream<AudioInterruptionEvent> get events => _controller.stream;
 
+  void emitExternalAudioBegan() {
+    _controller.add(
+      const AudioInterruptionEvent(
+        type: AudioInterruptionEventType.externalAudioBegan,
+      ),
+    );
+  }
+
   void emitBegan() {
     _controller.add(
       const AudioInterruptionEvent(type: AudioInterruptionEventType.began),

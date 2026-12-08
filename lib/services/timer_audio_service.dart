@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 
+import '../shared/audio/mixing_audio_player.dart';
 import '../catalogs/timer_audio_asset_catalog.dart';
 
 abstract interface class TimerAudioService {
@@ -33,6 +34,8 @@ abstract interface class TimerAudioService {
   Future<void> startTimerEndAlarm();
 
   Future<void> stopTimerEndAlarm();
+
+  Future<void> stopEffects();
 
   Future<void> stopAll();
 
@@ -85,6 +88,9 @@ class NoopTimerAudioService implements TimerAudioService {
   Future<void> stopTimerEndAlarm() async {}
 
   @override
+  Future<void> stopEffects() async {}
+
+  @override
   Future<void> stopAll() async {}
 
   @override
@@ -95,15 +101,15 @@ enum _BgmDesiredState { stopped, paused, playing }
 
 class AudioplayersTimerAudioService implements TimerAudioService {
   AudioplayersTimerAudioService({this.propagateAlarmFailures = false})
-    : _bgmPlayer = AudioPlayer(),
-      _markerPlayer = AudioPlayer(),
-      _courseLoadingPlayer = AudioPlayer(),
-      _readyStartBeepPlayer = AudioPlayer(),
-      _finishDrivePlayer = AudioPlayer(),
-      _finishArrivalPlayer = AudioPlayer(),
-      _timerEndAlarmPlayer = AudioPlayer(),
+    : _bgmPlayer = createMixingAudioPlayer(),
+      _markerPlayer = createMixingAudioPlayer(),
+      _courseLoadingPlayer = createMixingAudioPlayer(),
+      _readyStartBeepPlayer = createMixingAudioPlayer(),
+      _finishDrivePlayer = createMixingAudioPlayer(),
+      _finishArrivalPlayer = createMixingAudioPlayer(),
+      _timerEndAlarmPlayer = createMixingAudioPlayer(),
       _audioContext = AudioContextConfig(
-        focus: AudioContextConfigFocus.gain,
+        focus: AudioContextConfigFocus.mixWithOthers,
         respectSilence: false,
       ).build();
 
@@ -124,6 +130,7 @@ class AudioplayersTimerAudioService implements TimerAudioService {
   bool _disposed = false;
   Future<void> _bgmOperation = Future.value();
   Future<void> _alarmOperation = Future.value();
+  Future<void> _effectsOperation = Future.value();
   bool _alarmRequested = false;
   bool _alarmPlaying = false;
   bool _disposing = false;
@@ -219,7 +226,7 @@ class AudioplayersTimerAudioService implements TimerAudioService {
   }
 
   @override
-  Future<void> playMarkerSfx() async {
+  Future<void> playMarkerSfx() => _enqueueEffect(() async {
     if (_disposed) {
       return;
     }
@@ -236,10 +243,10 @@ class AudioplayersTimerAudioService implements TimerAudioService {
       debugPrint('Timer marker SFX playback failed: $error');
       debugPrintStack(stackTrace: stackTrace);
     }
-  }
+  });
 
   @override
-  Future<void> playCourseLoading() async {
+  Future<void> playCourseLoading() => _enqueueEffect(() async {
     if (_disposed) {
       return;
     }
@@ -256,10 +263,10 @@ class AudioplayersTimerAudioService implements TimerAudioService {
       debugPrint('Timer course loading playback failed: $error');
       debugPrintStack(stackTrace: stackTrace);
     }
-  }
+  });
 
   @override
-  Future<void> stopCourseLoading() async {
+  Future<void> stopCourseLoading() => _enqueueEffect(() async {
     if (_disposed) {
       return;
     }
@@ -269,10 +276,10 @@ class AudioplayersTimerAudioService implements TimerAudioService {
       debugPrint('Timer course loading stop failed: $error');
       debugPrintStack(stackTrace: stackTrace);
     }
-  }
+  });
 
   @override
-  Future<void> playReadyStartBeep() async {
+  Future<void> playReadyStartBeep() => _enqueueEffect(() async {
     if (_disposed) {
       return;
     }
@@ -291,10 +298,10 @@ class AudioplayersTimerAudioService implements TimerAudioService {
       debugPrint('Timer ready/start beep playback failed: $error');
       debugPrintStack(stackTrace: stackTrace);
     }
-  }
+  });
 
   @override
-  Future<void> stopReadyStartBeep() async {
+  Future<void> stopReadyStartBeep() => _enqueueEffect(() async {
     if (_disposed) {
       return;
     }
@@ -304,7 +311,7 @@ class AudioplayersTimerAudioService implements TimerAudioService {
       debugPrint('Timer ready/start beep stop failed: $error');
       debugPrintStack(stackTrace: stackTrace);
     }
-  }
+  });
 
   @override
   Future<void> playFinishDriveShortSfx() {
@@ -323,7 +330,7 @@ class AudioplayersTimerAudioService implements TimerAudioService {
   }
 
   @override
-  Future<void> stopFinishDriveSfx() async {
+  Future<void> stopFinishDriveSfx() => _enqueueEffect(() async {
     if (_disposed) {
       return;
     }
@@ -333,10 +340,10 @@ class AudioplayersTimerAudioService implements TimerAudioService {
       debugPrint('Timer finish-drive SFX stop failed: $error');
       debugPrintStack(stackTrace: stackTrace);
     }
-  }
+  });
 
   @override
-  Future<void> playFinishArrivalSfx() async {
+  Future<void> playFinishArrivalSfx() => _enqueueEffect(() async {
     if (_disposed) {
       return;
     }
@@ -355,7 +362,7 @@ class AudioplayersTimerAudioService implements TimerAudioService {
       debugPrint('Timer finish-arrival SFX playback failed: $error');
       debugPrintStack(stackTrace: stackTrace);
     }
-  }
+  });
 
   @override
   Future<void> startTimerEndAlarm() {
@@ -413,17 +420,26 @@ class AudioplayersTimerAudioService implements TimerAudioService {
     return operation;
   }
 
+  Future<void> _enqueueEffect(Future<void> Function() command) {
+    final operation = _effectsOperation.then((_) => command());
+    _effectsOperation = operation.catchError((Object _) {});
+    return operation;
+  }
+
+  @override
+  Future<void> stopEffects() => Future.wait([
+    stopCourseLoading(),
+    stopReadyStartBeep(),
+    stopFinishDriveSfx(),
+    _enqueueEffect(() async {
+      if (_disposed) return;
+      await Future.wait([_stopMarkerSfx(), _stopFinishArrivalSfx()]);
+    }),
+  ]);
+
   @override
   Future<void> stopAll() async {
-    await Future.wait([
-      stopBgm(),
-      stopTimerEndAlarm(),
-      _stopMarkerSfx(),
-      stopCourseLoading(),
-      stopReadyStartBeep(),
-      stopFinishDriveSfx(),
-      _stopFinishArrivalSfx(),
-    ]);
+    await Future.wait([stopBgm(), stopTimerEndAlarm(), stopEffects()]);
   }
 
   @override
@@ -466,24 +482,25 @@ class AudioplayersTimerAudioService implements TimerAudioService {
     _disposed = true;
   }
 
-  Future<void> _playFinishDriveSfx(String assetPath, String message) async {
-    if (_disposed) {
-      return;
-    }
-    try {
-      await _finishDrivePlayer.stop();
-      await _finishDrivePlayer.setReleaseMode(ReleaseMode.stop);
-      await _finishDrivePlayer.play(
-        AssetSource(_assetSourcePath(assetPath)),
-        volume: TimerAudioAssetCatalog.finishDriveVolume,
-        ctx: _audioContext,
-        mode: PlayerMode.lowLatency,
-      );
-    } catch (error, stackTrace) {
-      debugPrint('$message: $error');
-      debugPrintStack(stackTrace: stackTrace);
-    }
-  }
+  Future<void> _playFinishDriveSfx(String assetPath, String message) =>
+      _enqueueEffect(() async {
+        if (_disposed) {
+          return;
+        }
+        try {
+          await _finishDrivePlayer.stop();
+          await _finishDrivePlayer.setReleaseMode(ReleaseMode.stop);
+          await _finishDrivePlayer.play(
+            AssetSource(_assetSourcePath(assetPath)),
+            volume: TimerAudioAssetCatalog.finishDriveVolume,
+            ctx: _audioContext,
+            mode: PlayerMode.lowLatency,
+          );
+        } catch (error, stackTrace) {
+          debugPrint('$message: $error');
+          debugPrintStack(stackTrace: stackTrace);
+        }
+      });
 
   Future<void> _stopMarkerSfx() async {
     if (_disposed) {

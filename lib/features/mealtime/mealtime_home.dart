@@ -154,9 +154,9 @@ class _MealtimeHomeState extends State<MealtimeHome> {
           ),
           config: ActiveMealTimerSession.decodeConfig(
             widget.sharedController?.avatars.resolveProfilePaths(
-                  outcome.config!,
+                  outcome.presentationConfig,
                 ) ??
-                outcome.config!,
+                outcome.presentationConfig,
           ),
           mealProgressService: _progress,
           recordedSession: recorded,

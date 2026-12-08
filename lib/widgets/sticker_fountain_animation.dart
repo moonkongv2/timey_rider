@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 
 import '../models/reward_item.dart';
 import 'reward_sticker_image.dart';
+import '../shared/audio/mixing_audio_player.dart';
 
 /// Shows a fountain/explosion of stickers as an overlay on screen.
 ///
@@ -15,6 +16,7 @@ void showStickerFountain({
   required RewardDefinition reward,
   required int count,
   Offset? position,
+  bool soundEnabled = true,
 }) {
   final overlay = Overlay.of(context);
   late final OverlayEntry entry;
@@ -24,6 +26,7 @@ void showStickerFountain({
       reward: reward,
       count: count,
       position: position,
+      soundEnabled: soundEnabled,
       onFinished: () => entry.remove(),
     ),
   );
@@ -37,11 +40,13 @@ class _StickerFountainOverlay extends StatefulWidget {
     required this.reward,
     required this.count,
     this.position,
+    required this.soundEnabled,
     required this.onFinished,
   });
 
   final RewardDefinition reward;
   final int count;
+  final bool soundEnabled;
   final Offset? position;
   final VoidCallback onFinished;
 
@@ -54,7 +59,7 @@ class _StickerFountainOverlayState extends State<_StickerFountainOverlay>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late final List<_ParticleData> _particles;
-  final AudioPlayer _audioPlayer = AudioPlayer();
+  AudioPlayer? _audioPlayer;
 
   static const _maxParticles = 40;
   static const _duration = Duration(milliseconds: 2200);
@@ -65,11 +70,20 @@ class _StickerFountainOverlayState extends State<_StickerFountainOverlay>
     _controller = AnimationController(vsync: this, duration: _duration);
     _particles = _generateParticles();
 
-    _audioPlayer.setReleaseMode(ReleaseMode.stop);
-    _audioPlayer.play(
-      AssetSource('audio/sticker_popup.mp3'),
-      mode: PlayerMode.lowLatency,
-    );
+    if (widget.soundEnabled) {
+      final player = _audioPlayer = createMixingAudioPlayer();
+      player
+          .play(
+            AssetSource('audio/sticker_popup.mp3'),
+            ctx: AudioContextConfig(
+              focus: AudioContextConfigFocus.mixWithOthers,
+            ).build(),
+            mode: PlayerMode.lowLatency,
+          )
+          .catchError((Object error) {
+            debugPrint('Unable to play sticker sound: $error');
+          });
+    }
 
     _controller.forward().then((_) {
       if (mounted) widget.onFinished();
@@ -104,7 +118,7 @@ class _StickerFountainOverlayState extends State<_StickerFountainOverlay>
 
   @override
   void dispose() {
-    _audioPlayer.dispose();
+    _audioPlayer?.dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -115,12 +129,13 @@ class _StickerFountainOverlayState extends State<_StickerFountainOverlay>
       animation: _controller,
       builder: (context, _) {
         final screenSize = MediaQuery.of(context).size;
-        final center = widget.position ?? Offset(screenSize.width / 2, screenSize.height / 2);
+        final center =
+            widget.position ??
+            Offset(screenSize.width / 2, screenSize.height / 2);
 
         return Stack(
           children: [
-            for (final particle in _particles)
-              _buildParticle(particle, center),
+            for (final particle in _particles) _buildParticle(particle, center),
           ],
         );
       },
@@ -130,8 +145,10 @@ class _StickerFountainOverlayState extends State<_StickerFountainOverlay>
   Widget _buildParticle(_ParticleData p, Offset center) {
     // Adjust progress accounting for individual delay
     final rawProgress =
-        ((_controller.value - p.delayFraction) / (1.0 - p.delayFraction))
-            .clamp(0.0, 1.0);
+        ((_controller.value - p.delayFraction) / (1.0 - p.delayFraction)).clamp(
+          0.0,
+          1.0,
+        );
 
     if (rawProgress == 0.0) return const SizedBox.shrink();
 
@@ -156,8 +173,7 @@ class _StickerFountainOverlayState extends State<_StickerFountainOverlay>
 
     // Scale: pops in, then shrinks slightly
     final scale = rawProgress < 0.15
-        ? Curves.elasticOut
-            .transform((rawProgress / 0.15).clamp(0.0, 1.0))
+        ? Curves.elasticOut.transform((rawProgress / 0.15).clamp(0.0, 1.0))
         : 1.0 - (rawProgress - 0.15) * 0.3;
 
     return Positioned(

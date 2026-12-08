@@ -423,23 +423,26 @@ void main() {
     await h.close(tester);
   });
 
-  testWidgets('Sound toggle and parent config both synchronize pending alarm', (
+  testWidgets('Ride mute and parent alarm settings stay independent', (
     tester,
   ) async {
     final h = _TimerHarness();
-    h.config = h.config.copyWith(soundEnabled: false);
+    h.config = h.config.copyWith(endAlarmEnabled: false);
     await h.mount(tester);
     await h.expire(tester);
+    final toggle = find.byKey(const ValueKey('timerSoundToggleButton'));
+    await tester.tap(toggle);
+    await tester.pump();
+    h.config = h.config.copyWith(endAlarmEnabled: true);
+    await h.mount(tester);
     expect(h.audio.calls, isNot(contains('startTimerEndAlarm')));
-    await tester.tap(find.byKey(const ValueKey('timerSoundToggleButton')));
+
+    await tester.tap(toggle);
     await tester.pump();
     expect(h.audio.calls.last, 'startTimerEndAlarm');
-    h.config = h.config.copyWith(soundEnabled: false);
+    h.config = h.config.copyWith(endAlarmEnabled: false);
     await h.mount(tester);
     expect(h.audio.calls.last, 'stopTimerEndAlarm');
-    h.config = h.config.copyWith(soundEnabled: true);
-    await h.mount(tester);
-    expect(h.audio.calls.last, 'startTimerEndAlarm');
     await h.close(tester);
   });
 

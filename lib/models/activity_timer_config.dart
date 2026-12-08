@@ -52,6 +52,10 @@ class ActivityTimerConfig {
     required this.duration,
     required this.showRemainingTime,
     required this.soundEnabled,
+    bool? bgmEnabled,
+    bool? endAlarmEnabled,
+    this.rideMuted = false,
+    this.bgmYielded = false,
     required this.motivationVideoEnabled,
     required this.motivationVideoUseCustomInterval,
     required this.motivationVideoInterval,
@@ -70,7 +74,8 @@ class ActivityTimerConfig {
     required this.markerMode,
     this.markerIds = const [],
     List<String> this._selectedMarkerIds = const [],
-  });
+  }) : bgmEnabled = bgmEnabled ?? soundEnabled,
+       endAlarmEnabled = endAlarmEnabled ?? soundEnabled;
 
   factory ActivityTimerConfig.defaults() {
     const defaultActivity = ActivityCatalog.defaultActivity;
@@ -104,6 +109,15 @@ class ActivityTimerConfig {
   final Duration duration;
   final bool showRemainingTime;
   final bool soundEnabled;
+  final bool bgmEnabled;
+  final bool endAlarmEnabled;
+  final bool rideMuted;
+  final bool bgmYielded;
+
+  bool get effectsAudible => soundEnabled && !rideMuted;
+  bool get bgmAudible => bgmEnabled && !rideMuted;
+  bool get endAlarmAudible => endAlarmEnabled && !rideMuted;
+  bool get hasEnabledAudio => soundEnabled || bgmEnabled || endAlarmEnabled;
   final bool motivationVideoEnabled;
   final bool motivationVideoUseCustomInterval;
   final Duration motivationVideoInterval;
@@ -129,6 +143,10 @@ class ActivityTimerConfig {
     Duration? duration,
     bool? showRemainingTime,
     bool? soundEnabled,
+    bool? bgmEnabled,
+    bool? endAlarmEnabled,
+    bool? rideMuted,
+    bool? bgmYielded,
     bool? motivationVideoEnabled,
     bool? motivationVideoUseCustomInterval,
     Duration? motivationVideoInterval,
@@ -185,6 +203,10 @@ class ActivityTimerConfig {
       duration: duration ?? this.duration,
       showRemainingTime: showRemainingTime ?? this.showRemainingTime,
       soundEnabled: soundEnabled ?? this.soundEnabled,
+      bgmEnabled: bgmEnabled ?? this.bgmEnabled,
+      endAlarmEnabled: endAlarmEnabled ?? this.endAlarmEnabled,
+      rideMuted: rideMuted ?? this.rideMuted,
+      bgmYielded: bgmYielded ?? this.bgmYielded,
       motivationVideoEnabled:
           motivationVideoEnabled ?? this.motivationVideoEnabled,
       motivationVideoUseCustomInterval:

@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'app.dart';
@@ -16,6 +18,17 @@ import 'services/vehicle_pack_purchase_controller.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   unawaited(const SystemOrientationService().lockPortrait());
+  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
+    try {
+      await AudioPlayer.global.setAudioContext(
+        AudioContextConfig(
+          focus: AudioContextConfigFocus.mixWithOthers,
+        ).build(),
+      );
+    } catch (error) {
+      debugPrint('Unable to configure audio mixing: $error');
+    }
+  }
 
   if (AppFeatureFlags.unificationPreviewAvailable) {
     runApp(

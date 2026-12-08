@@ -1030,6 +1030,7 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
                         Navigator.of(context).push(
                           MaterialPageRoute(
                             builder: (_) => StickerCollectionScreen(
+                              soundEnabled: _config.soundEnabled,
                               mealProgressService: widget.mealProgressService,
                             ),
                           ),

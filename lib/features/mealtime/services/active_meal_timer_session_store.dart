@@ -44,16 +44,12 @@ class ActiveMealTimerSessionStore {
     var encoded = encodeMealSession(session, avatarImages: avatarImages);
     if (current.active?.key == key) {
       final original = current.active!;
-      final runtime = <String, Object?>{};
+      final runtime = <String, Object?>{
+        'rideMuted': session.config.rideMuted,
+        'bgmYielded': session.config.bgmYielded,
+      };
       for (final entry in encoded.config.entries) {
-        if (const {
-          'soundEnabled',
-          'showRemainingTime',
-          'motivationVideoEnabled',
-          'motivationVideoUseCustomInterval',
-          'motivationVideoIntervalMs',
-          'keepScreenAwake',
-        }.contains(entry.key)) {
+        if (sessionRuntimeSettingKeys.contains(entry.key)) {
           runtime[entry.key] = entry.value;
         } else if (!sameJson(original.config[entry.key], entry.value)) {
           throw const StorageConflict(
@@ -133,6 +129,10 @@ SessionEnvelope encodeMealSession(
     pausedAt: session.pausedAt,
     totalPausedDurationMs: session.totalPausedDuration.inMilliseconds,
     motivationState: {
+      'runtimeSettings': {
+        'rideMuted': session.config.rideMuted,
+        'bgmYielded': session.config.bgmYielded,
+      },
       for (final key in [
         'shownMotivationMilestones',
         'lastMotivationVideoShownAtMs',
@@ -164,8 +164,8 @@ ActiveMealTimerSession decodeMealSession(
     'sessionId': session.key.sessionId,
     'startedAt': session.startedAt.toIso8601String(),
     'config': {
-      ...(avatarImages?.resolveProfilePaths(session.config) ?? session.config),
-      ...?session.motivationState['runtimeSettings'] as Map?,
+      ...(avatarImages?.resolveProfilePaths(session.effectiveConfig) ??
+          session.effectiveConfig),
     },
     'state': session.phase == SessionPhase.paused
         ? 'paused'

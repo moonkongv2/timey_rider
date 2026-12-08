@@ -2,6 +2,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 
 import '../catalogs/result_audio_asset_catalog.dart';
+import '../../../shared/audio/mixing_audio_player.dart';
 
 abstract interface class ResultAudioService {
   Future<void> playCrowdCheering();
@@ -37,10 +38,10 @@ class AudioplayersResultAudioService implements ResultAudioService {
         ResultAudioAssetCatalog.stickerCollectAssetPath,
     this._crowdCheeringVolume = ResultAudioAssetCatalog.crowdCheeringVolume,
     this._stickerCollectVolume = ResultAudioAssetCatalog.stickerCollectVolume,
-  }) : _crowdCheeringPlayer = AudioPlayer(),
-       _stickerCollectPlayer = AudioPlayer(),
+  }) : _crowdCheeringPlayer = createMixingAudioPlayer(),
+       _stickerCollectPlayer = createMixingAudioPlayer(),
        _audioContext = AudioContextConfig(
-         focus: AudioContextConfigFocus.gain,
+         focus: AudioContextConfigFocus.mixWithOthers,
          respectSilence: false,
        ).build();
 

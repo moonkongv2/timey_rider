@@ -221,7 +221,10 @@ class _ResultScreenState extends State<ResultScreen>
         VideoPlayerController.asset(
           _introVideoPath,
           // Playback is controlled here using both app and route visibility.
-          videoPlayerOptions: VideoPlayerOptions(allowBackgroundPlayback: true),
+          videoPlayerOptions: VideoPlayerOptions(
+            mixWithOthers: true,
+            allowBackgroundPlayback: true,
+          ),
         );
     _introController = introController;
     introController.addListener(_handleIntroChanged);
@@ -299,7 +302,7 @@ class _ResultScreenState extends State<ResultScreen>
                 !_canPresent ||
                 _introFinished ||
                 _playedCheering ||
-                !widget.config.soundEnabled) {
+                !widget.config.effectsAudible) {
               return;
             }
             _playedCheering = true;
@@ -639,6 +642,7 @@ class _ResultScreenState extends State<ResultScreen>
                       onPressed: () {
                         showResultStickerAlbumSheet(
                           context,
+                          soundEnabled: widget.config.effectsAudible,
                           inventory: recordedSession.inventory,
                         );
                       },
@@ -665,7 +669,7 @@ class _ResultScreenState extends State<ResultScreen>
                 reward: awardedRewards.first,
                 targetKey: _albumButtonKey,
                 onAnimationFinished: () {
-                  if (mounted && _canPresent && widget.config.soundEnabled) {
+                  if (mounted && _canPresent && widget.config.effectsAudible) {
                     _queueAudio(() async {
                       if (mounted && _canPresent) {
                         await _resultAudioService.playStickerCollect();

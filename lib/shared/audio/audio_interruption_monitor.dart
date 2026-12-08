@@ -4,7 +4,7 @@ import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-enum AudioInterruptionEventType { began, ended }
+enum AudioInterruptionEventType { began, ended, externalAudioBegan }
 
 class AudioInterruptionEvent {
   const AudioInterruptionEvent({required this.type, this.shouldResume = false});
@@ -16,12 +16,14 @@ class AudioInterruptionEvent {
 class AudioSystemState {
   const AudioSystemState({
     this.isOtherAudioPlaying = false,
+    this.isOtherAudioKnown = true,
     this.secondaryAudioShouldBeSilencedHint = false,
     this.isCallActive = false,
     this.supportsSessionReactivation = true,
   });
 
   final bool isOtherAudioPlaying;
+  final bool isOtherAudioKnown;
   final bool secondaryAudioShouldBeSilencedHint;
   final bool isCallActive;
   final bool supportsSessionReactivation;
@@ -41,6 +43,10 @@ abstract class AudioInterruptionMonitor {
 
   Future<AudioSystemState> queryState();
 
+  bool get requiresQuietPlaybackCheck => false;
+
+  Future<AudioSystemState> queryStateWithAppAudioStopped() => queryState();
+
   Future<bool> reactivateAudioSession(int activationId);
 
   Future<void> deactivateAudioSessionIfMatching(int activationId);
@@ -55,8 +61,10 @@ class NoopAudioInterruptionMonitor extends AudioInterruptionMonitor {
   bool get isSupported => false;
 
   @override
-  Future<AudioSystemState> queryState() async =>
-      const AudioSystemState(supportsSessionReactivation: false);
+  Future<AudioSystemState> queryState() async => const AudioSystemState(
+    isOtherAudioKnown: false,
+    supportsSessionReactivation: false,
+  );
 
   @override
   Future<bool> reactivateAudioSession(int activationId) async => true;
@@ -109,19 +117,35 @@ class PlatformAudioInterruptionMonitor extends AudioInterruptionMonitor {
   }
 
   @override
-  Future<AudioSystemState> queryState() async {
+  Future<AudioSystemState> queryState() => _queryState();
+
+  @override
+  bool get requiresQuietPlaybackCheck => _isAndroid;
+
+  @override
+  Future<AudioSystemState> queryStateWithAppAudioStopped() =>
+      _queryState(appAudioStopped: true);
+
+  Future<AudioSystemState> _queryState({bool appAudioStopped = false}) async {
     if (!isSupported) {
       return const AudioSystemState(supportsSessionReactivation: false);
     }
     try {
-      final result = await _methodChannel.invokeMapMethod<String, dynamic>(
-        'queryState',
-      );
+      final result = await _methodChannel
+          .invokeMapMethod<String, dynamic>(
+            'queryState',
+            _isAndroid ? {'appAudioStopped': appAudioStopped} : null,
+          )
+          .timeout(const Duration(seconds: 2));
       if (result == null) {
-        return AudioSystemState(supportsSessionReactivation: _isIOS);
+        return AudioSystemState(
+          isOtherAudioKnown: false,
+          supportsSessionReactivation: _isIOS,
+        );
       }
       return AudioSystemState(
         isOtherAudioPlaying: result['isOtherAudioPlaying'] == true,
+        isOtherAudioKnown: result['isOtherAudioKnown'] != false,
         secondaryAudioShouldBeSilencedHint:
             result['secondaryAudioShouldBeSilencedHint'] == true,
         isCallActive: result['isCallActive'] == true,
@@ -131,7 +155,10 @@ class PlatformAudioInterruptionMonitor extends AudioInterruptionMonitor {
     } catch (error, stackTrace) {
       debugPrint('Unable to query native audio state: $error');
       debugPrintStack(stackTrace: stackTrace);
-      return AudioSystemState(supportsSessionReactivation: _isIOS);
+      return AudioSystemState(
+        isOtherAudioKnown: false,
+        supportsSessionReactivation: _isIOS,
+      );
     }
   }
 
@@ -143,7 +170,10 @@ class PlatformAudioInterruptionMonitor extends AudioInterruptionMonitor {
     try {
       final result = await _methodChannel.invokeMethod<bool>(
         'reactivateAudioSession',
-        {'activationId': activationId},
+        {
+          'activationId': activationId,
+          if (!kReleaseMode) 'reportOutputRoute': true,
+        },
       );
       return result == true;
     } catch (error, stackTrace) {
@@ -175,6 +205,11 @@ class PlatformAudioInterruptionMonitor extends AudioInterruptionMonitor {
     if (type == 'began') {
       return const AudioInterruptionEvent(
         type: AudioInterruptionEventType.began,
+      );
+    }
+    if (type == 'externalAudioBegan') {
+      return const AudioInterruptionEvent(
+        type: AudioInterruptionEventType.externalAudioBegan,
       );
     }
     if (type == 'ended') {

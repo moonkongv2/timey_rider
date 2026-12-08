@@ -7,7 +7,13 @@ class JaSettingsTexts implements SettingsTextSet {
 
   String get title => '設定';
   String get showRemainingTime => '残り時間を表示';
-  String get soundEnabled => 'タイマーの音';
+  String get soundEnabled => '効果音と応援';
+  @override
+  String get bgmEnabled => 'BGM';
+  @override
+  String get endAlarmEnabled => 'タイマー終了音';
+  @override
+  String get rideSound => '走行中の音';
   String get motivationVideoEnabled => '応援動画';
   String get motivationVideoCustomInterval => '動画間隔を自分で設定';
   String get motivationVideoInterval => '応援動画の間隔';
@@ -25,8 +31,6 @@ class JaSettingsTexts implements SettingsTextSet {
     '動画が頻繁に重なって出ないよう、アプリが間隔を空けます。',
   ];
   String get keepScreenAwake => '画面をオンのままにする';
-  String get savedOnlySubtitle =>
-      'タイマーの音楽と効果音をオン/オフします。';
   String get keepScreenAwakeSubtitle => 'タイマー実行中に適用されます。';
   String get markerModeTitle => 'コースマーカー';
   String get markerModeOff => 'オフ';

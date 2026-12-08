@@ -114,7 +114,11 @@ class ActiveMealTimerSession {
       'pendingCompletion': pendingCompletion?.toJson(),
       'sessionId': sessionId,
       'startedAt': startedAt.toIso8601String(),
-      'config': _configToJson(config),
+      'config': {
+        ..._configToJson(config),
+        'rideMuted': config.rideMuted,
+        'bgmYielded': config.bgmYielded,
+      },
       'state': state.name,
       'totalPausedDurationMs': totalPausedDuration.inMilliseconds,
       'pausedAt': pausedAt?.toIso8601String(),
@@ -133,6 +137,8 @@ Map<String, Object?> _configToJson(MealTimerConfig config) {
     'durationMs': duration.inMilliseconds,
     'showRemainingTime': config.showRemainingTime,
     'soundEnabled': config.soundEnabled,
+    'bgmEnabled': config.bgmEnabled,
+    'endAlarmEnabled': config.endAlarmEnabled,
     'motivationVideoEnabled': config.motivationVideoEnabled,
     'motivationVideoUseCustomInterval': config.motivationVideoUseCustomInterval,
     'motivationVideoIntervalMs': config.motivationVideoInterval.inMilliseconds,
@@ -165,6 +171,16 @@ MealTimerConfig _configFromJson(Map<String, Object?> json) {
     showRemainingTime:
         json['showRemainingTime'] as bool? ?? defaults.showRemainingTime,
     soundEnabled: json['soundEnabled'] as bool? ?? defaults.soundEnabled,
+    bgmEnabled:
+        json['bgmEnabled'] as bool? ??
+        json['soundEnabled'] as bool? ??
+        defaults.bgmEnabled,
+    endAlarmEnabled:
+        json['endAlarmEnabled'] as bool? ??
+        json['soundEnabled'] as bool? ??
+        defaults.endAlarmEnabled,
+    rideMuted: json['rideMuted'] as bool? ?? false,
+    bgmYielded: json['bgmYielded'] as bool? ?? false,
     motivationVideoEnabled:
         json['motivationVideoEnabled'] as bool? ??
         defaults.motivationVideoEnabled,

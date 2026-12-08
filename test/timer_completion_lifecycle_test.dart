@@ -473,11 +473,11 @@ void main() {
     timerAudioService.calls.clear();
     await completeTimerFromControl(tester);
 
-    expect(timerAudioService.calls, isEmpty);
+    expect(timerAudioService.calls, ['stopBgm']);
     await tester.pump(finishDriveDurationForProgress(0.1));
     await tester.pump(const Duration(milliseconds: 1));
     await tester.pump();
-    expect(timerAudioService.calls, ['stopFinishDriveSfx']);
+    expect(timerAudioService.calls, ['stopBgm', 'stopFinishDriveSfx']);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump();

@@ -257,13 +257,14 @@ Future<void> reviewUnifiedSession(
           selectedMarkerIds: e.selectedMarkerIds,
           receiveSticker: e.rewardIds.isNotEmpty,
         );
-        config = app.avatars.resolveProfilePaths(outcome.config!);
+        config = app.avatars.resolveProfilePaths(outcome.presentationConfig);
       } else {
         if (pending?.session.sessionId != key.sessionId) return;
         result = pending!.result;
-        config = ActiveActivityTimerSession.encodeConfig(
-          pending.session.config,
-        );
+        config = {
+          ...ActiveActivityTimerSession.encodeConfig(pending.session.config),
+          'rideMuted': pending.session.config.rideMuted,
+        };
       }
       if (!isCurrent()) return;
       await app.navigation!.showResult(
@@ -308,7 +309,7 @@ Future<void> reviewUnifiedSession(
             ),
             recordedSession: recorded,
             config: ActiveMealTimerSession.decodeConfig(
-              app.avatars.resolveProfilePaths(outcome.config!),
+              app.avatars.resolveProfilePaths(outcome.presentationConfig),
             ),
             mealProgressService: app.mealProgress,
             orientationService: lease,

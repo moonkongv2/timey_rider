@@ -8,6 +8,8 @@ class LocalSettingsService {
   static const _durationMinutesKey = 'durationMinutes';
   static const _showRemainingTimeKey = 'showRemainingTime';
   static const _soundEnabledKey = 'soundEnabled';
+  static const _bgmEnabledKey = 'bgmEnabled';
+  static const _endAlarmEnabledKey = 'endAlarmEnabled';
   static const _motivationVideoEnabledKey = 'motivationVideoEnabled';
   static const _motivationVideoUseCustomIntervalKey =
       'motivationVideoUseCustomInterval';
@@ -72,6 +74,8 @@ class LocalSettingsService {
         ? null
         : customAvatarsByVehicle[activeAvatarVehicleId];
 
+    final soundEnabled =
+        preferences.getBool(_soundEnabledKey) ?? defaults.soundEnabled;
     return defaults.copyWith(
       duration: Duration(
         minutes:
@@ -81,8 +85,9 @@ class LocalSettingsService {
       showRemainingTime:
           preferences.getBool(_showRemainingTimeKey) ??
           defaults.showRemainingTime,
-      soundEnabled:
-          preferences.getBool(_soundEnabledKey) ?? defaults.soundEnabled,
+      soundEnabled: soundEnabled,
+      bgmEnabled: preferences.getBool(_bgmEnabledKey) ?? soundEnabled,
+      endAlarmEnabled: preferences.getBool(_endAlarmEnabledKey) ?? soundEnabled,
       motivationVideoEnabled:
           preferences.getBool(_motivationVideoEnabledKey) ??
           defaults.motivationVideoEnabled,
@@ -120,6 +125,8 @@ class LocalSettingsService {
     await preferences.setInt(_durationMinutesKey, config.duration.inMinutes);
     await preferences.setBool(_showRemainingTimeKey, config.showRemainingTime);
     await preferences.setBool(_soundEnabledKey, config.soundEnabled);
+    await preferences.setBool(_bgmEnabledKey, config.bgmEnabled);
+    await preferences.setBool(_endAlarmEnabledKey, config.endAlarmEnabled);
     await preferences.setBool(
       _motivationVideoEnabledKey,
       config.motivationVideoEnabled,

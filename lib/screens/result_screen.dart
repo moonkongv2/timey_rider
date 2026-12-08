@@ -308,9 +308,12 @@ class _ResultScreenState extends State<ResultScreen>
       return;
     }
     if (_introController != null) return;
-    final factory =
-        widget.introControllerFactory ?? VideoPlayerController.asset;
-    final controller = factory(_introVideoPath);
+    final controller =
+        widget.introControllerFactory?.call(_introVideoPath) ??
+        VideoPlayerController.asset(
+          _introVideoPath,
+          videoPlayerOptions: VideoPlayerOptions(mixWithOthers: true),
+        );
     _introController = controller;
     controller.addListener(_handleIntroChanged);
     unawaited(_initializeIntroVideo());
@@ -395,7 +398,7 @@ class _ResultScreenState extends State<ResultScreen>
       if (!mounted || !identical(controller, _introController)) return;
       await controller.play();
       if (!mounted || !identical(controller, _introController)) return;
-      if (widget.config.soundEnabled && _isAppResumed) {
+      if (widget.config.effectsAudible && _isAppResumed) {
         unawaited(_resultAudioService.playCrowdCheering());
       }
       if (mounted) {
@@ -796,6 +799,7 @@ class _ResultScreenState extends State<ResultScreen>
                       onPressed: () {
                         showResultStickerAlbumSheet(
                           context,
+                          soundEnabled: widget.config.effectsAudible,
                           inventory: recordedSession.inventory,
                         );
                       },
@@ -823,7 +827,7 @@ class _ResultScreenState extends State<ResultScreen>
                 targetKey: _albumButtonKey,
                 onAnimationFinished: () {
                   if (!_flyingAnimationFinished &&
-                      widget.config.soundEnabled &&
+                      widget.config.effectsAudible &&
                       _isAppResumed) {
                     unawaited(_resultAudioService.playStickerCollect());
                   }

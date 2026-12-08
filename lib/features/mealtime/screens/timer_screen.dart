@@ -318,6 +318,7 @@ class _TimerScreenState extends State<TimerScreen>
   bool _isAppBackgrounded = false;
   bool _motivationPlaybackInFlight = false;
   late final TimerBgmLifecycleCoordinator _bgmLifecycle;
+  Future<void> _rideMuteSave = Future.value();
   var _highestHandledCourseMarkerIndex = -1;
   Animation<double>? _finishDriveAnimation;
   MealSessionResult? _pendingFinishDriveResult;
@@ -428,6 +429,12 @@ class _TimerScreenState extends State<TimerScreen>
       pauseBgm: _pauseTimerBgm,
       stopBgm: _stopTimerBgm,
       readConditions: _readTimerBgmConditions,
+      prepareQuietPlaybackCheck: _prepareQuietBgmCheck,
+      initialExternalAudioYield: _timerConfig.bgmYielded,
+      onExternalAudioYieldChanged: (yielded) {
+        _timerConfig = _timerConfig.copyWith(bgmYielded: yielded);
+        unawaited(_persistActiveSession());
+      },
       canDeactivateAudioSessionSafely: _canDeactivateAudioSessionSafely,
       serializeCompensation: widget.sessionHandle == null
           ? null
@@ -450,6 +457,7 @@ class _TimerScreenState extends State<TimerScreen>
     final needsPreview = _timerConfig.duration.inMinutes > 5;
 
     if (!mounted || _exitInFlight || _isStartupPreviewing) return;
+    if (_timerConfig.bgmAudible) _bgmLifecycle.checkBeforeStartupAudio();
     setState(() {
       _startFailed = false;
       _coursePreviewMode = _CoursePreviewMode.startup;
@@ -463,7 +471,7 @@ class _TimerScreenState extends State<TimerScreen>
       );
       _previewController!.addListener(() => setState(() {}));
 
-      if (_timerConfig.soundEnabled) {
+      if (_timerConfig.effectsAudible) {
         unawaited(_timerAudioService.playCourseLoading());
       }
 
@@ -484,7 +492,7 @@ class _TimerScreenState extends State<TimerScreen>
 
     if (!mounted) return;
 
-    if (_timerConfig.soundEnabled) {
+    if (_timerConfig.effectsAudible) {
       unawaited(_timerAudioService.playReadyStartBeep());
     }
 
@@ -650,7 +658,12 @@ class _TimerScreenState extends State<TimerScreen>
   void didUpdateWidget(covariant TimerScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.config != widget.config) {
-      _timerConfig = _normalizeMealTimerConfig(widget.config);
+      _timerConfig = _normalizeMealTimerConfig(
+        widget.config.copyWith(
+          rideMuted: _timerConfig.rideMuted,
+          bgmYielded: _timerConfig.bgmYielded,
+        ),
+      );
       unawaited(_persistActiveSession());
     }
     _syncTimerAudioWithState();
@@ -814,7 +827,7 @@ class _TimerScreenState extends State<TimerScreen>
         _arrivalObserved &&
         !_suppressRestoredAlarm &&
         !_timerEndAlarmAcknowledged &&
-        _timerConfig.soundEnabled &&
+        _timerConfig.endAlarmAudible &&
         !_isAppBackgrounded &&
         !_exitPromptShown &&
         !_allowExit &&
@@ -905,7 +918,7 @@ class _TimerScreenState extends State<TimerScreen>
 
   void _maybePlayMotivationVoice() {
     if (!widget.motivationMediaAvailable ||
-        !_timerConfig.soundEnabled ||
+        !_timerConfig.effectsAudible ||
         _controller.state != MealTimerState.running ||
         _isAppBackgrounded) {
       return;
@@ -913,7 +926,7 @@ class _TimerScreenState extends State<TimerScreen>
 
     final languageCode = Localizations.localeOf(context).languageCode;
     final voicePath = motivationVoiceAssetPathForVehicle(
-      soundEnabled: _timerConfig.soundEnabled,
+      soundEnabled: _timerConfig.effectsAudible,
       vehicleId: _timerConfig.vehicleId,
       languageCode: languageCode,
       nextInt: _motivationRandom.nextInt,
@@ -988,26 +1001,37 @@ class _TimerScreenState extends State<TimerScreen>
     );
   }
 
-  void _updateSoundEnabled(bool enabled) {
-    if (_timerConfig.soundEnabled == enabled) {
-      return;
-    }
-
-    final nextConfig = _timerConfig.copyWith(soundEnabled: enabled);
+  void _toggleSoundEnabled() {
+    if (!_timerConfig.hasEnabledAudio) return;
+    final muted = !_timerConfig.rideMuted;
     setState(() {
-      _timerConfig = nextConfig;
+      _timerConfig = _timerConfig.copyWith(rideMuted: muted);
     });
-    widget.onConfigChanged(nextConfig);
-    if (enabled) {
+    if (muted) {
+      _motivationVoiceTimer?.cancel();
+      _arrivalAudioStopped = _stopArrivalMotivationAudio();
+      unawaited(_timerAudioService.stopEffects());
+    } else {
       _bgmLifecycle.onExplicitUserResume();
     }
     _syncTimerAudioWithState();
-    _syncPreviewAudioWithSoundEnabled(enabled);
-    unawaited(_persistActiveSession());
+    _syncPreviewAudioWithSoundEnabled(_timerConfig.effectsAudible);
+    _saveRideMute();
   }
 
-  void _toggleSoundEnabled() {
-    _updateSoundEnabled(!_timerConfig.soundEnabled);
+  void _saveRideMute() {
+    final handle = widget.sessionHandle;
+    if (handle == null) {
+      unawaited(_persistActiveSession());
+      return;
+    }
+    _rideMuteSave = handle
+        .setRideMuted(_sessionGeneration!, _timerConfig.rideMuted)
+        .catchError((Object _) {
+          if (mounted && ModalRoute.of(context)?.isCurrent == true) {
+            showSessionSaveFailure(context, onRetry: _saveRideMute);
+          }
+        });
   }
 
   void _handleMotivationVideoFinished() {
@@ -1388,10 +1412,10 @@ class _TimerScreenState extends State<TimerScreen>
       _isFinishDriving = true;
       _motivationCueController.completeActiveCue();
     });
-    if (_timerConfig.soundEnabled) {
+    if (_timerConfig.effectsAudible) {
       unawaited(
         stopTimerAudio.then((_) {
-          if (!mounted || !_isFinishDriving) {
+          if (!mounted || !_isFinishDriving || !_timerConfig.effectsAudible) {
             return;
           }
           _playFinishDriveSfx(finishDriveDuration);
@@ -1430,7 +1454,7 @@ class _TimerScreenState extends State<TimerScreen>
       return;
     }
 
-    if (_timerConfig.soundEnabled) {
+    if (_timerConfig.effectsAudible) {
       unawaited(_timerAudioService.playFinishArrivalSfx());
     }
     await Future<void>.delayed(_finishArrivalHoldDuration);
@@ -1441,7 +1465,13 @@ class _TimerScreenState extends State<TimerScreen>
 
   void _openResult(MealSessionResult result) {
     if (widget.sessionHandle != null) {
-      unawaited(reviewUnifiedSession(context, widget.sessionHandle!.key));
+      unawaited(
+        _rideMuteSave.then((_) async {
+          if (mounted) {
+            await reviewUnifiedSession(context, widget.sessionHandle!.key);
+          }
+        }),
+      );
       return;
     }
     _arrivalPromptPending = false;
@@ -1548,11 +1578,20 @@ class _TimerScreenState extends State<TimerScreen>
     _bgmLifecycle.sync();
   }
 
+  Future<bool> _prepareQuietBgmCheck() async {
+    _motivationVoiceTimer?.cancel();
+    await Future.wait([
+      _stopArrivalMotivationAudio(),
+      _timerAudioService.stopEffects(),
+    ]);
+    return !_motivationCueController.hasActiveCue;
+  }
+
   TimerBgmConditions _readTimerBgmConditions() {
     final state = _controller.state;
     return TimerBgmConditions(
       isDisposing: _isDisposing || !mounted,
-      soundEnabled: _timerConfig.soundEnabled,
+      soundEnabled: _timerConfig.bgmAudible,
       isStartupPreviewing: _isStartupPreviewing,
       isFinishDriving: _isFinishDriving,
       isFinalized: _pendingCompletionSession != null || _deletedCompletion,
@@ -1653,7 +1692,7 @@ class _TimerScreenState extends State<TimerScreen>
   }
 
   void _resumePreviewAudioIfNeeded() {
-    if (!_isStartupPreviewing || !_timerConfig.soundEnabled) return;
+    if (!_isStartupPreviewing || !_timerConfig.effectsAudible) return;
 
     if (_isInCourseLoadingPhase) {
       unawaited(_timerAudioService.playCourseLoading());
@@ -1666,9 +1705,10 @@ class _TimerScreenState extends State<TimerScreen>
     }
 
     _highestHandledCourseMarkerIndex = index;
-    if (!_timerConfig.soundEnabled ||
+    if (!_timerConfig.effectsAudible ||
         _controller.state != MealTimerState.running ||
         !mounted ||
+        _isAppBackgrounded ||
         _isStartupPreviewing ||
         _isFinishDriving) {
       return;
@@ -1906,7 +1946,11 @@ class _TimerScreenState extends State<TimerScreen>
         final onMotivationSettings = widget.motivationMediaAvailable
             ? _openMotivationSettings
             : null;
-        final soundToggleIcon = _timerConfig.soundEnabled
+        final handleTimerSoundToggle = _timerConfig.hasEnabledAudio
+            ? _toggleSoundEnabled
+            : null;
+        final soundToggleIcon =
+            _timerConfig.hasEnabledAudio && !_timerConfig.rideMuted
             ? Icons.volume_up_rounded
             : Icons.volume_off_rounded;
         final onCourseOverview = _canStartCourseOverview
@@ -1921,9 +1965,9 @@ class _TimerScreenState extends State<TimerScreen>
                 actions: [
                   IconButton(
                     key: const ValueKey('timerSoundToggleButton'),
-                    tooltip: texts.settings.soundEnabled,
+                    tooltip: texts.settings.rideSound,
                     icon: Icon(soundToggleIcon),
-                    onPressed: _toggleSoundEnabled,
+                    onPressed: handleTimerSoundToggle,
                   ),
                   if (_shouldShowCourseOverviewControl)
                     IconButton(
@@ -2105,9 +2149,9 @@ class _TimerScreenState extends State<TimerScreen>
                               busy: _exitInFlight,
                             ),
                       onMotivationSettings: onMotivationSettings,
-                      onSoundToggle: _toggleSoundEnabled,
+                      onSoundToggle: handleTimerSoundToggle,
                       soundToggleIcon: soundToggleIcon,
-                      soundToggleLabel: texts.settings.soundEnabled,
+                      soundToggleLabel: texts.settings.rideSound,
                       showCourseOverviewControl:
                           _shouldShowCourseOverviewControl,
                       onCourseOverview: _shouldShowCourseOverviewControl
@@ -2126,9 +2170,9 @@ class _TimerScreenState extends State<TimerScreen>
                       compactControls: _CompactLandscapeControls(
                         isPaused: _controller.isPaused,
                         onMotivationSettings: onMotivationSettings,
-                        onSoundToggle: _toggleSoundEnabled,
+                        onSoundToggle: handleTimerSoundToggle,
                         soundToggleIcon: soundToggleIcon,
-                        soundToggleLabel: texts.settings.soundEnabled,
+                        soundToggleLabel: texts.settings.rideSound,
                         showCourseOverviewControl:
                             _shouldShowCourseOverviewControl,
                         onCourseOverview: _shouldShowCourseOverviewControl
@@ -2230,7 +2274,7 @@ class _LandscapeTimerLayout extends StatelessWidget {
   final VoidCallback onBack;
   final Widget? homeControl;
   final VoidCallback? onMotivationSettings;
-  final VoidCallback onSoundToggle;
+  final VoidCallback? onSoundToggle;
   final IconData soundToggleIcon;
   final String soundToggleLabel;
   final bool showCourseOverviewControl;
@@ -2322,7 +2366,7 @@ class _CompactLandscapeControls extends StatelessWidget {
 
   final bool isPaused;
   final VoidCallback? onMotivationSettings;
-  final VoidCallback onSoundToggle;
+  final VoidCallback? onSoundToggle;
   final IconData soundToggleIcon;
   final String soundToggleLabel;
   final bool showCourseOverviewControl;
@@ -2476,7 +2520,7 @@ class _LandscapeCourseCanvas extends StatelessWidget {
   final VoidCallback onBack;
   final bool showBack;
   final VoidCallback? onMotivationSettings;
-  final VoidCallback onSoundToggle;
+  final VoidCallback? onSoundToggle;
   final IconData soundToggleIcon;
   final String soundToggleLabel;
   final bool showCourseOverviewControl;

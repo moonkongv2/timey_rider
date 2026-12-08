@@ -7,7 +7,13 @@ class SettingsTexts implements SettingsTextSet {
 
   String get title => '설정';
   String get showRemainingTime => '남은 시간 보여주기';
-  String get soundEnabled => '사운드 사용';
+  String get soundEnabled => '효과음 및 응원';
+  @override
+  String get bgmEnabled => '배경 음악';
+  @override
+  String get endAlarmEnabled => '타이머 종료음';
+  @override
+  String get rideSound => '주행 소리';
   String get motivationVideoEnabled => '동기부여 영상 사용';
   String get motivationVideoCustomInterval => '영상 간격 직접 설정';
   String get motivationVideoInterval => '동기부여 영상 간격';
@@ -27,7 +33,6 @@ class SettingsTexts implements SettingsTextSet {
     '영상이 너무 자주 겹치지 않도록 앱이 표시 간격을 조절해요.',
   ];
   String get keepScreenAwake => '화면 계속 켜두기';
-  String get savedOnlySubtitle => '타이머 음악과 효과음을 켜고 꺼요';
   String get keepScreenAwakeSubtitle => '식사 타이머 중에 적용돼요';
   String get courseIngredientModeTitle => '도로 위 식재료';
   String get courseIngredientModeOff => '사용 안 함';

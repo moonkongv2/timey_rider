@@ -16,9 +16,22 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    do {
+      try configureMixingAudioSession()
+    } catch {
+      NSLog("Unable to configure audio mixing: %@", error.localizedDescription)
+    }
     audioInterruptionBridge = AudioInterruptionBridge(
       messenger: engineBridge.applicationRegistrar.messenger()
     )
+  }
+}
+
+private func configureMixingAudioSession() throws {
+  let session = AVAudioSession.sharedInstance()
+  if session.category != .playback || session.mode != .default ||
+     session.categoryOptions != [.mixWithOthers] {
+    try session.setCategory(.playback, mode: .default, options: [.mixWithOthers])
   }
 }
 
@@ -28,6 +41,7 @@ private final class AudioInterruptionBridge: NSObject, FlutterStreamHandler {
   private let callObserver = CXCallObserver()
   private var eventSink: FlutterEventSink?
   private var interruptionObserver: NSObjectProtocol?
+  private var secondaryAudioObserver: NSObjectProtocol?
   private var latestActivationId: Int = 0
 
   init(messenger: FlutterBinaryMessenger) {
@@ -74,12 +88,26 @@ private final class AudioInterruptionBridge: NSObject, FlutterStreamHandler {
     ) { [weak self] notification in
       self?.handleInterruptionNotification(notification)
     }
+    secondaryAudioObserver = NotificationCenter.default.addObserver(
+      forName: AVAudioSession.silenceSecondaryAudioHintNotification,
+      object: AVAudioSession.sharedInstance(),
+      queue: .main
+    ) { [weak self] notification in
+      let type = notification.userInfo?[AVAudioSessionSilenceSecondaryAudioHintTypeKey] as? UInt
+      if type == AVAudioSession.SilenceSecondaryAudioHintType.begin.rawValue {
+        self?.eventSink?(["type": "externalAudioBegan"])
+      }
+    }
   }
 
   private func removeInterruptionObserver() {
     if let observer = interruptionObserver {
       NotificationCenter.default.removeObserver(observer)
       interruptionObserver = nil
+    }
+    if let observer = secondaryAudioObserver {
+      NotificationCenter.default.removeObserver(observer)
+      secondaryAudioObserver = nil
     }
   }
 
@@ -123,13 +151,19 @@ private final class AudioInterruptionBridge: NSObject, FlutterStreamHandler {
         "supportsSessionReactivation": true,
       ])
     case "reactivateAudioSession":
-      if let args = call.arguments as? [String: Any],
-         let activationId = args["activationId"] as? Int,
+      let args = call.arguments as? [String: Any]
+      if let activationId = args?["activationId"] as? Int,
          activationId > latestActivationId {
         latestActivationId = activationId
       }
       do {
-        try AVAudioSession.sharedInstance().setActive(true)
+        try configureMixingAudioSession()
+        let session = AVAudioSession.sharedInstance()
+        try session.setActive(true)
+        if args?["reportOutputRoute"] as? Bool == true {
+          let outputs = session.currentRoute.outputs.map { $0.portType.rawValue }
+          NSLog("Timey Rider audio outputs: %@", outputs.joined(separator: ", "))
+        }
         result(true)
       } catch {
         NSLog("AudioInterruptionBridge: setActive(true) failed: %@", error.localizedDescription)

@@ -188,6 +188,9 @@ abstract interface class SettingsTextSet {
   String get title;
   String get showRemainingTime;
   String get soundEnabled;
+  String get bgmEnabled;
+  String get endAlarmEnabled;
+  String get rideSound;
   String get motivationVideoEnabled;
   String get motivationVideoCustomInterval;
   String get motivationVideoInterval;
@@ -196,7 +199,6 @@ abstract interface class SettingsTextSet {
   List<String> get motivationVideoHelpBodyParagraphs;
   List<String> get motivationVideoHelpBulletItems;
   String get keepScreenAwake;
-  String get savedOnlySubtitle;
   String get keepScreenAwakeSubtitle;
   String get courseIngredientModeTitle;
   String get courseIngredientModeOff;

@@ -7,7 +7,13 @@ class PtBrSettingsTexts implements SettingsTextSet {
 
   String get title => 'Configurações';
   String get showRemainingTime => 'Mostrar tempo restante';
-  String get soundEnabled => 'Sons do timer';
+  String get soundEnabled => 'Efeitos sonoros e incentivo';
+  @override
+  String get bgmEnabled => 'Música de fundo';
+  @override
+  String get endAlarmEnabled => 'Alarme de fim do timer';
+  @override
+  String get rideSound => 'Som do percurso';
   String get motivationVideoEnabled => 'Vídeos de incentivo';
   String get motivationVideoCustomInterval =>
       'Intervalo de vídeo personalizado';
@@ -27,8 +33,6 @@ class PtBrSettingsTexts implements SettingsTextSet {
     'O app espaça os vídeos para que eles não apareçam com frequência demais.',
   ];
   String get keepScreenAwake => 'Manter tela ligada';
-  String get savedOnlySubtitle =>
-      'Ativa ou desativa a música e os efeitos sonoros do timer.';
   String get keepScreenAwakeSubtitle =>
       'Aplica-se enquanto o timer está em andamento.';
   String get markerModeTitle => 'Marcadores da rota';

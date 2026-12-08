@@ -194,11 +194,17 @@ void main() {
             ? ActiveActivityTimerSession.encodeConfig(
                 dailyConfig.copyWith(
                   soundEnabled: sound,
+                  bgmEnabled: sound,
+                  endAlarmEnabled: sound,
                   duration: dailyDuration,
                 ),
               )
             : ActiveMealTimerSession.encodeConfig(
-                mealConfig.copyWith(soundEnabled: sound),
+                mealConfig.copyWith(
+                  soundEnabled: sound,
+                  bgmEnabled: sound,
+                  endAlarmEnabled: sound,
+                ),
               ),
       );
       final g = h.attach();
@@ -963,16 +969,18 @@ void main() {
     t,
   ) async {
     await auditWidget(t, () async {
-      final h = await running(t, AppMode.daily);
+      final h = await running(t, AppMode.daily, sound: true);
       unawaited(reviewUnifiedSession(context(t), h.key));
+      await drain(t);
+      await t.tap(find.byIcon(Icons.volume_up_rounded));
       await drain(t);
       await t.tap(find.byIcon(Icons.volume_off_rounded));
       await drain(t);
       final active = (await db.loadSession()).active!;
-      expect(active.config['soundEnabled'], isFalse);
+      expect(active.config['soundEnabled'], isTrue);
       expect(
-        (active.motivationState['runtimeSettings'] as Map)['soundEnabled'],
-        isTrue,
+        (active.motivationState['runtimeSettings'] as Map)['rideMuted'],
+        isFalse,
       );
 
       clock = clock.add(const Duration(minutes: 1));
@@ -1027,8 +1035,8 @@ void main() {
       final original = (await db.loadSession()).active!;
       expect(original.config['soundEnabled'], isTrue);
       expect(
-        (original.motivationState['runtimeSettings'] as Map)['soundEnabled'],
-        isFalse,
+        (original.motivationState['runtimeSettings'] as Map)['rideMuted'],
+        isTrue,
       );
 
       clock = clock.add(const Duration(hours: 1));
@@ -1042,7 +1050,7 @@ void main() {
         t
             .widget<daily.ResultScreen>(find.byType(daily.ResultScreen))
             .config
-            .soundEnabled,
+            .effectsAudible,
         isFalse,
       );
       await t.tap(choose);
@@ -1051,6 +1059,7 @@ void main() {
       final outcome = (await db.daily.outcome(h.key.sessionId))!;
       expect(outcome.status, OutcomeStatus.completed);
       expect(outcome.config, original.config);
+      expect(outcome.presentationConfig['rideMuted'], isTrue);
       final progress = await app.dailyProgress.loadSnapshot();
       expect(
         progress.history.single.actualDuration,
@@ -1349,27 +1358,29 @@ void main() {
       });
     });
 
-    testWidgets('CD-07 ${mode.name} saves a round trip of timer sound', (
-      t,
-    ) async {
-      await auditWidget(t, () async {
-        final h = await running(t, mode);
-        unawaited(reviewUnifiedSession(context(t), h.key));
-        await drain(t);
-        expect(app.modeConfig(mode)['soundEnabled'], isFalse);
-        await t.tap(find.byIcon(Icons.volume_off_rounded));
-        await drain(t);
-        expect(app.modeConfig(mode)['soundEnabled'], isTrue);
-        await t.tap(find.byIcon(Icons.volume_up_rounded));
-        await drain(t);
+    testWidgets(
+      'CD-07 ${mode.name} saves the ride mute without editing defaults',
+      (t) async {
+        await auditWidget(t, () async {
+          final h = await running(t, mode, sound: true);
+          final defaults = app.modeConfig(mode);
+          unawaited(reviewUnifiedSession(context(t), h.key));
+          await drain(t);
 
-        final store = mode == AppMode.daily ? db.daily : db.mealtime;
-        expect(
-          ((await store.load()).payload['settings'] as Map)['soundEnabled'],
-          isFalse,
-        );
-      });
-    });
+          for (final muted in [true, false]) {
+            await t.tap(find.byKey(const ValueKey('timerSoundToggleButton')));
+            await drain(t);
+            final active = (await db.loadSession()).active!;
+            final audio = active.effectiveConfig;
+            expect(audio['rideMuted'], muted);
+            expect(audio['soundEnabled'], isTrue);
+            expect(audio['bgmEnabled'], isTrue);
+            expect(audio['endAlarmEnabled'], isTrue);
+            expect(app.modeConfig(mode), defaults);
+          }
+        });
+      },
+    );
 
     testWidgets('CD-07 ${mode.name} saves ON again while profile changes', (
       t,

@@ -22,9 +22,13 @@ class MainActivity : FlutterActivity() {
               mode == AudioManager.MODE_IN_COMMUNICATION ||
               mode == AudioManager.MODE_RINGTONE
           val isMusicActive = audioManager?.isMusicActive ?: false
+          // Playback configurations exposed to ordinary apps do not identify
+          // their owner. isMusicActive includes our own tracks.
+          val appAudioStopped = call.argument<Boolean>("appAudioStopped") == true
           result.success(
             mapOf(
-              "isOtherAudioPlaying" to isMusicActive,
+              "isOtherAudioPlaying" to (appAudioStopped && isMusicActive),
+              "isOtherAudioKnown" to (audioManager != null && (appAudioStopped || !isMusicActive)),
               "secondaryAudioShouldBeSilencedHint" to false,
               "isCallActive" to isCallActive,
               "supportsSessionReactivation" to false,
