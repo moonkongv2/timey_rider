@@ -42,7 +42,8 @@ class EnHomeTexts implements HomeTextSet {
   String recentCustomMinutes(int minutes) => 'Recent $minutes min';
   String minuteLabel(int minutes) => '$minutes min';
   String activeTimerSubtitle(String remainingTime) => '$remainingTime left';
-  String normalCourse(int minutes) => '$minutes-min Regular Ride';
+  String defaultTimerStartLabel(int minutes) =>
+      '$minutes-min Regular Ride Start';
   String alternateCourse(int minutes) => '$minutes-min Ride';
   String heroMissionTitle(String childName) =>
       "${_englishPossessive(childName)} Yamyam Mission";

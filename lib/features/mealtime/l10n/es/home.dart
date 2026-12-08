@@ -45,7 +45,7 @@ class EsHomeTexts implements HomeTextSet {
   String minuteLabel(int minutes) => '$minutes min';
   String activeTimerSubtitle(String remainingTime) =>
       'Tiempo restante $remainingTime';
-  String normalCourse(int minutes) => 'Ruta normal de $minutes min';
+  String defaultTimerStartLabel(int minutes) => 'Empezar · $minutes min';
   String alternateCourse(int minutes) => 'Ruta de $minutes min';
   String alternateCourseSubtitle(int minutes) {
     return switch (minutes) {

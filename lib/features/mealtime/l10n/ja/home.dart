@@ -42,7 +42,7 @@ class JaHomeTexts implements HomeTextSet {
   String recentCustomMinutes(int minutes) => '最近の$minutes分';
   String minuteLabel(int minutes) => '$minutes分';
   String activeTimerSubtitle(String remainingTime) => '残り時間 $remainingTime';
-  String normalCourse(int minutes) => '$minutes分のいつものコース';
+  String defaultTimerStartLabel(int minutes) => '$minutes分のいつものコース スタート';
   String alternateCourse(int minutes) => '$minutes分コース';
   String alternateCourseSubtitle(int minutes) {
     return switch (minutes) {

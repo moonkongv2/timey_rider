@@ -22,6 +22,7 @@ class AppBouncyButton extends StatefulWidget {
     this.backgroundColor,
     this.foregroundColor,
     this.minHeight,
+    this.labelOverflow = TextOverflow.ellipsis,
   });
 
   final String label;
@@ -33,6 +34,7 @@ class AppBouncyButton extends StatefulWidget {
   final Color? backgroundColor;
   final Color? foregroundColor;
   final double? minHeight;
+  final TextOverflow labelOverflow;
 
   @override
   State<AppBouncyButton> createState() => _AppBouncyButtonState();
@@ -111,7 +113,7 @@ class _AppBouncyButtonState extends State<AppBouncyButton> {
                       Flexible(
                         child: Text(
                           widget.label,
-                          overflow: TextOverflow.ellipsis,
+                          overflow: widget.labelOverflow,
                           style: sizeStyle
                               .textStyle(context)
                               .copyWith(color: foregroundColor),

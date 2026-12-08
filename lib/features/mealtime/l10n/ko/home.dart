@@ -40,7 +40,7 @@ class HomeTexts implements HomeTextSet {
   String recentCustomMinutes(int minutes) => '최근 $minutes분';
   String minuteLabel(int minutes) => '$minutes분';
   String activeTimerSubtitle(String remainingTime) => '남은 시간 $remainingTime';
-  String normalCourse(int minutes) => '$minutes분 보통 코스';
+  String defaultTimerStartLabel(int minutes) => '$minutes분 보통 코스 출발';
   String alternateCourse(int minutes) => '$minutes분 코스';
   String heroMissionTitle(String childName) =>
       '${_casualKoreanName(childName)}의 냠냠 미션';

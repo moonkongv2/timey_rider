@@ -18,6 +18,28 @@ import 'helpers/meal_test_services.dart';
 void main() {
   setUp(resetMealTestServices);
 
+  for (final (locale, label) in [
+    (const Locale('es'), 'Empezar · 35 min'),
+    (const Locale('pt', 'BR'), 'Começar · 35 min'),
+  ]) {
+    testWidgets('Default timer label fits in ${locale.toLanguageTag()}', (
+      tester,
+    ) async {
+      await mountHome(tester, locale, 320, 2, defaultMinutes: 35);
+      final button = find.byKey(const ValueKey('startMealtimeButton'));
+      expectTextFits(
+        tester,
+        find.descendant(of: button, matching: find.text(label)),
+      );
+
+      await tester.tap(button);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      final timer = tester.widget<TimerScreen>(find.byType(TimerScreen));
+      expect(timer.config.duration, const Duration(minutes: 35));
+    });
+  }
+
   const english = Locale('en');
   const korean = Locale('ko');
   final cases = [
@@ -263,6 +285,7 @@ void main() {
       }
 
       await tester.ensureVisible(types);
+      await tester.pump();
       await tester.tap(types);
       await tester.pumpAndSettle();
       expect(find.byType(MealHistoryScreen), findsOneWidget);

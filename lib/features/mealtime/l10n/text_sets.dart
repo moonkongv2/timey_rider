@@ -52,7 +52,7 @@ abstract interface class HomeTextSet {
   String recentCustomMinutes(int minutes);
   String minuteLabel(int minutes);
   String activeTimerSubtitle(String remainingTime);
-  String normalCourse(int minutes);
+  String defaultTimerStartLabel(int minutes);
   String alternateCourse(int minutes);
   String alternateCourseSubtitle(int minutes);
   String progressTitle(String childName);

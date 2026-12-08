@@ -931,8 +931,9 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
                     );
                     final heroCard = _HeroMissionCard(
                       childName: childName,
-                      ctaLabel:
-                          '${texts.home.normalCourse(defaultMealMinutes)} ${texts.common.start}',
+                      ctaLabel: texts.home.defaultTimerStartLabel(
+                        defaultMealMinutes,
+                      ),
                       vehicle: selectedVehicle,
                       avatar: selectedVehicleAvatar,
                       avatarImageBuilder: widget.avatarImageBuilder,
@@ -1673,6 +1674,7 @@ class _HeroMissionCard extends StatelessWidget {
             AppBouncyButton(
               key: const ValueKey('startMealtimeButton'),
               label: ctaLabel,
+              labelOverflow: TextOverflow.clip,
               icon: Icons.play_arrow_rounded,
               onPressed: onStart,
               variant: AppButtonVariant.primary,

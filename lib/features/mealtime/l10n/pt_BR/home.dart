@@ -45,7 +45,7 @@ class PtBrHomeTexts implements HomeTextSet {
   String minuteLabel(int minutes) => '$minutes min';
   String activeTimerSubtitle(String remainingTime) =>
       'Tempo restante $remainingTime';
-  String normalCourse(int minutes) => 'Rota normal de $minutes min';
+  String defaultTimerStartLabel(int minutes) => 'Começar · $minutes min';
   String alternateCourse(int minutes) => 'Rota de $minutes min';
   String alternateCourseSubtitle(int minutes) {
     return switch (minutes) {
