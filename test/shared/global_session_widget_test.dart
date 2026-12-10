@@ -53,6 +53,7 @@ import 'package:timey_rider/shared/storage/local_state_database.dart';
 import 'package:timey_rider/shared/storage/storage_models.dart';
 import 'package:timey_rider/shared/storage/sqlite_daily_services.dart';
 import '../support/active_timer_card_checks.dart';
+import '../support/active_timer_dialog_checks.dart';
 import '../support/road_test_fixtures.dart';
 import '../support/shared_app_test_fakes.dart';
 import 'shared_modes_widget_test.dart' show settleShared;
@@ -2600,12 +2601,6 @@ void main() {
             final expectedResume = mode == AppMode.daily
                 ? daily.AppTexts.forLocale(locale).home.activeTimerResumeButton
                 : meal.AppTexts.forLocale(locale).home.activeTimerResumeButton;
-            final expectedKeepLabel = mode == AppMode.daily
-                ? daily.AppTexts.forLocale(locale).home.activeTimerKeepButton
-                : meal.AppTexts.forLocale(locale).home.activeTimerKeepButton;
-            final expectedConfirmLabel = mode == AppMode.daily
-                ? daily.AppTexts.forLocale(locale).home.activeTimerCancelButton
-                : meal.AppTexts.forLocale(locale).home.activeTimerCancelButton;
             await running(t, mode);
             app.navigation!.selectMode(mode);
             await drain(t);
@@ -2665,62 +2660,111 @@ void main() {
               }
             }
 
-            t.view.physicalSize = const Size(360, 800);
-            t.platformDispatcher.textScaleFactorTestValue = 1.0;
+            final key = app.sessions.active!.key;
+            await t.runAsync(() => app.sessions.cancel(key));
             await drain(t);
-            final cancelButton = find.byKey(
-              const ValueKey('activeTimerCancelButton'),
-            );
-            await Scrollable.ensureVisible(
-              t.element(cancelButton),
-              alignment: 0.5,
-            );
-            await drain(t);
-            await t.tap(cancelButton);
-            await t.pumpAndSettle();
+          }
+        } finally {
+          await finish(t);
+        }
+      },
+    );
 
-            final dismissButton = find.descendant(
-              of: find.byType(AlertDialog),
-              matching: find.byType(TextButton),
-            );
-            final confirmButton = find.descendant(
-              of: find.byType(AlertDialog),
-              matching: find.byType(FilledButton),
-            );
-            expect(
-              find.descendant(
-                of: dismissButton,
-                matching: find.text(expectedKeepLabel),
-              ),
-              findsOneWidget,
-              reason: '${mode.name} ${locale.toLanguageTag()}',
-            );
-            expect(
-              find.descendant(
-                of: confirmButton,
-                matching: find.text(expectedConfirmLabel),
-              ),
-              findsOneWidget,
-              reason: '${mode.name} ${locale.toLanguageTag()}',
-            );
-
-            await t.tap(dismissButton);
-            await t.pumpAndSettle();
-            expect(app.sessions.active, isNotNull);
-            expect(
-              find.byKey(const ValueKey('activeTimerResumeCard')),
-              findsOneWidget,
-            );
-
-            await t.tap(cancelButton);
-            await t.pumpAndSettle();
-            await t.tap(confirmButton);
-            await drain(t);
-            expect(app.sessions.active, isNull);
-            expect(
-              find.byKey(const ValueKey('activeTimerResumeCard')),
-              findsNothing,
-            );
+    testWidgets(
+      'Unified cancel dialogs fit and preserve sessions for ${locale.toLanguageTag()}',
+      (t) async {
+        await mount(t, locale: locale, size: const Size(320, 568));
+        try {
+          for (final mode in AppMode.values) {
+            final home = mode == AppMode.daily
+                ? daily.AppTexts.forLocale(locale).home
+                : null;
+            final mealHome = meal.AppTexts.forLocale(locale).home;
+            for (final (phase, scale) in [
+              (SessionPhase.running, 1.3),
+              if (locale.languageCode == 'es') (SessionPhase.running, 2.0),
+              if (locale.languageCode == 'ko') ...[
+                (SessionPhase.paused, 1.3),
+                (SessionPhase.arrived, 1.3),
+              ],
+            ]) {
+              t.platformDispatcher.textScaleFactorTestValue = scale;
+              unawaited(app.navigation!.showSelector());
+              await drain(t);
+              final handle = await running(t, mode);
+              unawaited(app.navigation!.selectMode(mode));
+              if (phase == SessionPhase.paused) {
+                await t.runAsync(() async {
+                  if (mode == AppMode.daily) {
+                    handle.daily!.pause();
+                    await CoordinatedDailyStore(app.sessions).save(
+                      handle.dailySnapshot().copyWith(
+                        state: ActiveActivityTimerSessionState.paused,
+                        pausedAt: clock,
+                      ),
+                    );
+                  } else {
+                    handle.meal!.pause();
+                    await CoordinatedMealStore(app.sessions).save(
+                      handle.mealSnapshot().copyWith(
+                        state: ActiveMealTimerSessionState.paused,
+                        pausedAt: clock,
+                      ),
+                    );
+                  }
+                });
+              }
+              if (phase == SessionPhase.arrived) {
+                clock = clock.add(const Duration(hours: 1));
+                app.sessions.refreshFromClock();
+              }
+              await settleShared(t, () => app.sessions.active?.phase == phase);
+              final before = (await db.loadSession()).active!;
+              expect(before.key, handle.key);
+              expect(before.phase, phase);
+              final homeScreen = find.byType(
+                mode == AppMode.daily ? daily.HomeScreen : meal.HomeScreen,
+              );
+              expect(homeScreen, findsOneWidget);
+              if (activeTimerCancel.evaluate().isEmpty) {
+                await t.scrollUntilVisible(
+                  activeTimerCancel,
+                  200,
+                  scrollable: find
+                      .descendant(
+                        of: homeScreen,
+                        matching: find.byType(Scrollable),
+                      )
+                      .first,
+                );
+              }
+              await expectActiveTimerCancelFlow(
+                t,
+                keepLabel:
+                    home?.activeTimerKeepButton ??
+                    mealHome.activeTimerKeepButton,
+                confirmLabel:
+                    home?.activeTimerCancelButton ??
+                    mealHome.activeTimerCancelButton,
+                reason:
+                    '${mode.name} ${locale.toLanguageTag()} ${phase.name} @${scale}x',
+                testImplicitDismissals: locale.languageCode == 'ko',
+                settleAfterCancel: () =>
+                    settleShared(t, () => app.sessions.active == null),
+                expectPreserved: () async {
+                  expect(app.sessions.active?.key, before.key);
+                  expect(app.sessions.active?.phase, phase);
+                  expect(
+                    (await db.loadSession()).active?.toJson(),
+                    before.toJson(),
+                  );
+                },
+                expectCanceled: () async {
+                  expect(app.sessions.active, isNull);
+                  expect((await db.loadSession()).active, isNull);
+                },
+              );
+            }
           }
         } finally {
           await finish(t);

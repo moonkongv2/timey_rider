@@ -26,6 +26,15 @@ Widget localized(Locale locale, Widget child) => MaterialApp(
 );
 
 void main() {
+  test('Korean timer cancellation identifies the session being kept', () {
+    const locale = Locale('ko');
+    expect(AppTexts.forLocale(locale).home.activeTimerKeepButton, '타이머 유지');
+    expect(
+      meal.AppTexts.forLocale(locale).home.activeTimerKeepButton,
+      '타이머 유지',
+    );
+  });
+
   for (final locale in AppTexts.supportedLocales) {
     final id = locale.toLanguageTag();
     final texts = ModeTexts.forLocale(locale);

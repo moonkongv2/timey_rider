@@ -145,15 +145,17 @@ void expectUnclippedLabel(
   expect(paragraph.didExceedMaxLines, isFalse, reason: reason);
   final textBounds = tester.getRect(richText);
   expectRectInside(textBounds, bounds, reason: reason);
-  final boxes = paragraph.getBoxesForSelection(
-    TextSelection(baseOffset: 0, extentOffset: label.length),
-  );
-  expect(boxes, isNotEmpty, reason: reason);
-  for (final box in boxes) {
-    expectRectInside(
-      box.toRect().shift(textBounds.topLeft),
-      textBounds.inflate(0.5),
-      reason: reason,
+  for (final word in RegExp(r'\S+').allMatches(label)) {
+    final boxes = paragraph.getBoxesForSelection(
+      TextSelection(baseOffset: word.start, extentOffset: word.end),
     );
+    expect(boxes, isNotEmpty, reason: reason);
+    for (final box in boxes) {
+      expectRectInside(
+        box.toRect().shift(textBounds.topLeft),
+        textBounds.inflate(0.5),
+        reason: reason,
+      );
+    }
   }
 }

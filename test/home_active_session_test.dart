@@ -13,6 +13,7 @@ import 'package:timey_rider/theme/app_theme.dart';
 import 'package:timey_rider/widgets/road_view.dart';
 
 import 'support/active_timer_card_checks.dart';
+import 'support/active_timer_dialog_checks.dart';
 import 'support/app_test_harness.dart';
 
 void main() {
@@ -138,7 +139,7 @@ void main() {
       matching: find.byType(FilledButton),
     );
     expect(
-      find.descendant(of: dismissButton, matching: find.text('계속 유지')),
+      find.descendant(of: dismissButton, matching: find.text('타이머 유지')),
       findsOneWidget,
     );
     expect(
@@ -163,96 +164,82 @@ void main() {
   });
 
   testWidgets(
-    'Active timer cancel dialog shows distinct keep and cancel actions across locales',
+    'Standalone cancel dialog fits across locales and preserves each session state',
     (tester) async {
-      tester.view.physicalSize = const Size(390, 844);
+      tester.view.physicalSize = const Size(320, 568);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       SharedPreferences.setMockInitialValues({
         'savedActivityTimerPresetsInitialized': true,
       });
-      addTearDown(() async {
-        await const ActiveActivityTimerSessionStore().clear();
-      });
+
       final now = DateTime(2026, 6, 10, 8, 10);
+      final store = const ActiveActivityTimerSessionStore();
+      addTearDown(store.clear);
+      final config = ActivityTimerConfig.defaults().copyWith(childName: '지율');
 
-      for (final locale in AppTexts.supportedLocales) {
+      for (final (locale, sessionState, scale) in [
+        for (final locale in AppTexts.supportedLocales)
+          (locale, ActiveActivityTimerSessionState.running, 1.3),
+        (const Locale('es'), ActiveActivityTimerSessionState.running, 2.0),
+        (const Locale('ko'), ActiveActivityTimerSessionState.paused, 1.3),
+        (const Locale('ko'), ActiveActivityTimerSessionState.arrived, 1.3),
+      ]) {
         final texts = AppTexts.forLocale(locale);
-        await const ActiveActivityTimerSessionStore().save(
-          ActiveActivityTimerSession(
-            sessionId: 'active-session-${locale.toLanguageTag()}',
-            startedAt: DateTime(2026, 6, 10, 8),
-            config: ActivityTimerConfig.defaults().copyWith(childName: '지율'),
-            state: ActiveActivityTimerSessionState.running,
+        final session = ActiveActivityTimerSession(
+          sessionId:
+              'active-session-${locale.toLanguageTag()}-${sessionState.name}',
+          startedAt: now.subtract(
+            sessionState == ActiveActivityTimerSessionState.arrived
+                ? config.duration
+                : const Duration(minutes: 5),
           ),
+          config: config,
+          state: sessionState,
+          pausedAt: sessionState == ActiveActivityTimerSessionState.paused
+              ? now
+              : null,
         );
-
+        await store.save(session);
         await tester.pumpWidget(
           MaterialApp(
+            key: ValueKey((locale, sessionState, scale)),
             theme: AppTheme.light(),
             locale: locale,
             supportedLocales: AppTexts.supportedLocales,
             localizationsDelegates: GlobalMaterialLocalizations.delegates,
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: TextScaler.linear(scale)),
+              child: child!,
+            ),
             home: HomeScreen(
-              config: ActivityTimerConfig.defaults().copyWith(childName: '지율'),
+              config: config,
               activityProgressService: LocalActivityProgressService(),
               onConfigChanged: (_) {},
               now: () => now,
             ),
           ),
         );
-        for (int i = 0; i < 6; i++) {
-          await tester.pump(const Duration(milliseconds: 100));
-        }
-
-        final cancelCardButton = find.byKey(
-          const ValueKey('activeTimerCancelButton'),
-        );
-        await tester.tap(cancelCardButton);
         await tester.pumpAndSettle();
 
-        final dismissButton = find.descendant(
-          of: find.byType(AlertDialog),
-          matching: find.byType(TextButton),
-        );
-        final confirmButton = find.descendant(
-          of: find.byType(AlertDialog),
-          matching: find.byType(FilledButton),
-        );
-        expect(
-          find.descendant(
-            of: dismissButton,
-            matching: find.text(texts.home.activeTimerKeepButton),
-          ),
-          findsOneWidget,
-          reason: locale.toLanguageTag(),
-        );
-        expect(
-          find.descendant(
-            of: confirmButton,
-            matching: find.text(texts.home.activeTimerCancelButton),
-          ),
-          findsOneWidget,
-          reason: locale.toLanguageTag(),
-        );
-
-        await tester.tap(dismissButton);
-        await tester.pumpAndSettle();
-        expect(await const ActiveActivityTimerSessionStore().load(), isNotNull);
-
-        await tester.tap(cancelCardButton);
-        await tester.pumpAndSettle();
-        await tester.tap(confirmButton);
-        await tester.pumpAndSettle();
-        expect(await const ActiveActivityTimerSessionStore().load(), isNull);
-        expect(
-          find.byKey(const ValueKey('activeTimerResumeCard')),
-          findsNothing,
+        await expectActiveTimerCancelFlow(
+          tester,
+          keepLabel: texts.home.activeTimerKeepButton,
+          confirmLabel: texts.home.activeTimerCancelButton,
+          testImplicitDismissals: locale.languageCode == 'ko',
+          reason: '${locale.toLanguageTag()} ${sessionState.name} @${scale}x',
+          expectPreserved: () async {
+            expect((await store.load())?.toJson(), session.toJson());
+          },
+          expectCanceled: () async {
+            expect(await store.load(), isNull);
+          },
         );
       }
       await tester.pumpWidget(const SizedBox.shrink());
-      await tester.pump();
     },
   );
 

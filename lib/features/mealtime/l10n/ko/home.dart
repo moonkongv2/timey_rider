@@ -28,7 +28,7 @@ class HomeTexts implements HomeTextSet {
   String get avatarInlineCustomState => '아이 얼굴 탑승 중';
   String get activeTimerTitle => '진행 중인 식사 타이머';
   String get activeTimerResumeButton => '이어가기';
-  String get activeTimerKeepButton => '계속 유지';
+  String get activeTimerKeepButton => '타이머 유지';
   String get activeTimerCancelButton => '취소하기';
   String get activeTimerCancelDialogTitle => '진행 중인 타이머를 취소할까요?';
   String get activeTimerCancelDialogMessage => '취소하면 이 식사 타이머는 기록에 남지 않아요.';

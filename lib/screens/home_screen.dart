@@ -544,6 +544,7 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
       context: context,
       builder: (context) {
         return AlertDialog(
+          scrollable: true,
           title: Text(texts.home.activeTimerCancelDialogTitle),
           content: Text(texts.home.activeTimerCancelDialogMessage),
           actions: [
