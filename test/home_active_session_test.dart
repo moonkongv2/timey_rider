@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -13,6 +12,7 @@ import 'package:timey_rider/services/local_activity_progress_service.dart';
 import 'package:timey_rider/theme/app_theme.dart';
 import 'package:timey_rider/widgets/road_view.dart';
 
+import 'support/active_timer_card_checks.dart';
 import 'support/app_test_harness.dart';
 
 void main() {
@@ -257,7 +257,7 @@ void main() {
   );
 
   testWidgets(
-    'Active timer cancel button fits without truncation across locales, widths, and text scales',
+    'Active timer action buttons fit without truncation across locales, widths, and text scales',
     (tester) async {
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
@@ -278,16 +278,9 @@ void main() {
         ),
       );
 
-      const layoutCases = [
-        (size: Size(360, 800), scale: 1.0, expectStacked: false),
-        (size: Size(360, 800), scale: 1.3, expectStacked: true),
-        (size: Size(320, 800), scale: 1.0, expectStacked: true),
-        (size: Size(320, 800), scale: 1.3, expectStacked: true),
-      ];
-
       for (final locale in AppTexts.supportedLocales) {
-        final expectedLabel = AppTexts.forLocale(locale).common.cancel;
-        for (final layoutCase in layoutCases) {
+        final texts = AppTexts.forLocale(locale);
+        for (final layoutCase in activeTimerCardCases(locale)) {
           tester.view.physicalSize = layoutCase.size;
           await tester.pumpWidget(
             MaterialApp(
@@ -296,9 +289,9 @@ void main() {
               supportedLocales: AppTexts.supportedLocales,
               localizationsDelegates: GlobalMaterialLocalizations.delegates,
               builder: (context, child) => MediaQuery(
-                data: MediaQuery.of(context).copyWith(
-                  textScaler: TextScaler.linear(layoutCase.scale),
-                ),
+                data: MediaQuery.of(
+                  context,
+                ).copyWith(textScaler: TextScaler.linear(layoutCase.scale)),
                 child: child!,
               ),
               home: HomeScreen(
@@ -317,54 +310,13 @@ void main() {
 
           final contextDesc =
               '${locale.toLanguageTag()} ${layoutCase.size.width}x${layoutCase.size.height} @${layoutCase.scale}x';
-          expect(tester.takeException(), isNull, reason: contextDesc);
-
-          final cancelButton = find.byKey(
-            const ValueKey('activeTimerCancelButton'),
-          );
-          final resumeButton = find.byKey(
-            const ValueKey('activeTimerResumeButton'),
-          );
-          expect(cancelButton, findsOneWidget, reason: contextDesc);
-          expect(resumeButton, findsOneWidget, reason: contextDesc);
-          expect(
-            find.descendant(
-              of: cancelButton,
-              matching: find.text(expectedLabel),
-            ),
-            findsOneWidget,
+          await expectActiveTimerCardLayout(
+            tester,
+            cancelLabel: texts.common.cancel,
+            resumeLabel: texts.home.activeTimerResumeButton,
+            layout: layoutCase,
             reason: contextDesc,
           );
-          expect(cancelButton.hitTestable(), findsOneWidget, reason: contextDesc);
-
-          final paragraph = tester.renderObject<RenderParagraph>(
-            find.descendant(
-              of: cancelButton,
-              matching: find.byType(RichText),
-            ),
-          );
-          expect(paragraph.didExceedMaxLines, isFalse, reason: contextDesc);
-
-          final cancelRect = tester.getRect(cancelButton);
-          final resumeRect = tester.getRect(resumeButton);
-          expect(
-            cancelRect.right,
-            lessThanOrEqualTo(layoutCase.size.width),
-            reason: contextDesc,
-          );
-          if (layoutCase.expectStacked) {
-            expect(
-              cancelRect.bottom,
-              lessThanOrEqualTo(resumeRect.top + 1),
-              reason: contextDesc,
-            );
-          } else {
-            expect(
-              (cancelRect.top - resumeRect.top).abs(),
-              lessThanOrEqualTo(4),
-              reason: contextDesc,
-            );
-          }
         }
       }
       await tester.pumpWidget(const SizedBox.shrink());

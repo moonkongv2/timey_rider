@@ -42,6 +42,7 @@ import 'package:timey_rider/services/local_settings_service.dart';
 import 'package:timey_rider/services/timer_audio_service.dart';
 import 'package:timey_rider/shared/profile/shared_app_controller.dart';
 import 'package:timey_rider/shared/profile/shared_purchase_status.dart';
+import 'package:timey_rider/shared/session/session_texts.dart';
 import 'package:timey_rider/shared/session/active_session_coordinator.dart';
 import 'package:timey_rider/shared/session/coordinated_services.dart';
 import 'package:timey_rider/shared/session/presentation_lease.dart';
@@ -51,6 +52,7 @@ import 'package:timey_rider/widgets/road_view.dart';
 import 'package:timey_rider/shared/storage/local_state_database.dart';
 import 'package:timey_rider/shared/storage/storage_models.dart';
 import 'package:timey_rider/shared/storage/sqlite_daily_services.dart';
+import '../support/active_timer_card_checks.dart';
 import '../support/road_test_fixtures.dart';
 import '../support/shared_app_test_fakes.dart';
 import 'shared_modes_widget_test.dart' show settleShared;
@@ -2580,27 +2582,24 @@ void main() {
   );
 
   for (final locale in const [
+    Locale('ko'),
     Locale('en'),
     Locale('ja'),
     Locale('es'),
     Locale('pt', 'BR'),
   ]) {
     testWidgets(
-      'unified home cancel button fits without truncation for ${locale.toLanguageTag()} on narrow widths and large text',
+      'unified home action buttons fit without truncation for ${locale.toLanguageTag()} on narrow widths and large text',
       (t) async {
-        const layoutCases = [
-          (size: Size(360, 800), scale: 1.0, expectStacked: false),
-          (size: Size(360, 800), scale: 1.3, expectStacked: true),
-          (size: Size(320, 800), scale: 1.0, expectStacked: true),
-          (size: Size(320, 800), scale: 1.3, expectStacked: true),
-        ];
-
         await mount(t, locale: locale, size: const Size(360, 800));
         try {
           for (final mode in AppMode.values) {
-            final expectedLabel = mode == AppMode.daily
+            final expectedCancel = mode == AppMode.daily
                 ? daily.AppTexts.forLocale(locale).common.cancel
                 : meal.AppTexts.forLocale(locale).common.cancel;
+            final expectedResume = mode == AppMode.daily
+                ? daily.AppTexts.forLocale(locale).home.activeTimerResumeButton
+                : meal.AppTexts.forLocale(locale).home.activeTimerResumeButton;
             final expectedKeepLabel = mode == AppMode.daily
                 ? daily.AppTexts.forLocale(locale).home.activeTimerKeepButton
                 : meal.AppTexts.forLocale(locale).home.activeTimerKeepButton;
@@ -2611,66 +2610,58 @@ void main() {
             app.navigation!.selectMode(mode);
             await drain(t);
 
-            for (final layoutCase in layoutCases) {
+            for (final layoutCase in activeTimerCardCases(
+              locale,
+              unified: true,
+            )) {
               t.view.physicalSize = layoutCase.size;
               t.platformDispatcher.textScaleFactorTestValue = layoutCase.scale;
               await drain(t);
 
               final contextDesc =
                   '${mode.name} ${locale.toLanguageTag()} ${layoutCase.size.width}x${layoutCase.size.height} @${layoutCase.scale}x';
-              expect(t.takeException(), isNull, reason: contextDesc);
+              await expectActiveTimerCardLayout(
+                t,
+                cancelLabel: expectedCancel,
+                resumeLabel: expectedResume,
+                layout: layoutCase,
+                reason: contextDesc,
+              );
+            }
 
-              final cancelButton = find.byKey(
-                const ValueKey('activeTimerCancelButton'),
-              );
-              final resumeButton = find.byKey(
-                const ValueKey('activeTimerResumeButton'),
-              );
-              await t.ensureVisible(cancelButton);
+            if (locale.languageCode == 'es' || locale.languageCode == 'pt') {
+              clock = clock.add(const Duration(hours: 1));
+              app.sessions.refreshFromClock();
               await drain(t);
-              expect(cancelButton, findsOneWidget, reason: contextDesc);
-              expect(resumeButton, findsOneWidget, reason: contextDesc);
-              expect(
-                find.descendant(
-                  of: cancelButton,
-                  matching: find.text(expectedLabel),
+              expect(app.sessions.active?.phase, SessionPhase.arrived);
+              await expectActiveTimerCardLayout(
+                t,
+                cancelLabel: expectedCancel,
+                resumeLabel: SessionTexts(t.element(activeTimerCard)).openTimer,
+                layout: (
+                  size: const Size(320, 800),
+                  scale: 2.0,
+                  stacked: true,
+                  innerWidth: null,
                 ),
-                findsOneWidget,
-                reason: contextDesc,
+                reason: '${mode.name} arrived ${locale.toLanguageTag()}',
               );
-              expect(
-                cancelButton.hitTestable(),
-                findsOneWidget,
-                reason: contextDesc,
-              );
-
-              final paragraph = t.renderObject<RenderParagraph>(
-                find.descendant(
-                  of: cancelButton,
-                  matching: find.byType(RichText),
-                ),
-              );
-              expect(paragraph.didExceedMaxLines, isFalse, reason: contextDesc);
-
-              final cancelRect = t.getRect(cancelButton);
-              final resumeRect = t.getRect(resumeButton);
-              expect(
-                cancelRect.right,
-                lessThanOrEqualTo(layoutCase.size.width),
-                reason: contextDesc,
-              );
-              if (layoutCase.expectStacked) {
-                expect(
-                  cancelRect.bottom,
-                  lessThanOrEqualTo(resumeRect.top + 1),
-                  reason: contextDesc,
+              if (mode == AppMode.daily) {
+                t.view.physicalSize = const Size(390, 844);
+                t.platformDispatcher.textScaleFactorTestValue = 1.0;
+                await drain(t);
+                await Scrollable.ensureVisible(
+                  t.element(activeTimerResume),
+                  alignment: 0.5,
                 );
-              } else {
-                expect(
-                  (cancelRect.top - resumeRect.top).abs(),
-                  lessThanOrEqualTo(4),
-                  reason: contextDesc,
-                );
+                await drain(t);
+                expect(activeTimerResume.hitTestable(), findsOneWidget);
+                await t.tap(activeTimerResume);
+                await drain(t);
+                expect(find.byType(daily.TimerScreen), findsOneWidget);
+                app.navigation!.navigator.pop();
+                await t.pumpAndSettle();
+                expect(app.sessions.active?.phase, SessionPhase.arrived);
               }
             }
 
@@ -2680,7 +2671,10 @@ void main() {
             final cancelButton = find.byKey(
               const ValueKey('activeTimerCancelButton'),
             );
-            await t.ensureVisible(cancelButton);
+            await Scrollable.ensureVisible(
+              t.element(cancelButton),
+              alignment: 0.5,
+            );
             await drain(t);
             await t.tap(cancelButton);
             await t.pumpAndSettle();

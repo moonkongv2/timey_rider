@@ -1187,9 +1187,41 @@ class _ActiveTimerResumeCard extends StatelessWidget {
             const SizedBox(height: AppSpacing.md),
             LayoutBuilder(
               builder: (context, constraints) {
+                final cancelLabel = texts.common.cancel;
+                final resumeLabel = unified && hasArrived
+                    ? SessionTexts(context).openTimer
+                    : texts.home.activeTimerResumeButton;
+                final labelStyle =
+                    (textTheme.labelLarge ?? const TextStyle(fontSize: 14))
+                        .copyWith(fontWeight: FontWeight.w800);
+                final textScaler = MediaQuery.textScalerOf(context);
+                final buttonWidth = (constraints.maxWidth - AppSpacing.sm) / 2;
+                const resumeIconSize = 20.0;
+
+                bool labelFits(String label, double width) {
+                  final painter = TextPainter(
+                    text: TextSpan(text: label, style: labelStyle),
+                    textDirection: Directionality.of(context),
+                    locale: Localizations.maybeLocaleOf(context),
+                    textScaler: textScaler,
+                    maxLines: 1,
+                  )..layout();
+                  final fits = painter.width <= width;
+                  painter.dispose();
+                  return fits;
+                }
+
                 final stackButtons =
                     constraints.maxWidth < 280 ||
-                    MediaQuery.textScalerOf(context).scale(14) >= 17.5;
+                    textScaler.scale(14) >= 17.5 ||
+                    !labelFits(cancelLabel, buttonWidth - 2 * AppSpacing.md) ||
+                    !labelFits(
+                      resumeLabel,
+                      buttonWidth -
+                          2 * AppSpacing.lg -
+                          resumeIconSize -
+                          AppSpacing.sm,
+                    );
                 final cancelButton = OutlinedButton(
                   key: const ValueKey('activeTimerCancelButton'),
                   onPressed: onCancel,
@@ -1200,27 +1232,29 @@ class _ActiveTimerResumeCard extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(
                       horizontal: AppSpacing.md,
                     ),
-                    minimumSize: const Size.fromHeight(46),
-                    textStyle:
-                        (textTheme.labelLarge ?? const TextStyle(fontSize: 14))
-                            .copyWith(fontWeight: FontWeight.w800),
+                    minimumSize: const Size.fromHeight(48),
+                    textStyle: labelStyle,
                   ),
                   child: Text(
-                    texts.common.cancel,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                    cancelLabel,
+                    maxLines: stackButtons ? null : 1,
+                    overflow: stackButtons
+                        ? TextOverflow.clip
+                        : TextOverflow.ellipsis,
                   ),
                 );
                 final resumeButton = AppBouncyButton(
                   key: const ValueKey('activeTimerResumeButton'),
-                  label: unified && hasArrived
-                      ? SessionTexts(context).openTimer
-                      : texts.home.activeTimerResumeButton,
+                  label: resumeLabel,
                   icon: Icons.play_arrow_rounded,
                   onPressed: onPressed,
                   variant: AppButtonVariant.primary,
                   size: AppButtonSize.compact,
                   fullWidth: true,
+                  minHeight: 48,
+                  labelOverflow: stackButtons
+                      ? TextOverflow.clip
+                      : TextOverflow.ellipsis,
                 );
                 if (stackButtons) {
                   return Column(
