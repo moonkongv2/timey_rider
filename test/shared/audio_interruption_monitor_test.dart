@@ -91,7 +91,11 @@ void main() {
       expect(state.supportsSessionReactivation, isTrue);
 
       final id = monitor.nextActivationId();
-      expect(id, 1);
+      expect(id, greaterThan(0));
+      expect(
+        PlatformAudioInterruptionMonitor().nextActivationId(),
+        greaterThan(id),
+      );
       expect(await monitor.reactivateAudioSession(id), isTrue);
       await monitor.deactivateAudioSessionIfMatching(id);
 

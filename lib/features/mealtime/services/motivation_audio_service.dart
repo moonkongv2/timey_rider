@@ -3,6 +3,8 @@ import 'package:flutter/foundation.dart';
 import '../../../shared/audio/mixing_audio_player.dart';
 
 abstract interface class MotivationAudioService {
+  bool get isPlaying;
+
   Future<void> playAsset(String assetPath);
 
   Future<void> stop();
@@ -12,6 +14,9 @@ abstract interface class MotivationAudioService {
 
 class NoOpMotivationAudioService implements MotivationAudioService {
   const NoOpMotivationAudioService();
+
+  @override
+  bool get isPlaying => false;
 
   @override
   Future<void> playAsset(String assetPath) async {}
@@ -33,6 +38,9 @@ class AudioplayersMotivationAudioService implements MotivationAudioService {
 
   final AudioPlayer _player;
   final AudioContext _audioContext;
+
+  @override
+  bool get isPlaying => _player.state == PlayerState.playing;
 
   @override
   Future<void> playAsset(String assetPath) async {

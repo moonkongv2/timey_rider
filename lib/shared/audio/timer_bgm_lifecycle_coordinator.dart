@@ -114,7 +114,7 @@ class TimerBgmLifecycleCoordinator {
     required this.readConditions,
     required this.canDeactivateAudioSessionSafely,
     this.serializeCompensation,
-    this.prepareQuietPlaybackCheck,
+    this.canSampleWithAppAudioStopped,
     bool initialExternalAudioYield = false,
     this.onExternalAudioYieldChanged,
   }) : _yieldedToExternalAudio = initialExternalAudioYield,
@@ -130,7 +130,7 @@ class TimerBgmLifecycleCoordinator {
   }
 
   final AudioInterruptionMonitor monitor;
-  final Future<bool> Function()? prepareQuietPlaybackCheck;
+  final Future<bool> Function()? canSampleWithAppAudioStopped;
   final void Function(bool)? onExternalAudioYieldChanged;
   final Future<void> Function() startOrResumeBgm;
   final Future<void> Function() pauseBgm;
@@ -153,6 +153,9 @@ class TimerBgmLifecycleCoordinator {
   int _latestActivationId = 0;
   bool _pendingLifecycleResumeCheck = false;
   bool _pendingExplicitUserResume = false;
+  Object? _pendingBgmStart;
+  int _pendingMarkerSounds = 0;
+  final Stopwatch _sinceMarkerPlayback = Stopwatch();
   TimerBgmTarget _currentTarget = TimerBgmTarget.stopped;
   _BgmConditionSnapshot? _lastSnapshot;
   StreamSubscription<AudioInterruptionEvent>? _interruptionSubscription;
@@ -218,8 +221,28 @@ class TimerBgmLifecycleCoordinator {
     }
   }
 
+  void trackMarkerPlayback(Future<void> playback) {
+    if (!monitor.requiresQuietPlaybackCheck) return;
+    _pendingMarkerSounds += 1;
+    void finish() {
+      _pendingMarkerSounds -= 1;
+      _sinceMarkerPlayback
+        ..reset()
+        ..start();
+    }
+
+    unawaited(playback.then((_) => finish(), onError: (Object _) => finish()));
+  }
+
+  bool get _markerMayBeAudible =>
+      _pendingMarkerSounds > 0 ||
+      (_sinceMarkerPlayback.isRunning &&
+          // Android SoundPool has no completion event. The bundled cue is 2.52s.
+          _sinceMarkerPlayback.elapsed < const Duration(seconds: 3));
+
   void markStopped() {
     if (_disposed) return;
+    _pendingBgmStart = null;
     _currentTarget = TimerBgmTarget.stopped;
     _pendingLifecycleResumeCheck = false;
     _pendingExplicitUserResume = false;
@@ -287,6 +310,7 @@ class TimerBgmLifecycleCoordinator {
     }
 
     // Lifecycle is resumed, timer is running, sound enabled, not suppressed.
+    if (_pendingBgmStart != null) return;
     if (_currentTarget == TimerBgmTarget.playing &&
         !_isBgmInterrupted &&
         !_needsSessionReactivation &&
@@ -295,6 +319,8 @@ class TimerBgmLifecycleCoordinator {
       _pendingExplicitUserResume = false;
       return;
     }
+
+    if (_attemptedResumeGeneration == _bgmSyncGeneration) return;
 
     if (!monitor.isSupported) {
       _isBgmInterrupted = false;
@@ -306,8 +332,6 @@ class TimerBgmLifecycleCoordinator {
       return;
     }
 
-    if (_attemptedResumeGeneration == _bgmSyncGeneration) return;
-
     if (_isBgmInterrupted &&
         !_pendingLifecycleResumeCheck &&
         !_pendingExplicitUserResume) {
@@ -315,10 +339,6 @@ class TimerBgmLifecycleCoordinator {
       return;
     }
 
-    if (monitor.requiresQuietPlaybackCheck &&
-        _currentTarget == TimerBgmTarget.playing) {
-      _transitionTo(TimerBgmTarget.paused);
-    }
     _pendingExplicitUserResume = false;
     _launchAsyncVerification(
       generation: _bgmSyncGeneration,
@@ -385,22 +405,18 @@ class TimerBgmLifecycleCoordinator {
     if (!_canContinueVerification(generation)) return;
 
     AudioSystemState state;
-    if (monitor.requiresQuietPlaybackCheck) {
-      final appAudioStopped = await prepareQuietPlaybackCheck?.call() ?? false;
-      if (!_canContinueVerification(generation)) return;
-      state = appAudioStopped
-          ? await monitor.queryStateWithAppAudioStopped()
-          : await monitor.queryState();
-      if (!_canContinueVerification(generation)) return;
+    if (monitor.requiresQuietPlaybackCheck &&
+        _currentTarget != TimerBgmTarget.playing) {
+      final sample = await _sampleAndroidBeforePlayback(generation);
+      if (sample == null || !_canContinueVerification(generation)) return;
+      state = sample;
       if (!state.isOtherAudioKnown && !state.isCallActive) {
-        // An unfinished local clip can make the first sample ambiguous.
-        final quietOnRetry = await prepareQuietPlaybackCheck?.call() ?? false;
-        if (!_canContinueVerification(generation)) return;
-        state = quietOnRetry
-            ? await monitor.queryStateWithAppAudioStopped()
-            : await monitor.queryState();
+        // A local clip can finish during the first query. Sample once more
+        // without interrupting cues or waiting for them to end.
+        final retry = await _sampleAndroidBeforePlayback(generation);
+        if (retry == null || !_canContinueVerification(generation)) return;
+        state = retry;
       }
-      if (!_canContinueVerification(generation)) return;
       final preStartCheck = _preStartAudioCheck;
       _preStartAudioCheck = null;
       if (!state.isOtherAudioKnown &&
@@ -442,12 +458,7 @@ class TimerBgmLifecycleCoordinator {
         return;
       }
 
-      final latestConditions = readConditions();
-      final isStillValid =
-          !_disposed &&
-          generation == _bgmSyncGeneration &&
-          _canResumeWithConditions(latestConditions);
-      if (!isStillValid) {
+      if (!_canContinueVerification(generation)) {
         _scheduleCompensationDeactivation(activationId);
         return;
       }
@@ -456,21 +467,25 @@ class TimerBgmLifecycleCoordinator {
       _isBgmInterrupted = false;
       _needsSessionReactivation = false;
       _bgmAutoResumeSuppressed = false;
-      _lastSnapshot = _buildSnapshot(latestConditions);
+      _lastSnapshot = _buildSnapshot(readConditions());
       _transitionTo(TimerBgmTarget.playing);
       return;
     }
 
-    final latestConditions = readConditions();
-    if (_disposed ||
-        generation != _bgmSyncGeneration ||
-        !_canResumeWithConditions(latestConditions)) {
-      return;
-    }
+    if (!_canContinueVerification(generation)) return;
     _pendingLifecycleResumeCheck = false;
     _bgmAutoResumeSuppressed = false;
-    _lastSnapshot = _buildSnapshot(latestConditions);
+    _lastSnapshot = _buildSnapshot(readConditions());
     _transitionTo(TimerBgmTarget.playing);
+  }
+
+  Future<AudioSystemState?> _sampleAndroidBeforePlayback(int generation) async {
+    final canSampleQuietly =
+        await canSampleWithAppAudioStopped?.call() ?? false;
+    if (!_canContinueVerification(generation)) return null;
+    return canSampleQuietly && !_markerMayBeAudible
+        ? monitor.queryStateWithAppAudioStopped()
+        : monitor.queryState();
   }
 
   void _scheduleCompensationDeactivation(int activationId) {
@@ -494,7 +509,7 @@ class TimerBgmLifecycleCoordinator {
   }
 
   bool _canDeactivateNow(int activationId) {
-    if (_disposed) return false;
+    if (_disposed || _pendingBgmStart != null) return false;
     if (activationId != _latestActivationId) return false;
     if (_currentTarget == TimerBgmTarget.playing) return false;
     return canDeactivateAudioSessionSafely();
@@ -531,16 +546,31 @@ class TimerBgmLifecycleCoordinator {
   }
 
   void _transitionTo(TimerBgmTarget target) {
-    if (target == _currentTarget) {
+    if (target == TimerBgmTarget.playing) {
+      if (_currentTarget == target || _pendingBgmStart != null) return;
+      final request = Object();
+      final generation = _bgmSyncGeneration;
+      _pendingBgmStart = request;
+      _attemptedResumeGeneration = generation;
+      _lastBgmCommand = Future<void>.sync(startOrResumeBgm).then(
+        (_) {
+          if (_disposed || _pendingBgmStart != request) return;
+          _pendingBgmStart = null;
+          _currentTarget = TimerBgmTarget.playing;
+        },
+        onError: (Object _) {
+          if (_disposed || _pendingBgmStart != request) return;
+          _pendingBgmStart = null;
+          if (generation != _bgmSyncGeneration) sync();
+        },
+      );
       return;
     }
+
+    if (target == _currentTarget && _pendingBgmStart == null) return;
+    _pendingBgmStart = null;
     _currentTarget = target;
-    final Future<void> command = switch (target) {
-      TimerBgmTarget.playing => startOrResumeBgm(),
-      TimerBgmTarget.paused => pauseBgm(),
-      TimerBgmTarget.stopped => stopBgm(),
-    };
+    final command = target == TimerBgmTarget.paused ? pauseBgm() : stopBgm();
     _lastBgmCommand = command.catchError((Object _) {});
-    unawaited(_lastBgmCommand);
   }
 }

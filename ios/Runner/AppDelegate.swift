@@ -152,10 +152,12 @@ private final class AudioInterruptionBridge: NSObject, FlutterStreamHandler {
       ])
     case "reactivateAudioSession":
       let args = call.arguments as? [String: Any]
-      if let activationId = args?["activationId"] as? Int,
-         activationId > latestActivationId {
-        latestActivationId = activationId
+      guard let activationId = args?["activationId"] as? Int,
+            activationId > latestActivationId else {
+        result(false)
+        return
       }
+      latestActivationId = activationId
       do {
         try configureMixingAudioSession()
         let session = AVAudioSession.sharedInstance()
@@ -173,6 +175,7 @@ private final class AudioInterruptionBridge: NSObject, FlutterStreamHandler {
       guard
         let args = call.arguments as? [String: Any],
         let activationId = args["activationId"] as? Int,
+        activationId > 0,
         activationId == latestActivationId
       else {
         result(false)

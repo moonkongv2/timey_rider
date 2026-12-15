@@ -1091,6 +1091,7 @@ void main() {
     Future<void> pumpRunningDaily(
       WidgetTester tester, {
       required FakeTimerAudioService audio,
+      FakeMotivationAudioService? voice,
       AudioInterruptionMonitor? monitor,
       DateTime Function()? now,
       ActivityTimerConfig? config,
@@ -1133,6 +1134,7 @@ void main() {
                 : null,
             activityProgressService: LocalActivityProgressService(),
             timerAudioService: sessionHandle == null ? audio : null,
+            motivationAudioService: voice,
             audioInterruptionMonitor: monitor,
             sessionHandle: sessionHandle,
             now: now ?? () => effectiveStart.add(const Duration(seconds: 10)),
@@ -1255,6 +1257,86 @@ void main() {
         await tester.pump();
       },
     );
+
+    testWidgets(
+      'Android system UI keeps BGM playing and real background still checks for external audio',
+      (tester) async {
+        final audio = FakeTimerAudioService();
+        final monitor = FakeAudioInterruptionMonitor(
+          requiresQuietPlaybackCheck: true,
+        );
+        addTearDown(monitor.dispose);
+        await pumpRunningDaily(tester, audio: audio, monitor: monitor);
+        expect(monitor.calls, ['queryStateWithAppAudioStopped']);
+        monitor.calls.clear();
+        monitor.state = const AudioSystemState(
+          isOtherAudioKnown: false,
+          supportsSessionReactivation: false,
+        );
+        expect(audio.calls, ['startOrResumeBgm']);
+        audio.calls.clear();
+
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.inactive,
+        );
+        await tester.pump();
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+
+        expect(audio.calls, isEmpty);
+        expect(monitor.calls, ['queryState']);
+
+        monitor.calls.clear();
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+        await tester.pump();
+        monitor.state = const AudioSystemState(
+          isOtherAudioPlaying: true,
+          supportsSessionReactivation: false,
+        );
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+        expect(audio.calls, ['pauseBgm']);
+        expect(monitor.calls, ['queryStateWithAppAudioStopped']);
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+      },
+    );
+
+    testWidgets('Android background return leaves a playing voice alone', (
+      tester,
+    ) async {
+      final audio = FakeTimerAudioService();
+      final voice = FakeMotivationAudioService();
+      final monitor = FakeAudioInterruptionMonitor(
+        requiresQuietPlaybackCheck: true,
+      );
+      addTearDown(monitor.dispose);
+      await pumpRunningDaily(
+        tester,
+        audio: audio,
+        voice: voice,
+        monitor: monitor,
+      );
+      voice.isPlaying = true;
+      monitor.calls.clear();
+      monitor.state = const AudioSystemState(
+        isOtherAudioKnown: false,
+        supportsSessionReactivation: false,
+      );
+
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      await tester.pump();
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump();
+      expect(monitor.calls, ['queryState', 'queryState']);
+      expect(voice.stopCount, 0);
+      expect(audio.calls, ['startOrResumeBgm', 'pauseBgm', 'startOrResumeBgm']);
+    });
 
     testWidgets(
       'background pauses once on hidden and only resumes on resumed',

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer' show Timeline;
 import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
@@ -91,6 +92,8 @@ class PlatformAudioInterruptionMonitor extends AudioInterruptionMonitor {
   static final PlatformAudioInterruptionMonitor instance =
       PlatformAudioInterruptionMonitor();
 
+  static int _lastPlatformActivationId = 0;
+
   final MethodChannel _methodChannel;
   final EventChannel _eventChannel;
   final bool _isIOS;
@@ -99,6 +102,15 @@ class PlatformAudioInterruptionMonitor extends AudioInterruptionMonitor {
 
   @override
   bool get isSupported => _isIOS || _isAndroid;
+
+  @override
+  int nextActivationId() {
+    // The native bridge can outlive a Dart hot restart. Keep its IDs ordered.
+    final now = Timeline.now;
+    return _lastPlatformActivationId = now > _lastPlatformActivationId
+        ? now
+        : _lastPlatformActivationId + 1;
+  }
 
   @override
   Stream<AudioInterruptionEvent> get events {

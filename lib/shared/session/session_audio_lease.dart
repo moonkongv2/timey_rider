@@ -16,8 +16,12 @@ class SessionAudioLease implements TimerAudioService, meal.TimerAudioService {
     bool play = false,
   }) => owner.presentationAudio(lease, action, requiresForeground: play);
   @override
-  Future<void> startOrResumeBgm() =>
-      _run((a) => a.startOrResumeBgm(), play: true);
+  Future<void> startOrResumeBgm() => owner.presentationAudio(
+    lease,
+    (audio) => audio.startOrResumeBgm(),
+    requiresForeground: true,
+    propagateFailure: true,
+  );
   @override
   Future<void> pauseBgm() => _run((a) => a.pauseBgm());
   @override

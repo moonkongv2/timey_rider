@@ -400,6 +400,9 @@ void main() {
 }
 
 class _FakeMotivationAudioService implements MotivationAudioService {
+  @override
+  bool get isPlaying => false;
+
   final List<String> playedAssets = [];
   var stopCount = 0;
   var disposeCount = 0;

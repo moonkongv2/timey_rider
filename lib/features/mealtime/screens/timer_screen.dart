@@ -270,6 +270,7 @@ class _TimerScreenState extends State<TimerScreen>
   int _timerEndAlarmRequest = 0;
   bool _isDisposing = false;
   int _motivationVoiceGeneration = 0;
+  Future<void> _startupAudioStopped = Future.value();
   Future<void> _motivationPlaybackOperation = Future.value();
   Future<void> _arrivalAudioStopped = Future.value();
   Future<void>? _timerEndAlarmStopped;
@@ -426,11 +427,11 @@ class _TimerScreenState extends State<TimerScreen>
           widget.audioInterruptionMonitor ??
           PlatformAudioInterruptionMonitor.instance,
       initialLifecycleState: lifecycle,
-      startOrResumeBgm: _startOrResumeTimerBgm,
+      startOrResumeBgm: () => _timerAudioService.startOrResumeBgm(),
       pauseBgm: _pauseTimerBgm,
       stopBgm: _stopTimerBgm,
       readConditions: _readTimerBgmConditions,
-      prepareQuietPlaybackCheck: _prepareQuietBgmCheck,
+      canSampleWithAppAudioStopped: _canSampleQuietBgmState,
       initialExternalAudioYield: _timerConfig.bgmYielded,
       onExternalAudioYieldChanged: (yielded) {
         _timerConfig = _timerConfig.copyWith(bgmYielded: yielded);
@@ -519,8 +520,10 @@ class _TimerScreenState extends State<TimerScreen>
     await _delay(const Duration(milliseconds: 770));
 
     if (!mounted) return;
-    unawaited(_timerAudioService.stopCourseLoading());
-    unawaited(_timerAudioService.stopReadyStartBeep());
+    _startupAudioStopped = Future.wait([
+      _timerAudioService.stopCourseLoading(),
+      _timerAudioService.stopReadyStartBeep(),
+    ]);
 
     setState(() {
       _coursePreviewMode = _CoursePreviewMode.none;
@@ -1644,13 +1647,19 @@ class _TimerScreenState extends State<TimerScreen>
     _bgmLifecycle.sync();
   }
 
-  Future<bool> _prepareQuietBgmCheck() async {
-    _motivationVoiceTimer?.cancel();
-    await Future.wait([
-      _stopArrivalMotivationAudio(),
-      _timerAudioService.stopEffects(),
-    ]);
-    return !_motivationCueController.hasActiveCue;
+  Future<bool> _canSampleQuietBgmState() async {
+    await _startupAudioStopped;
+    if (!mounted || _isDisposing) return false;
+    final handle = widget.sessionHandle;
+    if (handle != null) {
+      await handle.owner.presentationAudio(_presentationLease!, (_) async {});
+    }
+    return mounted &&
+        !_isDisposing &&
+        _motivationVoiceTimer?.isActive != true &&
+        !_motivationPlaybackInFlight &&
+        !_motivationAudioService.isPlaying &&
+        !_motivationCueController.hasActiveCue;
   }
 
   TimerBgmConditions _readTimerBgmConditions() {
@@ -1695,15 +1704,6 @@ class _TimerScreenState extends State<TimerScreen>
       }
     }
     return true;
-  }
-
-  Future<void> _startOrResumeTimerBgm() async {
-    try {
-      await _timerAudioService.startOrResumeBgm();
-    } catch (error, stackTrace) {
-      debugPrint('Unable to start or resume timer BGM: $error');
-      debugPrintStack(stackTrace: stackTrace);
-    }
   }
 
   Future<void> _pauseTimerBgm() async {
@@ -1780,7 +1780,9 @@ class _TimerScreenState extends State<TimerScreen>
       return;
     }
 
-    unawaited(_playCourseMarkerSfx());
+    final playback = _playCourseMarkerSfx();
+    _bgmLifecycle.trackMarkerPlayback(playback);
+    unawaited(playback);
   }
 
   Future<void> _playCourseMarkerSfx() async {

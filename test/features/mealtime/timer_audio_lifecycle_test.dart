@@ -426,6 +426,43 @@ void main() {
     );
 
     testWidgets(
+      'Android system UI preserves BGM and effects through inactive and resumed',
+      (tester) async {
+        addTearDown(
+          () => tester.binding.handleAppLifecycleStateChanged(
+            AppLifecycleState.resumed,
+          ),
+        );
+        final audioService = _FakeTimerAudioService();
+        final monitor = FakeAudioInterruptionMonitor(
+          requiresQuietPlaybackCheck: true,
+        );
+        addTearDown(monitor.dispose);
+        await _pumpTimer(
+          tester,
+          timerAudioService: audioService,
+          audioInterruptionMonitor: monitor,
+        );
+        await _finishCoursePreview(tester);
+        expect(audioService.startOrResumeBgmCount, 1);
+        expect(audioService.stopEffectsCount, 0);
+
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.inactive,
+        );
+        await tester.pump();
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+
+        expect(audioService.pauseBgmCount, 0);
+        expect(audioService.startOrResumeBgmCount, 1);
+        expect(audioService.stopEffectsCount, 0);
+      },
+    );
+
+    testWidgets(
       'background pauses once on hidden and only resumes on resumed',
       (tester) async {
         addTearDown(
@@ -903,6 +940,7 @@ class _FakeTimerAudioService implements TimerAudioService {
   var stopTimerEndAlarmCount = 0;
   var stopAllCount = 0;
   var disposeCount = 0;
+  var stopEffectsCount = 0;
 
   @override
   Future<void> startOrResumeBgm() async {
@@ -975,7 +1013,7 @@ class _FakeTimerAudioService implements TimerAudioService {
   }
 
   @override
-  Future<void> stopEffects() async {}
+  Future<void> stopEffects() async => stopEffectsCount += 1;
 
   @override
   Future<void> stopAll() async {

@@ -89,6 +89,9 @@ class FakeOrientationService implements OrientationService {
 }
 
 class FakeMotivationAudioService implements MotivationAudioService {
+  @override
+  var isPlaying = false;
+
   final List<String> playedAssets = [];
   var stopCount = 0;
   var disposeCount = 0;

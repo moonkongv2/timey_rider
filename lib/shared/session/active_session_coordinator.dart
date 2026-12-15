@@ -355,15 +355,19 @@ class ActiveSessionCoordinator extends ChangeNotifier {
     PresentationLease lease,
     Future<void> Function(TimerAudioService) operation, {
     bool requiresForeground = false,
+    bool propagateFailure = false,
   }) {
     final next = _audioCommands.then<void>((_) async {
       if (lease.isCurrent &&
           !_disposed &&
           (!requiresForeground || _foreground)) {
         await operation(_alarmAudio);
+      } else if (propagateFailure) {
+        throw StateError('Presentation can no longer start audio');
       }
     });
-    return _audioCommands = next.catchError(_reportAudioFailure);
+    _audioCommands = next.catchError(_reportAudioFailure);
+    return propagateFailure ? next : _audioCommands;
   }
 
   Future<void> stopPresentationAudio(PresentationLease lease) =>

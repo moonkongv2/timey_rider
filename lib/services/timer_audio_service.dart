@@ -142,7 +142,7 @@ class AudioplayersTimerAudioService implements TimerAudioService {
     }
     _bgmDesiredState = _BgmDesiredState.playing;
     final requestId = ++_bgmRequestId;
-    _bgmOperation = _bgmOperation.then((_) async {
+    final operation = _bgmOperation.then((_) async {
       if (_disposed ||
           _disposing ||
           _bgmDesiredState != _BgmDesiredState.playing ||
@@ -175,9 +175,11 @@ class AudioplayersTimerAudioService implements TimerAudioService {
         _bgmPlaying = false;
         debugPrint('Timer BGM playback failed: $error');
         debugPrintStack(stackTrace: stackTrace);
+        rethrow;
       }
     });
-    return _bgmOperation;
+    _bgmOperation = operation.catchError((Object _) {});
+    return operation;
   }
 
   @override

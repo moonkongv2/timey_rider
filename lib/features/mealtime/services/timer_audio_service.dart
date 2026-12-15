@@ -177,41 +177,45 @@ class AudioplayersTimerAudioService implements TimerAudioService {
     }
     _bgmDesiredState = _BgmDesiredState.playing;
     final requestId = ++_bgmRequestId;
-    return _enqueueBgmTransition(() async {
-      if (_disposed ||
-          _disposing ||
-          _bgmDesiredState != _BgmDesiredState.playing ||
-          requestId != _bgmRequestId ||
-          _bgmPlaying) {
-        return;
-      }
-
-      try {
-        if (_bgmPrepared) {
-          await _bgmPlayer.resume();
-          _bgmPlaying = true;
-        } else {
-          await _bgmPlayer.setReleaseMode(ReleaseMode.loop);
-          if (_disposed ||
-              _disposing ||
-              _bgmDesiredState != _BgmDesiredState.playing ||
-              requestId != _bgmRequestId) {
-            return;
-          }
-          await _bgmPlayer.play(
-            AssetSource(_assetSourcePath(_bgmAssetPath)),
-            volume: _bgmVolume,
-            ctx: _audioContext,
-            mode: PlayerMode.mediaPlayer,
-          );
-          _bgmPrepared = true;
-          _bgmPlaying = true;
+    return _enqueueBgmTransition(
+      () async {
+        if (_disposed ||
+            _disposing ||
+            _bgmDesiredState != _BgmDesiredState.playing ||
+            requestId != _bgmRequestId ||
+            _bgmPlaying) {
+          return;
         }
-      } catch (_) {
-        _bgmPlaying = false;
-        rethrow;
-      }
-    }, 'Timer BGM start/resume failed');
+
+        try {
+          if (_bgmPrepared) {
+            await _bgmPlayer.resume();
+            _bgmPlaying = true;
+          } else {
+            await _bgmPlayer.setReleaseMode(ReleaseMode.loop);
+            if (_disposed ||
+                _disposing ||
+                _bgmDesiredState != _BgmDesiredState.playing ||
+                requestId != _bgmRequestId) {
+              return;
+            }
+            await _bgmPlayer.play(
+              AssetSource(_assetSourcePath(_bgmAssetPath)),
+              volume: _bgmVolume,
+              ctx: _audioContext,
+              mode: PlayerMode.mediaPlayer,
+            );
+            _bgmPrepared = true;
+            _bgmPlaying = true;
+          }
+        } catch (_) {
+          _bgmPlaying = false;
+          rethrow;
+        }
+      },
+      'Timer BGM start/resume failed',
+      propagateFailure: true,
+    );
   }
 
   @override
@@ -516,8 +520,9 @@ class AudioplayersTimerAudioService implements TimerAudioService {
 
   Future<void> _enqueueBgmTransition(
     Future<void> Function() transition,
-    String errorMessage,
-  ) {
+    String errorMessage, {
+    bool propagateFailure = false,
+  }) {
     final nextTransition = (_bgmTransition ?? Future<void>.value()).then((
       _,
     ) async {
@@ -526,9 +531,10 @@ class AudioplayersTimerAudioService implements TimerAudioService {
       } catch (error, stackTrace) {
         debugPrint('$errorMessage: $error');
         debugPrintStack(stackTrace: stackTrace);
+        if (propagateFailure) rethrow;
       }
     });
-    _bgmTransition = nextTransition;
+    _bgmTransition = nextTransition.catchError((Object _) {});
     return nextTransition;
   }
 

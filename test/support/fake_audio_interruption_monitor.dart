@@ -5,11 +5,14 @@ import 'package:timey_rider/shared/audio/audio_interruption_monitor.dart';
 class FakeAudioInterruptionMonitor extends AudioInterruptionMonitor {
   FakeAudioInterruptionMonitor({
     this.supported = true,
+    this.requiresQuietPlaybackCheck = false,
     AudioSystemState? initialState,
     this.reactivationResult = true,
   }) : state = initialState ?? const AudioSystemState();
 
   final bool supported;
+  @override
+  final bool requiresQuietPlaybackCheck;
   AudioSystemState state;
   bool reactivationResult;
 
@@ -56,7 +59,15 @@ class FakeAudioInterruptionMonitor extends AudioInterruptionMonitor {
 
   @override
   Future<AudioSystemState> queryState() {
-    calls.add('queryState');
+    return _query('queryState');
+  }
+
+  @override
+  Future<AudioSystemState> queryStateWithAppAudioStopped() =>
+      _query('queryStateWithAppAudioStopped');
+
+  Future<AudioSystemState> _query(String method) {
+    calls.add(method);
     if (holdQueries) {
       final completer = Completer<AudioSystemState>();
       pendingQueries.add(completer);

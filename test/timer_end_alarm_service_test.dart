@@ -299,7 +299,10 @@ void main() {
 
   test('startOrResumeBgm failure does not block subsequent retry', () async {
     failPlayback = true;
-    await service.startOrResumeBgm();
+    await expectLater(
+      service.startOrResumeBgm(),
+      throwsA(isA<PlatformException>()),
+    );
     expect(calls.where((c) => c.method == 'resume'), isEmpty);
 
     failPlayback = false;

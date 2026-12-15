@@ -253,6 +253,7 @@ class _TimerScreenState extends State<TimerScreen>
   bool _timerEndAlarmRequested = false;
   int _timerEndAlarmRequest = 0;
   int _motivationVoiceGeneration = 0;
+  Future<void> _startupAudioStopped = Future.value();
   Future<void> _motivationPlaybackOperation = Future.value();
   Future<void> _arrivalAudioStopped = Future.value();
   Future<void>? _timerEndAlarmStopped;
@@ -388,7 +389,7 @@ class _TimerScreenState extends State<TimerScreen>
       pauseBgm: () => _timerAudioService.pauseBgm(),
       stopBgm: () => _timerAudioService.stopBgm(),
       readConditions: _readTimerBgmConditions,
-      prepareQuietPlaybackCheck: _prepareQuietBgmCheck,
+      canSampleWithAppAudioStopped: _canSampleQuietBgmState,
       initialExternalAudioYield: _timerConfig.bgmYielded,
       onExternalAudioYieldChanged: (yielded) {
         _timerConfig = _timerConfig.copyWith(bgmYielded: yielded);
@@ -469,7 +470,7 @@ class _TimerScreenState extends State<TimerScreen>
       await _safeDelay(_startupPreviewMessageDelay);
 
       if (!mounted || !_isStartupPreviewing) return;
-      unawaited(_stopStartupPreviewAudio());
+      _startupAudioStopped = _stopStartupPreviewAudio();
       setState(() {
         _coursePreviewMode = _CoursePreviewMode.none;
         _previewMessageState = _PreviewMessageState.none;
@@ -934,13 +935,19 @@ class _TimerScreenState extends State<TimerScreen>
     _bgmLifecycle.sync();
   }
 
-  Future<bool> _prepareQuietBgmCheck() async {
-    _motivationVoiceTimer?.cancel();
-    await Future.wait([
-      _stopArrivalMotivationAudio(),
-      _timerAudioService.stopEffects(),
-    ]);
-    return _activeMotivationVideoPath == null;
+  Future<bool> _canSampleQuietBgmState() async {
+    await _startupAudioStopped;
+    if (!mounted || _isDisposing) return false;
+    final handle = widget.sessionHandle;
+    if (handle != null) {
+      await handle.owner.presentationAudio(_presentationLease!, (_) async {});
+    }
+    return mounted &&
+        !_isDisposing &&
+        _motivationVoiceTimer?.isActive != true &&
+        !_motivationPlaybackInFlight &&
+        !_motivationAudioService.isPlaying &&
+        _activeMotivationVideoPath == null;
   }
 
   TimerBgmConditions _readTimerBgmConditions() {
@@ -1272,7 +1279,9 @@ class _TimerScreenState extends State<TimerScreen>
       return;
     }
 
-    unawaited(_timerAudioService.playMarkerSfx());
+    final playback = _timerAudioService.playMarkerSfx();
+    _bgmLifecycle.trackMarkerPlayback(playback);
+    unawaited(playback);
   }
 
   Future<void> _confirmExit() async {
