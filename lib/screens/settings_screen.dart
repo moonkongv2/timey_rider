@@ -147,6 +147,47 @@ class _SettingsScreenState extends State<SettingsScreen> {
     setState(() {});
   }
 
+  final _pendingAudio = <String, (bool, Object)>{};
+
+  Future<void> _updateAudioSetting(
+    String key,
+    bool value,
+    ActivityTimerConfig standaloneConfig,
+  ) async {
+    final shared = SharedAppScope.read(context);
+    if (shared == null) {
+      await _update(standaloneConfig);
+      return;
+    }
+    final active = shared.isReady ? shared.sessions.active : null;
+    final sessionKey =
+        active?.key.mode == AppMode.daily && active!.acceptsAudioSettings
+        ? active.key
+        : null;
+    final request = Object();
+    setState(() => _pendingAudio[key] = (value, request));
+    try {
+      await shared.saveModeAudioSetting(
+        AppMode.daily,
+        key,
+        value,
+        sessionKey: sessionKey,
+      );
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppTexts.of(context).common.saveFailureMessage),
+          ),
+        );
+      }
+    } finally {
+      if (mounted && _pendingAudio[key]?.$2 == request) {
+        setState(() => _pendingAudio.remove(key));
+      }
+    }
+  }
+
   Future<void> _update(ActivityTimerConfig config) async {
     final shared = SharedAppScope.read(context);
     if (shared != null) {
@@ -353,6 +394,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final shared = SharedAppScope.maybeOf(context);
+    final canEditAudio = shared?.isReady != false;
+    final audioDefaults = shared?.isReady == true
+        ? shared!.modeConfig(AppMode.daily)
+        : null;
+    bool audioValue(String key, bool fallback) =>
+        _pendingAudio[key]?.$1 ?? audioDefaults?[key] as bool? ?? fallback;
     final texts = AppTexts.of(context);
     final motivationVideoIntervalMinutes =
         _normalizedMotivationVideoIntervalMinutes(
@@ -560,26 +608,63 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   },
                 ),
                 SwitchListTile(
+                  key: const ValueKey('soundEnabledSetting'),
                   title: Text(texts.settings.soundEnabled),
-                  value: _config.soundEnabled,
-                  onChanged: (value) {
-                    _update(_config.copyWith(soundEnabled: value));
-                  },
+                  value: audioValue('soundEnabled', _config.soundEnabled),
+                  onChanged: canEditAudio
+                      ? (value) => _updateAudioSetting(
+                          'soundEnabled',
+                          value,
+                          _config.copyWith(soundEnabled: value),
+                        )
+                      : null,
                 ),
                 SwitchListTile(
+                  key: const ValueKey('bgmEnabledSetting'),
                   title: Text(texts.settings.bgmEnabled),
-                  value: _config.bgmEnabled,
-                  onChanged: (value) {
-                    _update(_config.copyWith(bgmEnabled: value));
-                  },
+                  value: audioValue('bgmEnabled', _config.bgmEnabled),
+                  onChanged: canEditAudio
+                      ? (value) => _updateAudioSetting(
+                          'bgmEnabled',
+                          value,
+                          _config.copyWith(bgmEnabled: value),
+                        )
+                      : null,
                 ),
                 SwitchListTile(
+                  key: const ValueKey('endAlarmEnabledSetting'),
                   title: Text(texts.settings.endAlarmEnabled),
-                  value: _config.endAlarmEnabled,
-                  onChanged: (value) {
-                    _update(_config.copyWith(endAlarmEnabled: value));
-                  },
+                  value: audioValue('endAlarmEnabled', _config.endAlarmEnabled),
+                  onChanged: canEditAudio
+                      ? (value) => _updateAudioSetting(
+                          'endAlarmEnabled',
+                          value,
+                          _config.copyWith(endAlarmEnabled: value),
+                        )
+                      : null,
                 ),
+                if (shared?.isReady == true)
+                  ListenableBuilder(
+                    listenable: shared!.sessions,
+                    builder: (context, _) {
+                      final active = shared.sessions.active;
+                      if (active == null ||
+                          active.key.mode != AppMode.daily ||
+                          !active.acceptsAudioSettings) {
+                        return const SizedBox.shrink();
+                      }
+                      return Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                        child: Semantics(
+                          liveRegion: true,
+                          child: Text(
+                            texts.settings.activeTimerAudioHint,
+                            key: const ValueKey('activeTimerAudioHint'),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
                 SwitchListTile(
                   title: Text(texts.settings.keepScreenAwake),
                   subtitle: Text(texts.settings.keepScreenAwakeSubtitle),

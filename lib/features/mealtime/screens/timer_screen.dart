@@ -269,6 +269,7 @@ class _TimerScreenState extends State<TimerScreen>
   bool _timerEndAlarmRequested = false;
   int _timerEndAlarmRequest = 0;
   bool _isDisposing = false;
+  int _motivationVoiceGeneration = 0;
   Future<void> _motivationPlaybackOperation = Future.value();
   Future<void> _arrivalAudioStopped = Future.value();
   Future<void>? _timerEndAlarmStopped;
@@ -433,7 +434,15 @@ class _TimerScreenState extends State<TimerScreen>
       initialExternalAudioYield: _timerConfig.bgmYielded,
       onExternalAudioYieldChanged: (yielded) {
         _timerConfig = _timerConfig.copyWith(bgmYielded: yielded);
-        unawaited(_persistActiveSession());
+        if (handle == null) {
+          unawaited(_persistActiveSession());
+        } else {
+          unawaited(
+            handle
+                .setBgmYielded(_sessionGeneration!, yielded)
+                .catchError((Object _) {}),
+          );
+        }
       },
       canDeactivateAudioSessionSafely: _canDeactivateAudioSessionSafely,
       serializeCompensation: widget.sessionHandle == null
@@ -443,6 +452,8 @@ class _TimerScreenState extends State<TimerScreen>
               (_) => action(),
             ),
     );
+    handle?.owner.addListener(_syncSessionAudioSettings);
+    _syncSessionAudioSettings();
     _syncTimerAudioWithState();
     if (restoredSession == null) {
       _startPreviewSequence();
@@ -654,12 +665,56 @@ class _TimerScreenState extends State<TimerScreen>
     });
   }
 
+  void _syncSessionAudioSettings() {
+    final handle = widget.sessionHandle;
+    final active = handle?.owner.active;
+    if (_isDisposing ||
+        handle == null ||
+        active?.key != handle.key ||
+        !handle.isCurrentView(_sessionGeneration!)) {
+      return;
+    }
+    final audio = active!.effectiveConfig;
+    final soundEnabled = audio['soundEnabled'] as bool;
+    final bgmEnabled = audio['bgmEnabled'] as bool;
+    final endAlarmEnabled = audio['endAlarmEnabled'] as bool;
+    if (_timerConfig.soundEnabled == soundEnabled &&
+        _timerConfig.bgmEnabled == bgmEnabled &&
+        _timerConfig.endAlarmEnabled == endAlarmEnabled) {
+      return;
+    }
+    final effectsWereAudible = _timerConfig.effectsAudible;
+    setState(() {
+      _timerConfig = _timerConfig.copyWith(
+        soundEnabled: soundEnabled,
+        bgmEnabled: bgmEnabled,
+        endAlarmEnabled: endAlarmEnabled,
+      );
+    });
+    if (effectsWereAudible && !_timerConfig.effectsAudible) {
+      _motivationVoiceGeneration++;
+      _motivationVoiceTimer?.cancel();
+      unawaited(_stopArrivalMotivationAudio());
+      unawaited(_timerAudioService.stopEffects());
+    }
+    _syncTimerAudioWithState();
+  }
+
   @override
   void didUpdateWidget(covariant TimerScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.config != widget.config) {
       _timerConfig = _normalizeMealTimerConfig(
         widget.config.copyWith(
+          soundEnabled: widget.sessionHandle == null
+              ? null
+              : _timerConfig.soundEnabled,
+          bgmEnabled: widget.sessionHandle == null
+              ? null
+              : _timerConfig.bgmEnabled,
+          endAlarmEnabled: widget.sessionHandle == null
+              ? null
+              : _timerConfig.endAlarmEnabled,
           rideMuted: _timerConfig.rideMuted,
           bgmYielded: _timerConfig.bgmYielded,
         ),
@@ -679,6 +734,7 @@ class _TimerScreenState extends State<TimerScreen>
   @override
   void dispose() {
     _isDisposing = true;
+    widget.sessionHandle?.owner.removeListener(_syncSessionAudioSettings);
     _bgmLifecycle.dispose();
     _arrivalPromptPending = false;
     _cancelArrivalPrompt();
@@ -743,7 +799,7 @@ class _TimerScreenState extends State<TimerScreen>
   }
 
   Future<void> _disposeMotivationAudioService() async {
-    await _motivationAudioService.stop();
+    await _stopArrivalMotivationAudio();
     if (_ownsMotivationAudioService) {
       await _motivationAudioService.dispose();
     }
@@ -764,7 +820,7 @@ class _TimerScreenState extends State<TimerScreen>
       _arrivalPromptPending = true;
       _motivationVoiceTimer?.cancel();
       _motivationCueController.completeActiveCue();
-      _arrivalAudioStopped = _stopArrivalMotivationAudio();
+      unawaited(_stopArrivalMotivationAudio());
       unawaited(_persistActiveSession());
     }
     _syncTimerAudioWithState();
@@ -868,14 +924,19 @@ class _TimerScreenState extends State<TimerScreen>
     _syncTimerEndAlarm();
   }
 
-  Future<void> _stopArrivalMotivationAudio() async {
-    await _motivationPlaybackOperation;
-    try {
-      await _motivationAudioService.stop();
-    } catch (error, stackTrace) {
-      debugPrint('Unable to stop arrival motivation audio: $error');
-      debugPrintStack(stackTrace: stackTrace);
-    }
+  Future<void> _stopArrivalMotivationAudio() {
+    final playback = _motivationPlaybackOperation;
+    final stopped = _arrivalAudioStopped.then((_) async {
+      // A voice may still be loading when the stop is requested.
+      await playback;
+      try {
+        await _motivationAudioService.stop();
+      } catch (error, stackTrace) {
+        debugPrint('Unable to stop arrival motivation audio: $error');
+        debugPrintStack(stackTrace: stackTrace);
+      }
+    });
+    return _arrivalAudioStopped = stopped;
   }
 
   void _maybeShowMotivationVideo() {
@@ -908,8 +969,12 @@ class _TimerScreenState extends State<TimerScreen>
       return;
     }
     _motivationVoiceTimer?.cancel();
-    _motivationVoiceTimer = Timer(motivationVoiceStartDelay, () {
-      if (!mounted) {
+    final generation = _motivationVoiceGeneration;
+    _motivationVoiceTimer = Timer(motivationVoiceStartDelay, () async {
+      await _arrivalAudioStopped;
+      if (!mounted ||
+          _isDisposing ||
+          generation != _motivationVoiceGeneration) {
         return;
       }
       _maybePlayMotivationVoice();
@@ -1008,8 +1073,9 @@ class _TimerScreenState extends State<TimerScreen>
       _timerConfig = _timerConfig.copyWith(rideMuted: muted);
     });
     if (muted) {
+      _motivationVoiceGeneration++;
       _motivationVoiceTimer?.cancel();
-      _arrivalAudioStopped = _stopArrivalMotivationAudio();
+      unawaited(_stopArrivalMotivationAudio());
       unawaited(_timerAudioService.stopEffects());
     } else {
       _bgmLifecycle.onExplicitUserResume();

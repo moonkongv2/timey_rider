@@ -13,6 +13,8 @@ class JaSettingsTexts implements SettingsTextSet {
   @override
   String get endAlarmEnabled => 'タイマー終了音';
   @override
+  String get activeTimerAudioHint => 'サウンド設定の変更は、使用中のタイマーにも適用されます。';
+  @override
   String get rideSound => '走行中の音';
   String get motivationVideoEnabled => '応援動画';
   String get motivationVideoCustomInterval => '動画間隔を自分で設定';

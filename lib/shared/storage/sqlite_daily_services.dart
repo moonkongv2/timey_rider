@@ -207,7 +207,7 @@ class SqliteActiveActivityTimerSessionStore
   }
 
   JsonMap _runtimeSettings(
-    JsonMap original,
+    SessionEnvelope active,
     JsonMap config,
     ActivityTimerConfig rideConfig,
   ) {
@@ -218,12 +218,16 @@ class SqliteActiveActivityTimerSessionStore
     for (final entry in config.entries) {
       if (sessionRuntimeSettingKeys.contains(entry.key)) {
         runtime[entry.key] = entry.value;
-      } else if (!sameJson(original[entry.key], entry.value)) {
+      } else if (!sameJson(active.config[entry.key], entry.value)) {
         throw const StorageConflict('Daily session configuration is immutable');
       }
     }
-    return runtime;
+    return usesCoordinatedAudio
+        ? preserveSessionAudio(active, runtime)
+        : runtime;
   }
+
+  bool get usesCoordinatedAudio => false;
 
   SessionEnvelope _encode(
     ActiveActivityTimerSession session, {
@@ -273,7 +277,7 @@ class SqliteActiveActivityTimerSessionStore
         'motivationState': {
           ...value.motivationState,
           'runtimeSettings': _runtimeSettings(
-            original.config,
+            original,
             value.config,
             session.config,
           ),
@@ -350,7 +354,7 @@ class SqliteActiveActivityTimerSessionStore
       throw const StorageConflict('Pending identity mismatch');
     }
     final runtime = _runtimeSettings(
-      active.config,
+      active,
       _encodeConfig(result.session.config),
       result.session.config,
     );

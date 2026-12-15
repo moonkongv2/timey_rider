@@ -262,6 +262,7 @@ abstract interface class SettingsTextSet {
   String get soundEnabled;
   String get bgmEnabled;
   String get endAlarmEnabled;
+  String get activeTimerAudioHint;
   String get rideSound;
   String get motivationVideoEnabled;
   String get motivationVideoCustomInterval;

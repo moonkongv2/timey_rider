@@ -54,12 +54,13 @@ class SharedAppController extends ChangeNotifier {
   bool _disposed = false;
   Future<void>? _initialization;
   Future<void>? _closing;
-  Future<void> _commands = Future.value();
+  Future<void>? _commands;
   Object? error;
   bool missingAvatar = false;
   bool hasSeenOnboarding = false;
   bool hasSeenMealtimeOnboarding = false;
   bool get isReady => _ready;
+  Future<void>? get pendingSettings => _commands;
   LocalStateDatabase get database => _database!;
   UnifiedAvatarImageService get avatars => _avatars!;
   VehiclePackPurchaseController get purchases => _purchases!;
@@ -141,11 +142,22 @@ class SharedAppController extends ChangeNotifier {
     _notify();
   });
   Future<T> _serialize<T>(Future<T> Function() operation) {
-    final next = _commands.then((_) async {
+    final next = (_commands ?? Future<void>.value()).then((_) async {
       if (_disposed) throw StateError('Shared owner disposed');
       return operation();
     });
-    _commands = next.then<void>((_) {}, onError: (Object _, StackTrace __) {});
+    late final Future<void> tail;
+    void finish() {
+      if (identical(_commands, tail)) _commands = null;
+    }
+
+    tail = next.then<void>(
+      (_) => finish(),
+      onError: (Object _, StackTrace __) {
+        finish();
+      },
+    );
+    _commands = tail;
     return next;
   }
 
@@ -229,6 +241,46 @@ class SharedAppController extends ChangeNotifier {
         error = failure;
         _notify();
         rethrow;
+      }
+    });
+  }
+
+  Future<void> saveModeAudioSetting(
+    AppMode mode,
+    String key,
+    bool value, {
+    required SessionKey? sessionKey,
+  }) {
+    if (_disposed) return Future.error(StateError('Shared owner disposed'));
+    // Ready screens enqueue before a subsequent navigation can read the tail.
+    if (!_ready) {
+      return initialize().then(
+        (_) => saveModeAudioSetting(mode, key, value, sessionKey: sessionKey),
+      );
+    }
+    return _serialize(() async {
+      var committed = false;
+      try {
+        await sessions.command(() async {
+          await database.shared.saveModeAudioSetting(
+            mode,
+            key,
+            value,
+            sessionKey: sessionKey,
+          );
+          _modeSettings[mode]![key] = value;
+          error = null;
+          committed = true;
+        }, refreshClock: true);
+      } catch (failure) {
+        // The coordinator already handles a failed session reload. A committed
+        // edit remains authoritative even when that reload fails.
+        if (!committed) {
+          error = failure;
+          rethrow;
+        }
+      } finally {
+        _notify();
       }
     });
   }

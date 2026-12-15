@@ -1362,6 +1362,470 @@ void main() {
     });
 
     testWidgets(
+      '${mode.name} merges audio atomically and rejects stale targets',
+      (t) async {
+        await auditWidget(t, () async {
+          await t.runAsync(() async {
+            final initial = mode == AppMode.daily
+                ? ActiveActivityTimerSession.encodeConfig(dailyConfig)
+                : ActiveMealTimerSession.encodeConfig(mealConfig);
+            initial.remove('bgmEnabled');
+            initial.remove('endAlarmEnabled');
+            final handle = await sessions.prepare(mode, initial);
+            final generation = handle.attach();
+            await sessions.begin(handle, generation);
+            clock = clock.add(const Duration(minutes: 1));
+            sessions.refreshFromClock();
+            final running = sessions.active!;
+            final seeded = running.toJson()
+              ..['phase'] = SessionPhase.paused.name
+              ..['pausedAt'] = clock.toIso8601String()
+              ..['totalPausedDurationMs'] = 10000
+              ..['motivationState'] = {
+                'shownMotivationMilestones': [1],
+                'lastMotivationVideoShownAtMs': 20000,
+                'motivationScheduleStartedAtMs': 1000,
+                'runtimeSettings': {'rideMuted': true, 'bgmYielded': true},
+              };
+            await sessions.command(() async {
+              await db.updateSession(
+                SessionEnvelope.fromJson(seeded),
+                expectedRevision: sessions.revision,
+              );
+            });
+            final staleDaily = handle.daily == null
+                ? null
+                : handle.dailySnapshot();
+            final staleMeal = handle.meal == null
+                ? null
+                : handle.mealSnapshot();
+            final defaultsBefore = app.modeConfig(mode);
+
+            Future<void> edit(String key, bool value) => app
+                .saveModeAudioSetting(mode, key, value, sessionKey: handle.key);
+            for (final stage in [
+              mode == AppMode.daily ? 'configDaily' : 'configMealtime',
+              'configSessionAudio',
+            ]) {
+              db.onTransactionStage = (writeStage) {
+                if (writeStage == stage) throw StateError('rollback $stage');
+              };
+              await expectLater(edit('soundEnabled', true), throwsStateError);
+              expect((await db.loadSession()).active!.toJson(), seeded);
+              expect(app.modeConfig(mode), defaultsBefore);
+            }
+            db.onTransactionStage = null;
+            // Simulate failure after the transaction returned but before reload.
+            sessions.failSettingsReload = true;
+            await edit('soundEnabled', true);
+            await app.pendingSettings;
+            expect(app.modeConfig(mode)['soundEnabled'], isTrue);
+            final committed = sessions.active!;
+            expect(
+              committed.effectiveConfig,
+              containsPair('soundEnabled', true),
+            );
+            expect(
+              committed.effectiveConfig,
+              containsPair('bgmEnabled', false),
+            );
+            expect(
+              committed.effectiveConfig,
+              containsPair('endAlarmEnabled', false),
+            );
+            expect(committed.key, running.key);
+            expect(committed.config, running.config);
+            expect(committed.startedAt, running.startedAt);
+            expect(committed.phase, SessionPhase.paused);
+            expect(committed.pausedAt, clock);
+            expect(committed.totalPausedDurationMs, 10000);
+            expect(
+              committed.motivationState,
+              containsPair('shownMotivationMilestones', [1]),
+            );
+            expect(committed.effectiveConfig, containsPair('rideMuted', true));
+            expect(committed.effectiveConfig, containsPair('bgmYielded', true));
+
+            if (staleDaily != null) {
+              await CoordinatedDailyStore(sessions).save(staleDaily);
+            } else {
+              await CoordinatedMealStore(sessions).save(staleMeal!);
+            }
+            final afterStaleSave = sessions.active!;
+            expect(afterStaleSave.effectiveConfig, committed.effectiveConfig);
+            JsonMap withoutRuntime(SessionEnvelope envelope) {
+              final json = envelope.toJson();
+              (json['motivationState'] as JsonMap).remove('runtimeSettings');
+              return json;
+            }
+
+            expect(withoutRuntime(afterStaleSave), withoutRuntime(committed));
+            final other = mode == AppMode.daily
+                ? AppMode.mealtime
+                : AppMode.daily;
+            await app.saveModeAudioSetting(
+              other,
+              'endAlarmEnabled',
+              true,
+              sessionKey: handle.key,
+            );
+            expect(sessions.active!.toJson(), afterStaleSave.toJson());
+            final replacement = await sessions.prepare(
+              mode,
+              initial,
+              replacing: handle.key,
+              expectedRevision: sessions.revision,
+            );
+            handle.detach(generation);
+            await edit('endAlarmEnabled', true);
+            expect(sessions.active!.key, replacement.key);
+            expect(
+              sessions.active!.effectiveConfig['endAlarmEnabled'],
+              isFalse,
+            );
+            expect(app.modeConfig(mode)['endAlarmEnabled'], isTrue);
+          });
+        });
+      },
+    );
+
+    testWidgets('${mode.name} orders the settings commit and arrival commit', (
+      t,
+    ) async {
+      await auditWidget(t, () async {
+        for (final settingsFirst in [true, false]) {
+          for (final enabled in [true, false]) {
+            final handle = await running(t, mode, sound: !enabled);
+            final duration =
+                handle.daily?.config.duration ?? handle.meal!.config.duration;
+            final initialStarts = alarm.starts;
+            final staleDaily = handle.daily == null
+                ? null
+                : handle.dailySnapshot();
+            final staleMeal = handle.meal == null
+                ? null
+                : handle.mealSnapshot();
+            await t.runAsync(() async {
+              final beforeArrival = Completer<void>();
+              if (settingsFirst) {
+                // Expire after the settings command entered the session queue
+                // but while its transaction is still open.
+                db.onTransactionStage = (stage) {
+                  if (stage == 'configSessionAudio') {
+                    clock = clock.add(duration);
+                    sessions.refreshFromClock();
+                    beforeArrival.complete();
+                  }
+                };
+              } else {
+                clock = clock.add(duration);
+                sessions.refreshFromClock();
+                beforeArrival.complete();
+              }
+              await app.saveModeAudioSetting(
+                mode,
+                'endAlarmEnabled',
+                enabled,
+                sessionKey: handle.key,
+              );
+              await beforeArrival.future;
+              await sessions.pendingCommands;
+              db.onTransactionStage = null;
+              expect(sessions.active!.phase, SessionPhase.arrived);
+              if (staleDaily != null) {
+                await CoordinatedDailyStore(sessions).save(staleDaily);
+              } else {
+                await CoordinatedMealStore(sessions).save(staleMeal!);
+              }
+              expect(sessions.active!.phase, SessionPhase.arrived);
+            });
+            await drain(t);
+            final plays = settingsFirst ? enabled : !enabled;
+            expect(alarm.starts - initialStarts, plays ? 1 : 0);
+            await t.runAsync(() async {
+              await sessions.acknowledgeAlarm(expectedKey: handle.key);
+              expect(sessions.active!.alarmAcknowledged, isTrue);
+              await app.saveModeAudioSetting(
+                mode,
+                'endAlarmEnabled',
+                !enabled,
+                sessionKey: handle.key,
+              );
+              expect(sessions.active!.alarmAcknowledged, isTrue);
+            });
+            await drain(t);
+            expect(alarm.starts - initialStarts, plays ? 1 : 0);
+            await t.runAsync(() => sessions.cancel(handle.key));
+            await drain(t);
+          }
+        }
+      });
+    });
+
+    testWidgets(
+      '${mode.name} keeps completion and rewards after editing audio',
+      (t) async {
+        await auditWidget(t, () async {
+          final h = await running(t, mode);
+          await t.runAsync(() async {
+            final store = mode == AppMode.daily ? db.daily : db.mealtime;
+            final progressBefore = (await store.load()).payload['progress'];
+            final dailySnapshot = h.daily == null ? null : h.dailySnapshot();
+            final mealSnapshot = h.meal == null ? null : h.mealSnapshot();
+            await app.saveModeAudioSetting(
+              mode,
+              'soundEnabled',
+              true,
+              sessionKey: h.key,
+            );
+            expect((await store.load()).payload['progress'], progressBefore);
+            expect(await store.outcome(h.key.sessionId), isNull);
+            expect(sessions.active!.pendingResult, isNull);
+            clock = clock.add(
+              h.daily?.config.duration ?? h.meal!.config.duration,
+            );
+            sessions.refreshFromClock();
+            await sessions.pendingCommands;
+
+            if (dailySnapshot != null) {
+              final results = CoordinatedDailyStore(sessions);
+              final result = h.daily!.complete().copyWith(
+                sessionId: h.key.sessionId,
+              );
+              await results.savePendingResult(
+                PendingActivityResult(session: dailySnapshot, result: result),
+              );
+              final pending = sessions.active!;
+              await app.saveModeAudioSetting(
+                mode,
+                'soundEnabled',
+                false,
+                sessionKey: h.key,
+              );
+              expect(sessions.active!.toJson(), pending.toJson());
+              final confirmed = result.copyWith(receiveSticker: true);
+              await results.savePendingResult(
+                PendingActivityResult(
+                  session: dailySnapshot,
+                  result: confirmed,
+                ),
+              );
+              final awarded = await app.dailyProgress.recordActivityResult(
+                confirmed,
+                vehicleId: dailySnapshot.config.vehicleId,
+              );
+              expect(awarded.entry.id, h.key.sessionId);
+              expect(awarded.entry.actualDuration, confirmed.actualDuration);
+              expect(awarded.entry.startedAt, confirmed.startedAt);
+              expect(awarded.awardedRewards, hasLength(1));
+              await app.dailyProgress.recordActivityResult(
+                confirmed,
+                vehicleId: dailySnapshot.config.vehicleId,
+              );
+              expect(
+                (await app.dailyProgress.loadSnapshot()).history,
+                hasLength(1),
+              );
+            } else {
+              final result = h.meal!.complete().copyWith(
+                sessionId: h.key.sessionId,
+              );
+              await CoordinatedMealStore(
+                sessions,
+              ).save(mealSnapshot!.copyWith(pendingCompletion: result));
+              final pending = sessions.active!;
+              await app.saveModeAudioSetting(
+                mode,
+                'soundEnabled',
+                false,
+                sessionKey: h.key,
+              );
+              expect(sessions.active!.toJson(), pending.toJson());
+              final awarded = await app.mealProgress.recordMealResult(
+                result,
+                vehicleId: mealSnapshot.config.vehicleId,
+              );
+              expect(awarded.entry.id, h.key.sessionId);
+              expect(awarded.entry.actualDuration, result.actualDuration);
+              expect(awarded.entry.startedAt, result.startedAt);
+              expect(awarded.entry.rewardIds, hasLength(1));
+              await app.mealProgress.recordMealResult(
+                result,
+                vehicleId: mealSnapshot.config.vehicleId,
+              );
+              expect(
+                (await app.mealProgress.loadSnapshot()).history,
+                hasLength(1),
+              );
+            }
+            final saved = (await store.outcome(h.key.sessionId))!;
+            expect(saved.presentationConfig['soundEnabled'], isTrue);
+            expect(sessions.active, isNull);
+            expect(app.modeConfig(mode)['soundEnabled'], isFalse);
+          });
+        });
+      },
+    );
+
+    testWidgets('${mode.name} applies audio settings to the existing timer', (
+      t,
+    ) async {
+      await auditWidget(t, () async {
+        final handle = await running(t, mode);
+        final before = app.sessions.active!;
+        await t.tap(find.byKey(ValueKey('selectMode_${mode.name}')));
+        await drain(t);
+        final settings = find.byKey(const ValueKey('modeSettingsButton'));
+        final hint = find.byKey(const ValueKey('activeTimerAudioHint'));
+        final back = find.byType(BackButton);
+        final bgm = find.byKey(const ValueKey('bgmEnabledSetting'));
+        final effects = find.byKey(const ValueKey('soundEnabledSetting'));
+        final endAlarm = find.byKey(const ValueKey('endAlarmEnabledSetting'));
+        final sound = find.byKey(const ValueKey('timerSoundToggleButton'));
+        final home = find.byKey(const ValueKey('timerHomeButton'));
+        final resume = find.byKey(const ValueKey('activeTimerResumeButton'));
+
+        Future<void> openSettings() async {
+          await t.tap(settings);
+          await drain(t);
+          expect(hint, findsOneWidget);
+        }
+
+        Future<void> openTimer() async {
+          await t.tap(back);
+          await t.pumpAndSettle();
+          await t.ensureVisible(resume);
+          await t.tap(resume);
+          await drain(t);
+          expect(home, findsOneWidget);
+        }
+
+        await openSettings();
+        await t.ensureVisible(bgm);
+        // Fire consecutive toggles without waiting for either transaction.
+        t.widget<SwitchListTile>(bgm).onChanged!(true);
+        t.widget<SwitchListTile>(effects).onChanged!(true);
+        t.widget<SwitchListTile>(effects).onChanged!(false);
+        await openTimer();
+        expect(app.sessions.handle, same(handle));
+        expect(app.sessions.active!.startedAt, before.startedAt);
+        expect(app.sessions.active!.effectiveConfig['soundEnabled'], isFalse);
+        expect(alarm.bgmPlaying, isTrue);
+        expect(
+          find.descendant(
+            of: sound,
+            matching: find.byIcon(Icons.volume_up_rounded),
+          ),
+          findsOneWidget,
+        );
+
+        final start = Completer<void>();
+        final stop = Completer<void>();
+        alarm.holdBgmStart = start.future;
+        alarm.holdBgmStop = stop.future;
+        void setBgm(bool value) {
+          unawaited(
+            app.saveModeAudioSetting(
+              mode,
+              'bgmEnabled',
+              value,
+              sessionKey: handle.key,
+            ),
+          );
+        }
+
+        try {
+          setBgm(false);
+          await settleShared(t, () => alarm.waitingForBgmStop);
+          final startsBeforeRelease = alarm.bgmStarts;
+          setBgm(true);
+          await settleShared(
+            t,
+            () => app.sessions.active!.effectiveConfig['bgmEnabled'] == true,
+          );
+          expect(alarm.bgmStarts, startsBeforeRelease);
+          stop.complete();
+          await settleShared(t, () => alarm.waitingForBgmStart);
+          setBgm(false);
+          await settleShared(
+            t,
+            () => app.sessions.active!.effectiveConfig['bgmEnabled'] == false,
+          );
+          expect(alarm.bgmPlaying, isFalse);
+        } finally {
+          if (!stop.isCompleted) stop.complete();
+          start.complete();
+        }
+        await drain(t);
+        expect(alarm.bgmPlaying, isFalse);
+        expect(
+          find.descendant(
+            of: sound,
+            matching: find.byIcon(Icons.volume_off_rounded),
+          ),
+          findsOneWidget,
+        );
+
+        await t.tap(home);
+        await drain(t);
+        await openSettings();
+        await t.ensureVisible(endAlarm);
+        t.widget<SwitchListTile>(endAlarm).onChanged!(true);
+        await openTimer();
+        expect(alarm.bgmPlaying, isFalse);
+        expect(alarm.starts, 0);
+        await t.tap(sound);
+        await settleShared(
+          t,
+          () => app.sessions.active!.effectiveConfig['rideMuted'] == true,
+        );
+        await t.tap(home);
+        await drain(t);
+        await openSettings();
+        await t.ensureVisible(effects);
+        t.widget<SwitchListTile>(effects).onChanged!(true);
+        t.widget<SwitchListTile>(endAlarm).onChanged!(false);
+        await openTimer();
+        expect(app.sessions.active!.effectiveConfig['rideMuted'], isTrue);
+        expect(app.sessions.active!.effectiveConfig['soundEnabled'], isTrue);
+        expect(
+          app.sessions.active!.effectiveConfig['endAlarmEnabled'],
+          isFalse,
+        );
+        await t.tap(sound);
+        await settleShared(
+          t,
+          () => app.sessions.active!.effectiveConfig['rideMuted'] == false,
+        );
+        expect(app.sessions.handle, same(handle));
+        expect(alarm.bgmPlaying, isFalse);
+
+        await t.tap(home);
+        await drain(t);
+        await openSettings();
+        await t.ensureVisible(endAlarm);
+        t.widget<SwitchListTile>(endAlarm).onChanged!(true);
+        await settleShared(
+          t,
+          () => app.sessions.active!.effectiveConfig['endAlarmEnabled'] == true,
+        );
+        clock = clock.add(
+          handle.daily?.config.duration ?? handle.meal!.config.duration,
+        );
+        sessions.refreshFromClock();
+        await settleShared(t, () => alarm.starts == 1);
+        expect(hint, findsNothing);
+        t.widget<SwitchListTile>(endAlarm).onChanged!(false);
+        await settleShared(
+          t,
+          () => app.modeConfig(mode)['endAlarmEnabled'] == false,
+        );
+        expect(app.sessions.active!.effectiveConfig['endAlarmEnabled'], isTrue);
+        expect(alarm.starts, 1);
+      });
+    });
+
+    testWidgets(
       'CD-07 ${mode.name} saves the ride mute without editing defaults',
       (t) async {
         await auditWidget(t, () async {
@@ -2023,6 +2487,10 @@ void main() {
       );
       expect(app.sessions.handle, same(h));
       expect(client.streamReads, 1);
+      expect(
+        find.byKey(const ValueKey('activeTimerAudioHint')),
+        mode == AppMode.daily ? findsOneWidget : findsNothing,
+      );
       await t.tap(find.byType(BackButton));
       await drain(t);
       expect(find.byKey(const ValueKey('modeSelectionScreen')), findsOneWidget);
@@ -2779,6 +3247,43 @@ class _AuditAlarmAudio extends NoopTimerAudioService {
   bool failStop = false;
   int starts = 0;
   int stops = 0;
+  bool bgmPlaying = false;
+  bool waitingForBgmStart = false;
+  bool waitingForBgmStop = false;
+  int bgmStarts = 0;
+  Future<void>? holdBgmStart;
+  Future<void>? holdBgmStop;
+
+  @override
+  Future<void> startOrResumeBgm() async {
+    bgmStarts++;
+    final gate = holdBgmStart;
+    holdBgmStart = null;
+    if (gate != null) {
+      waitingForBgmStart = true;
+      await gate;
+      waitingForBgmStart = false;
+    }
+    bgmPlaying = true;
+  }
+
+  @override
+  Future<void> pauseBgm() => stopBgm();
+
+  @override
+  Future<void> stopBgm() async {
+    final gate = holdBgmStop;
+    holdBgmStop = null;
+    if (gate != null) {
+      waitingForBgmStop = true;
+      await gate;
+      waitingForBgmStop = false;
+    }
+    bgmPlaying = false;
+  }
+
+  @override
+  Future<void> stopAll() => stopBgm();
 
   @override
   Future<void> startTimerEndAlarm() async {
@@ -2804,6 +3309,21 @@ class _ExitTestCoordinator extends ActiveSessionCoordinator {
   int failedWrites = 0;
   int viewWriteRequests = 0;
   Object? writeFailure;
+  bool failSettingsReload = false;
+
+  @override
+  Future<T> command<T>(
+    Future<T> Function() operation, {
+    bool refreshClock = false,
+  }) => super.command(() async {
+    final value = await operation();
+    if (refreshClock && failSettingsReload) {
+      failSettingsReload = false;
+      throw StateError('injected failure before settings reload');
+    }
+    return value;
+  }, refreshClock: refreshClock);
+
   Future<T> _held<T>(Future<T> Function() operation) async {
     final gate = holdWrite;
     if (gate != null) {

@@ -13,6 +13,9 @@ class EnSettingsTexts implements SettingsTextSet {
   @override
   String get endAlarmEnabled => 'Timer end alarm';
   @override
+  String get activeTimerAudioHint =>
+      'Sound changes also apply to your current timer.';
+  @override
   String get rideSound => 'Ride audio';
   String get motivationVideoEnabled => 'Motivation videos';
   String get motivationVideoCustomInterval => 'Use custom video interval';

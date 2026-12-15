@@ -289,6 +289,12 @@ class LocalStateDatabase {
   });
 
   Future<void> setRideMuted(SessionKey key, bool muted) =>
+      _setRideAudioFlag(key, 'rideMuted', muted);
+
+  Future<void> setBgmYielded(SessionKey key, bool yielded) =>
+      _setRideAudioFlag(key, 'bgmYielded', yielded);
+
+  Future<void> _setRideAudioFlag(SessionKey key, String field, bool value) =>
       _database.transaction((txn) async {
         final row = await _read(txn, 'session');
         final session = _active(row);
@@ -297,12 +303,13 @@ class LocalStateDatabase {
           final motivation = active['motivationState'] as JsonMap;
           motivation['runtimeSettings'] = {
             ...?motivation['runtimeSettings'] as JsonMap?,
-            'rideMuted': muted,
+            field: value,
           };
           await _write(txn, 'session', row, {'active': active});
           return;
         }
 
+        if (field != 'rideMuted') return;
         final outcome = await _outcome(txn, key);
         if (outcome?.status != OutcomeStatus.completed ||
             outcome!.acknowledgedAt != null) {
@@ -316,7 +323,7 @@ class LocalStateDatabase {
               ...result,
               'audioSettings': {
                 ...?result['audioSettings'] as JsonMap?,
-                'rideMuted': muted,
+                field: value,
               },
             }),
           },
@@ -342,6 +349,11 @@ class LocalStateDatabase {
     if (current.pendingResult?['confirmed'] == true &&
         !sameJson(current.pendingResult, session.pendingResult)) {
       throw const StorageConflict('Confirmed completion intent is immutable');
+    }
+    // A timer view can have captured a running snapshot before the queued
+    // arrival committed. Keep the arrival boundary for later settings edits.
+    if (current.phase == SessionPhase.arrived && session.acceptsAudioSettings) {
+      return;
     }
     if (sameJson(current.toJson(), session.toJson())) return;
     await _write(txn, 'session', row, {'active': session.toJson()});
@@ -698,12 +710,60 @@ class SharedStateStore {
   Future<void> saveMealtimeConfig(JsonMap config, {JsonMap? profileChanges}) =>
       _saveModeConfig(AppMode.mealtime, config, profileChanges);
 
+  Future<void> saveModeAudioSetting(
+    AppMode mode,
+    String key,
+    bool value, {
+    required SessionKey? sessionKey,
+  }) => _saveModeConfig(
+    mode,
+    {},
+    null,
+    audioEdit: (key: key, value: value, sessionKey: sessionKey),
+  );
+
   Future<void> _saveModeConfig(
     AppMode mode,
     JsonMap config,
-    JsonMap? profileChanges,
-  ) => _owner._database.transaction((txn) async {
+    JsonMap? profileChanges, {
+    ({String key, bool value, SessionKey? sessionKey})? audioEdit,
+  }) => _owner._database.transaction((txn) async {
     final row = await _owner._read(txn, mode.name);
+    if (audioEdit != null) {
+      final (:key, :value, :sessionKey) = audioEdit;
+      if (!modeAudioSettingKeys.contains(key)) {
+        throw ArgumentError.value(key, 'key');
+      }
+      (row.payload['settings'] as JsonMap)[key] = value;
+      await _owner._write(txn, mode.name, row, row.payload);
+      _owner.onTransactionStage?.call(
+        mode == AppMode.daily ? 'configDaily' : 'configMealtime',
+      );
+      if (sessionKey == null || sessionKey.mode != mode) return;
+      final sessionRow = await _owner._read(txn, 'session');
+      final active = _owner._active(sessionRow);
+      if (active == null ||
+          active.key != sessionKey ||
+          !active.acceptsAudioSettings) {
+        return;
+      }
+      final json = active.toJson();
+      final motivation = json['motivationState'] as JsonMap;
+      final runtime = (motivation['runtimeSettings'] as JsonMap?) ?? {};
+      final effective = active.effectiveConfig;
+      motivation['runtimeSettings'] = {
+        ...runtime,
+        if (key == 'soundEnabled')
+          for (final independent in independentAudioSettingKeys)
+            if (!active.config.containsKey(independent) &&
+                !runtime.containsKey(independent))
+              independent: effective[independent],
+        key: value,
+      };
+      await _owner._write(txn, 'session', sessionRow, {'active': json});
+      _owner.onTransactionStage?.call('configSessionAudio');
+      return;
+    }
     final shared = await _owner._read(txn, 'shared');
     row.payload['settings'] = {
       for (final e in config.entries)

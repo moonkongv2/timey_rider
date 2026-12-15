@@ -6,11 +6,8 @@ import '../../app_mode.dart';
 typedef JsonMap = Map<String, Object?>;
 
 const independentAudioSettingKeys = {'bgmEnabled', 'endAlarmEnabled'};
-const resultAudioSettingKeys = {
-  'soundEnabled',
-  ...independentAudioSettingKeys,
-  'rideMuted',
-};
+const modeAudioSettingKeys = {'soundEnabled', ...independentAudioSettingKeys};
+const resultAudioSettingKeys = {...modeAudioSettingKeys, 'rideMuted'};
 
 JsonMap withInheritedAudioSettings(JsonMap config) => {
   ...config,
@@ -29,6 +26,19 @@ const sessionRuntimeSettingKeys = {
   'motivationVideoIntervalMs',
   'keepScreenAwake',
 };
+
+/// The coordinated settings and ride audio commands own these fields.
+JsonMap preserveSessionAudio(SessionEnvelope current, JsonMap snapshot) {
+  final runtime = current.motivationState['runtimeSettings'] as JsonMap?;
+  const keys = {...resultAudioSettingKeys, 'bgmYielded'};
+  return {
+    for (final entry in snapshot.entries)
+      if (!keys.contains(entry.key)) entry.key: entry.value,
+    if (runtime != null)
+      for (final entry in runtime.entries)
+        if (keys.contains(entry.key)) entry.key: entry.value,
+  };
+}
 
 JsonMap copyJson(JsonMap value) =>
     Map<String, Object?>.from(jsonDecode(jsonEncode(value)) as Map);
@@ -112,6 +122,10 @@ class SessionEnvelope {
   final JsonMap motivationState;
   final bool alarmAcknowledged;
   final JsonMap? pendingResult;
+
+  bool get acceptsAudioSettings =>
+      pendingResult == null &&
+      (phase == SessionPhase.running || phase == SessionPhase.paused);
 
   JsonMap get effectiveConfig {
     final runtime = motivationState['runtimeSettings'] as JsonMap? ?? {};

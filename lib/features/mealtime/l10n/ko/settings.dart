@@ -13,6 +13,8 @@ class SettingsTexts implements SettingsTextSet {
   @override
   String get endAlarmEnabled => '타이머 종료음';
   @override
+  String get activeTimerAudioHint => '변경한 소리 설정은 진행 중인 타이머에도 적용돼요.';
+  @override
   String get rideSound => '주행 소리';
   String get motivationVideoEnabled => '동기부여 영상 사용';
   String get motivationVideoCustomInterval => '영상 간격 직접 설정';

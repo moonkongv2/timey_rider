@@ -13,6 +13,7 @@ class ActiveMealTimerSessionStore {
     : _database = database;
   final LocalStateDatabase? _database;
   final UnifiedAvatarImageService? avatarImages;
+  bool get usesCoordinatedAudio => false;
   LocalStateDatabase get database =>
       _database ?? (throw StateError('Inject the unified database'));
   SessionKey? _observedKey;
@@ -66,7 +67,9 @@ class ActiveMealTimerSessionStore {
         totalPausedDurationMs: encoded.totalPausedDurationMs,
         motivationState: {
           ...encoded.motivationState,
-          'runtimeSettings': runtime,
+          'runtimeSettings': usesCoordinatedAudio
+              ? preserveSessionAudio(original, runtime)
+              : runtime,
         },
         alarmAcknowledged:
             encoded.alarmAcknowledged || original.alarmAcknowledged,

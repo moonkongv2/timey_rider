@@ -13,6 +13,9 @@ class PtBrSettingsTexts implements SettingsTextSet {
   @override
   String get endAlarmEnabled => 'Alarme de fim do timer';
   @override
+  String get activeTimerAudioHint =>
+      'As alterações de som também valem para o timer em andamento.';
+  @override
   String get rideSound => 'Som do percurso';
   String get motivationVideoEnabled => 'Vídeos de incentivo';
   String get motivationVideoCustomInterval =>

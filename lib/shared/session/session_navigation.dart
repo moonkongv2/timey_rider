@@ -54,6 +54,11 @@ Future<bool> startUnifiedTimer(
   Future<void> Function()? onReserved,
 }) async {
   final app = SharedAppScope.of(context);
+  final pendingSettings = app.pendingSettings;
+  if (pendingSettings != null) {
+    await pendingSettings;
+    if (!context.mounted) return false;
+  }
   if (app.purchases.state.status ==
       VehiclePackPurchaseStatus.purchaseInProgress) {
     return false;
@@ -111,9 +116,16 @@ Future<bool> startUnifiedTimer(
   }
   final UnifiedSessionHandle handle;
   try {
+    // A settings edit may have been queued while the dialog was open.
+    final pendingSettings = app.pendingSettings;
+    if (pendingSettings != null) {
+      await pendingSettings;
+      if (!context.mounted) return false;
+    }
+    final defaults = app.modeConfig(mode);
     handle = await owner.prepare(
       mode,
-      config,
+      {...config, for (final key in modeAudioSettingKeys) key: defaults[key]},
       replacing: replacing,
       expectedRevision: revision,
     );
@@ -161,7 +173,12 @@ Future<void> _openTimer(
     final baseline = previousConfig;
     // Compare consecutive edits even when their writes are still queued.
     previousConfig = next;
-    unawaited(app.saveModeConfig(key.mode, next, baseline: baseline));
+    unawaited(
+      app.saveModeConfig(key.mode, {
+        ...next,
+        for (final key in modeAudioSettingKeys) key: baseline[key],
+      }, baseline: baseline),
+    );
   }
 
   late final Widget screen;
@@ -219,6 +236,11 @@ Future<void> reviewUnifiedSession(
       (!onlyIfActive || owner.active?.key == key);
   if (!isCurrent()) return;
   try {
+    final pendingSettings = app.pendingSettings;
+    if (pendingSettings != null) {
+      await pendingSettings;
+      if (!isCurrent()) return;
+    }
     if (owner.active?.key == key && owner.active!.pendingResult == null) {
       if (owner.active?.phase == SessionPhase.arrived) {
         await owner.acknowledgeAlarm(expectedKey: key);

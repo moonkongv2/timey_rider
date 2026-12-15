@@ -68,6 +68,8 @@ class CoordinatedDailyStore extends SqliteActiveActivityTimerSessionStore {
   final ActiveSessionCoordinator owner;
   final UnifiedSessionHandle? handle;
   final int? generation;
+  @override
+  bool get usesCoordinatedAudio => true;
   Future<T> _write<T>(Future<T> Function() operation) => handle == null
       ? owner.command(operation)
       : owner.fromView(handle!, generation!, operation);
@@ -111,6 +113,8 @@ class CoordinatedMealStore extends ActiveMealTimerSessionStore {
   final ActiveSessionCoordinator owner;
   final UnifiedSessionHandle? handle;
   final int? generation;
+  @override
+  bool get usesCoordinatedAudio => true;
   Future<T> _write<T>(Future<T> Function() operation) => handle == null
       ? owner.command(operation)
       : owner.fromView(handle!, generation!, operation);

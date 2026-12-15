@@ -55,7 +55,10 @@ class ActiveSessionCoordinator extends ChangeNotifier {
   bool get pending => active?.pendingResult != null;
   Future<void> get pendingCommands => _commands;
 
-  Future<T> command<T>(Future<T> Function() operation) {
+  Future<T> command<T>(
+    Future<T> Function() operation, {
+    bool refreshClock = false,
+  }) {
     if (_closingRequested) {
       return Future.error(StateError('Session owner closing'));
     }
@@ -65,6 +68,7 @@ class ActiveSessionCoordinator extends ChangeNotifier {
         final result = await operation();
         error = null;
         await _reload();
+        if (refreshClock) refreshFromClock();
         return result;
       } catch (failure) {
         error = failure;
@@ -485,6 +489,11 @@ class UnifiedSessionHandle {
           await owner.database.setRideMuted(key, muted);
         }
       });
+
+  Future<void> setBgmYielded(int generation, bool yielded) {
+    if (!isCurrentView(generation)) return Future.value();
+    return owner.command(() => owner.database.setBgmYielded(key, yielded));
+  }
 
   int attach() {
     _visible = true;

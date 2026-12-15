@@ -13,6 +13,9 @@ class EsSettingsTexts implements SettingsTextSet {
   @override
   String get endAlarmEnabled => 'Alarma de fin del temporizador';
   @override
+  String get activeTimerAudioHint =>
+      'Los cambios de sonido también se aplican al temporizador en curso.';
+  @override
   String get rideSound => 'Sonido del recorrido';
   String get motivationVideoEnabled => 'Vídeos de ánimo';
   String get motivationVideoCustomInterval => 'Usar intervalo personalizado';
