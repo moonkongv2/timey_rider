@@ -238,7 +238,7 @@ class TimerBgmLifecycleCoordinator {
   bool get _markerMayBeAudible =>
       _pendingMarkerSounds > 0 ||
       (_sinceMarkerPlayback.isRunning &&
-          // Android SoundPool has no completion event. The bundled cue is 2.52s.
+          // The start future ends before the bundled 2.52s marker finishes.
           _sinceMarkerPlayback.elapsed < const Duration(seconds: 3));
 
   void markStopped() {
@@ -511,7 +511,7 @@ class TimerBgmLifecycleCoordinator {
 
   bool _canDeactivateNow(int activationId) {
     if (_disposed || _pendingBgmStart != null) return false;
-    if (_pendingMarkerSounds > 0 ||
+    if (_markerMayBeAudible ||
         activationId != _latestActivationId ||
         activationId < monitor.latestActivationRequest) {
       return false;

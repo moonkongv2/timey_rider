@@ -120,6 +120,8 @@ void main() {
     'allocated only',
     'voice or alarm',
     'marker',
+    'audible marker',
+    'marker after scheduling',
     'new success',
     'new failure',
     'disposed',
@@ -127,6 +129,10 @@ void main() {
     test(
       'queued stale activation rechecks ownership before cleanup: $race',
       () async {
+        if (race == 'audible marker') {
+          coordinator.trackMarkerPlayback(Future<void>.value());
+          await pumpEventQueue();
+        }
         monitor.holdReactivations = true;
         coordinator.sync();
         await pumpEventQueue();
@@ -140,6 +146,14 @@ void main() {
         await pumpEventQueue();
         initial.completer.complete(true);
         await pumpEventQueue();
+        if (race == 'audible marker') {
+          expect(compensation, isEmpty);
+          expect(
+            monitor.calls.where((c) => c.startsWith('deactivateAudioSession')),
+            isEmpty,
+          );
+          return;
+        }
         expect(compensation, hasLength(1));
         final marker = Completer<void>();
         switch (race) {
@@ -147,6 +161,9 @@ void main() {
             monitor.nextActivationId();
           case 'voice or alarm':
             independentAudio = true;
+          case 'marker after scheduling':
+            coordinator.trackMarkerPlayback(Future<void>.value());
+            await pumpEventQueue();
           case 'marker':
             coordinator.trackMarkerPlayback(marker.future);
           case 'new success':
@@ -191,6 +208,7 @@ void main() {
     activation.complete(true);
     await pumpEventQueue();
     expect(commands, ['play', 'pause']);
+    expect(compensation, isEmpty);
     expect(monitor.deactivatedIds, isEmpty);
   });
 }
