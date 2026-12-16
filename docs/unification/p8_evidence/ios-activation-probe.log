@@ -1,0 +1,16 @@
+00:00 +0: loading /private/tmp/timey-p8-e754-run/p8_activation_probe_test.dart
+00:00 +0: failed mixed session activation must not dispatch native resume
+00:00 +0 -1: failed mixed session activation must not dispatch native resume [E]
+  Expected: empty
+    Actual: WhereIterable<MethodCall>:[
+              MethodCall:MethodCall(resume, {playerId: fcebd882-82d7-414c-88b1-ed13a8720ded})
+            ]
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  p8_activation_probe_test.dart 104:5                 main.<fn>
+  
+00:00 +0 -1: Some tests failed.
+
+Failing tests:
+  /private/tmp/timey-p8-e754-run/p8_activation_probe_test.dart: failed mixed session activation must not dispatch native resume

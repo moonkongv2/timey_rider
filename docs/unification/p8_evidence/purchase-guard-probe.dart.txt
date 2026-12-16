@@ -1,0 +1,46 @@
+import 'dart:async';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:timey_rider/services/iap_purchase_client.dart';
+import 'package:timey_rider/models/purchase_entitlement.dart';
+import 'package:timey_rider/services/local_purchase_entitlement_store.dart';
+import 'package:timey_rider/services/vehicle_pack_purchase_controller.dart';
+import 'test/support/shared_app_test_fakes.dart';
+import 'test/support/progress_preferences_store.dart';
+
+class _Store implements PurchaseEntitlementStore {
+  bool failLoad = false;
+  int saves = 0;
+  PurchaseEntitlement value = const PurchaseEntitlement.locked();
+  @override
+  Future<PurchaseEntitlement> load() async {
+    if (failLoad) throw StateError('cache unavailable');
+    return value;
+  }
+
+  @override
+  Future<void> save(PurchaseEntitlement entitlement) async {
+    saves++;
+    value = entitlement;
+  }
+}
+
+
+void main() {
+  for (final terminal in [IapPurchaseStatus.canceled, IapPurchaseStatus.error]) {
+    test('a previous unrelated $terminal before the first keyed pending leaves the current buy guarded', () async {
+      final client = SharedTestPurchaseClient();
+      final controller = VehiclePackPurchaseController(purchaseClient:client, entitlementStore:_Store());
+      addTearDown(() async { controller.dispose(); await client.close(); });
+      await controller.loadCachedEntitlement();
+      expect(await controller.buyVehiclePack(product:sharedTestProduct()),isTrue);
+      expect(controller.hasUnresolvedPurchase,isTrue);
+      client.emit(sharedTestPurchase(status:terminal,storeTransactionId:'previous-unseen-id',purchaseId:'previous-order',needsAck:false));
+      await pumpEventQueue();
+      await controller.pendingUpdates;
+      final guarded = controller.hasUnresolvedPurchase;
+      final second = await controller.buyVehiclePack(product:sharedTestProduct());
+      print('P8 guard=$guarded secondStarted=$second nativeBuys=${client.buys}');
+      expect([guarded,second,client.buys],[true,false,1]);
+    });
+  }
+}

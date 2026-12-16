@@ -1,0 +1,29 @@
+{"protocolVersion":"0.1.1","runnerVersion":null,"pid":63009,"type":"start","time":0}
+{"suite":{"id":0,"platform":"vm","path":"/private/tmp/timey-p8-e754-run/integration_test/p6d_layout_test.dart"},"type":"suite","time":0}
+{"test":{"id":1,"name":"loading /private/tmp/timey-p8-e754-run/integration_test/p6d_layout_test.dart","suiteID":0,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":0}
+{"count":1,"time":2,"type":"allSuites"}
+Running Xcode build...                                          
+Xcode build done.                                           17.7s
+{"testID":1,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":23870}
+{"group":{"id":2,"suiteID":0,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":1,"line":null,"column":null,"url":null},"type":"group","time":23871}
+{"test":{"id":3,"name":"P6-d native layout, text scaling, session actions and timer probes","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart"},"type":"testStart","time":23871}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 30 cases / 0 issues","type":"print","time":48898}
+{"testID":3,"result":"error","skipped":false,"hidden":false,"type":"testDone","time":63220}
+{"test":{"id":4,"name":"(tearDownAll)","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":50,"column":5,"url":"package:integration_test/integration_test.dart"},"type":"testStart","time":63221}
+{"testID":4,"result":"error","skipped":false,"hidden":false,"type":"testDone","time":63221}
+{"success":false,"type":"done","time":63223}
+unhandled error during finalization of test:
+/private/tmp/timey-p8-e754-run/integration_test/p6d_layout_test.dart
+PathNotFoundException: Deletion failed, path = '/var/folders/ds/06vs209s6350h_5nr0tjwh2r0000gn/T/flutter_tools.i8iXG9/flutter_test_listener.IccCav' (OS Error: No such file or directory, errno = 2)
+#0      _Directory._deleteSync (dart:io/directory_impl.dart:216:7)
+#1      FileSystemEntity.deleteSync (dart:io/file_system_entity.dart:425:7)
+#2      ForwardingFileSystemEntity.deleteSync (package:file/src/forwarding/forwarding_file_system_entity.dart:70:16)
+#3      ErrorHandlingDirectory.deleteSync.<anonymous closure> (package:flutter_tools/src/base/error_handling_io.dart:451:22)
+#4      _runSync (package:flutter_tools/src/base/error_handling_io.dart:552:14)
+#5      ErrorHandlingDirectory.deleteSync (package:flutter_tools/src/base/error_handling_io.dart:450:12)
+#6      FlutterPlatform._createListenerDart.<anonymous closure> (package:flutter_tools/src/test/flutter_platform.dart:787:15)
+#7      FlutterPlatform._startTest.finalize (package:flutter_tools/src/test/flutter_platform.dart:592:26)
+<asynchronous suspension>
+#8      asyncGuard.<anonymous closure> (package:flutter_tools/src/base/async_guard.dart:108:24)
+<asynchronous suspension>
+

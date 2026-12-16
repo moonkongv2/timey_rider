@@ -1,0 +1,39 @@
+import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:timey_rider/shared/audio/audio_interruption_monitor.dart';
+import 'package:timey_rider/shared/audio/mixing_audio_player.dart';
+
+class _ProbeMonitor extends NoopAudioInterruptionMonitor {
+  bool reject = true;
+
+  @override
+  int nextActivationId() => PlatformAudioInterruptionMonitor.instance.nextActivationId();
+
+  @override
+  Future<bool> reactivateAudioSession(int activationId) async {
+    if (reject) return false;
+    return PlatformAudioInterruptionMonitor.instance.reactivateAudioSession(activationId);
+  }
+}
+
+void main() {
+  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  testWidgets('iOS real player remains stopped on activation refusal and plays on native retry', (tester) async {
+    final monitor = _ProbeMonitor();
+    final player = IosMixingAudioPlayer(monitor);
+    try {
+      await player.setReleaseMode(ReleaseMode.loop);
+      final source = AssetSource('audio/timer_end.mp3');
+      await expectLater(player.play(source), throwsStateError);
+      expect(player.state, isNot(PlayerState.playing));
+      monitor.reject = false;
+      await player.play(source);
+      expect(player.state, PlayerState.playing);
+      await player.stop();
+      expect(player.state, PlayerState.stopped);
+    } finally {
+      await player.dispose();
+    }
+  });
+}

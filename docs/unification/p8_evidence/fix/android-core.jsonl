@@ -1,0 +1,222 @@
+Waiting for another flutter command to release the startup lock...
+{"protocolVersion":"0.1.1","runnerVersion":null,"pid":2079,"type":"start","time":0}
+{"suite":{"id":0,"platform":"vm","path":"/private/tmp/timey-p8-android/integration_test/unified_database_test.dart"},"type":"suite","time":0}
+{"test":{"id":1,"name":"loading /private/tmp/timey-p8-android/integration_test/unified_database_test.dart","suiteID":0,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":0}
+{"count":4,"time":2,"type":"allSuites"}
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your Android app project: app located at: /private/tmp/timey-p8-android/android/app/build.gradle.kts
+applies the Kotlin Gradle Plugin, which will cause build failures in future versions of Flutter. 
+Please migrate your app to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers
+
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): audioplayers_android, image_picker_android, package_info_plus, shared_preferences_android, video_player_android, wakelock_plus
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Running Gradle task 'assembleDebug'...                             15.1s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...          635ms
+{"testID":1,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":19763}
+{"group":{"id":2,"suiteID":0,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":2,"line":null,"column":null,"url":null},"type":"group","time":19765}
+{"test":{"id":3,"name":"native SQLite completion rollback, repeated callbacks, isolation and reopen","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart"},"type":"testStart","time":19765}
+{"testID":3,"messageType":"print","message":"P2 native VERIFIED android: {journalMode: delete, synchronous: 2, integrityCheck: ok, sqliteVersion: 3.44.3}; native write rollback, completion100, mode isolation, reopen, linked delete","type":"print","time":21079}
+{"testID":3,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":21105}
+{"test":{"id":4,"name":"native real SQLITE_FULL rolls back all completion state","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart"},"type":"testStart","time":21105}
+{"testID":4,"messageType":"print","message":"P2 native VERIFIED android: SQLITE_FULL rollback and reopen/retry","type":"print","time":21226}
+{"testID":4,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":21229}
+{"test":{"id":5,"name":"(tearDownAll)","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":50,"column":5,"url":"package:integration_test/integration_test.dart"},"type":"testStart","time":21229}
+{"testID":5,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":21234}
+{"suite":{"id":6,"platform":"vm","path":"/private/tmp/timey-p8-android/integration_test/mealtime_database_test.dart"},"type":"suite","time":21271}
+{"test":{"id":7,"name":"loading /private/tmp/timey-p8-android/integration_test/mealtime_database_test.dart","suiteID":6,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":21271}
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your Android app project: app located at: /private/tmp/timey-p8-android/android/app/build.gradle.kts
+applies the Kotlin Gradle Plugin, which will cause build failures in future versions of Flutter. 
+Please migrate your app to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers
+
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): audioplayers_android, image_picker_android, package_info_plus, shared_preferences_android, video_player_android, wakelock_plus
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Running Gradle task 'assembleDebug'...                             15.4s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...          412ms
+{"testID":7,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":39934}
+{"group":{"id":8,"suiteID":6,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":17,"line":null,"column":null,"url":null},"type":"group","time":39934}
+{"test":{"id":9,"name":"Meal policy completedBeforeArrival, original elapsed and automatic sticker","suiteID":6,"groupIDs":[8],"metadata":{"skip":false,"skipReason":null},"line":87,"column":5,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/mealtime_database_scenarios.dart"},"type":"testStart","time":39935}
+{"testID":9,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":40099}
+{"test":{"id":10,"name":"Meal policy completedAtArrival, original elapsed and automatic sticker","suiteID":6,"groupIDs":[8],"metadata":{"skip":false,"skipReason":null},"line":87,"column":5,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/mealtime_database_scenarios.dart"},"type":"testStart","time":40103}
+{"testID":10,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":40161}
+{"test":{"id":11,"name":"Meal policy completedAfterArrival, original elapsed and automatic sticker","suiteID":6,"groupIDs":[8],"metadata":{"skip":false,"skipReason":null},"line":87,"column":5,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/mealtime_database_scenarios.dart"},"type":"testStart","time":40162}
+{"testID":11,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":40210}
+{"test":{"id":12,"name":"Meal policy notCompleted, original elapsed and automatic sticker","suiteID":6,"groupIDs":[8],"metadata":{"skip":false,"skipReason":null},"line":87,"column":5,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/mealtime_database_scenarios.dart"},"type":"testStart","time":40210}
+{"testID":12,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":40258}
+{"test":{"id":13,"name":"100 concurrent duplicate callbacks return one canonical result and reward","suiteID":6,"groupIDs":[8],"metadata":{"skip":false,"skipReason":null},"line":112,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/mealtime_database_scenarios.dart"},"type":"testStart","time":40258}
+{"testID":13,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":40575}
+{"test":{"id":14,"name":"failure at completionProgress rolls back every write; retry once after reopening","suiteID":6,"groupIDs":[8],"metadata":{"skip":false,"skipReason":null},"line":145,"column":5,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/mealtime_database_scenarios.dart"},"type":"testStart","time":40575}
+{"testID":14,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":40640}
+{"test":{"id":15,"name":"failure at completionOutcome rolls back every write; retry once after reopening","suiteID":6,"groupIDs":[8],"metadata":{"skip":false,"skipReason":null},"line":145,"column":5,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/mealtime_database_scenarios.dart"},"type":"testStart","time":40640}
+{"testID":15,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":40696}
+{"test":{"id":16,"name":"failure at completionSession rolls back every write; retry once after reopening","suiteID":6,"groupIDs":[8],"metadata":{"skip":false,"skipReason":null},"line":145,"column":5,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/mealtime_database_scenarios.dart"},"type":"testStart","time":40697}
+{"testID":16,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":40771}
+{"test":{"id":17,"name":"two goals, atomic redemption, linked deletion preserves used goals and isolates Daily","suiteID":6,"groupIDs":[8],"metadata":{"skip":false,"skipReason":null},"line":180,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/mealtime_database_scenarios.dart"},"type":"testStart","time":40771}
+{"testID":17,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":40919}
+{"test":{"id":18,"name":"history-only deletion retains sticker, later callback cannot recreate history","suiteID":6,"groupIDs":[8],"metadata":{"skip":false,"skipReason":null},"line":245,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/mealtime_database_scenarios.dart"},"type":"testStart","time":40920}
+{"testID":18,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":40961}
+{"test":{"id":19,"name":"completion/deletion race ends deleted without resurrection or double subtraction","suiteID":6,"groupIDs":[8],"metadata":{"skip":false,"skipReason":null},"line":259,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/mealtime_database_scenarios.dart"},"type":"testStart","time":40961}
+{"testID":19,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":41018}
+{"test":{"id":20,"name":"running/paused/arrived and 48h-old sessions reopen with same ownership and runtime settings","suiteID":6,"groupIDs":[8],"metadata":{"skip":false,"skipReason":null},"line":295,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/mealtime_database_scenarios.dart"},"type":"testStart","time":41018}
+{"testID":20,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":41121}
+{"test":{"id":21,"name":"foreign mode and newer same-mode session cannot be overwritten or cleared","suiteID":6,"groupIDs":[8],"metadata":{"skip":false,"skipReason":null},"line":330,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/mealtime_database_scenarios.dart"},"type":"testStart","time":41121}
+{"testID":21,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":41170}
+{"test":{"id":22,"name":"same raw ID in Daily and Meal has independent outcomes and reward links","suiteID":6,"groupIDs":[8],"metadata":{"skip":false,"skipReason":null},"line":353,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/mealtime_database_scenarios.dart"},"type":"testStart","time":41170}
+{"testID":22,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":41228}
+{"test":{"id":23,"name":"settings and onboarding survive reopening with no shared/Daily writes","suiteID":6,"groupIDs":[8],"metadata":{"skip":false,"skipReason":null},"line":366,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/mealtime_database_scenarios.dart"},"type":"testStart","time":41229}
+{"testID":23,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":41275}
+{"test":{"id":24,"name":"mismatched result is rejected; active intent stays available for correct retry","suiteID":6,"groupIDs":[8],"metadata":{"skip":false,"skipReason":null},"line":388,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/mealtime_database_scenarios.dart"},"type":"testStart","time":41275}
+{"testID":24,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":41325}
+{"test":{"id":25,"name":"malformed new Meal payload is reported and never replaced with defaults","suiteID":6,"groupIDs":[8],"metadata":{"skip":false,"skipReason":null},"line":414,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/mealtime_database_scenarios.dart"},"type":"testStart","time":41325}
+{"testID":25,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":41364}
+{"test":{"id":26,"name":"(tearDownAll)","suiteID":6,"groupIDs":[8],"metadata":{"skip":false,"skipReason":null},"line":50,"column":5,"url":"package:integration_test/integration_test.dart"},"type":"testStart","time":41364}
+{"testID":26,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":41367}
+{"suite":{"id":27,"platform":"vm","path":"/private/tmp/timey-p8-android/integration_test/global_session_test.dart"},"type":"suite","time":41425}
+{"test":{"id":28,"name":"loading /private/tmp/timey-p8-android/integration_test/global_session_test.dart","suiteID":27,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":41426}
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your Android app project: app located at: /private/tmp/timey-p8-android/android/app/build.gradle.kts
+applies the Kotlin Gradle Plugin, which will cause build failures in future versions of Flutter. 
+Please migrate your app to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers
+
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): audioplayers_android, image_picker_android, package_info_plus, shared_preferences_android, video_player_android, wakelock_plus
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Running Gradle task 'assembleDebug'...                             15.1s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...          578ms
+{"testID":28,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":60184}
+{"group":{"id":29,"suiteID":27,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":22,"line":null,"column":null,"url":null},"type":"group","time":60184}
+{"test":{"id":30,"name":"20 concurrent starts admit one timer and no canceled losers","suiteID":27,"groupIDs":[29],"metadata":{"skip":false,"skipReason":null},"line":140,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/global_session_scenarios.dart"},"type":"testStart","time":60184}
+{"testID":30,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":60454}
+{"test":{"id":31,"name":"intro reservation is durable, begins once at the actual start time","suiteID":27,"groupIDs":[29],"metadata":{"skip":false,"skipReason":null},"line":157,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/global_session_scenarios.dart"},"type":"testStart","time":60454}
+{"testID":31,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":60587}
+{"test":{"id":32,"name":"intro start failure rolls back and retry starts the same identity","suiteID":27,"groupIDs":[29],"metadata":{"skip":false,"skipReason":null},"line":179,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/global_session_scenarios.dart"},"type":"testStart","time":60587}
+{"testID":32,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":60637}
+{"test":{"id":33,"name":"AppMode.mealtime hidden clock/pause survives 48 hours and database reopening","suiteID":27,"groupIDs":[29],"metadata":{"skip":false,"skipReason":null},"line":196,"column":5,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/global_session_scenarios.dart"},"type":"testStart","time":60637}
+{"testID":33,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":60702}
+{"test":{"id":34,"name":"AppMode.daily hidden clock/pause survives 48 hours and database reopening","suiteID":27,"groupIDs":[29],"metadata":{"skip":false,"skipReason":null},"line":196,"column":5,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/global_session_scenarios.dart"},"type":"testStart","time":60703}
+{"testID":34,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":60765}
+{"test":{"id":35,"name":"hidden arrival raises one alarm, no reward or forced outcome; ack persists","suiteID":27,"groupIDs":[29],"metadata":{"skip":false,"skipReason":null},"line":245,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/global_session_scenarios.dart"},"type":"testStart","time":60765}
+{"testID":35,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":60852}
+{"test":{"id":36,"name":"opening a running timer does not silence its future alarm; stale ack cannot silence another mode","suiteID":27,"groupIDs":[29],"metadata":{"skip":false,"skipReason":null},"line":272,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/global_session_scenarios.dart"},"type":"testStart","time":60852}
+{"testID":36,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":60938}
+{"test":{"id":37,"name":"clock backwards clamps and large forward jump preserves distinct mode policies","suiteID":27,"groupIDs":[29],"metadata":{"skip":false,"skipReason":null},"line":298,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/global_session_scenarios.dart"},"type":"testStart","time":60938}
+{"testID":37,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":60986}
+{"test":{"id":38,"name":"old view writes and old-mode clears cannot mutate a new session","suiteID":27,"groupIDs":[29],"metadata":{"skip":false,"skipReason":null},"line":313,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/global_session_scenarios.dart"},"type":"testStart","time":60987}
+{"testID":38,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":61048}
+{"test":{"id":39,"name":"cancel+start atomic rollback at cancelOutcome and stale approval rejected","suiteID":27,"groupIDs":[29],"metadata":{"skip":false,"skipReason":null},"line":335,"column":5,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/global_session_scenarios.dart"},"type":"testStart","time":61048}
+{"testID":39,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":61110}
+{"test":{"id":40,"name":"cancel+start atomic rollback at replacement and stale approval rejected","suiteID":27,"groupIDs":[29],"metadata":{"skip":false,"skipReason":null},"line":335,"column":5,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/global_session_scenarios.dart"},"type":"testStart","time":61110}
+{"testID":40,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":61172}
+{"test":{"id":41,"name":"Daily sticker choice stays pending across restart, blocks cancel and new start","suiteID":27,"groupIDs":[29],"metadata":{"skip":false,"skipReason":null},"line":373,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/global_session_scenarios.dart"},"type":"testStart","time":61172}
+{"testID":41,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":61275}
+{"test":{"id":42,"name":"Meal completion rollback at completionProgress, restart retries once, duplicate/delete race isolated","suiteID":27,"groupIDs":[29],"metadata":{"skip":false,"skipReason":null},"line":416,"column":5,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/global_session_scenarios.dart"},"type":"testStart","time":61275}
+{"testID":42,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":61366}
+{"test":{"id":43,"name":"Meal completion rollback at completionOutcome, restart retries once, duplicate/delete race isolated","suiteID":27,"groupIDs":[29],"metadata":{"skip":false,"skipReason":null},"line":416,"column":5,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/global_session_scenarios.dart"},"type":"testStart","time":61366}
+{"testID":43,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":61450}
+{"test":{"id":44,"name":"Meal completion rollback at completionSession, restart retries once, duplicate/delete race isolated","suiteID":27,"groupIDs":[29],"metadata":{"skip":false,"skipReason":null},"line":416,"column":5,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/global_session_scenarios.dart"},"type":"testStart","time":61450}
+{"testID":44,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":61532}
+{"test":{"id":45,"name":"Daily completion rollback at completionProgress, repeated choice and deletion race","suiteID":27,"groupIDs":[29],"metadata":{"skip":false,"skipReason":null},"line":467,"column":5,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/global_session_scenarios.dart"},"type":"testStart","time":61532}
+{"testID":45,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":61669}
+{"test":{"id":46,"name":"Daily completion rollback at completionOutcome, repeated choice and deletion race","suiteID":27,"groupIDs":[29],"metadata":{"skip":false,"skipReason":null},"line":467,"column":5,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/global_session_scenarios.dart"},"type":"testStart","time":61669}
+{"testID":46,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":61808}
+{"test":{"id":47,"name":"Daily completion rollback at completionSession, repeated choice and deletion race","suiteID":27,"groupIDs":[29],"metadata":{"skip":false,"skipReason":null},"line":467,"column":5,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/global_session_scenarios.dart"},"type":"testStart","time":61808}
+{"testID":47,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":61962}
+{"test":{"id":48,"name":"AppMode.mealtime persisted resume, stale revision and clock reversal during pause","suiteID":27,"groupIDs":[29],"metadata":{"skip":false,"skipReason":null},"line":528,"column":5,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/global_session_scenarios.dart"},"type":"testStart","time":61962}
+{"testID":48,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":62024}
+{"test":{"id":49,"name":"AppMode.daily persisted resume, stale revision and clock reversal during pause","suiteID":27,"groupIDs":[29],"metadata":{"skip":false,"skipReason":null},"line":528,"column":5,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/global_session_scenarios.dart"},"type":"testStart","time":62024}
+{"testID":49,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":62085}
+{"test":{"id":50,"name":"Meal incomplete keeps original no-sticker policy and acknowledged outcome frees slot","suiteID":27,"groupIDs":[29],"metadata":{"skip":false,"skipReason":null},"line":592,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/global_session_scenarios.dart"},"type":"testStart","time":62085}
+{"testID":50,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":62164}
+{"test":{"id":51,"name":"Daily meal direct start and saved/recent presets are rejected","suiteID":27,"groupIDs":[29],"metadata":{"skip":false,"skipReason":null},"line":610,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/global_session_scenarios.dart"},"type":"testStart","time":62164}
+{"testID":51,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":62190}
+{"test":{"id":52,"name":"(tearDownAll)","suiteID":27,"groupIDs":[29],"metadata":{"skip":false,"skipReason":null},"line":50,"column":5,"url":"package:integration_test/integration_test.dart"},"type":"testStart","time":62190}
+{"testID":52,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":62193}
+{"suite":{"id":53,"platform":"vm","path":"/private/tmp/timey-p8-android/integration_test/shared_profile_purchase_test.dart"},"type":"suite","time":62232}
+{"test":{"id":54,"name":"loading /private/tmp/timey-p8-android/integration_test/shared_profile_purchase_test.dart","suiteID":53,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":62233}
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your Android app project: app located at: /private/tmp/timey-p8-android/android/app/build.gradle.kts
+applies the Kotlin Gradle Plugin, which will cause build failures in future versions of Flutter. 
+Please migrate your app to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers
+
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): audioplayers_android, image_picker_android, package_info_plus, shared_preferences_android, video_player_android, wakelock_plus
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Running Gradle task 'assembleDebug'...                             14.9s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...          460ms
+{"testID":54,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":80528}
+{"group":{"id":55,"suiteID":53,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":21,"line":null,"column":null,"url":null},"type":"group","time":80529}
+{"test":{"id":56,"name":"one initialization and one store stream for both mode projections","suiteID":53,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":105,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/shared_profile_purchase_scenarios.dart"},"type":"testStart","time":80529}
+{"testID":56,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":80628}
+{"test":{"id":57,"name":"Meal onboarding cache changes only after saving and survives reopening","suiteID":53,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":123,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/shared_profile_purchase_scenarios.dart"},"type":"testStart","time":80629}
+{"testID":57,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":80714}
+{"test":{"id":58,"name":"stale mode drafts merge field changes without losing another name or vehicle edit","suiteID":53,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":143,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/shared_profile_purchase_scenarios.dart"},"type":"testStart","time":80714}
+{"testID":58,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":80763}
+{"test":{"id":59,"name":"mode settings plus profile rollback together at shared write; retry persists once","suiteID":53,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":169,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/shared_profile_purchase_scenarios.dart"},"type":"testStart","time":80763}
+{"testID":59,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":80803}
+{"test":{"id":60,"name":"flushed avatar uses relative metadata and resolves after database reopen and sandbox-root move","suiteID":53,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":195,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/shared_profile_purchase_scenarios.dart"},"type":"testStart","time":80803}
+{"testID":60,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":80926}
+{"test":{"id":61,"name":"missing or outside avatar cannot be committed; DB failure retains prior profile and new file for retry","suiteID":53,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":226,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/shared_profile_purchase_scenarios.dart"},"type":"testStart","time":80926}
+{"testID":61,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":81011}
+{"test":{"id":62,"name":"mealtime active and recoverable outcome retain avatar when shared profile changes","suiteID":53,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":253,"column":5,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/shared_profile_purchase_scenarios.dart"},"type":"testStart","time":81011}
+{"testID":62,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":81135}
+{"test":{"id":63,"name":"daily active and recoverable outcome retain avatar when shared profile changes","suiteID":53,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":253,"column":5,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/shared_profile_purchase_scenarios.dart"},"type":"testStart","time":81135}
+{"testID":63,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":81261}
+{"test":{"id":64,"name":"profile and purchase writes preserve each other and both reward wallets","suiteID":53,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":347,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/shared_profile_purchase_scenarios.dart"},"type":"testStart","time":81261}
+{"testID":64,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":81311}
+{"test":{"id":65,"name":"cache failure never unlocks or acknowledges; recovery delivers after retry","suiteID":53,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":370,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/shared_profile_purchase_scenarios.dart"},"type":"testStart","time":81311}
+{"testID":65,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":81363}
+{"test":{"id":66,"name":"ack failure keeps durable ownership; duplicate callback retries ack without re-delivery","suiteID":53,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":395,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/shared_profile_purchase_scenarios.dart"},"type":"testStart","time":81363}
+{"testID":66,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":81399}
+{"test":{"id":67,"name":"delivery before native ack is requested does not suppress a later required ack","suiteID":53,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":411,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/shared_profile_purchase_scenarios.dart"},"type":"testStart","time":81400}
+{"testID":67,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":81438}
+{"test":{"id":68,"name":"CD-08 offline reopen preserves ownership and accepts late store acknowledgement","suiteID":53,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":422,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/shared_profile_purchase_scenarios.dart"},"type":"testStart","time":81438}
+{"testID":68,"messageType":"print","message":"Unable to recover purchases: Bad state: offline query failed","type":"print","time":81497}
+{"testID":68,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":81503}
+{"test":{"id":69,"name":"late restore events are awaited with one native request and remain valid after timeout","suiteID":53,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":452,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/shared_profile_purchase_scenarios.dart"},"type":"testStart","time":81504}
+{"testID":69,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":81619}
+{"test":{"id":70,"name":"restore error/empty query/stream error never revoke owned cache","suiteID":53,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":481,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/shared_profile_purchase_scenarios.dart"},"type":"testStart","time":81619}
+{"testID":70,"messageType":"print","message":"Purchase stream interrupted (StateError)","type":"print","time":81653}
+{"testID":70,"messageType":"print","message":"Unable to recover purchases: Bad state: query unavailable","type":"print","time":81655}
+{"testID":70,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":81656}
+{"test":{"id":71,"name":"product load/buy are single-flight; pending and pending-stream errors prevent repurchase","suiteID":53,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":502,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/shared_profile_purchase_scenarios.dart"},"type":"testStart","time":81657}
+{"testID":71,"messageType":"print","message":"Purchase stream interrupted (StateError)","type":"print","time":81692}
+{"testID":71,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":81694}
+{"test":{"id":72,"name":"silent restore is unconfirmed and later success updates both projections","suiteID":53,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":531,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/shared_profile_purchase_scenarios.dart"},"type":"testStart","time":81695}
+{"testID":72,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":81785}
+{"test":{"id":73,"name":"Documents failure reports an initialization error without temp fallback or a second store listener","suiteID":53,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":552,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/shared_profile_purchase_scenarios.dart"},"type":"testStart","time":81785}
+{"testID":73,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":81822}
+{"test":{"id":74,"name":"avatar flush failure leaves profile untouched; missing saved files retain metadata and warn","suiteID":53,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":583,"column":3,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/shared_profile_purchase_scenarios.dart"},"type":"testStart","time":81822}
+{"testID":74,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":81989}
+{"test":{"id":75,"name":"mealtime stale runtime draft cannot revert newer profile, avatar or settings","suiteID":53,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":625,"column":5,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/shared_profile_purchase_scenarios.dart"},"type":"testStart","time":81990}
+{"testID":75,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":82085}
+{"test":{"id":76,"name":"daily stale runtime draft cannot revert newer profile, avatar or settings","suiteID":53,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":625,"column":5,"url":"file:///private/tmp/timey-p8-android/private/tmp/timey-p8-android/test/support/shared_profile_purchase_scenarios.dart"},"type":"testStart","time":82085}
+{"testID":76,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":82184}
+{"test":{"id":77,"name":"(tearDownAll)","suiteID":53,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":50,"column":5,"url":"package:integration_test/integration_test.dart"},"type":"testStart","time":82184}
+{"testID":77,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":82187}
+{"success":true,"type":"done","time":82240}

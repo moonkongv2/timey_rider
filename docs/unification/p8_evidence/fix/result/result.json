@@ -1,0 +1,124 @@
+{
+  "utc": "2026-12-09T14:55:11.737742+00:00",
+  "commit_in_isolated_checkout": "f5a640daae16ac2d670bf3d836c250f42ab72c21",
+  "parent_product_baseline": "e754d2af2479de1f6018ec3a66917ad5d2b053a2",
+  "tree": "4e504470cfe89065b3b883aca9334bbb11e2bcea",
+  "binary_patch_sha256": "34ea452f9ffbcbe4e9d58278071b3f56cdaa7b8b223c8b0854f8df6bf984c41c",
+  "candidate_files_sha256": {
+    "integration_test/p6d_layout_test.dart": "cbe3bf13d630912f7a25878426b48b2dd94e978fa01b78583e307b007f84bf20",
+    "lib/services/iap_purchase_client.dart": "30bc3af73f1052699ec0fed4eedf6edfb46017c7bdd4d6a83bf0546031950d12",
+    "lib/services/vehicle_pack_purchase_controller.dart": "41c541cc91a5c58df50f0b7990266a57f8fa868dfe9554919dcc2930e887fd39",
+    "lib/shared/audio/mixing_audio_player.dart": "baed6e054b11c46ec97d7a8a0b50a46422ba018ccec17a8ae2b7c84329fc0a89",
+    "test/iap_purchase_client_test.dart": "3bcfe568c88286d18e2dec72b681f4d0c7b0d45bda504d86c2ffbe5980baedb1",
+    "test/shared/purchase_integrity_test.dart": "a41c895f80608fe88783a3b724a24f685d91b59fc97cc143310927d483c2b2f2",
+    "test/timer_end_alarm_service_test.dart": "da7b90de00f3c12a873c51a85063b8c04b5ab2311b16b86a22f4716684396d66"
+  },
+  "pubspec_lock_sha256": "6fe0d9dc8fa8dbc573bc5229d7cc7cf55eff7a24aec3b79f5d5f0a6a0d71b33d",
+  "test_counts": {
+    "targeted": {
+      "success": 51
+    },
+    "host": {
+      "success": 1296,
+      "skip": 1
+    },
+    "opt-in": {
+      "success": 2
+    },
+    "ios-core": {
+      "success": 62
+    },
+    "android-core": {
+      "success": 62
+    }
+  },
+  "test_names_added_vs_baseline": [
+    [
+      "test/iap_purchase_client_test.dart",
+      "only transactionless store sheet cancellations identify the current flow"
+    ],
+    [
+      "test/shared/purchase_integrity_test.dart",
+      "CD-08 an unrelated error cannot mask a native launch refusal (ack failure: false)"
+    ],
+    [
+      "test/shared/purchase_integrity_test.dart",
+      "CD-08 an unrelated error cannot mask a native launch refusal (ack failure: true)"
+    ],
+    [
+      "test/shared/purchase_integrity_test.dart",
+      "CD-08 direct store sheet cancellation ends only a local unkeyed buy"
+    ],
+    [
+      "test/shared/purchase_integrity_test.dart",
+      "CD-08 historical inventory and late stream pending cannot release a new buy (pre-launch query: false)"
+    ],
+    [
+      "test/shared/purchase_integrity_test.dart",
+      "CD-08 historical inventory and late stream pending cannot release a new buy (pre-launch query: true)"
+    ],
+    [
+      "test/shared/purchase_integrity_test.dart",
+      "CD-08 reconciles a recovered pending token when its stream pending arrives last"
+    ],
+    [
+      "test/shared/purchase_integrity_test.dart",
+      "CD-08 replay notifies an open sheet after product lookup replaced its ack error"
+    ],
+    [
+      "test/shared/purchase_integrity_test.dart",
+      "CD-08 terminal acknowledgement retries without unlocking or repeating success (stream first: false)"
+    ],
+    [
+      "test/shared/purchase_integrity_test.dart",
+      "CD-08 terminal acknowledgement retries without unlocking or repeating success (stream first: true)"
+    ],
+    [
+      "test/shared/purchase_integrity_test.dart",
+      "CD-08 unrelated canceled before the first pending keeps the buy guarded"
+    ],
+    [
+      "test/shared/purchase_integrity_test.dart",
+      "CD-08 unrelated error before the first pending keeps the buy guarded"
+    ],
+    [
+      "test/timer_end_alarm_service_test.dart",
+      "iOS activation failure reaches the caller and permits retry"
+    ]
+  ],
+  "removed": [
+    [
+      "test/shared/purchase_integrity_test.dart",
+      "CD-08 terminal acknowledgement retries without unlocking or repeating success"
+    ]
+  ],
+  "status_changed": [],
+  "native_matrices": {
+    "ios-matrix-matrix.json": {
+      "cases": 626,
+      "issues": 0,
+      "captures": 29
+    },
+    "android-matrix-matrix.json": {
+      "cases": 626,
+      "issues": 0,
+      "captures": 29
+    },
+    "android-os-max-matrix.json": {
+      "cases": 5,
+      "issues": 0,
+      "captures": 5
+    },
+    "ios-os-max-matrix.json": {
+      "cases": 5,
+      "issues": 0,
+      "captures": 5
+    },
+    "android-back-retry-matrix.json": {
+      "cases": 630,
+      "issues": 0,
+      "captures": 29
+    }
+  },
+  "release_candidate": false
+}

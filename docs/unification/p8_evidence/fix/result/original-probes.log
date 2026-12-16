@@ -1,0 +1,11 @@
+00:00 +0: loading /private/tmp/timey-p8-fix-verify/p8_activation_probe_test.dart
+00:00 +0: /private/tmp/timey-p8-fix-verify/p8_activation_probe_test.dart: failed mixed session activation must not dispatch native resume
+00:00 +1: /private/tmp/timey-p8-fix-verify/p8_purchase_guard_probe_test.dart: a previous unrelated IapPurchaseStatus.canceled before the first keyed pending leaves the current buy guarded
+P8 guard=true secondStarted=false nativeBuys=1
+00:00 +2: /private/tmp/timey-p8-fix-verify/p8_purchase_guard_probe_test.dart: a previous unrelated IapPurchaseStatus.error before the first keyed pending leaves the current buy guarded
+P8 guard=true secondStarted=false nativeBuys=1
+00:00 +3: /private/tmp/timey-p8-fix-verify/p8_storage_probe_test.dart: isolated Daily completion after 1000 history entries
+HOST_FFI size=1000 bytes=286855 encodeUs=9677 completionUs=99233 rows=1001 balance=1001
+00:01 +4: /private/tmp/timey-p8-fix-verify/p8_storage_probe_test.dart: isolated Daily completion after 10000 history entries
+HOST_FFI size=10000 bytes=2869856 encodeUs=37610 completionUs=616696 rows=10001 balance=10001
+00:02 +5: All tests passed!

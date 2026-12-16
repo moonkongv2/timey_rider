@@ -1,0 +1,7 @@
+{
+  "fixture": "P6D_NATIVE_BACK=true debug APK",
+  "device": "API 35 arm64 medium_tablet",
+  "sha256": "e6c432b619f4c8399b3e7eb22ef0f71416ea73d4cd93455cf49e6c4c297e4cd2",
+  "bytes": 187116633,
+  "source": "f5a640daae16ac2d670bf3d836c250f42ab72c21"
+}

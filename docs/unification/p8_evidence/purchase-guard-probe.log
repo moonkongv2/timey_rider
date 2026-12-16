@@ -1,0 +1,28 @@
+00:00 +0: loading /private/tmp/timey-p8-e754-run/p8_purchase_guard_probe_test.dart
+00:00 +0: a previous unrelated IapPurchaseStatus.canceled before the first keyed pending leaves the current buy guarded
+P8 guard=false secondStarted=true nativeBuys=2
+00:00 +0 -1: a previous unrelated IapPurchaseStatus.canceled before the first keyed pending leaves the current buy guarded [E]
+  Expected: [true, false, 1]
+    Actual: [false, true, 2]
+     Which: at location [0] is <false> instead of <true>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  p8_purchase_guard_probe_test.dart 43:7              main.<fn>
+  
+00:00 +0 -1: a previous unrelated IapPurchaseStatus.error before the first keyed pending leaves the current buy guarded
+P8 guard=false secondStarted=true nativeBuys=2
+00:00 +0 -2: a previous unrelated IapPurchaseStatus.error before the first keyed pending leaves the current buy guarded [E]
+  Expected: [true, false, 1]
+    Actual: [false, true, 2]
+     Which: at location [0] is <false> instead of <true>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  p8_purchase_guard_probe_test.dart 43:7              main.<fn>
+  
+00:00 +0 -2: Some tests failed.
+
+Failing tests:
+  /private/tmp/timey-p8-e754-run/p8_purchase_guard_probe_test.dart: a previous unrelated IapPurchaseStatus.canceled before the first keyed pending leaves the current buy guarded
+  /private/tmp/timey-p8-e754-run/p8_purchase_guard_probe_test.dart: a previous unrelated IapPurchaseStatus.error before the first keyed pending leaves the current buy guarded

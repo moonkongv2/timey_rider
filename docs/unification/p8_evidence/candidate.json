@@ -1,0 +1,39 @@
+{
+  "candidate": "e754d2af2479de1f6018ec3a66917ad5d2b053a2",
+  "baseline_a": "8f6f2db1bbcf68cfb16ea79a7ca51aa2ae7ce2b1",
+  "baseline_b": "2e86679a3a61a224ed13fe17b8d9a55ba095a532",
+  "release_artifact_built": false,
+  "input_hashes": {
+    "pubspec.yaml": "b01439abadd7cc1ab9796a3dcc600dfc36a72ea9c444665c83ea36e0936772a9",
+    "pubspec.lock": "6fe0d9dc8fa8dbc573bc5229d7cc7cf55eff7a24aec3b79f5d5f0a6a0d71b33d",
+    "docs/unification/P8_FINAL_VERIFICATION_PLAN_KO.md": "6754e6d377ffceffea0edaf430f9addb4156b8100d1882a84c3854e7083f9467",
+    "asset_sources/optimization_manifest.json": "4fa0da3f5a6023f6e7f3411dad7f86b880a9a241d49b800bc2f0e48344fdc325",
+    "android/app/src/main/AndroidManifest.xml": "8da8789992bb0a159967f1c0ecf5a5f81a2f51a0962a3684e1f1afcdfe33ee54",
+    "ios/Runner/Info.plist": "78630ea4a8ccd0c51642c0698b3a88c12d8944f77ca7903a2c2ebc19896ae4ba"
+  },
+  "commits_after_A": [
+    "e754d2a feat(timer): 외부 오디오 혼합 재생 및 소리 설정 분리",
+    "8449512 fix(mealtime): 기본 타이머 시작 버튼 문구 잘림 개선",
+    "25ef172 fix(timer): 타이머 BGM 라이프사이클 및 오디오 인터럽트 정책 개선",
+    "6df5e76 fix(result): 타이머 결과 화면에 홈 버튼 고정",
+    "8274551 fix(mealtime): 설정과 홈의 텍스트 배치 개선",
+    "59f8379 docs: 수정 계획 3건 추가 및 로컬 산출물 제외",
+    "45d6c4b fix(timer): 도착 후 일상 타이머 세로 코스 유지",
+    "4c328b6 fix(mealtime): 타이머 제목 잘림 해소 및 홈 화살표 적용",
+    "46c88af fix(rewards): 약속 수정 시 편집 폼으로 자동 스크롤",
+    "8b186ab fix(l10n): 타이머 취소 확인 다이얼로그 닫기·확정 버튼 문구 명확화",
+    "c646d29 fix(home): 진행 중 타이머 카드 취소 버튼 문구 단축 및 레이아웃 정렬",
+    "e0aed92 docs: require absolute paths for deliverable links",
+    "ca737c5 docs: 공통 세션 배너 제거 계획 추가",
+    "a49a524 refactor: 공통 배너 제거 및 안내 문구 정리",
+    "c17a491 fix: 초기화 및 결과 저장 실패를 해당 화면에서 복구",
+    "61c430d feat: 다른 화면에서도 만료 알람 끄기",
+    "bcdaa34 feat: 모드 홈에서 타이머와 미완료 활동 이어가기",
+    "790f878 docs(unification): refine P7 device verification preparation",
+    "2e86679 fix(unification): resolve independent audit findings and prepare P7 verification"
+  ],
+  "worktree_product_changes": {
+    "/private/tmp/timey-p8-e754-run": "",
+    "/private/tmp/timey-p8-android": ""
+  }
+}

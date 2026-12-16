@@ -1,0 +1,15 @@
+{"protocolVersion":"0.1.1","runnerVersion":null,"pid":72610,"type":"start","time":0}
+{"suite":{"id":0,"platform":"vm","path":"/private/tmp/timey-p8-e754-run/integration_test/p6d_layout_test.dart"},"type":"suite","time":0}
+{"test":{"id":1,"name":"loading /private/tmp/timey-p8-e754-run/integration_test/p6d_layout_test.dart","suiteID":0,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":1}
+{"count":1,"time":4,"type":"allSuites"}
+Running Xcode build...                                          
+Xcode build done.                                           27.4s
+{"testID":1,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":36334}
+{"group":{"id":2,"suiteID":0,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":1,"line":null,"column":null,"url":null},"type":"group","time":36335}
+{"test":{"id":3,"name":"P6-d native layout, text scaling, session actions and timer probes","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart"},"type":"testStart","time":36336}
+{"testID":3,"messageType":"print","message":"P6D_OUTPUT /Users/moonkong/Library/Developer/CoreSimulator/Devices/5F805934-2814-40EF-B001-3A040071C81C/data/Containers/Data/Application/83BD35BE-C91F-478D-8BE1-A31C329399E1/Documents/p6d_visual","type":"print","time":41805}
+{"testID":3,"messageType":"print","message":"P6D_RESULT 5 cases / 0 issues","type":"print","time":41806}
+{"testID":3,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":41814}
+{"test":{"id":4,"name":"(tearDownAll)","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":50,"column":5,"url":"package:integration_test/integration_test.dart"},"type":"testStart","time":41814}
+{"testID":4,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":41816}
+{"success":true,"type":"done","time":41990}

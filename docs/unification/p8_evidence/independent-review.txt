@@ -1,0 +1,6 @@
+**P8 verdict: Changes requested.** Static review of `8f6f2db..e754d2a` and `2e86679..e754d2a` found two actionable regressions.
+
+1. **P2 · An unrelated transaction can clear the purchase guard.** While a new buy awaits its first keyed update, a previously unseen cancellation or error for the same product can reach `_resolveTransaction`. With no keyed pending purchases, it clears `_unresolvedPurchase` and can re-enable buying while the original purchase is still outstanding. Keep the anonymous buy guard until a store event tied to that buy replaces or resolves it. [vehicle_pack_purchase_controller.dart](/private/tmp/timey-p8-e754-run/lib/services/vehicle_pack_purchase_controller.dart:581)
+2. **P2 · iOS playback proceeds after native activation fails.** If `setActive(true)` fails during a call or interruption, the bridge returns `false`, but `_resumeIfCurrent` discards that result and resumes the player. A cue or end alarm can therefore be treated as started without a successful activation. Propagate the activation failure through the playback future so the audio owner can retry. [mixing_audio_player.dart](/private/tmp/timey-p8-e754-run/lib/shared/audio/mixing_audio_player.dart:57)
+
+No additional actionable findings in the targeted SQLite snapshot, atomic recovery, or removed-assertion hunks. CD-02 stayed deferred. No edits, builds, or tests.

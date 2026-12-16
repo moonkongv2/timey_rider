@@ -1,0 +1,37 @@
+{"protocolVersion":"0.1.1","runnerVersion":null,"pid":73176,"type":"start","time":0}
+{"suite":{"id":0,"platform":"vm","path":"/private/tmp/timey-p8-e754-run/integration_test/p6d_layout_test.dart"},"type":"suite","time":0}
+{"test":{"id":1,"name":"loading /private/tmp/timey-p8-e754-run/integration_test/p6d_layout_test.dart","suiteID":0,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":0}
+{"count":1,"time":3,"type":"allSuites"}
+Running Xcode build...                                          
+Xcode build done.                                           18.8s
+{"testID":1,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":28826}
+{"group":{"id":2,"suiteID":0,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":1,"line":null,"column":null,"url":null},"type":"group","time":28827}
+{"test":{"id":3,"name":"P6-d native layout, text scaling, session actions and timer probes","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart"},"type":"testStart","time":28827}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 30 cases / 0 issues","type":"print","time":54295}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 60 cases / 0 issues","type":"print","time":80265}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 90 cases / 0 issues","type":"print","time":105912}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 120 cases / 0 issues","type":"print","time":131828}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 150 cases / 0 issues","type":"print","time":156967}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 180 cases / 0 issues","type":"print","time":182812}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 210 cases / 0 issues","type":"print","time":209428}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 240 cases / 0 issues","type":"print","time":235335}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 270 cases / 0 issues","type":"print","time":261387}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 300 cases / 0 issues","type":"print","time":288576}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 330 cases / 0 issues","type":"print","time":314754}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 360 cases / 0 issues","type":"print","time":339894}
+{"testID":3,"messageType":"print","message":"P6D_PHASE session actions","type":"print","time":344854}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 390 cases / 0 issues","type":"print","time":356076}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 420 cases / 0 issues","type":"print","time":371759}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 450 cases / 0 issues","type":"print","time":390951}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 480 cases / 0 issues","type":"print","time":411048}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 510 cases / 0 issues","type":"print","time":426631}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 540 cases / 0 issues","type":"print","time":440665}
+{"testID":3,"messageType":"print","message":"P6D_PHASE timer","type":"print","time":443406}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 570 cases / 0 issues","type":"print","time":479135}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 600 cases / 0 issues","type":"print","time":775802}
+{"testID":3,"messageType":"print","message":"P6D_OUTPUT /Users/moonkong/Library/Developer/CoreSimulator/Devices/5F805934-2814-40EF-B001-3A040071C81C/data/Containers/Data/Application/146D14D6-3F3F-4D67-8D2A-A382A7371303/Documents/p6d_visual","type":"print","time":804836}
+{"testID":3,"messageType":"print","message":"P6D_RESULT 626 cases / 0 issues","type":"print","time":804836}
+{"testID":3,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":804843}
+{"test":{"id":4,"name":"(tearDownAll)","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":50,"column":5,"url":"package:integration_test/integration_test.dart"},"type":"testStart","time":804844}
+{"testID":4,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":804848}
+{"success":true,"type":"done","time":805001}

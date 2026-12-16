@@ -1,0 +1,18 @@
+Found 5 connected devices:
+  sdk gphone16k arm64 (mobile)      • emulator-5554                        • android-arm64  • Android 17 (API 37) (emulator)
+  iPhone 18 Pro (mobile)            • CE42FC05-2912-4761-B27B-C309A2CB5306 • ios            • com.apple.CoreSimulator.SimRuntime.iOS-27-0 (simulator)
+  Timey Rider layout check (mobile) • 5F805934-2814-40EF-B001-3A040071C81C • ios            • com.apple.CoreSimulator.SimRuntime.iOS-18-6 (simulator)
+  macOS (desktop)                   • macos                                • darwin-arm64   • macOS 27.2.1 26B131 darwin-arm64
+  Chrome (web)                      • chrome                               • web-javascript • Google Chrome 158.0.8127.108
+
+Checking for wireless devices...
+
+Found 1 wirelessly connected device:
+  iPhone (wireless) (mobile) • <physical-id-redacted> • ios • iOS 27.2.1 24B156
+
+Error: Browsing on the local area network for <device-name-redacted>. Ensure the device is unlocked and attached with a cable or associated with the same local area network as this Mac.
+The device must be opted into Developer Mode to connect wirelessly. (code -27)
+
+Run "flutter emulators" to list and start any available device emulators.
+
+If you expected another device to be detected, please run "flutter doctor" to diagnose potential issues. You may also try increasing the time to wait for connected devices with the "--device-timeout" flag. Visit https://flutter.dev/setup/ for troubleshooting tips.

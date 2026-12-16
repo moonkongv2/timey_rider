@@ -1,0 +1,53 @@
+00:00 +0: loading /private/tmp/timey-p8-e754-run/integration_test/global_session_process_recovery_test.dart
+Running Xcode build...                                          
+Xcode build done.                                           46.4s
+00:00 +0: native process recovery write
+P5_PROCESS_PROBE_READY p8_ios_1796810598995855000 /Users/moonkong/Library/Developer/CoreSimulator/Devices/5F805934-2814-40EF-B001-3A040071C81C/data/Containers/Data/Application/EE75223B-2975-486B-864A-966383390E79/Library/Application Support/p5_process_probe_p8_ios_1796810598995855000/fixture.json
+00:01 +0: native process recovery write - did not complete [E]
+00:01 +0: (tearDownAll) - did not complete [E]
+00:01 +0: Some tests failed.
+
+Failing tests:
+  /private/tmp/timey-p8-e754-run/integration_test/global_session_process_recovery_test.dart: (tearDownAll) (did not complete)
+  /private/tmp/timey-p8-e754-run/integration_test/global_session_process_recovery_test.dart: native process recovery write (did not complete)
+No tests were found.
+unhandled error during finalization of test:
+/private/tmp/timey-p8-e754-run/integration_test/global_session_process_recovery_test.dart
+Error: Unable to terminate com.timeyrider.app on 5F805934-2814-40EF-B001-3A040071C81C:
+ProcessException: Process exited abnormally with exit code 3:
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):
+Simulator device failed to terminate com.timeyrider.app.
+found nothing to terminate
+Underlying error (domain=NSPOSIXErrorDomain, code=3):
+	The request to terminate "com.timeyrider.app" failed. found nothing to terminate
+	found nothing to terminate
+  Command: /usr/bin/arch -arm64e xcrun simctl terminate 5F805934-2814-40EF-B001-3A040071C81C com.timeyrider.app
+#0      throwToolExit (package:flutter_tools/src/base/common.dart:34:3)
+#1      SimControl.stopApp (package:flutter_tools/src/ios/simulators.dart:274:7)
+<asynchronous suspension>
+#2      IOSSimulator.stopApp (package:flutter_tools/src/ios/simulators.dart:583:13)
+<asynchronous suspension>
+#3      IntegrationTestTestDevice.kill (package:flutter_tools/src/test/integration_test_device.dart:144:12)
+<asynchronous suspension>
+#4      FlutterPlatform._startTest.<anonymous closure> (package:flutter_tools/src/test/flutter_platform.dart:690:9)
+<asynchronous suspension>
+#5      FlutterPlatform._startTest.finalize (package:flutter_tools/src/test/flutter_platform.dart:592:11)
+<asynchronous suspension>
+#6      FlutterPlatform._startTest (package:flutter_tools/src/test/flutter_platform.dart:763:7)
+<asynchronous suspension>
+
+unhandled error during finalization of test:
+/private/tmp/timey-p8-e754-run/integration_test/global_session_process_recovery_test.dart
+PathNotFoundException: Deletion failed, path = '/var/folders/ds/06vs209s6350h_5nr0tjwh2r0000gn/T/flutter_tools.TD7weP/flutter_test_listener.QHaYoj' (OS Error: No such file or directory, errno = 2)
+#0      _Directory._deleteSync (dart:io/directory_impl.dart:216:7)
+#1      FileSystemEntity.deleteSync (dart:io/file_system_entity.dart:425:7)
+#2      ForwardingFileSystemEntity.deleteSync (package:file/src/forwarding/forwarding_file_system_entity.dart:70:16)
+#3      ErrorHandlingDirectory.deleteSync.<anonymous closure> (package:flutter_tools/src/base/error_handling_io.dart:451:22)
+#4      _runSync (package:flutter_tools/src/base/error_handling_io.dart:552:14)
+#5      ErrorHandlingDirectory.deleteSync (package:flutter_tools/src/base/error_handling_io.dart:450:12)
+#6      FlutterPlatform._createListenerDart.<anonymous closure> (package:flutter_tools/src/test/flutter_platform.dart:787:15)
+#7      FlutterPlatform._startTest.finalize (package:flutter_tools/src/test/flutter_platform.dart:592:26)
+<asynchronous suspension>
+#8      FlutterPlatform._startTest (package:flutter_tools/src/test/flutter_platform.dart:763:7)
+<asynchronous suspension>
+

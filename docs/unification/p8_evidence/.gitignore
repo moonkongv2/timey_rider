@@ -1,0 +1,2 @@
+# Preserve the curated P8 verification logs alongside their command ledger.
+!*.log

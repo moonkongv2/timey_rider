@@ -1,0 +1,6 @@
+00:00 +0: loading /private/tmp/timey-p8-e754-run/p8_storage_probe_test.dart
+00:00 +0: isolated Daily completion after 1000 history entries
+HOST_FFI size=1000 bytes=286855 encodeUs=3984 completionUs=23853 rows=1001 balance=1001
+00:00 +1: isolated Daily completion after 10000 history entries
+HOST_FFI size=10000 bytes=2869856 encodeUs=11253 completionUs=148952 rows=10001 balance=10001
+00:00 +2: All tests passed!

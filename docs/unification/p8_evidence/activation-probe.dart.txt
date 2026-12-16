@@ -1,0 +1,106 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:timey_rider/services/timer_audio_service.dart';
+import 'package:timey_rider/shared/audio/mixing_audio_player.dart';
+
+import 'test/support/fake_audio_interruption_monitor.dart';
+
+void main() {
+  final binding = TestWidgetsFlutterBinding.ensureInitialized();
+  const channel = MethodChannel('xyz.luan/audioplayers');
+  final calls = <MethodCall>[];
+  final playerIds = <String>[];
+  Completer<void>? releaseModeBlocked;
+  Completer<void>? releaseModeEntered;
+  bool failPlayback = false;
+  Object? failingStopPlayer;
+  late AudioplayersTimerAudioService service;
+
+  setUp(() {
+    calls.clear();
+    playerIds.clear();
+    releaseModeBlocked = null;
+    releaseModeEntered = null;
+    failPlayback = false;
+    failingStopPlayer = null;
+    AudioCache.instance.loadedFiles['audio/timer_end.mp3'] = File(
+      'assets/audio/timer_end.mp3',
+    ).absolute.uri;
+    AudioCache.instance.loadedFiles['audio/timer_bgm/timer_bgm_short.mp3'] =
+        File('assets/audio/timer_bgm/timer_bgm_short.mp3').absolute.uri;
+    binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('xyz.luan/audioplayers.global'),
+      (_) async => null,
+    );
+    binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('xyz.luan/audioplayers.global/events'),
+      (_) async => null,
+    );
+    binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (
+      call,
+    ) async {
+      calls.add(call);
+      final args = call.arguments as Map;
+      final id = args['playerId'] as String;
+      if (call.method == 'create') {
+        playerIds.add(id);
+        binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          MethodChannel('xyz.luan/audioplayers/events/$id'),
+          (_) async => null,
+        );
+      }
+      if (call.method == 'setReleaseMode' && releaseModeBlocked != null) {
+        releaseModeEntered!.complete();
+        await releaseModeBlocked!.future;
+      }
+      if (call.method == 'setPlayerMode' && failPlayback) {
+        throw PlatformException(code: 'test-playback-failure');
+      }
+      if (call.method == 'stop' && id == failingStopPlayer) {
+        throw PlatformException(code: 'test-stop-failure');
+      }
+      if (call.method == 'setSourceUrl') {
+        binding.channelBuffers.push(
+          'xyz.luan/audioplayers/events/$id',
+          const StandardMethodCodec().encodeSuccessEnvelope({
+            'event': 'audio.onPrepared',
+            'value': true,
+          }),
+          (_) {},
+        );
+      }
+      return null;
+    });
+    service = AudioplayersTimerAudioService();
+  });
+
+  tearDown(() async {
+    await service.dispose();
+    for (final id in playerIds) {
+      binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        MethodChannel('xyz.luan/audioplayers/events/$id'),
+        null,
+      );
+    }
+    binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, null);
+    AudioCache.instance.loadedFiles.clear();
+  });
+
+  test('failed mixed session activation must not dispatch native resume', () async {
+    final monitor = FakeAudioInterruptionMonitor(reactivationResult: false);
+    addTearDown(monitor.dispose);
+    final player = IosMixingAudioPlayer(monitor);
+    addTearDown(player.dispose);
+    try {
+      await player.play(AssetSource('audio/timer_end.mp3'));
+    } catch (_) {
+      // Propagating a failure before starting playback is also acceptable.
+    }
+    expect(monitor.reactivatedIds, hasLength(1));
+    expect(calls.where((call) => call.method == 'resume'), isEmpty);
+  });
+}

@@ -1,0 +1,15 @@
+{"protocolVersion":"0.1.1","runnerVersion":null,"pid":46959,"type":"start","time":0}
+{"suite":{"id":0,"platform":"vm","path":"/private/tmp/timey-p8-e754-run/test/unification_preview_bootstrap_test.dart"},"type":"suite","time":0}
+{"test":{"id":1,"name":"loading /private/tmp/timey-p8-e754-run/test/unification_preview_bootstrap_test.dart","suiteID":0,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":0}
+{"suite":{"id":2,"platform":"vm","path":"/private/tmp/timey-p8-e754-run/test/app_feature_flags_test.dart"},"type":"suite","time":2}
+{"test":{"id":3,"name":"loading /private/tmp/timey-p8-e754-run/test/app_feature_flags_test.dart","suiteID":2,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":2}
+{"count":2,"time":2,"type":"allSuites"}
+{"testID":3,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":9316}
+{"group":{"id":4,"suiteID":2,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":1,"line":null,"column":null,"url":null},"type":"group","time":9317}
+{"test":{"id":5,"name":"Motivation media availability defaults to false for launch builds","suiteID":2,"groupIDs":[4],"metadata":{"skip":false,"skipReason":null},"line":5,"column":3,"url":"file:///private/tmp/timey-p8-e754-run/test/app_feature_flags_test.dart"},"type":"testStart","time":9317}
+{"testID":5,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9328}
+{"testID":1,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":9510}
+{"group":{"id":6,"suiteID":0,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":1,"line":null,"column":null,"url":null},"type":"group","time":9510}
+{"test":{"id":7,"name":"opt-in main opens preview before production bootstrap and preserves local data","suiteID":0,"groupIDs":[6],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":9,"root_column":3,"root_url":"file:///private/tmp/timey-p8-e754-run/test/unification_preview_bootstrap_test.dart"},"type":"testStart","time":9511}
+{"testID":7,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":10318}
+{"success":true,"type":"done","time":10332}

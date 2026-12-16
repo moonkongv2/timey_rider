@@ -1,0 +1,9 @@
+**Changes requested**
+
+1. A matching cancellation or error can still leave the purchase stuck in `pending`. If recovery sees pending transaction A and the stream delivers A’s terminal event before its pending event, `_resolveTransaction` removes A’s key but leaves the local buy unresolved. A later pending event for A is then ignored because A is already marked terminal. Buying and restoring stay blocked. Add coverage for `recovery pending → matching terminal → late stream pending` and handle that ordering while preserving the guard for terminals with unrelated keys. [vehicle_pack_purchase_controller.dart:524](/private/tmp/timey-p8-fix-verify/lib/services/vehicle_pack_purchase_controller.dart:524) · [vehicle_pack_purchase_controller.dart:602](/private/tmp/timey-p8-fix-verify/lib/services/vehicle_pack_purchase_controller.dart:602)
+
+Both prior reproductions are addressed in `HEAD^..HEAD`. A stream pending event binds the buy even when recovery already recorded the key, and native launch refusal clears the local buy guard while preserving an outstanding acknowledgement retry.
+
+The cancellation classifier matches the payloads emitted by the pinned Play Billing and StoreKit 2 plugins. An unrelated cancellation or error before the first pending event keeps the buy guarded. A current iOS activation failure reaches the playback caller, and a superseded request exits before resuming. Existing test cases were retained, with the layout cancellation fixture updated to use the store-sheet event shape.
+
+Read-only review of `e754d2a..HEAD`, including the follow-up. No builds, tests, edits, or device checks performed.

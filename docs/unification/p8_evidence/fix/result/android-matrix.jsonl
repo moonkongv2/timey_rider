@@ -1,0 +1,51 @@
+{"protocolVersion":"0.1.1","runnerVersion":null,"pid":72278,"type":"start","time":0}
+{"suite":{"id":0,"platform":"vm","path":"/private/tmp/timey-p8-android/integration_test/p6d_layout_test.dart"},"type":"suite","time":0}
+{"test":{"id":1,"name":"loading /private/tmp/timey-p8-android/integration_test/p6d_layout_test.dart","suiteID":0,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":1}
+{"count":1,"time":5,"type":"allSuites"}
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your Android app project: app located at: /private/tmp/timey-p8-android/android/app/build.gradle.kts
+applies the Kotlin Gradle Plugin, which will cause build failures in future versions of Flutter. 
+Please migrate your app to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers
+
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): audioplayers_android, image_picker_android, package_info_plus, shared_preferences_android, video_player_android, wakelock_plus
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Running Gradle task 'assembleDebug'...                             27.2s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...          790ms
+{"testID":1,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":34317}
+{"group":{"id":2,"suiteID":0,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":1,"line":null,"column":null,"url":null},"type":"group","time":34319}
+{"test":{"id":3,"name":"P6-d native layout, text scaling, session actions and timer probes","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart"},"type":"testStart","time":34319}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 30 cases / 0 issues","type":"print","time":65139}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 60 cases / 0 issues","type":"print","time":90125}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 90 cases / 0 issues","type":"print","time":115588}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 120 cases / 0 issues","type":"print","time":140891}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 150 cases / 0 issues","type":"print","time":165705}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 180 cases / 0 issues","type":"print","time":190810}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 210 cases / 0 issues","type":"print","time":215676}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 240 cases / 0 issues","type":"print","time":241222}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 270 cases / 0 issues","type":"print","time":267814}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 300 cases / 0 issues","type":"print","time":293379}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 330 cases / 0 issues","type":"print","time":318940}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 360 cases / 0 issues","type":"print","time":345210}
+{"testID":3,"messageType":"print","message":"P6D_PHASE session actions","type":"print","time":348786}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 390 cases / 0 issues","type":"print","time":360344}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 420 cases / 0 issues","type":"print","time":375423}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 450 cases / 0 issues","type":"print","time":392882}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 480 cases / 0 issues","type":"print","time":409946}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 510 cases / 0 issues","type":"print","time":425737}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 540 cases / 0 issues","type":"print","time":439776}
+{"testID":3,"messageType":"print","message":"P6D_PHASE timer","type":"print","time":442600}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 570 cases / 0 issues","type":"print","time":478631}
+{"testID":3,"messageType":"print","message":"P6D_PROGRESS 600 cases / 0 issues","type":"print","time":517616}
+{"testID":3,"messageType":"print","message":"P6D_OUTPUT /data/user/0/com.timeyrider.app/app_flutter/p6d_visual","type":"print","time":544920}
+{"testID":3,"messageType":"print","message":"P6D_RESULT 626 cases / 0 issues","type":"print","time":544921}
+{"testID":3,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":544929}
+{"test":{"id":4,"name":"(tearDownAll)","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":50,"column":5,"url":"package:integration_test/integration_test.dart"},"type":"testStart","time":544930}
+{"testID":4,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":544943}
+{"success":true,"type":"done","time":544997}

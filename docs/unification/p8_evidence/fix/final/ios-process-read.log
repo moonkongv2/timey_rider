@@ -1,0 +1,7 @@
+00:00 +0: loading /private/tmp/timey-p8-e754-run/integration_test/global_session_process_recovery_test.dart
+Running Xcode build...                                          
+Xcode build done.                                           15.4s
+00:00 +0: native process recovery read
+P5_PROCESS_PROBE_VERIFIED p8_ios_1796810068466185000 {"running_daily":"8419783664a2a61a1e49e4c631d4797b","paused_meal":"5f87298e9749c8c1c62dc39bb651dc9b","choice_daily":"e9bffda1f462bb3fce35f8b4dd921b0e","confirmed_meal":"76d290b78b9a3074b3cc21f41e4fd67f","committed_daily":"e588ca127901fd5b4249fb77a4809075"}
+00:00 +1: (tearDownAll)
+00:00 +1: All tests passed!

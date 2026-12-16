@@ -1,0 +1,10 @@
+{
+  "source_commit": "e754d2a",
+  "manifest_entries": 65,
+  "matched": {
+    "runtime": 65,
+    "source": 65
+  },
+  "unmatched_paths": [],
+  "scope": "tracked optimized assets and source bytes, not final package or rights approval"
+}
