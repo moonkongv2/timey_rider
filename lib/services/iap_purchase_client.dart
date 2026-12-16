@@ -4,6 +4,8 @@ import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:in_app_purchase_android/billing_client_wrappers.dart';
 import 'package:in_app_purchase_platform_interface/in_app_purchase_platform_interface.dart';
+import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart'
+    show SK2PurchaseDetails;
 
 enum IapPurchaseStatus { pending, purchased, restored, error, canceled }
 
@@ -63,6 +65,7 @@ class IapPurchaseUpdate {
     this.storeTransactionId,
     this.transactionDate,
     this.pendingCompletePurchase = false,
+    this.isBillingFlowCancellation = false,
     this.error,
     this.sourcePurchaseDetails,
   });
@@ -75,6 +78,9 @@ class IapPurchaseUpdate {
   final String? storeTransactionId;
   final String? transactionDate;
   final bool pendingCompletePurchase;
+
+  /// A store sheet cancellation with no underlying transaction to identify.
+  final bool isBillingFlowCancellation;
   final IapPurchaseError? error;
   final Object? sourcePurchaseDetails;
 }
@@ -229,6 +235,13 @@ class InAppPurchaseClient
           : purchase.purchaseID,
       transactionDate: purchase.transactionDate,
       pendingCompletePurchase: purchase.pendingCompletePurchase,
+      isBillingFlowCancellation:
+          purchase.status == PurchaseStatus.canceled &&
+          (purchase.purchaseID ?? '').isEmpty &&
+          (purchase is SK2PurchaseDetails ||
+              (purchase.productID.isEmpty &&
+                  error?.source == kIAPSource &&
+                  error?.message == BillingResponse.userCanceled.toString())),
       error: error,
       sourcePurchaseDetails: purchase,
     );

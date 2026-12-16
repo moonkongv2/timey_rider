@@ -4,9 +4,62 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:in_app_purchase_android/billing_client_wrappers.dart';
+import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart'
+    show SK2PurchaseDetails;
 import 'package:timey_rider/services/iap_purchase_client.dart';
 
 void main() {
+  test(
+    'only transactionless store sheet cancellations identify the current flow',
+    () async {
+      final store = _Store();
+      final client = InAppPurchaseClient(inAppPurchase: store);
+      final data = PurchaseVerificationData(
+        localVerificationData: '',
+        serverVerificationData: '',
+        source: 'test',
+      );
+      final sheet =
+          PurchaseDetails(
+              productID: '',
+              purchaseID: '',
+              status: PurchaseStatus.canceled,
+              transactionDate: null,
+              verificationData: data,
+            )
+            ..error = IAPError(
+              source: kIAPSource,
+              code: kPurchaseErrorCode,
+              message: BillingResponse.userCanceled.toString(),
+            );
+      final events = client.purchaseStream.first;
+      store.updates.add([
+        sheet,
+        for (final id in [null, 'older-transaction'])
+          SK2PurchaseDetails(
+            productID: 'com.timeyrider.vehicle_pack',
+            purchaseID: id,
+            status: PurchaseStatus.canceled,
+            transactionDate: null,
+            verificationData: data,
+          ),
+        PurchaseDetails(
+          productID: 'vehicle_pack',
+          purchaseID: '',
+          status: PurchaseStatus.error,
+          transactionDate: null,
+          verificationData: data,
+        ),
+      ]);
+      expect((await events).map((e) => e.isBillingFlowCancellation), [
+        true,
+        true,
+        false,
+        false,
+      ]);
+      await store.updates.close();
+    },
+  );
   test('Android acknowledgement rejects non-OK billing response', () async {
     final platform = _AndroidPlatform()..response = BillingResponse.error;
     final client = InAppPurchaseClient(
@@ -239,6 +292,9 @@ class _AndroidAddition implements InAppPurchaseAndroidPlatformAddition {
 }
 
 class _Store implements InAppPurchase {
+  final updates = StreamController<List<PurchaseDetails>>.broadcast();
+  @override
+  Stream<List<PurchaseDetails>> get purchaseStream => updates.stream;
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }

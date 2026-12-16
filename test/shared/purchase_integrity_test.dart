@@ -38,7 +38,138 @@ class _HeldAckClient extends SharedTestPurchaseClient {
   }
 }
 
+class _HeldInventoryClient extends SharedTestPurchaseClient {
+  final queried = Completer<void>();
+  final inventory = Completer<List<IapPurchaseUpdate>>();
+  @override
+  Future<List<IapPurchaseUpdate>> queryExistingPurchases() {
+    queried.complete();
+    return inventory.future;
+  }
+}
+
 void main() {
+  for (final terminal in [
+    IapPurchaseStatus.canceled,
+    IapPurchaseStatus.error,
+  ]) {
+    test(
+      'CD-08 unrelated ${terminal.name} before the first pending keeps the buy guarded',
+      () async {
+        final client = SharedTestPurchaseClient();
+        final controller = VehiclePackPurchaseController(
+          purchaseClient: client,
+          entitlementStore: _Store(),
+        );
+        addTearDown(() async {
+          controller.dispose();
+          await client.close();
+        });
+        final product = sharedTestProduct();
+        expect(await controller.buyVehiclePack(product: product), isTrue);
+        final old = sharedTestPurchase(
+          status: terminal,
+          storeTransactionId: 'old',
+          needsAck: true,
+        );
+        client.emit(old);
+        client.emit(old);
+        await pumpEventQueue();
+        await controller.pendingUpdates;
+        expect(client.completions, 1);
+        expect(
+          controller.state.status,
+          VehiclePackPurchaseStatus.purchaseUnconfirmed,
+        );
+        await controller.recoverPurchases();
+        expect(controller.hasUnresolvedPurchase, isTrue);
+        expect(await controller.buyVehiclePack(product: product), isFalse);
+        expect(client.buys, 1);
+        client.emit(sharedTestPurchase(storeTransactionId: 'current'));
+        await pumpEventQueue();
+        await controller.pendingUpdates;
+        expect(controller.state.vehiclePackUnlocked, isTrue);
+        expect(controller.hasUnresolvedPurchase, isFalse);
+      },
+    );
+  }
+
+  for (final ackFails in [false, true]) {
+    test(
+      'CD-08 an unrelated error cannot mask a native launch refusal (ack failure: $ackFails)',
+      () async {
+        final client = SharedTestPurchaseClient()
+          ..ackFailures = ackFails ? 1 : 0;
+        final launch = Completer<bool>();
+        client.buyAction = () => launch.future;
+        final controller = VehiclePackPurchaseController(
+          purchaseClient: client,
+          entitlementStore: _Store(),
+        );
+        addTearDown(() async {
+          controller.dispose();
+          await client.close();
+        });
+        final buying = controller.buyVehiclePack(product: sharedTestProduct());
+        client.emit(
+          sharedTestPurchase(
+            status: IapPurchaseStatus.error,
+            storeTransactionId: 'old',
+            needsAck: true,
+          ),
+        );
+        await pumpEventQueue();
+        expect(
+          controller.state.status,
+          ackFails
+              ? VehiclePackPurchaseStatus.error
+              : VehiclePackPurchaseStatus.purchaseInProgress,
+        );
+        launch.complete(false);
+        expect(await buying, isFalse);
+        expect(
+          controller.state.error?.code,
+          ackFails ? 'purchase_completion_failed' : 'purchase_not_started',
+        );
+        expect(controller.hasUnresolvedPurchase, ackFails);
+        await controller.recoverPurchases();
+        expect(client.completions, ackFails ? 2 : 1);
+        expect(controller.hasUnresolvedPurchase, isFalse);
+      },
+    );
+  }
+
+  test(
+    'CD-08 direct store sheet cancellation ends only a local unkeyed buy',
+    () async {
+      final client = SharedTestPurchaseClient();
+      final controller = VehiclePackPurchaseController(
+        purchaseClient: client,
+        entitlementStore: _Store(),
+      );
+      addTearDown(() async {
+        controller.dispose();
+        await client.close();
+      });
+      final product = sharedTestProduct();
+      for (final id in ['', product.id]) {
+        expect(await controller.buyVehiclePack(product: product), isTrue);
+        client.emit(
+          IapPurchaseUpdate(
+            productId: id,
+            status: IapPurchaseStatus.canceled,
+            isBillingFlowCancellation: true,
+          ),
+        );
+        await pumpEventQueue();
+        await controller.pendingUpdates;
+        expect(controller.state.status, VehiclePackPurchaseStatus.canceled);
+        expect(controller.hasUnresolvedPurchase, isFalse);
+      }
+      expect(client.buys, 2);
+    },
+  );
+
   test(
     'CD-08 stream error retains the buy guard until store evidence arrives',
     () async {
@@ -97,9 +228,14 @@ void main() {
       await client.close();
     });
     await controller.buyVehiclePack(product: sharedTestProduct());
-    client.emit(
-      sharedTestPurchase(status: IapPurchaseStatus.pending, needsAck: false),
+    final pending = sharedTestPurchase(
+      status: IapPurchaseStatus.pending,
+      needsAck: false,
     );
+    client.recovered = [pending];
+    await controller.recoverPurchases();
+    expect(controller.hasUnresolvedPurchase, isTrue);
+    client.emit(pending);
     await pumpEventQueue();
     await controller.pendingUpdates;
     await controller.recoverPurchases();
@@ -117,6 +253,107 @@ void main() {
     );
     expect(client.buys, 2);
   });
+
+  for (final beforeLaunch in [true, false]) {
+    test(
+      'CD-08 historical inventory and late stream pending cannot release a new buy (pre-launch query: $beforeLaunch)',
+      () async {
+        final client = _HeldInventoryClient();
+        final controller = VehiclePackPurchaseController(
+          purchaseClient: client,
+          entitlementStore: _Store(),
+          now: () => DateTime.fromMillisecondsSinceEpoch(2000),
+        );
+        addTearDown(() async {
+          controller.dispose();
+          await client.close();
+        });
+        final product = sharedTestProduct();
+        if (!beforeLaunch) await controller.buyVehiclePack(product: product);
+        final recovery = controller.recoverPurchases();
+        await client.queried.future;
+        if (beforeLaunch) await controller.buyVehiclePack(product: product);
+        final old = IapPurchaseUpdate(
+          productId: product.id,
+          storeTransactionId: 'older',
+          status: IapPurchaseStatus.pending,
+          transactionDate: beforeLaunch ? null : '1000',
+        );
+        client.inventory.complete([old]);
+        await recovery;
+        client.emit(
+          sharedTestPurchase(
+            status: IapPurchaseStatus.canceled,
+            storeTransactionId: 'older',
+          ),
+        );
+        client.emit(old);
+        await pumpEventQueue();
+        await controller.pendingUpdates;
+        expect(controller.hasUnresolvedPurchase, isTrue);
+        expect(await controller.buyVehiclePack(product: product), isFalse);
+        expect(client.buys, 1);
+        client.emit(
+          IapPurchaseUpdate(
+            productId: product.id,
+            status: IapPurchaseStatus.canceled,
+            isBillingFlowCancellation: true,
+          ),
+        );
+        await pumpEventQueue();
+        await controller.pendingUpdates;
+        expect(controller.hasUnresolvedPurchase, isFalse);
+      },
+    );
+  }
+
+  test(
+    'CD-08 reconciles a recovered pending token when its stream pending arrives last',
+    () async {
+      final client = SharedTestPurchaseClient();
+      final controller = VehiclePackPurchaseController(
+        purchaseClient: client,
+        entitlementStore: _Store(),
+      );
+      addTearDown(() async {
+        controller.dispose();
+        await client.close();
+      });
+      final product = sharedTestProduct();
+      await controller.buyVehiclePack(product: product);
+      final pending = sharedTestPurchase(
+        status: IapPurchaseStatus.pending,
+        storeTransactionId: 'current',
+        needsAck: false,
+      );
+      client.recovered = [pending];
+      await controller.recoverPurchases();
+      client.emit(
+        sharedTestPurchase(
+          status: IapPurchaseStatus.canceled,
+          storeTransactionId: 'current',
+        ),
+      );
+      await pumpEventQueue();
+      await controller.pendingUpdates;
+      expect(
+        controller.state.status,
+        VehiclePackPurchaseStatus.purchaseUnconfirmed,
+      );
+      expect(await controller.buyVehiclePack(product: product), isFalse);
+      client.emit(pending);
+      await pumpEventQueue();
+      await controller.pendingUpdates;
+      expect(controller.state.status, VehiclePackPurchaseStatus.canceled);
+      expect(controller.hasUnresolvedPurchase, isFalse);
+      expect(client.completions, 1);
+      expect(await controller.buyVehiclePack(product: product), isTrue);
+      client.emit(pending);
+      await pumpEventQueue();
+      await controller.pendingUpdates;
+      expect(controller.hasUnresolvedPurchase, isTrue);
+    },
+  );
 
   testWidgets(
     'CD-08 an interrupted native buy stays locked and automatically recovers',
@@ -336,8 +573,39 @@ void main() {
     },
   );
 
+  for (final streamFirst in [true, false]) {
+    test(
+      'CD-08 terminal acknowledgement retries without unlocking or repeating success (stream first: $streamFirst)',
+      () async {
+        final client = SharedTestPurchaseClient()..ackFailures = 1;
+        final controller = VehiclePackPurchaseController(
+          purchaseClient: client,
+          entitlementStore: _Store(),
+        );
+        addTearDown(() async {
+          controller.dispose();
+          await client.close();
+        });
+        final canceled = sharedTestPurchase(status: IapPurchaseStatus.canceled);
+        client.emit(canceled);
+        await pumpEventQueue();
+        await controller.pendingUpdates;
+        expect(controller.state.error?.code, 'purchase_completion_failed');
+        expect(controller.hasUnresolvedPurchase, isTrue);
+        if (!streamFirst) await controller.recoverPurchases();
+        client.emit(canceled);
+        await pumpEventQueue();
+        await controller.pendingUpdates;
+        expect(client.completions, 2);
+        expect(controller.state.status, VehiclePackPurchaseStatus.canceled);
+        expect(controller.hasUnresolvedPurchase, isFalse);
+        expect(controller.state.vehiclePackUnlocked, isFalse);
+      },
+    );
+  }
+
   test(
-    'CD-08 terminal acknowledgement retries without unlocking or repeating success',
+    'CD-08 replay notifies an open sheet after product lookup replaced its ack error',
     () async {
       final client = SharedTestPurchaseClient()..ackFailures = 1;
       final controller = VehiclePackPurchaseController(
@@ -351,17 +619,20 @@ void main() {
       final canceled = sharedTestPurchase(status: IapPurchaseStatus.canceled);
       client.emit(canceled);
       await pumpEventQueue();
-      await controller.pendingUpdates;
       expect(controller.state.error?.code, 'purchase_completion_failed');
+      await controller.loadVehiclePackProduct();
+      expect(controller.state.error, isNull);
       expect(controller.hasUnresolvedPurchase, isTrue);
-      await controller.recoverPurchases();
+      final observed = <bool>[];
+      controller.addListener(
+        () => observed.add(controller.hasUnresolvedPurchase),
+      );
       client.emit(canceled);
       await pumpEventQueue();
       await controller.pendingUpdates;
+      expect(observed, contains(false));
+      expect(controller.state.product, isNotNull);
       expect(client.completions, 2);
-      expect(controller.state.status, VehiclePackPurchaseStatus.canceled);
-      expect(controller.hasUnresolvedPurchase, isFalse);
-      expect(controller.state.vehiclePackUnlocked, isFalse);
     },
   );
 

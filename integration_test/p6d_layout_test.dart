@@ -645,11 +645,10 @@ void main() {
                       );
                     }
                     client.emit(
-                      sharedTestPurchase(
+                      IapPurchaseUpdate(
+                        productId: sharedTestProduct().id,
                         status: IapPurchaseStatus.canceled,
-                        needsAck: false,
-                        purchaseId: id,
-                        storeTransactionId: id,
+                        isBillingFlowCancellation: true,
                       ),
                     );
                     for (
@@ -663,8 +662,9 @@ void main() {
                     }
                     expect(
                       owner.purchases.state.status,
-                      isNot(VehiclePackPurchaseStatus.purchaseInProgress),
+                      VehiclePackPurchaseStatus.canceled,
                     );
+                    expect(owner.purchases.hasUnresolvedPurchase, isFalse);
                   }
                   final after = (await database.loadSession()).active!;
                   expect(after.key, before.key);
