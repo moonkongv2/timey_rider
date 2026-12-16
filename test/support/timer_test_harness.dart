@@ -116,7 +116,8 @@ class FakeTimerAudioService implements TimerAudioService {
   final List<String> calls = [];
 
   @override
-  Future<void> startOrResumeBgm() async => calls.add('startOrResumeBgm');
+  Future<void> startOrResumeBgm({bool Function()? canStart}) async =>
+      calls.add('startOrResumeBgm');
 
   @override
   Future<void> pauseBgm() async => calls.add('pauseBgm');

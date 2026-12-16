@@ -385,7 +385,19 @@ class _TimerScreenState extends State<TimerScreen>
           widget.audioInterruptionMonitor ??
           PlatformAudioInterruptionMonitor.instance,
       initialLifecycleState: WidgetsBinding.instance.lifecycleState,
-      startOrResumeBgm: () => _timerAudioService.startOrResumeBgm(),
+      startOrResumeBgm: (current) =>
+          _timerAudioService.startOrResumeBgm(canStart: current),
+      canStartBgm: () {
+        final start = _controller.startedAt;
+        final now = (handle?.owner.now ?? widget.now ?? DateTime.now)();
+        if (start == null ||
+            now.difference(start) >=
+                _timerConfig.duration + _controller.totalPausedDuration) {
+          return false;
+        }
+        return handle == null ||
+            handle.canStartBgm(_sessionGeneration!, _presentationLease!);
+      },
       pauseBgm: () => _timerAudioService.pauseBgm(),
       stopBgm: () => _timerAudioService.stopBgm(),
       readConditions: _readTimerBgmConditions,
@@ -981,7 +993,8 @@ class _TimerScreenState extends State<TimerScreen>
         _readyStartBeepPlaying ||
         _isFinishDriving ||
         _motivationVoiceTimer?.isActive == true ||
-        _motivationPlaybackInFlight) {
+        _motivationPlaybackInFlight ||
+        _motivationAudioService.isPlaying) {
       return false;
     }
     final handle = widget.sessionHandle;

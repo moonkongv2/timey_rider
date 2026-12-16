@@ -7,7 +7,7 @@ import '../shared/audio/mixing_audio_player.dart';
 import '../catalogs/timer_audio_asset_catalog.dart';
 
 abstract interface class TimerAudioService {
-  Future<void> startOrResumeBgm();
+  Future<void> startOrResumeBgm({bool Function()? canStart});
 
   Future<void> pauseBgm();
 
@@ -46,7 +46,7 @@ class NoopTimerAudioService implements TimerAudioService {
   const NoopTimerAudioService();
 
   @override
-  Future<void> startOrResumeBgm() async {}
+  Future<void> startOrResumeBgm({bool Function()? canStart}) async {}
 
   @override
   Future<void> pauseBgm() async {}
@@ -136,41 +136,42 @@ class AudioplayersTimerAudioService implements TimerAudioService {
   bool _disposing = false;
 
   @override
-  Future<void> startOrResumeBgm() {
+  Future<void> startOrResumeBgm({bool Function()? canStart}) {
     if (_disposed || _disposing) {
       return _bgmOperation;
     }
     _bgmDesiredState = _BgmDesiredState.playing;
     final requestId = ++_bgmRequestId;
+    bool current() =>
+        !_disposed &&
+        !_disposing &&
+        _bgmDesiredState == _BgmDesiredState.playing &&
+        requestId == _bgmRequestId &&
+        (canStart?.call() ?? true);
+
     final operation = _bgmOperation.then((_) async {
-      if (_disposed ||
-          _disposing ||
-          _bgmDesiredState != _BgmDesiredState.playing ||
-          requestId != _bgmRequestId ||
-          _bgmPlaying) {
-        return;
-      }
+      if (_bgmPlaying || !current()) return;
       try {
-        if (_bgmSourceLoaded) {
-          await _bgmPlayer.resume();
-          _bgmPlaying = true;
-        } else {
+        if (!_bgmSourceLoaded) {
           await _bgmPlayer.setReleaseMode(ReleaseMode.loop);
-          if (_disposed ||
-              _disposing ||
-              _bgmDesiredState != _BgmDesiredState.playing ||
-              requestId != _bgmRequestId) {
-            return;
-          }
-          await _bgmPlayer.play(
+          if (!current()) return;
+          await _bgmPlayer.setPlayerMode(PlayerMode.mediaPlayer);
+          await _bgmPlayer.setVolume(TimerAudioAssetCatalog.bgmVolume);
+          await _bgmPlayer.setAudioContext(_audioContext);
+          if (!current()) return;
+          await _bgmPlayer.setSource(
             AssetSource(_assetSourcePath(TimerAudioAssetCatalog.bgmPath)),
-            volume: TimerAudioAssetCatalog.bgmVolume,
-            ctx: _audioContext,
-            mode: PlayerMode.mediaPlayer,
           );
           _bgmSourceLoaded = true;
-          _bgmPlaying = true;
         }
+        if (!current()) return;
+        final player = _bgmPlayer;
+        if (player is IosMixingAudioPlayer) {
+          await player.resume(canStart: current);
+        } else {
+          await player.resume();
+        }
+        _bgmPlaying = player.state == PlayerState.playing;
       } catch (error, stackTrace) {
         _bgmPlaying = false;
         debugPrint('Timer BGM playback failed: $error');

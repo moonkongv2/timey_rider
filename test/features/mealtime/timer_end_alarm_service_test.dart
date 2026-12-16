@@ -14,6 +14,7 @@ void main() {
   Completer<void>? releaseModeBlocked;
   Completer<void>? releaseModeEntered;
   bool failPlayback = false;
+  void Function()? onPrepare;
   late AudioplayersTimerAudioService service;
 
   setUp(() {
@@ -56,6 +57,7 @@ void main() {
         throw PlatformException(code: 'test-playback-failure');
       }
       if (call.method == 'setSourceUrl') {
+        onPrepare?.call();
         binding.channelBuffers.push(
           'xyz.luan/audioplayers/events/$id',
           const StandardMethodCodec().encodeSuccessEnvelope({
@@ -68,6 +70,18 @@ void main() {
       return null;
     });
     service = AudioplayersTimerAudioService();
+  });
+
+  test('OFF during BGM source preparation prevents native resume', () async {
+    var allowed = true;
+    onPrepare = () => allowed = false;
+    addTearDown(() => onPrepare = null);
+    await service.startOrResumeBgm(canStart: () => allowed);
+    expect(allowed, isFalse);
+    expect(calls.where((call) => call.method == 'resume'), isEmpty);
+    allowed = true;
+    await service.startOrResumeBgm(canStart: () => allowed);
+    expect(calls.where((call) => call.method == 'resume'), hasLength(1));
   });
 
   tearDown(() async {

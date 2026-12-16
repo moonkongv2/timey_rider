@@ -1890,6 +1890,52 @@ void main() {
       },
     );
 
+    testWidgets('audible voice blocks stale session deactivation', (
+      tester,
+    ) async {
+      addTearDown(
+        () => tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        ),
+      );
+      final startedAt = DateTime(2026, 6, 10, 8);
+      final now = startedAt.add(const Duration(seconds: 5));
+      final audio = FakeTimerAudioService();
+      final monitor = FakeAudioInterruptionMonitor()..holdReactivations = true;
+      addTearDown(monitor.dispose);
+      await pumpRunningDaily(
+        tester,
+        voice: FakeMotivationAudioService()..isPlaying = true,
+        audio: audio,
+        monitor: monitor,
+        startedAt: startedAt,
+        now: () => now,
+        config: ActivityTimerConfig.defaults().copyWith(
+          duration: const Duration(seconds: 30),
+        ),
+      );
+      audio.calls.clear();
+
+      monitor.emitBegan();
+      await tester.pump();
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+      await tester.pump();
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump();
+      expect(monitor.pendingReactivations, hasLength(1));
+
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+      await tester.pump();
+      monitor.pendingReactivations[0].completer.complete(true);
+      await tester.pump();
+      expect(audio.calls, ['pauseBgm']);
+      expect(monitor.deactivatedIds, isEmpty);
+      expect(
+        monitor.calls.where((c) => c.startsWith('deactivateAudioSession')),
+        isEmpty,
+      );
+    });
+
     testWidgets(
       'stale reactivateAudioSession compensates safely when idle, skips on alarm or newer activation',
       (tester) async {

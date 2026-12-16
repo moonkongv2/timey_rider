@@ -362,8 +362,6 @@ class ActiveSessionCoordinator extends ChangeNotifier {
           !_disposed &&
           (!requiresForeground || _foreground)) {
         await operation(_alarmAudio);
-      } else if (propagateFailure) {
-        throw StateError('Presentation can no longer start audio');
       }
     });
     _audioCommands = next.catchError(_reportAudioFailure);
@@ -487,6 +485,19 @@ class UnifiedSessionHandle {
   bool get preparing => owner.active?.motivationState['preparing'] == true;
   bool isCurrentView(int generation) =>
       _visible && !_released && generation == _generation;
+  bool canStartBgm(int generation, PresentationLease lease) {
+    final session = owner.active;
+    return isCurrentView(generation) &&
+        !_retired &&
+        lease.isCurrent &&
+        !owner._disposed &&
+        owner._foreground &&
+        session != null &&
+        session.key == key &&
+        session.phase == SessionPhase.running &&
+        session.effectiveConfig['bgmEnabled'] == true;
+  }
+
   Future<void> setRideMuted(int generation, bool muted) =>
       owner.command(() async {
         if (isCurrentView(generation)) {

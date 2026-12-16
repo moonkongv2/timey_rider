@@ -548,7 +548,7 @@ class _FakeTimerAudioService implements TimerAudioService {
   var disposeCount = 0;
 
   @override
-  Future<void> startOrResumeBgm() async {}
+  Future<void> startOrResumeBgm({bool Function()? canStart}) async {}
 
   @override
   Future<void> pauseBgm() async {}

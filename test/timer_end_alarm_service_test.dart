@@ -17,6 +17,7 @@ void main() {
   Completer<void>? releaseModeBlocked;
   Completer<void>? releaseModeEntered;
   bool failPlayback = false;
+  void Function()? onPrepare;
   Object? failingStopPlayer;
   late AudioplayersTimerAudioService service;
 
@@ -64,6 +65,7 @@ void main() {
         throw PlatformException(code: 'test-stop-failure');
       }
       if (call.method == 'setSourceUrl') {
+        onPrepare?.call();
         binding.channelBuffers.push(
           'xyz.luan/audioplayers/events/$id',
           const StandardMethodCodec().encodeSuccessEnvelope({
@@ -76,6 +78,18 @@ void main() {
       return null;
     });
     service = AudioplayersTimerAudioService();
+  });
+
+  test('OFF during BGM source preparation prevents native resume', () async {
+    var allowed = true;
+    onPrepare = () => allowed = false;
+    addTearDown(() => onPrepare = null);
+    await service.startOrResumeBgm(canStart: () => allowed);
+    expect(allowed, isFalse);
+    expect(calls.where((call) => call.method == 'resume'), isEmpty);
+    allowed = true;
+    await service.startOrResumeBgm(canStart: () => allowed);
+    expect(calls.where((call) => call.method == 'resume'), hasLength(1));
   });
 
   tearDown(() async {
@@ -112,6 +126,19 @@ void main() {
     monitor.pendingReactivations.last.completer.complete(true);
     await resume;
     expect(calls.where((call) => call.method == 'resume'), hasLength(1));
+  });
+
+  test('OFF during iOS activation prevents native BGM resume', () async {
+    final monitor = FakeAudioInterruptionMonitor()..holdReactivations = true;
+    addTearDown(monitor.dispose);
+    final player = IosMixingAudioPlayer(monitor);
+    addTearDown(player.dispose);
+    var allowed = true;
+    final start = player.resume(canStart: () => allowed);
+    allowed = false;
+    monitor.pendingReactivations.single.completer.complete(true);
+    await start;
+    expect(calls.where((call) => call.method == 'resume'), isEmpty);
   });
 
   test('iOS activation failure reaches the caller and permits retry', () async {

@@ -42,6 +42,10 @@ abstract class AudioInterruptionMonitor {
 
   int nextActivationId() => ++_lastActivationId;
 
+  // Allocation alone does not change native ownership. Swift advances this
+  // fence on submission, even when setActive subsequently fails.
+  int get latestActivationRequest => 0;
+
   Future<AudioSystemState> queryState();
 
   bool get requiresQuietPlaybackCheck => false;
@@ -93,6 +97,10 @@ class PlatformAudioInterruptionMonitor extends AudioInterruptionMonitor {
       PlatformAudioInterruptionMonitor();
 
   static int _lastPlatformActivationId = 0;
+  static int _latestRequest = 0;
+
+  @override
+  int get latestActivationRequest => _latestRequest;
 
   final MethodChannel _methodChannel;
   final EventChannel _eventChannel;
@@ -179,6 +187,7 @@ class PlatformAudioInterruptionMonitor extends AudioInterruptionMonitor {
     if (!_isIOS) {
       return true;
     }
+    if (activationId > _latestRequest) _latestRequest = activationId;
     try {
       final result = await _methodChannel.invokeMethod<bool>(
         'reactivateAudioSession',

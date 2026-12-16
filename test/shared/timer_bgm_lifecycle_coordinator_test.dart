@@ -12,14 +12,22 @@ void main() {
   late List<Completer<void>> playback;
   late List<String> commands;
 
+  late List<bool Function()> guards;
+  late List<Future<void> Function()> compensation;
+  var independentAudio = false;
+
   setUp(() {
+    guards = [];
+    compensation = [];
+    independentAudio = false;
     monitor = FakeAudioInterruptionMonitor();
     playback = [];
     commands = [];
     coordinator = TimerBgmLifecycleCoordinator(
       monitor: monitor,
       initialLifecycleState: AppLifecycleState.resumed,
-      startOrResumeBgm: () {
+      startOrResumeBgm: (current) {
+        guards.add(current);
         commands.add('play');
         final request = Completer<void>();
         playback.add(request);
@@ -37,7 +45,8 @@ void main() {
         isPaused: false,
         isStoppedState: false,
       ),
-      canDeactivateAudioSessionSafely: () => true,
+      canDeactivateAudioSessionSafely: () => !independentAudio,
+      serializeCompensation: (action) async => compensation.add(action),
     );
   });
 
@@ -83,6 +92,89 @@ void main() {
     expect(commands, ['play', 'pause']);
     expect(coordinator.currentTarget, TimerBgmTarget.paused);
   });
+
+  test(
+    'old start stays invalid on resume and only the latest can play',
+    () async {
+      coordinator.sync();
+      await pumpEventQueue();
+      final first = guards.single;
+      expect(first(), isTrue);
+      coordinator.onAppLifecycleStateChanged(AppLifecycleState.paused);
+      coordinator.sync();
+      expect(first(), isFalse);
+      coordinator.onAppLifecycleStateChanged(AppLifecycleState.resumed);
+      coordinator.sync();
+      await pumpEventQueue();
+      expect(first(), isFalse);
+      expect(guards.last(), isTrue);
+      playback.first.complete();
+      playback.last.complete();
+      await pumpEventQueue();
+      expect(coordinator.currentTarget, TimerBgmTarget.playing);
+    },
+  );
+
+  for (final race in [
+    'idle',
+    'allocated only',
+    'voice or alarm',
+    'marker',
+    'new success',
+    'new failure',
+    'disposed',
+  ]) {
+    test(
+      'queued stale activation rechecks ownership before cleanup: $race',
+      () async {
+        monitor.holdReactivations = true;
+        coordinator.sync();
+        await pumpEventQueue();
+        playback.single.complete();
+        monitor.emitBegan();
+        await pumpEventQueue();
+        monitor.emitEnded(shouldResume: true);
+        await pumpEventQueue();
+        final initial = monitor.pendingReactivations.single;
+        monitor.emitBegan();
+        await pumpEventQueue();
+        initial.completer.complete(true);
+        await pumpEventQueue();
+        expect(compensation, hasLength(1));
+        final marker = Completer<void>();
+        switch (race) {
+          case 'allocated only':
+            monitor.nextActivationId();
+          case 'voice or alarm':
+            independentAudio = true;
+          case 'marker':
+            coordinator.trackMarkerPlayback(marker.future);
+          case 'new success':
+          case 'new failure':
+            monitor.holdReactivations = false;
+            monitor.reactivationResult = race == 'new success';
+            expect(
+              await monitor.reactivateAudioSession(monitor.nextActivationId()),
+              monitor.reactivationResult,
+            );
+          case 'disposed':
+            coordinator.dispose();
+        }
+        await compensation.single();
+        marker.complete();
+        final shouldClean = race == 'idle' || race == 'allocated only';
+        expect(
+          monitor.calls.where((c) => c.startsWith('deactivateAudioSession')),
+          hasLength(shouldClean ? 1 : 0),
+        );
+        expect(
+          monitor.deactivatedIds,
+          shouldClean ? [initial.activationId] : isEmpty,
+        );
+        expect(commands, ['play', 'pause']);
+      },
+    );
+  }
 
   test('disposed presentation ignores a successful late activation', () async {
     monitor.holdReactivations = true;

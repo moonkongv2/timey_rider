@@ -1,3 +1,4 @@
+import 'package:timey_rider/features/mealtime/services/motivation_audio_service.dart';
 import 'helpers/meal_test_services.dart';
 import '../../support/fake_audio_interruption_monitor.dart';
 import 'dart:async';
@@ -770,6 +771,59 @@ void main() {
       },
     );
 
+    testWidgets('audible voice blocks stale session deactivation', (
+      tester,
+    ) async {
+      addTearDown(
+        () => tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        ),
+      );
+      var now = DateTime(2026, 1, 1, 8);
+      final audioService = _FakeTimerAudioService();
+      final monitor = FakeAudioInterruptionMonitor()..holdReactivations = true;
+      addTearDown(monitor.dispose);
+      await _pumpTimer(
+        tester,
+        now: () => now,
+        voice: _AudibleVoice(),
+        timerAudioService: audioService,
+        audioInterruptionMonitor: monitor,
+      );
+      await _finishCoursePreview(tester);
+      expect(audioService.startOrResumeBgmCount, 1);
+
+      monitor.holdQueries = true;
+      monitor.emitBegan();
+      await tester.pump();
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+      await tester.pump();
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump();
+      expect(monitor.pendingQueries, hasLength(1));
+
+      // Ticks do not invalidate pending queryState.
+      for (var i = 0; i < 3; i++) {
+        now = now.add(const Duration(seconds: 1));
+        await tester.pump(const Duration(seconds: 1));
+      }
+      monitor.pendingQueries.single.complete(const AudioSystemState());
+      await tester.pump();
+      expect(monitor.pendingReactivations, hasLength(1));
+
+      // Second interruptionBegan invalidates in-flight reactivation.
+      monitor.emitBegan();
+      await tester.pump();
+      monitor.pendingReactivations.single.completer.complete(true);
+      await tester.pump();
+      expect(audioService.startOrResumeBgmCount, 1);
+      expect(monitor.deactivatedIds, isEmpty);
+      expect(
+        monitor.calls.where((c) => c.startsWith('deactivateAudioSession')),
+        isEmpty,
+      );
+    });
+
     testWidgets(
       'async race protection: ticks keep generation, second began invalidates, stale activation compensates safely',
       (tester) async {
@@ -856,6 +910,11 @@ MealTimerConfig _timerConfig({
   );
 }
 
+class _AudibleVoice extends NoOpMotivationAudioService {
+  @override
+  bool get isPlaying => true;
+}
+
 Future<void> _pumpTimer(
   WidgetTester tester, {
   MealTimerConfig? config,
@@ -864,6 +923,7 @@ Future<void> _pumpTimer(
   ActiveMealTimerSessionStore? activeSessionStore,
   ValueChanged<MealTimerConfig>? onConfigChanged,
   AudioInterruptionMonitor? audioInterruptionMonitor,
+  MotivationAudioService? voice,
   required TimerAudioService timerAudioService,
 }) async {
   SharedPreferences.setMockInitialValues({});
@@ -895,6 +955,7 @@ Future<void> _pumpTimer(
                 restoredSession: restoredSession,
                 mealProgressService: TestMealProgressService(),
                 activeSessionStore: activeSessionStore ?? testActiveSessions,
+                motivationAudioService: voice,
                 timerAudioService: timerAudioService,
                 audioInterruptionMonitor: audioInterruptionMonitor,
                 now: now,
@@ -943,7 +1004,7 @@ class _FakeTimerAudioService implements TimerAudioService {
   var stopEffectsCount = 0;
 
   @override
-  Future<void> startOrResumeBgm() async {
+  Future<void> startOrResumeBgm({bool Function()? canStart}) async {
     startOrResumeBgmCount += 1;
   }
 

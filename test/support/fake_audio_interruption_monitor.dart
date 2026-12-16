@@ -29,6 +29,9 @@ class FakeAudioInterruptionMonitor extends AudioInterruptionMonitor {
   int latestNativeActivationId = 0;
 
   @override
+  int get latestActivationRequest => latestNativeActivationId;
+
+  @override
   bool get isSupported => supported;
 
   @override

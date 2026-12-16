@@ -414,7 +414,8 @@ class _ProcessAlarmAudio extends NoopTimerAudioService {
   final stopping = Completer<void>();
 
   @override
-  Future<void> startOrResumeBgm() async => bgmStarts++;
+  Future<void> startOrResumeBgm({bool Function()? canStart}) async =>
+      bgmStarts++;
 
   @override
   Future<void> startTimerEndAlarm() async {

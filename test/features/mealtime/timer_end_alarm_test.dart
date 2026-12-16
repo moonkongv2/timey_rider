@@ -23,7 +23,8 @@ class _AlarmAudio extends NoOpTimerAudioService {
   Completer<void>? stopGate;
 
   @override
-  Future<void> startOrResumeBgm() async => calls.add('bgm');
+  Future<void> startOrResumeBgm({bool Function()? canStart}) async =>
+      calls.add('bgm');
 
   @override
   Future<void> stopBgm() async => calls.add('stopBgm');

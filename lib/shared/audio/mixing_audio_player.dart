@@ -36,7 +36,8 @@ class IosMixingAudioPlayer extends AudioPlayer {
   }
 
   @override
-  Future<void> resume() => _resumeIfCurrent(++_playbackRequest);
+  Future<void> resume({bool Function()? canStart}) =>
+      _resumeIfCurrent(++_playbackRequest, canStart);
 
   @override
   Future<void> pause() {
@@ -50,7 +51,10 @@ class IosMixingAudioPlayer extends AudioPlayer {
     return super.stop();
   }
 
-  Future<void> _resumeIfCurrent(int request) async {
+  Future<void> _resumeIfCurrent(
+    int request, [
+    bool Function()? canStart,
+  ]) async {
     if (request != _playbackRequest || state == PlayerState.disposed) return;
     // Share activation IDs with BGM recovery so its stale cleanup cannot
     // deactivate a session that a newer cue has just activated.
@@ -58,6 +62,7 @@ class IosMixingAudioPlayer extends AudioPlayer {
       _monitor.nextActivationId(),
     );
     if (request != _playbackRequest || state == PlayerState.disposed) return;
+    if (canStart?.call() == false) return;
     if (!activated) {
       throw StateError('Could not activate the iOS audio session');
     }

@@ -109,6 +109,7 @@ class TimerBgmLifecycleCoordinator {
     required this.monitor,
     required AppLifecycleState? initialLifecycleState,
     required this.startOrResumeBgm,
+    this.canStartBgm,
     required this.pauseBgm,
     required this.stopBgm,
     required this.readConditions,
@@ -132,7 +133,8 @@ class TimerBgmLifecycleCoordinator {
   final AudioInterruptionMonitor monitor;
   final Future<bool> Function()? canSampleWithAppAudioStopped;
   final void Function(bool)? onExternalAudioYieldChanged;
-  final Future<void> Function() startOrResumeBgm;
+  final Future<void> Function(bool Function() current) startOrResumeBgm;
+  final bool Function()? canStartBgm;
   final Future<void> Function() pauseBgm;
   final Future<void> Function() stopBgm;
   final TimerBgmConditions Function() readConditions;
@@ -222,7 +224,6 @@ class TimerBgmLifecycleCoordinator {
   }
 
   void trackMarkerPlayback(Future<void> playback) {
-    if (!monitor.requiresQuietPlaybackCheck) return;
     _pendingMarkerSounds += 1;
     void finish() {
       _pendingMarkerSounds -= 1;
@@ -510,7 +511,11 @@ class TimerBgmLifecycleCoordinator {
 
   bool _canDeactivateNow(int activationId) {
     if (_disposed || _pendingBgmStart != null) return false;
-    if (activationId != _latestActivationId) return false;
+    if (_pendingMarkerSounds > 0 ||
+        activationId != _latestActivationId ||
+        activationId < monitor.latestActivationRequest) {
+      return false;
+    }
     if (_currentTarget == TimerBgmTarget.playing) return false;
     return canDeactivateAudioSessionSafely();
   }
@@ -552,18 +557,42 @@ class TimerBgmLifecycleCoordinator {
       final generation = _bgmSyncGeneration;
       _pendingBgmStart = request;
       _attemptedResumeGeneration = generation;
-      _lastBgmCommand = Future<void>.sync(startOrResumeBgm).then(
-        (_) {
-          if (_disposed || _pendingBgmStart != request) return;
-          _pendingBgmStart = null;
-          _currentTarget = TimerBgmTarget.playing;
-        },
-        onError: (Object _) {
-          if (_disposed || _pendingBgmStart != request) return;
-          _pendingBgmStart = null;
-          if (generation != _bgmSyncGeneration) sync();
-        },
-      );
+      // An invalidation is permanent for this request, even if ON returns.
+      var cancelled = false;
+      bool current() {
+        if (cancelled ||
+            _pendingBgmStart != request ||
+            !_canContinueVerification(generation) ||
+            _isBgmInterrupted ||
+            canStartBgm?.call() == false) {
+          cancelled = true;
+          return false;
+        }
+        return true;
+      }
+
+      _lastBgmCommand =
+          Future<void>.sync(() {
+            if (current()) return startOrResumeBgm(current);
+          }).then(
+            (_) {
+              if (_disposed || _pendingBgmStart != request) return;
+              final started = current();
+              _pendingBgmStart = null;
+              if (started) {
+                _currentTarget = TimerBgmTarget.playing;
+              } else if (generation != _bgmSyncGeneration) {
+                sync();
+              } else {
+                _attemptedResumeGeneration = null;
+              }
+            },
+            onError: (Object _) {
+              if (_disposed || _pendingBgmStart != request) return;
+              _pendingBgmStart = null;
+              if (generation != _bgmSyncGeneration) sync();
+            },
+          );
       return;
     }
 

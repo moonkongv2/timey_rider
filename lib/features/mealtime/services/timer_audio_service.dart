@@ -7,7 +7,7 @@ import '../catalogs/timer_audio_asset_catalog.dart';
 import '../../../shared/audio/mixing_audio_player.dart';
 
 abstract interface class TimerAudioService {
-  Future<void> startOrResumeBgm();
+  Future<void> startOrResumeBgm({bool Function()? canStart});
 
   Future<void> pauseBgm();
 
@@ -46,7 +46,7 @@ class NoOpTimerAudioService implements TimerAudioService {
   const NoOpTimerAudioService();
 
   @override
-  Future<void> startOrResumeBgm() async {}
+  Future<void> startOrResumeBgm({bool Function()? canStart}) async {}
 
   @override
   Future<void> pauseBgm() async {}
@@ -171,43 +171,43 @@ class AudioplayersTimerAudioService implements TimerAudioService {
   Future<void> _effectsOperation = Future.value();
 
   @override
-  Future<void> startOrResumeBgm() {
+  Future<void> startOrResumeBgm({bool Function()? canStart}) {
     if (_disposed || _disposing) {
       return _bgmTransition ?? Future<void>.value();
     }
     _bgmDesiredState = _BgmDesiredState.playing;
     final requestId = ++_bgmRequestId;
+    bool current() =>
+        !_disposed &&
+        !_disposing &&
+        _bgmDesiredState == _BgmDesiredState.playing &&
+        requestId == _bgmRequestId &&
+        (canStart?.call() ?? true);
+
     return _enqueueBgmTransition(
       () async {
-        if (_disposed ||
-            _disposing ||
-            _bgmDesiredState != _BgmDesiredState.playing ||
-            requestId != _bgmRequestId ||
-            _bgmPlaying) {
-          return;
-        }
-
+        if (_bgmPlaying || !current()) return;
         try {
-          if (_bgmPrepared) {
-            await _bgmPlayer.resume();
-            _bgmPlaying = true;
-          } else {
+          if (!_bgmPrepared) {
             await _bgmPlayer.setReleaseMode(ReleaseMode.loop);
-            if (_disposed ||
-                _disposing ||
-                _bgmDesiredState != _BgmDesiredState.playing ||
-                requestId != _bgmRequestId) {
-              return;
-            }
-            await _bgmPlayer.play(
+            if (!current()) return;
+            await _bgmPlayer.setPlayerMode(PlayerMode.mediaPlayer);
+            await _bgmPlayer.setVolume(_bgmVolume);
+            await _bgmPlayer.setAudioContext(_audioContext);
+            if (!current()) return;
+            await _bgmPlayer.setSource(
               AssetSource(_assetSourcePath(_bgmAssetPath)),
-              volume: _bgmVolume,
-              ctx: _audioContext,
-              mode: PlayerMode.mediaPlayer,
             );
             _bgmPrepared = true;
-            _bgmPlaying = true;
           }
+          if (!current()) return;
+          final player = _bgmPlayer;
+          if (player is IosMixingAudioPlayer) {
+            await player.resume(canStart: current);
+          } else {
+            await player.resume();
+          }
+          _bgmPlaying = player.state == PlayerState.playing;
         } catch (_) {
           _bgmPlaying = false;
           rethrow;

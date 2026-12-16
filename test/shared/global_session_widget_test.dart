@@ -52,6 +52,8 @@ import 'package:timey_rider/widgets/road_view.dart';
 import 'package:timey_rider/shared/storage/local_state_database.dart';
 import 'package:timey_rider/shared/storage/storage_models.dart';
 import 'package:timey_rider/shared/storage/sqlite_daily_services.dart';
+import 'package:timey_rider/shared/audio/timer_bgm_lifecycle_coordinator.dart';
+import '../support/fake_audio_interruption_monitor.dart';
 import '../support/active_timer_card_checks.dart';
 import '../support/active_timer_dialog_checks.dart';
 import '../support/road_test_fixtures.dart';
@@ -1667,6 +1669,79 @@ void main() {
       },
     );
 
+    testWidgets(
+      '${mode.name} rechecks independent audio in the shared compensation queue',
+      (t) async {
+        await auditWidget(t, () async {
+          final handle = await running(t, mode, sound: true);
+          final generation = handle.attach();
+          final lease = sessions.presentation.acquire();
+          final monitor = FakeAudioInterruptionMonitor()
+            ..holdReactivations = true;
+          final block = Completer<void>();
+          var audible = false;
+          var queued = false;
+          var completed = false;
+          final bgm = TimerBgmLifecycleCoordinator(
+            monitor: monitor,
+            initialLifecycleState: AppLifecycleState.resumed,
+            startOrResumeBgm: (current) async =>
+                fail('Stale recovery must not play'),
+            pauseBgm: () async {},
+            stopBgm: () async {},
+            readConditions: () => const TimerBgmConditions(
+              isDisposing: false,
+              soundEnabled: true,
+              isStartupPreviewing: false,
+              isFinishDriving: false,
+              isFinalized: false,
+              isRunning: true,
+              isPaused: false,
+              isStoppedState: false,
+            ),
+            canDeactivateAudioSessionSafely: () => !audible && lease.isCurrent,
+            serializeCompensation: (action) {
+              queued = true;
+              return sessions.presentationAudio(lease, (_) async {
+                await action();
+                completed = true;
+              });
+            },
+          );
+          try {
+            expect(handle.canStartBgm(generation, lease), isTrue);
+            monitor.emitBegan();
+            await t.pump();
+            monitor.emitEnded(shouldResume: true);
+            await t.pump();
+            final request = monitor.pendingReactivations.single;
+            monitor.emitBegan();
+            await t.pump();
+            unawaited(sessions.presentationAudio(lease, (_) => block.future));
+            request.completer.complete(true);
+            await t.pump();
+            expect(queued, isTrue);
+            audible = true;
+            block.complete();
+            await settleShared(t, () => completed);
+            expect(
+              monitor.calls.where(
+                (c) => c.startsWith('deactivateAudioSession'),
+              ),
+              isEmpty,
+            );
+            expect(monitor.deactivatedIds, isEmpty);
+          } finally {
+            if (!block.isCompleted) block.complete();
+            bgm.dispose();
+            handle.detach(generation);
+            expect(handle.canStartBgm(generation, lease), isFalse);
+            await monitor.dispose();
+          }
+        });
+      },
+    );
+
     testWidgets('${mode.name} applies audio settings to the existing timer', (
       t,
     ) async {
@@ -1757,6 +1832,32 @@ void main() {
           start.complete();
         }
         await drain(t);
+        expect(alarm.bgmPlaying, isFalse);
+
+        // Hold a different command so OFF commits before the queued start runs.
+        final block = Completer<void>();
+        final waiting = sessions.presentationAudio(
+          sessions.lastLease!,
+          (_) => block.future,
+        );
+        final prior = alarm.bgmStarts;
+        final queued = sessions.queuedStarts;
+        try {
+          setBgm(true);
+          await settleShared(t, () => sessions.queuedStarts > queued);
+          setBgm(false);
+          await settleShared(
+            t,
+            () => sessions.active!.effectiveConfig['bgmEnabled'] == false,
+          );
+          expect(alarm.bgmStarts, prior);
+        } finally {
+          block.complete();
+        }
+        await t.pump();
+        await drain(t);
+        await waiting;
+        expect(alarm.bgmStarts, prior, reason: 'No queued BGM start after OFF');
         expect(alarm.bgmPlaying, isFalse);
         expect(
           find.descendant(
@@ -3255,7 +3356,7 @@ class _AuditAlarmAudio extends NoopTimerAudioService {
   Future<void>? holdBgmStop;
 
   @override
-  Future<void> startOrResumeBgm() async {
+  Future<void> startOrResumeBgm({bool Function()? canStart}) async {
     bgmStarts++;
     final gate = holdBgmStart;
     holdBgmStart = null;
@@ -3305,6 +3406,25 @@ class _AuditAlarmAudio extends NoopTimerAudioService {
 class _ExitTestCoordinator extends ActiveSessionCoordinator {
   _ExitTestCoordinator(super.database, {super.avatars, super.now, super.audio});
   Future<void>? holdWrite;
+  PresentationLease? lastLease;
+  int queuedStarts = 0;
+  @override
+  Future<void> presentationAudio(
+    PresentationLease lease,
+    Future<void> Function(TimerAudioService) operation, {
+    bool requiresForeground = false,
+    bool propagateFailure = false,
+  }) {
+    lastLease = lease;
+    if (propagateFailure) queuedStarts++;
+    return super.presentationAudio(
+      lease,
+      operation,
+      requiresForeground: requiresForeground,
+      propagateFailure: propagateFailure,
+    );
+  }
+
   int heldWrites = 0;
   int failedWrites = 0;
   int viewWriteRequests = 0;
