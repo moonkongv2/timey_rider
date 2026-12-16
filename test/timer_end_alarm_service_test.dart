@@ -114,6 +114,29 @@ void main() {
     expect(calls.where((call) => call.method == 'resume'), hasLength(1));
   });
 
+  test('iOS activation failure reaches the caller and permits retry', () async {
+    final monitor = FakeAudioInterruptionMonitor(reactivationResult: false);
+    addTearDown(monitor.dispose);
+    final player = IosMixingAudioPlayer(monitor);
+    addTearDown(player.dispose);
+
+    await expectLater(
+      player.play(AssetSource('audio/timer_end.mp3')),
+      throwsStateError,
+    );
+    expect(calls.where((call) => call.method == 'resume'), isEmpty);
+    monitor.holdReactivations = true;
+    final stale = player.resume();
+    await player.stop();
+    monitor.pendingReactivations.single.completer.complete(false);
+    await stale;
+    expect(calls.where((call) => call.method == 'resume'), isEmpty);
+    monitor.holdReactivations = false;
+    monitor.reactivationResult = true;
+    await player.play(AssetSource('audio/timer_end.mp3'));
+    expect(calls.where((call) => call.method == 'resume'), hasLength(1));
+  });
+
   test('Alarm uses loop/mediaPlayer once and stops before disposal', () async {
     await service.startTimerEndAlarm();
     await service.startTimerEndAlarm();

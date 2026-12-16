@@ -54,7 +54,13 @@ class IosMixingAudioPlayer extends AudioPlayer {
     if (request != _playbackRequest || state == PlayerState.disposed) return;
     // Share activation IDs with BGM recovery so its stale cleanup cannot
     // deactivate a session that a newer cue has just activated.
-    await _monitor.reactivateAudioSession(_monitor.nextActivationId());
-    if (request == _playbackRequest) await super.resume();
+    final activated = await _monitor.reactivateAudioSession(
+      _monitor.nextActivationId(),
+    );
+    if (request != _playbackRequest || state == PlayerState.disposed) return;
+    if (!activated) {
+      throw StateError('Could not activate the iOS audio session');
+    }
+    await super.resume();
   }
 }
