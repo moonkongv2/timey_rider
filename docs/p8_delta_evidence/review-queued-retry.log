@@ -1,0 +1,68 @@
+00:00 +0: loading /private/tmp/tr-delta-1215/host/test/shared/delta_queued_retry_test.dart
+00:00 +0: mealtime DELTA probe queued BGM
+DELTA queued-start mode=mealtime committed=false startsAfterOFF=1 finalPlaying=false
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: <1>
+  Actual: <2>
+Committed OFF must cancel a start still queued behind independent audio
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.<anonymous closure> (file:///private/tmp/tr-delta-1215/host/test/shared/delta_queued_retry_test.dart:1745:9)
+<asynchronous suspension>
+#5      main.auditWidget (file:///private/tmp/tr-delta-1215/host/test/shared/delta_queued_retry_test.dart:247:7)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///private/tmp/tr-delta-1215/host/test/shared/delta_queued_retry_test.dart:1673:7)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///private/tmp/tr-delta-1215/host/test/shared/delta_queued_retry_test.dart line 1745
+The test description was:
+  mealtime DELTA probe queued BGM
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:04 +0 -1: mealtime DELTA probe queued BGM [E]
+  Test failed. See exception logs above.
+  The test description was: mealtime DELTA probe queued BGM
+  
+00:04 +0 -1: daily DELTA probe queued BGM
+DELTA queued-start mode=daily committed=false startsAfterOFF=1 finalPlaying=false
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: <1>
+  Actual: <2>
+Committed OFF must cancel a start still queued behind independent audio
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.<anonymous closure> (file:///private/tmp/tr-delta-1215/host/test/shared/delta_queued_retry_test.dart:1745:9)
+<asynchronous suspension>
+#5      main.auditWidget (file:///private/tmp/tr-delta-1215/host/test/shared/delta_queued_retry_test.dart:247:7)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///private/tmp/tr-delta-1215/host/test/shared/delta_queued_retry_test.dart:1673:7)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///private/tmp/tr-delta-1215/host/test/shared/delta_queued_retry_test.dart line 1745
+The test description was:
+  daily DELTA probe queued BGM
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:06 +0 -2: daily DELTA probe queued BGM [E]
+  Test failed. See exception logs above.
+  The test description was: daily DELTA probe queued BGM
+  
+00:06 +0 -2: Some tests failed.
+
+Failing tests:
+  /private/tmp/tr-delta-1215/host/test/shared/delta_queued_retry_test.dart: daily DELTA probe queued BGM
+  /private/tmp/tr-delta-1215/host/test/shared/delta_queued_retry_test.dart: mealtime DELTA probe queued BGM

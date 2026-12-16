@@ -1,0 +1,251 @@
+{
+  "complete_success": true,
+  "before": {
+    "success": 1296,
+    "skip": 1
+  },
+  "after": {
+    "success": 1317,
+    "skip": 1
+  },
+  "old_names_missing_or_changed": [
+    {
+      "suite": "features/mealtime/home_active_session_test.dart",
+      "name": "Standalone mealtime cancel button fits without truncation across locales, widths, and text scales",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "features/mealtime/home_active_session_test.dart",
+      "name": "Standalone mealtime home dialog shows distinct keep/cancel actions and preserves or clears session across locales",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "home_active_session_test.dart",
+      "name": "Active timer cancel button fits without truncation across locales, widths, and text scales",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "home_active_session_test.dart",
+      "name": "Active timer cancel dialog shows distinct keep and cancel actions across locales",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "shared/global_session_widget_test.dart",
+      "name": "unified home cancel button fits without truncation for en on narrow widths and large text",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "shared/global_session_widget_test.dart",
+      "name": "unified home cancel button fits without truncation for es on narrow widths and large text",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "shared/global_session_widget_test.dart",
+      "name": "unified home cancel button fits without truncation for ja on narrow widths and large text",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "shared/global_session_widget_test.dart",
+      "name": "unified home cancel button fits without truncation for pt-BR on narrow widths and large text",
+      "result": "success",
+      "count": 1
+    }
+  ],
+  "new_names_or_changed": [
+    {
+      "suite": "features/mealtime/home_active_session_test.dart",
+      "name": "Standalone cancel dialog fits across locales and preserves each session state",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "features/mealtime/home_active_session_test.dart",
+      "name": "Standalone mealtime action buttons fit without truncation across locales, widths, and text scales",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "features/mealtime/timer_audio_lifecycle_test.dart",
+      "name": "BGM lifecycle policy, interruptions, and async race safety Android system UI preserves BGM and effects through inactive and resumed",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "home_active_session_test.dart",
+      "name": "Active timer action buttons fit without truncation across locales, widths, and text scales",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "home_active_session_test.dart",
+      "name": "Standalone cancel dialog fits across locales and preserves each session state",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "shared/global_session_widget_test.dart",
+      "name": "Unified cancel dialogs fit and preserve sessions for en",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "shared/global_session_widget_test.dart",
+      "name": "Unified cancel dialogs fit and preserve sessions for es",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "shared/global_session_widget_test.dart",
+      "name": "Unified cancel dialogs fit and preserve sessions for ja",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "shared/global_session_widget_test.dart",
+      "name": "Unified cancel dialogs fit and preserve sessions for ko",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "shared/global_session_widget_test.dart",
+      "name": "Unified cancel dialogs fit and preserve sessions for pt-BR",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "shared/global_session_widget_test.dart",
+      "name": "daily applies audio settings to the existing timer",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "shared/global_session_widget_test.dart",
+      "name": "daily keeps completion and rewards after editing audio",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "shared/global_session_widget_test.dart",
+      "name": "daily merges audio atomically and rejects stale targets",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "shared/global_session_widget_test.dart",
+      "name": "daily orders the settings commit and arrival commit",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "shared/global_session_widget_test.dart",
+      "name": "mealtime applies audio settings to the existing timer",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "shared/global_session_widget_test.dart",
+      "name": "mealtime keeps completion and rewards after editing audio",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "shared/global_session_widget_test.dart",
+      "name": "mealtime merges audio atomically and rejects stale targets",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "shared/global_session_widget_test.dart",
+      "name": "mealtime orders the settings commit and arrival commit",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "shared/global_session_widget_test.dart",
+      "name": "unified home action buttons fit without truncation for en on narrow widths and large text",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "shared/global_session_widget_test.dart",
+      "name": "unified home action buttons fit without truncation for es on narrow widths and large text",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "shared/global_session_widget_test.dart",
+      "name": "unified home action buttons fit without truncation for ja on narrow widths and large text",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "shared/global_session_widget_test.dart",
+      "name": "unified home action buttons fit without truncation for ko on narrow widths and large text",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "shared/global_session_widget_test.dart",
+      "name": "unified home action buttons fit without truncation for pt-BR on narrow widths and large text",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "shared/mode_localization_test.dart",
+      "name": "Korean timer cancellation identifies the session being kept",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "shared/timer_bgm_lifecycle_coordinator_test.dart",
+      "name": "disposed presentation ignores a successful late activation",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "shared/timer_bgm_lifecycle_coordinator_test.dart",
+      "name": "late playback result leaves a newer pause in effect",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "shared/timer_bgm_lifecycle_coordinator_test.dart",
+      "name": "only successful playback becomes playing and failure waits for a new event",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "timer_session_audio_test.dart",
+      "name": "BGM lifecycle policy, interruptions, and async race safety Android background return leaves a playing voice alone",
+      "result": "success",
+      "count": 1
+    },
+    {
+      "suite": "timer_session_audio_test.dart",
+      "name": "BGM lifecycle policy, interruptions, and async race safety Android system UI keeps BGM playing and real background still checks for external audio",
+      "result": "success",
+      "count": 1
+    }
+  ],
+  "current_skip": [
+    {
+      "suite": "unification_preview_bootstrap_test.dart",
+      "name": "opt-in main opens preview before production bootstrap and preserves local data",
+      "result": "skip",
+      "count": 1
+    }
+  ],
+  "focus": {
+    "success": 238
+  },
+  "opt_in": {
+    "success": 2
+  }
+}

@@ -1,0 +1,73 @@
+00:00 +0: loading /private/tmp/tr-delta-1215/host/test/shared/delta_queued_test.dart
+00:00 +0: /private/tmp/tr-delta-1215/host/test/features/mealtime/delta_voice_test.dart: BGM lifecycle policy, interruptions, and async race safety DELTA probe audible cue, stale activation compensates safely
+00:00 +0: /private/tmp/tr-delta-1215/host/test/delta_voice_test.dart: BGM lifecycle policy, interruptions, and async race safety DELTA probe audible cue, skips on alarm or newer activation
+DELTA daily audible cue, stale cleanup ids=[1]
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: empty
+  Actual: [1]
+Shared AVAudioSession must stay active during an audible voice
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.<anonymous closure> (file:///private/tmp/tr-delta-1215/host/test/delta_voice_test.dart:1932:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///private/tmp/tr-delta-1215/host/test/delta_voice_test.dart line 1932
+The test description was:
+  DELTA probe audible cue, skips on alarm or newer activation
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:00 +0 -1: /private/tmp/tr-delta-1215/host/test/features/mealtime/delta_voice_test.dart: BGM lifecycle policy, interruptions, and async race safety DELTA probe audible cue, stale activation compensates safely
+00:00 +0 -1: /private/tmp/tr-delta-1215/host/test/delta_voice_test.dart: BGM lifecycle policy, interruptions, and async race safety DELTA probe audible cue, skips on alarm or newer activation [E]
+  Test failed. See exception logs above.
+  The test description was: DELTA probe audible cue, skips on alarm or newer activation
+  
+00:00 +0 -1: /private/tmp/tr-delta-1215/host/test/features/mealtime/delta_voice_test.dart: BGM lifecycle policy, interruptions, and async race safety DELTA probe audible cue, stale activation compensates safely
+DELTA meal audible cue, stale cleanup ids=[1]
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: empty
+  Actual: [1]
+Shared AVAudioSession must stay active during an audible voice
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.<anonymous closure> (file:///private/tmp/tr-delta-1215/host/test/features/mealtime/delta_voice_test.dart:824:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///private/tmp/tr-delta-1215/host/test/features/mealtime/delta_voice_test.dart line 824
+The test description was:
+  DELTA probe audible cue, stale activation compensates safely
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:00 +0 -2: /private/tmp/tr-delta-1215/host/test/shared/delta_queued_test.dart: mealtime DELTA probe queued BGM
+00:00 +0 -2: /private/tmp/tr-delta-1215/host/test/features/mealtime/delta_voice_test.dart: BGM lifecycle policy, interruptions, and async race safety DELTA probe audible cue, stale activation compensates safely [E]
+  Test failed. See exception logs above.
+  The test description was: DELTA probe audible cue, stale activation compensates safely
+  
+01:21 +0 -3: loading /private/tmp/tr-delta-1215/host/test/shared/delta_queued_test.dart [E]
+  Bad state: Cannot close sink while adding stream.
+  package:stream_channel/src/guarantee_channel.dart 180:7      _GuaranteeSink.close
+  package:flutter_tools/src/test/flutter_platform.dart 766:43  FlutterPlatform._startTest
+  
+One or more uncaught errors occurred shutting down:
+  Bad state: Cannot add event while adding stream.
+01:21 +0 -3: /private/tmp/tr-delta-1215/host/test/shared/delta_queued_test.dart: mealtime DELTA probe queued BGM - did not complete [E]
+01:21 +0 -3: Some tests failed.
+
+Failing tests:
+  /private/tmp/tr-delta-1215/host/test/delta_voice_test.dart: BGM lifecycle policy, interruptions, and async race safety DELTA probe audible cue, skips on alarm or newer activation
+  /private/tmp/tr-delta-1215/host/test/features/mealtime/delta_voice_test.dart: BGM lifecycle policy, interruptions, and async race safety DELTA probe audible cue, stale activation compensates safely
+  /private/tmp/tr-delta-1215/host/test/shared/delta_queued_test.dart: loading /private/tmp/tr-delta-1215/host/test/shared/delta_queued_test.dart
+  /private/tmp/tr-delta-1215/host/test/shared/delta_queued_test.dart: mealtime DELTA probe queued BGM (did not complete)

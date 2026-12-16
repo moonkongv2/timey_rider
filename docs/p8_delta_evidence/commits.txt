@@ -1,0 +1,73 @@
+dc516a066c290647d1a7c142fbd57adb3a7b4fd9 fix(home): keep both active timer card actions readable and tappable
+
+M	lib/features/mealtime/screens/home_screen.dart
+M	lib/screens/home_screen.dart
+M	test/features/mealtime/home_active_session_test.dart
+M	test/home_active_session_test.dart
+M	test/shared/global_session_widget_test.dart
+A	test/support/active_timer_card_checks.dart
+c36daf09d7cdd2b64cde26ce0d551bff016cadea fix(l10n): clarify timer cancellation and keep dialog actions accessible
+
+M	lib/features/mealtime/l10n/ko/home.dart
+M	lib/features/mealtime/screens/home_screen.dart
+M	lib/l10n/ko/home.dart
+M	lib/screens/home_screen.dart
+M	test/features/mealtime/home_active_session_test.dart
+M	test/home_active_session_test.dart
+M	test/shared/global_session_widget_test.dart
+M	test/shared/mode_localization_test.dart
+M	test/support/active_timer_card_checks.dart
+A	test/support/active_timer_dialog_checks.dart
+7d0cf31b7101b541900358536c49a9041881d035 feat(timer): 진행 중인 타이머에 소리 설정 반영
+
+A	docs/ACTIVE_TIMER_AUDIO_SETTINGS_PLAN_KO.md
+M	docs/EXTERNAL_AUDIO_COEXISTENCE_PLAN_KO.md
+M	integration_test/global_session_process_recovery_test.dart
+M	lib/features/mealtime/l10n/en/settings.dart
+M	lib/features/mealtime/l10n/es/settings.dart
+M	lib/features/mealtime/l10n/ja/settings.dart
+M	lib/features/mealtime/l10n/ko/settings.dart
+M	lib/features/mealtime/l10n/pt_BR/settings.dart
+M	lib/features/mealtime/l10n/text_sets.dart
+M	lib/features/mealtime/screens/settings_screen.dart
+M	lib/features/mealtime/screens/timer_screen.dart
+M	lib/features/mealtime/services/active_meal_timer_session_store.dart
+M	lib/l10n/en/settings.dart
+M	lib/l10n/es/settings.dart
+M	lib/l10n/ja/settings.dart
+M	lib/l10n/ko/settings.dart
+M	lib/l10n/pt_BR/settings.dart
+M	lib/l10n/text_sets.dart
+M	lib/screens/settings_screen.dart
+M	lib/screens/timer_screen.dart
+M	lib/shared/profile/shared_app_controller.dart
+M	lib/shared/session/active_session_coordinator.dart
+M	lib/shared/session/coordinated_services.dart
+M	lib/shared/session/session_navigation.dart
+M	lib/shared/storage/local_state_database.dart
+M	lib/shared/storage/sqlite_daily_services.dart
+M	lib/shared/storage/storage_models.dart
+M	test/shared/global_session_widget_test.dart
+ed799be833d34a97b9381d510306373f43db3327 fix(timer): BGM 복귀 및 오디오 인터럽트 보완
+
+A	docs/TIMER_BGM_LIFECYCLE_REVIEW_KO.md
+M	ios/Runner/AppDelegate.swift
+M	lib/features/mealtime/screens/timer_screen.dart
+M	lib/features/mealtime/services/motivation_audio_service.dart
+M	lib/features/mealtime/services/timer_audio_service.dart
+M	lib/screens/timer_screen.dart
+M	lib/services/motivation_audio_service.dart
+M	lib/services/timer_audio_service.dart
+M	lib/shared/audio/audio_interruption_monitor.dart
+M	lib/shared/audio/timer_bgm_lifecycle_coordinator.dart
+M	lib/shared/session/active_session_coordinator.dart
+M	lib/shared/session/session_audio_lease.dart
+M	test/features/mealtime/timer_audio_lifecycle_test.dart
+M	test/features/mealtime/timer_end_alarm_service_test.dart
+M	test/features/mealtime/timer_screen_motivation_test.dart
+M	test/shared/audio_interruption_monitor_test.dart
+A	test/shared/timer_bgm_lifecycle_coordinator_test.dart
+M	test/support/fake_audio_interruption_monitor.dart
+M	test/support/timer_test_harness.dart
+M	test/timer_end_alarm_service_test.dart
+M	test/timer_session_audio_test.dart

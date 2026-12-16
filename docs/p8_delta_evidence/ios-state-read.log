@@ -1,0 +1,7 @@
+00:00 +0: loading /private/tmp/tr-delta-1215/ios/integration_test/global_session_process_recovery_test.dart
+Running Xcode build...                                          
+Xcode build done.                                           14.9s
+00:00 +0: native process recovery read
+P5_PROCESS_PROBE_VERIFIED delta_ios1797343025442447000 {"running_daily":"94234097af8e3cc671997d9ff7c5f524","paused_meal":"64c64805e1d24fced0393c2059260108","choice_daily":"9f5e48de27ce9fb69f9b983b7bc4285d","confirmed_meal":"f82451d94ab90e74f9adb3f8294c0e56","committed_daily":"98a52ef38ab59b35de4b0727a5417117"}
+00:00 +1: (tearDownAll)
+00:00 +1: All tests passed!

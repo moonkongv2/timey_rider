@@ -1,0 +1,31 @@
+00:00 +0: loading /private/tmp/tr-delta-1215/ios/integration_test/p6d_layout_test.dart
+Running Xcode build...                                          
+Xcode build done.                                           15.5s
+00:00 +0: P6-d native layout, text scaling, session actions and timer probes
+P6D_PROGRESS 30 cases / 0 issues
+P6D_PROGRESS 60 cases / 0 issues
+P6D_PROGRESS 90 cases / 0 issues
+P6D_PROGRESS 120 cases / 0 issues
+P6D_PROGRESS 150 cases / 0 issues
+P6D_PROGRESS 180 cases / 0 issues
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+P6D_PROGRESS 210 cases / 0 issues
+P6D_PROGRESS 240 cases / 0 issues
+P6D_PROGRESS 270 cases / 0 issues
+P6D_PROGRESS 300 cases / 0 issues
+P6D_PROGRESS 330 cases / 0 issues
+P6D_PROGRESS 360 cases / 0 issues
+P6D_PHASE session actions
+P6D_PROGRESS 390 cases / 0 issues
+P6D_PROGRESS 420 cases / 0 issues
+P6D_PROGRESS 450 cases / 0 issues
+P6D_PROGRESS 480 cases / 0 issues
+P6D_PROGRESS 510 cases / 0 issues
+P6D_PROGRESS 540 cases / 0 issues
+P6D_PHASE timer
+P6D_PROGRESS 570 cases / 0 issues
+P6D_PROGRESS 600 cases / 0 issues
+P6D_OUTPUT /Users/moonkong/Library/Developer/CoreSimulator/Devices/5F805934-2814-40EF-B001-3A040071C81C/data/Containers/Data/Application/3BA0F382-92DA-43D2-8090-E3C531E6B808/Documents/p6d_visual
+P6D_RESULT 626 cases / 0 issues
+09:46 +1: (tearDownAll)
+09:47 +1: All tests passed!

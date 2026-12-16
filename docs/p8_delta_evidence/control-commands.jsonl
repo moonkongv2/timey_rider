@@ -1,0 +1,2 @@
+{"tag": "head-get", "start": "2026-12-15T19:04:51.110898+00:00", "args": ["flutter", "pub", "get", "--offline"], "exit": 0, "log": "head-get.log"}
+{"tag": "head-control", "start": "2026-12-15T19:04:52.664491+00:00", "args": ["flutter", "test", "--no-pub", "--reporter", "expanded", "activation_control_test.dart", "purchase_guard_control_test.dart"], "exit": 1, "log": "head-control.log"}

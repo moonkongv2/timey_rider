@@ -1,0 +1,6 @@
+Scope: git diff p8-base p8-target in isolated repository; only read access requested. No edit loop.
+agy attempt 1: --sandbox --print, --print-timeout 10m. Exit 0 with no review; read_file permission was automatically denied in headless mode.
+agy attempt 2: --sandbox --print using the same cumulative patch (review-input.patch), session-only read_file permission for that file. Exit 3. No usable final review.
+[agy] print timeout after 10m0s with turn in progress; returning partial output
+AGY_ERROR: {"short_error":"print timeout after 10m0s with the turn still in progress; the response is partial","status":"DEADLINE_EXCEEDED","retryable":false,"reason":"print_timeout"}
+Fallback: codex exec --ephemeral -s read-only -C /private/tmp/tr-delta-1215/source -o <evidence>/independent-codex.txt. New external reviewer on the same two tree references. Output evaluated separately.

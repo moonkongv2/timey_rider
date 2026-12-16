@@ -1,0 +1,43 @@
+[✓] Flutter (Channel stable, 3.44.1, on macOS 27.2.1 26B131 darwin-arm64, locale ko-KR) [1,027ms]
+    • Flutter version 3.44.1 on channel stable at /opt/homebrew/share/flutter
+    • Upstream repository https://github.com/flutter/flutter.git
+    • Framework revision 924134a44c (7 months ago), 2026-05-29 12:13:22 -0400
+    • Engine revision c416acfeb8
+    • Dart version 3.12.1
+    • DevTools version 2.57.0
+    • Feature flags: enable-web, enable-linux-desktop, enable-macos-desktop, enable-windows-desktop, enable-android, enable-ios, cli-animations, enable-native-assets, enable-swift-package-manager, omit-legacy-version-file, enable-lldb-debugging, enable-uiscene-migration
+
+[!] Android toolchain - develop for Android devices (Android SDK version 36.1.0) [6.0s]
+    • Android SDK at /Users/moonkong/Library/Android/sdk
+    • Emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+    • Platform android-36.1, build-tools 36.1.0
+    • ANDROID_HOME = /Users/moonkong/Library/Android/sdk
+    • Java binary at: /Applications/Android Studio.app/Contents/jbr/Contents/Home/bin/java
+      This is the JDK bundled with the latest Android Studio installation on this machine.
+      To manually set the JDK path, use: `flutter config --jdk-dir="path/to/jdk"`.
+    • Java version OpenJDK Runtime Environment (build 21.0.10+-117844308-b1163.108)
+    ! Some Android licenses not accepted. To resolve this, run: flutter doctor --android-licenses
+
+[✓] Xcode - develop for iOS and macOS (Xcode 27.2) [2.6s]
+    • Xcode at /Applications/Xcode.app/Contents/Developer
+    • Build 27B52
+    • CocoaPods version 1.16.2
+
+[✓] Chrome - develop for the web [5ms]
+    • Chrome at /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+
+[✓] Connected device (7 available) [13.8s]
+    • sdk gphone64 arm64 (mobile)       • emulator-5554                        • android-arm64  • Android 17 (API 37) (emulator)
+    • Pixel Tablet (mobile)             • emulator-5582                        • android-arm64  • Android 15 (API 35) (emulator)
+    • iPhone (mobile)                   • [physical-device-id]            • ios            • iOS 27.2.1 24B156
+    • iPhone 18 Pro (mobile)            • CE42FC05-2912-4761-B27B-C309A2CB5306 • ios            • com.apple.CoreSimulator.SimRuntime.iOS-27-0 (simulator)
+    • Timey Rider layout check (mobile) • 5F805934-2814-40EF-B001-3A040071C81C • ios            • com.apple.CoreSimulator.SimRuntime.iOS-18-6 (simulator)
+    • macOS (desktop)                   • macos                                • darwin-arm64   • macOS 27.2.1 26B131 darwin-arm64
+    • Chrome (web)                      • chrome                               • web-javascript • Google Chrome 159.0.8154.59
+    ! Error: Browsing on the local area network for [physical-device]. Ensure the device is unlocked and attached with a cable or associated with the same local area network as this Mac.
+      The device must be opted into Developer Mode to connect wirelessly. (code -27)
+
+[✓] Network resources [885ms]
+    • All expected network resources are available.
+
+! Doctor found issues in 1 category.

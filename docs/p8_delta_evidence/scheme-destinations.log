@@ -1,0 +1,67 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Profile -showdestinations
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  url_launcher_ios: /tmp/tr-delta-1215/ios/ios/Flutter/ephemeral/Packages/.packages/url_launcher_ios-6.3.6 @ local
+  integration_test: /tmp/tr-delta-1215/ios/ios/Flutter/ephemeral/Packages/.packages/integration_test @ local
+  FlutterGeneratedPluginSwiftPackage: /tmp/tr-delta-1215/ios/ios/Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage
+  audioplayers_darwin: /tmp/tr-delta-1215/ios/ios/Flutter/ephemeral/Packages/.packages/audioplayers_darwin-6.4.0 @ local
+  FlutterFramework: /tmp/tr-delta-1215/ios/ios/Flutter/ephemeral/Packages/.packages/FlutterFramework @ local
+  package_info_plus: /tmp/tr-delta-1215/ios/ios/Flutter/ephemeral/Packages/.packages/package_info_plus-10.1.0 @ local
+  video_player_avfoundation: /tmp/tr-delta-1215/ios/ios/Flutter/ephemeral/Packages/.packages/video_player_avfoundation-2.8.9 @ local
+  shared_preferences_foundation: /tmp/tr-delta-1215/ios/ios/Flutter/ephemeral/Packages/.packages/shared_preferences_foundation-2.5.6 @ local
+  path_provider_foundation: /tmp/tr-delta-1215/ios/ios/Flutter/ephemeral/Packages/.packages/path_provider_foundation-2.5.1 @ local
+  image_picker_ios: /tmp/tr-delta-1215/ios/ios/Flutter/ephemeral/Packages/.packages/image_picker_ios-0.8.13+6 @ local
+  sqflite_darwin: /tmp/tr-delta-1215/ios/ios/Flutter/ephemeral/Packages/.packages/sqflite_darwin-2.4.6 @ local
+  in_app_purchase_storekit: /tmp/tr-delta-1215/ios/ios/Flutter/ephemeral/Packages/.packages/in_app_purchase_storekit-0.4.8+1 @ local
+  wakelock_plus: /tmp/tr-delta-1215/ios/ios/Flutter/ephemeral/Packages/.packages/wakelock_plus-1.6.1 @ local
+
+
+
+	Destinations compatible with the "Runner" scheme:
+		{ platform:macOS, arch:arm64, variant:Designed for [iPad,iPhone], id:00006040-0012293E3686801C, name:My Mac }
+		{ platform:iOS, id:dvtdevice-DVTiPhonePlaceholder-iphoneos:placeholder, name:Any iOS Device }
+		{ platform:iOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-iphonesimulator:placeholder, name:Any iOS Simulator Device }
+		{ platform:iOS Simulator, arch:arm64, id:09B6D83E-BE7D-425A-965A-16D43C24187E, OS:18.6, name:Timey P6-b Verification }
+		{ platform:iOS Simulator, arch:arm64, id:129E7C3B-7BF8-4D90-ADAE-7DDB92701C06, OS:18.6, name:Timey P6-d iPad Verification }
+		{ platform:iOS Simulator, arch:arm64, id:5F805934-2814-40EF-B001-3A040071C81C, OS:18.6, name:Timey Rider layout check }
+		{ platform:iOS Simulator, arch:arm64, id:7D98423F-B068-4174-93BA-3986D61F31D6, OS:18.6, name:Timey Session Banner Verification }
+		{ platform:iOS Simulator, arch:arm64, id:6DE32E53-677E-46DD-82DD-D9809FD393B3, OS:18.6, name:iPad (A16) }
+		{ platform:iOS Simulator, arch:arm64, id:9C5A11E5-1B59-438B-AC30-820010FE07BA, OS:27.0, name:iPad (A16) }
+		{ platform:iOS Simulator, arch:arm64, id:210AF036-DE3C-4B41-B4CA-AA7AA559A6FB, OS:18.6, name:iPad Air 11-inch (M3) }
+		{ platform:iOS Simulator, arch:arm64, id:91062908-3E4F-437E-AC4B-D153F2918788, OS:27.0, name:iPad Air 11-inch (M4) }
+		{ platform:iOS Simulator, arch:arm64, id:0503109E-5D20-4F9B-B8F3-E9BB32FB20CF, OS:18.6, name:iPad Air 13-inch (M3) }
+		{ platform:iOS Simulator, arch:arm64, id:986B02AC-FA2A-49AB-99AA-D558960E1CE5, OS:27.0, name:iPad Air 13-inch (M4) }
+		{ platform:iOS Simulator, arch:arm64, id:D11E3584-E548-48F5-A6F3-72B92792312A, OS:18.6, name:iPad Pro 11-inch (M4) }
+		{ platform:iOS Simulator, arch:arm64, id:F5D2FF74-0D96-40B9-B622-FB6864669EDF, OS:27.0, name:iPad Pro 11-inch (M5) }
+		{ platform:iOS Simulator, arch:arm64, id:94ACBA02-CDAA-41F9-9244-07F25371009A, OS:18.6, name:iPad Pro 13-inch (M4) }
+		{ platform:iOS Simulator, arch:arm64, id:82D1947C-5B69-4B2A-AC56-7142C803861B, OS:27.0, name:iPad Pro 13-inch (M5) }
+		{ platform:iOS Simulator, arch:arm64, id:D9EAC2D8-AA63-43C8-9E42-787E3071CF52, OS:18.6, name:iPad mini (A17 Pro) }
+		{ platform:iOS Simulator, arch:arm64, id:1E03C8A1-E91A-490F-96CD-EE08103FA9DA, OS:27.0, name:iPad mini (A17 Pro) }
+		{ platform:iOS Simulator, arch:arm64, id:CCB529CF-ACD3-43C7-B1E4-6920A2E5AA31, OS:18.6, name:iPhone 16 }
+		{ platform:iOS Simulator, arch:arm64, id:69087054-526B-4F14-BF97-1CE58ADA84FA, OS:18.6, name:iPhone 16 Plus }
+		{ platform:iOS Simulator, arch:arm64, id:D574D0B6-FD2D-4168-A54E-F731A7488097, OS:18.6, name:iPhone 16 Pro }
+		{ platform:iOS Simulator, arch:arm64, id:03E21BB8-2E7E-4BC1-87C8-3CA181F906CE, OS:18.6, name:iPhone 16 Pro Max }
+		{ platform:iOS Simulator, arch:arm64, id:0F95B658-F2D1-4D18-8068-F8B4E73CF987, OS:18.6, name:iPhone 16e }
+		{ platform:iOS Simulator, arch:arm64, id:BC91C868-A2E6-4E88-9BB5-0AE463D65B71, OS:27.0, name:iPhone 17 }
+		{ platform:iOS Simulator, arch:arm64, id:95B91C38-A34F-43B3-A1FC-F3F7EEE1C4B5, OS:27.0, name:iPhone 17e }
+		{ platform:iOS Simulator, arch:arm64, id:CE42FC05-2912-4761-B27B-C309A2CB5306, OS:27.0, name:iPhone 18 Pro }
+		{ platform:iOS Simulator, arch:arm64, id:606C7614-608A-4C98-9CCF-5F9BF73F2301, OS:27.0, name:iPhone 18 Pro Max }
+		{ platform:iOS Simulator, arch:arm64, id:698D7FF2-139B-4EAD-9C99-52355E4B1BE1, OS:27.0, name:iPhone Air }
+
+	Destinations incompatible with the "Runner" scheme:
+		{ platform:macOS, arch:arm64e, id:00006040-0012293E3686801C, name:My Mac, error:My Mac’s macOS platform doesn’t match Runner.app’s supported platforms. You can change Runner.app’s Base SDK or Supported Platforms to support My Mac. }
+[physical watch omitted]
+		{ platform:watchOS Simulator, arch:arm64, id:7413B9CF-9EA2-405D-B50D-D49F4CB4B711, OS:11.5, name:Apple Watch SE (40mm) (2nd generation), error:Apple Watch SE (40mm) (2nd generation)’s watchOS Simulator platform doesn’t match Runner.app’s supported platforms. You can change Runner.app’s Base SDK or Supported Platforms to support Apple Watch SE (40mm) (2nd generation). }
+		{ platform:watchOS Simulator, arch:arm64, id:8C7E2E58-90A1-4012-BEA7-31CB33A42619, OS:11.5, name:Apple Watch SE (44mm) (2nd generation), error:Apple Watch SE (44mm) (2nd generation)’s watchOS Simulator platform doesn’t match Runner.app’s supported platforms. You can change Runner.app’s Base SDK or Supported Platforms to support Apple Watch SE (44mm) (2nd generation). }
+		{ platform:watchOS Simulator, arch:arm64, id:F8EF7BC2-10EE-472C-A2C5-C6B0C0D40574, OS:27.0, name:Apple Watch SE 3 (40mm), error:Apple Watch SE 3 (40mm)’s watchOS Simulator platform doesn’t match Runner.app’s supported platforms. You can change Runner.app’s Base SDK or Supported Platforms to support Apple Watch SE 3 (40mm). }
+		{ platform:watchOS Simulator, arch:arm64, id:9AA63785-22AD-4E68-8B61-54476B9B1FB1, OS:27.0, name:Apple Watch SE 3 (44mm), error:Apple Watch SE 3 (44mm)’s watchOS Simulator platform doesn’t match Runner.app’s supported platforms. You can change Runner.app’s Base SDK or Supported Platforms to support Apple Watch SE 3 (44mm). }
+		{ platform:watchOS Simulator, arch:arm64, id:A3FAF4CB-4236-4153-974E-6D9AA10ECB12, OS:11.5, name:Apple Watch Series 10 (42mm), error:Apple Watch Series 10 (42mm)’s watchOS Simulator platform doesn’t match Runner.app’s supported platforms. You can change Runner.app’s Base SDK or Supported Platforms to support Apple Watch Series 10 (42mm). }
+		{ platform:watchOS Simulator, arch:arm64, id:BB3DA325-BB28-4C49-B937-E0FE559E891A, OS:11.5, name:Apple Watch Series 10 (46mm), error:Apple Watch Series 10 (46mm)’s watchOS Simulator platform doesn’t match Runner.app’s supported platforms. You can change Runner.app’s Base SDK or Supported Platforms to support Apple Watch Series 10 (46mm). }
+		{ platform:watchOS Simulator, arch:arm64, id:A478D4B2-F2E3-4CA2-9029-5AD688068B2D, OS:27.0, name:Apple Watch Series 12 (42mm), error:Apple Watch Series 12 (42mm)’s watchOS Simulator platform doesn’t match Runner.app’s supported platforms. You can change Runner.app’s Base SDK or Supported Platforms to support Apple Watch Series 12 (42mm). }
+		{ platform:watchOS Simulator, arch:arm64, id:7338AC90-124A-49A8-8AE0-17BB3C76BF2A, OS:27.0, name:Apple Watch Series 12 (46mm), error:Apple Watch Series 12 (46mm)’s watchOS Simulator platform doesn’t match Runner.app’s supported platforms. You can change Runner.app’s Base SDK or Supported Platforms to support Apple Watch Series 12 (46mm). }
+		{ platform:watchOS Simulator, arch:arm64, id:D6B18069-0769-4003-B63C-CDF998B6DEF7, OS:11.5, name:Apple Watch Ultra 2 (49mm), error:Apple Watch Ultra 2 (49mm)’s watchOS Simulator platform doesn’t match Runner.app’s supported platforms. You can change Runner.app’s Base SDK or Supported Platforms to support Apple Watch Ultra 2 (49mm). }
+		{ platform:watchOS Simulator, arch:arm64, id:909F57F7-7BAC-4234-A073-EE08E9B6F22F, OS:27.0, name:Apple Watch Ultra 4 (49mm), error:Apple Watch Ultra 4 (49mm)’s watchOS Simulator platform doesn’t match Runner.app’s supported platforms. You can change Runner.app’s Base SDK or Supported Platforms to support Apple Watch Ultra 4 (49mm). }

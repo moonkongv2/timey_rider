@@ -1,0 +1,40 @@
+00:00 +0: loading /private/tmp/tr-delta-1215/head-only/activation_control_test.dart
+00:00 +0: /private/tmp/tr-delta-1215/head-only/activation_control_test.dart: failed mixed session activation must not dispatch native resume
+00:00 +0 -1: /private/tmp/tr-delta-1215/head-only/purchase_guard_control_test.dart: a previous unrelated IapPurchaseStatus.canceled before the first keyed pending leaves the current buy guarded
+P8 guard=false secondStarted=true nativeBuys=2
+00:00 +0 -2: /private/tmp/tr-delta-1215/head-only/activation_control_test.dart: failed mixed session activation must not dispatch native resume [E]
+  Expected: empty
+    Actual: WhereIterable<MethodCall>:[
+              MethodCall:MethodCall(resume, {playerId: dbf624b3-64eb-4f40-835c-caae4e31bb80})
+            ]
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  activation_control_test.dart 104:5                  main.<fn>
+  
+00:00 +0 -2: /private/tmp/tr-delta-1215/head-only/purchase_guard_control_test.dart: a previous unrelated IapPurchaseStatus.canceled before the first keyed pending leaves the current buy guarded [E]
+  Expected: [true, false, 1]
+    Actual: [false, true, 2]
+     Which: at location [0] is <false> instead of <true>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  purchase_guard_control_test.dart 43:7               main.<fn>
+  
+00:00 +0 -2: /private/tmp/tr-delta-1215/head-only/purchase_guard_control_test.dart: a previous unrelated IapPurchaseStatus.error before the first keyed pending leaves the current buy guarded
+P8 guard=false secondStarted=true nativeBuys=2
+00:00 +0 -3: /private/tmp/tr-delta-1215/head-only/purchase_guard_control_test.dart: a previous unrelated IapPurchaseStatus.error before the first keyed pending leaves the current buy guarded [E]
+  Expected: [true, false, 1]
+    Actual: [false, true, 2]
+     Which: at location [0] is <false> instead of <true>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  purchase_guard_control_test.dart 43:7               main.<fn>
+  
+00:00 +0 -3: Some tests failed.
+
+Failing tests:
+  /private/tmp/tr-delta-1215/head-only/activation_control_test.dart: failed mixed session activation must not dispatch native resume
+  /private/tmp/tr-delta-1215/head-only/purchase_guard_control_test.dart: a previous unrelated IapPurchaseStatus.canceled before the first keyed pending leaves the current buy guarded
+  /private/tmp/tr-delta-1215/head-only/purchase_guard_control_test.dart: a previous unrelated IapPurchaseStatus.error before the first keyed pending leaves the current buy guarded

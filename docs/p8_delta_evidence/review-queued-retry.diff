@@ -1,0 +1,21 @@
+--- a/test/shared/delta_queued_test.dart
++++ b/test/shared/delta_queued_retry_test.dart
+@@ -1720,7 +1720,8 @@
+         );
+ 
+         Future<void> setBgm(bool value) async {
+-          await t.runAsync(() => app.saveModeAudioSetting(mode, 'bgmEnabled', value, sessionKey: handle.key));
++          unawaited(app.saveModeAudioSetting(mode, 'bgmEnabled', value, sessionKey: handle.key));
++          await settleShared(t, () => app.sessions.active!.effectiveConfig['bgmEnabled'] == value);
+           await drain(t);
+         }
+         await setBgm(false);
+@@ -1736,6 +1737,8 @@
+           expect(app.sessions.active!.effectiveConfig['bgmEnabled'],false);
+           expect(alarm.bgmStarts,prior);
+         } finally {block.complete();}
++        await t.pump();
++        await drain(t);
+         await waiting;
+         await drain(t);
+         print('DELTA queued-start mode=${mode.name} committed=false startsAfterOFF=${alarm.bgmStarts-prior} finalPlaying=${alarm.bgmPlaying}');

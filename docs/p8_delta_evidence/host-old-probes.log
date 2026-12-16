@@ -1,0 +1,13 @@
+00:00 +0: loading /private/tmp/tr-delta-1215/host/activation_delta_test.dart
+00:00 +0: /private/tmp/tr-delta-1215/host/storage_delta_test.dart: isolated Daily completion after 1000 history entries
+00:00 +0: /private/tmp/tr-delta-1215/host/purchase_guard_delta_test.dart: a previous unrelated IapPurchaseStatus.canceled before the first keyed pending leaves the current buy guarded
+P8 guard=true secondStarted=false nativeBuys=1
+00:00 +1: /private/tmp/tr-delta-1215/host/storage_delta_test.dart: isolated Daily completion after 1000 history entries
+00:00 +1: /private/tmp/tr-delta-1215/host/purchase_guard_delta_test.dart: a previous unrelated IapPurchaseStatus.error before the first keyed pending leaves the current buy guarded
+P8 guard=true secondStarted=false nativeBuys=1
+00:00 +2: /private/tmp/tr-delta-1215/host/storage_delta_test.dart: isolated Daily completion after 1000 history entries
+00:00 +3: /private/tmp/tr-delta-1215/host/storage_delta_test.dart: isolated Daily completion after 1000 history entries
+HOST_FFI size=1000 bytes=286855 encodeUs=9666 completionUs=39121 rows=1001 balance=1001
+00:00 +4: /private/tmp/tr-delta-1215/host/storage_delta_test.dart: isolated Daily completion after 10000 history entries
+HOST_FFI size=10000 bytes=2869856 encodeUs=14992 completionUs=199279 rows=10001 balance=10001
+00:00 +5: All tests passed!

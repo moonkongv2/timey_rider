@@ -1,0 +1,26 @@
+Waiting for another flutter command to release the startup lock...
+00:00 +0: loading /private/tmp/tr-delta-1215/android/integration_test/global_session_process_recovery_test.dart
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your Android app project: app located at: /private/tmp/tr-delta-1215/android/android/app/build.gradle.kts
+applies the Kotlin Gradle Plugin, which will cause build failures in future versions of Flutter. 
+Please migrate your app to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers
+
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): audioplayers_android, image_picker_android, package_info_plus, shared_preferences_android, video_player_android, wakelock_plus
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Running Gradle task 'assembleDebug'...                             17.6s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...          527ms
+Error waiting for a debug connection: The log reader stopped unexpectedly
+00:00 +0 -1: loading /private/tmp/tr-delta-1215/android/integration_test/global_session_process_recovery_test.dart [E]
+  Failed to load "/private/tmp/tr-delta-1215/android/integration_test/global_session_process_recovery_test.dart": Unable to start the app on the device.
+00:00 +0 -1: Some tests failed.
+
+Failing tests:
+  /private/tmp/tr-delta-1215/android/integration_test/global_session_process_recovery_test.dart: loading /private/tmp/tr-delta-1215/android/integration_test/global_session_process_recovery_test.dart
+* daemon not running; starting now at tcp:5037

@@ -1,0 +1,188 @@
+--- a/test/shared/global_session_widget_test.dart
++++ b/test/shared/delta_queued_test.dart
+@@ -1667,7 +1667,7 @@
+       },
+     );
+ 
+-    testWidgets('${mode.name} applies audio settings to the existing timer', (
++    testWidgets('${mode.name} DELTA probe queued BGM', (
+       t,
+     ) async {
+       await auditWidget(t, () async {
+@@ -1719,53 +1719,27 @@
+           findsOneWidget,
+         );
+ 
+-        final start = Completer<void>();
+-        final stop = Completer<void>();
+-        alarm.holdBgmStart = start.future;
+-        alarm.holdBgmStop = stop.future;
+-        void setBgm(bool value) {
+-          unawaited(
+-            app.saveModeAudioSetting(
+-              mode,
+-              'bgmEnabled',
+-              value,
+-              sessionKey: handle.key,
+-            ),
+-          );
++        Future<void> setBgm(bool value) async {
++          await t.runAsync(() => app.saveModeAudioSetting(mode, 'bgmEnabled', value, sessionKey: handle.key));
++          await drain(t);
+         }
+-
++        await setBgm(false);
++        expect(alarm.bgmPlaying,isFalse);
++        final block=Completer<void>();
++        final waiting=sessions.presentationAudio(sessions.lastLease!, (_) => block.future);
++        final prior=alarm.bgmStarts;
++        final queued=sessions.queuedStarts;
+         try {
+-          setBgm(false);
+-          await settleShared(t, () => alarm.waitingForBgmStop);
+-          final startsBeforeRelease = alarm.bgmStarts;
+-          setBgm(true);
+-          await settleShared(
+-            t,
+-            () => app.sessions.active!.effectiveConfig['bgmEnabled'] == true,
+-          );
+-          expect(alarm.bgmStarts, startsBeforeRelease);
+-          stop.complete();
+-          await settleShared(t, () => alarm.waitingForBgmStart);
+-          setBgm(false);
+-          await settleShared(
+-            t,
+-            () => app.sessions.active!.effectiveConfig['bgmEnabled'] == false,
+-          );
+-          expect(alarm.bgmPlaying, isFalse);
+-        } finally {
+-          if (!stop.isCompleted) stop.complete();
+-          start.complete();
+-        }
+-        await drain(t);
+-        expect(alarm.bgmPlaying, isFalse);
+-        expect(
+-          find.descendant(
+-            of: sound,
+-            matching: find.byIcon(Icons.volume_off_rounded),
+-          ),
+-          findsOneWidget,
+-        );
+-
++          await setBgm(true);
++          await settleShared(t, () => sessions.queuedStarts > queued);
++          await setBgm(false);
++          expect(app.sessions.active!.effectiveConfig['bgmEnabled'],false);
++          expect(alarm.bgmStarts,prior);
++        } finally {block.complete();}
++        await waiting;
++        await drain(t);
++        print('DELTA queued-start mode=${mode.name} committed=false startsAfterOFF=${alarm.bgmStarts-prior} finalPlaying=${alarm.bgmPlaying}');
++        expect(alarm.bgmStarts,prior,reason:'Committed OFF must cancel a start still queued behind independent audio');
+         await t.tap(home);
+         await drain(t);
+         await openSettings();
+@@ -3305,6 +3279,14 @@
+ class _ExitTestCoordinator extends ActiveSessionCoordinator {
+   _ExitTestCoordinator(super.database, {super.avatars, super.now, super.audio});
+   Future<void>? holdWrite;
++  PresentationLease? lastLease;
++  int queuedStarts = 0;
++  @override
++  Future<void> presentationAudio(PresentationLease lease, Future<void> Function(TimerAudioService) operation, {bool requiresForeground = false, bool propagateFailure = false}) {
++    lastLease = lease;
++    if (propagateFailure) queuedStarts++;
++    return super.presentationAudio(lease, operation, requiresForeground: requiresForeground, propagateFailure: propagateFailure);
++  }
+   int heldWrites = 0;
+   int failedWrites = 0;
+   int viewWriteRequests = 0;
+--- a/test/timer_session_audio_test.dart
++++ b/test/delta_voice_test.dart
+@@ -1891,7 +1891,7 @@
+     );
+ 
+     testWidgets(
+-      'stale reactivateAudioSession compensates safely when idle, skips on alarm or newer activation',
++      'DELTA probe audible cue, skips on alarm or newer activation',
+       (tester) async {
+         final startedAt = DateTime(2026, 6, 10, 8);
+         var now = startedAt.add(const Duration(seconds: 5));
+@@ -1901,6 +1901,7 @@
+         addTearDown(monitor.dispose);
+         await pumpRunningDaily(
+           tester,
++          voice: FakeMotivationAudioService()..isPlaying = true,
+           audio: audio,
+           monitor: monitor,
+           startedAt: startedAt,
+@@ -1927,7 +1928,8 @@
+         monitor.pendingReactivations[0].completer.complete(true);
+         await tester.pump();
+         expect(audio.calls, ['pauseBgm']);
+-        expect(monitor.deactivatedIds, [1]);
++        print('DELTA daily audible cue, stale cleanup ids=${monitor.deactivatedIds}');
++        expect(monitor.deactivatedIds,isEmpty,reason:'Shared AVAudioSession must stay active during an audible voice');
+ 
+         // Case 2: id:2 in flight, then paused -> resumed starts id:3; late id:2 does NOT deactivate id:3.
+         monitor.deactivatedIds.clear();
+--- a/test/features/mealtime/timer_audio_lifecycle_test.dart
++++ b/test/features/mealtime/delta_voice_test.dart
+@@ -1,3 +1,4 @@
++import 'package:timey_rider/features/mealtime/services/motivation_audio_service.dart';
+ import 'helpers/meal_test_services.dart';
+ import '../../support/fake_audio_interruption_monitor.dart';
+ import 'dart:async';
+@@ -771,7 +772,7 @@
+     );
+ 
+     testWidgets(
+-      'async race protection: ticks keep generation, second began invalidates, stale activation compensates safely',
++      'DELTA probe audible cue, stale activation compensates safely',
+       (tester) async {
+         addTearDown(
+           () => tester.binding.handleAppLifecycleStateChanged(
+@@ -786,6 +787,7 @@
+         await _pumpTimer(
+           tester,
+           now: () => now,
++          voice: _AudibleVoice(),
+           timerAudioService: audioService,
+           audioInterruptionMonitor: monitor,
+         );
+@@ -818,7 +820,8 @@
+         monitor.pendingReactivations.single.completer.complete(true);
+         await tester.pump();
+         expect(audioService.startOrResumeBgmCount, 1);
+-        expect(monitor.deactivatedIds, [1]);
++        print('DELTA meal audible cue, stale cleanup ids=${monitor.deactivatedIds}');
++        expect(monitor.deactivatedIds,isEmpty,reason:'Shared AVAudioSession must stay active during an audible voice');
+ 
+         // Arrival during in-flight reactivation must skip compensation to protect end alarm.
+         monitor.deactivatedIds.clear();
+@@ -856,6 +859,9 @@
+   );
+ }
+ 
++class _AudibleVoice extends NoOpMotivationAudioService {
++ @override bool get isPlaying => true;
++}
+ Future<void> _pumpTimer(
+   WidgetTester tester, {
+   MealTimerConfig? config,
+@@ -864,6 +870,7 @@
+   ActiveMealTimerSessionStore? activeSessionStore,
+   ValueChanged<MealTimerConfig>? onConfigChanged,
+   AudioInterruptionMonitor? audioInterruptionMonitor,
++  MotivationAudioService? voice,
+   required TimerAudioService timerAudioService,
+ }) async {
+   SharedPreferences.setMockInitialValues({});
+@@ -895,6 +902,7 @@
+                 restoredSession: restoredSession,
+                 mealProgressService: TestMealProgressService(),
+                 activeSessionStore: activeSessionStore ?? testActiveSessions,
++                motivationAudioService: voice,
+                 timerAudioService: timerAudioService,
+                 audioInterruptionMonitor: audioInterruptionMonitor,
+                 now: now,

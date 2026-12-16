@@ -1,0 +1,912 @@
+diff --git a/docs/ACTIVE_TIMER_CANCEL_BUTTON_FIX_PLAN_KO.md b/docs/ACTIVE_TIMER_CANCEL_BUTTON_FIX_PLAN_KO.md
+index 3060f7d..52266c4 100644
+--- a/docs/ACTIVE_TIMER_CANCEL_BUTTON_FIX_PLAN_KO.md
++++ b/docs/ACTIVE_TIMER_CANCEL_BUTTON_FIX_PLAN_KO.md
+@@ -1,5 +1,7 @@
+ # 진행 중 타이머 카드 취소 버튼 말줄임 수정 및 다이얼로그 문구 정리 계획
+ 
++> **현재 기준점:** 아래 1~5절의 기존 계획은 카드 수정(`c646d29`)과 다이얼로그 문구 수정(`8b186ab`)으로 적용됐다. 추가 작업은 [6절 보완 계획](#6-코드-대조-및-후속-보완-계획)을 기준으로 카드 → 다이얼로그 순서의 두 커밋으로 진행한다. 3절과 4절의 한국어 `계속 유지`는 기존 적용 결과이며, 후속 목표 문구는 `타이머 유지`다.
++
+ ## 1. 작업 개요
+ 
+ ### 배경 및 문제
+@@ -198,3 +200,34 @@ flutter test
+ | 소형 화면(320dp) 및 큰 글씨(1.3x) 카드 확인 | `320dp` 및 `360dp` 화면 × `1.0x` 및 `1.3x` 글자 크기, `en`/`ja`/`es`/`pt_BR`/`ko` (실기기 폰트) | `320dp`(`1.0x`·`1.3x`)와 `360dp`(`1.3x`)에서 두 버튼이 세로 스택으로 깔끔하게 배치되고, 좌·우 버튼 모두 말줄임이나 겹침 없이 읽고 탭할 수 있음 |
+ | 식사·일상 홈 취소 확인 다이얼로그 확인 (단독·통합) | `ko`, `en`, `ja`, `es`, `pt_BR` | 닫기 버튼(`계속 유지`/`Keep timer`/`タイマーを残す`/`Mantener`/`Manter timer`)과 확정 버튼(`취소하기`/`Cancel timer`/`タイマーをキャンセル`/`Cancelar temporizador`/`Cancelar timer`)이 명확히 구분되며, 닫기 시 홈에 머무르며 타이머 유지 / 확정 시 타이머 취소 및 카드 제거됨 |
+ | 일시정지·시간 만료 후 취소 확인 | 식사·일상 각 1회 이상 | 일시정지 상태와 만료 상태에서도 동일한 카드·다이얼로그 문구가 자연스럽게 표시되고 닫기/확정이 정상 동작함 |
++
++---
++
++## 6. 코드 대조 및 후속 보완 계획
++
++### 커밋 1 — 카드 양쪽 버튼의 비잘림·배치·터치 영역 검증
++
++- 두 홈은 이미 취소 키 `activeTimerCancelButton`과 재개 키 `activeTimerResumeButton`을 제공한다. 단독 일상·식사 `home_active_session_test.dart`와 통합 `global_session_widget_test.dart`의 기존 카드 테스트를 확장한다. 현재 재개 버튼 검증은 존재와 배치에 그친다.
++- 기존 `320dp`·`360dp` 화면과 `1.0x`·`1.3x` 배율 매트릭스에서 두 버튼의 예상 문구, 각 버튼 내부 `RenderParagraph.didExceedMaxLines == false`, 좌우 화면 경계, 버튼과 문구의 표시 영역, `hitTestable()`, 레이아웃 예외 유무를 검증한다. 홈 목록에서 필요하면 버튼별로 스크롤해 세로 가시성과 탭 가능 여부를 확인한다. 실제 탭은 대표 케이스에서 취소 다이얼로그가 열리고 재개 버튼이 타이머 화면으로 이동하는 것으로 확인한다. 통합 모드의 도착 상태는 일반 재개 문구 대신 `SessionTexts.openTimer`를 표시하므로 두 모드에서 이 경로도 검증한다.
++- 경계 테스트는 카드 버튼 영역의 실제 내부 가용 폭 `279/280/281dp` × 선형 글자 배율 `1.2x/1.24x/1.25x/1.26x`를 사용한다. 화면 폭은 기존 홈 패딩과 카드 패딩을 포함해 설정하고, 버튼 영역 너비를 측정해 목표 폭을 확인한다. 좌우 안전 영역이 없는 테스트 뷰에서는 단독 모드 `343/344/345dp`, 통합 모드 `335/336/337dp`가 해당한다.
++
++  | 카드 내부 폭 | 1.2x | 1.24x | 1.25x | 1.26x |
++  |---|---|---|---|---|
++  | 279dp | 세로 | 세로 | 세로 | 세로 |
++  | 280dp | 가로 후보 | 가로 후보 | 세로 | 세로 |
++  | 281dp | 가로 후보 | 가로 후보 | 세로 | 세로 |
++
++  표는 기존 `maxWidth < 280 || textScaler.scale(14) >= 17.5`를 기준으로 한다. 두 문구가 들어가는 로케일·상태에서 가로 후보가 실제로 가로 배치되는지 검증하고, 긴 문구의 배치는 아래 기준에 따른다. 일반 폭·기본 배율에서는 두 문구가 들어가는 경우 기존 2열 배치를 확인한다.
++- 고정 임계값을 우선 유지한다. 현재 2열에서 버튼 하나의 폭은 `(내부 폭 - 8dp) / 2`이며, 문구에 쓸 수 있는 폭은 여기서 취소 버튼은 패딩 `24dp`, 재개 버튼은 패딩·아이콘·간격 `60dp`를 뺀 값이다. 예를 들어 내부 폭 `280dp`에서는 각각 약 `112dp`와 `76dp`이므로 3-2절의 취소 문구 폭 추정치를 재개 버튼에 적용할 수 없다. 가로 후보에서 실제 잘림이 재현되면 테스트 폰트와 실기기 폰트의 차이를 확인한 뒤, 기존 `LayoutBuilder` 안에서만 `TextPainter`로 양쪽 문구의 한 줄 폭을 측정해 하나라도 맞지 않으면 세로로 전환하는 조건을 검토한다. 실제 라벨, 유효 텍스트 스타일, 로케일, 글자 방향, `TextScaler`를 사용한다. 세로 전환 이후에도 긴 재개 문구가 잘리면 해당 카드 호출부에서 기존 API로 여러 줄 표시가 가능한지 확인한다.
++- 시각적 높이는 좌측 `OutlinedButton`의 실제 테두리 영역과 우측 버튼의 배경 영역을 측정한다. 일반 가로 배치에서는 시각 높이·정렬을 비교하고, 큰 글씨에서는 콘텐츠에 맞춰 높이가 커져도 겹치거나 잘리지 않는지 확인한다. 터치 영역은 버튼의 실제 히트 영역에서 별도로 측정하고 양쪽 모두 최소 `48 × 48dp`를 목표로 한다. 좌측은 Material의 패딩된 탭 영역이 적용되는지 확인한다. 우측의 현재 `compact` 최소 높이는 `46dp`이므로 부족하면 두 카드의 `AppBouncyButton` 호출부에서 기존 `minHeight` 인자를 사용한다.
++
++### 커밋 2 — 다이얼로그 문구·좁은 화면·세션 회귀 검증
++
++- 양 모드의 한국어 `activeTimerKeepButton`을 `타이머 유지`로 바꾼다. 다이얼로그를 닫고 현재 세션을 그대로 둔다는 의미가 드러나므로 일시정지나 시간 만료에도 자연스럽다. 로컬라이제이션 테스트에 양 모드의 한국어 문구를 명시적으로 검증한다.
++- 단독·통합 모드의 일상·식사 홈에서 5개 지원 언어로 `320dp × 1.3x` 다이얼로그를 검증한다. 기존 `AlertDialog`의 액션 `OverflowBar`가 공간에 따라 가로·세로로 배치하도록 둔다. 두 버튼의 전체 문구가 표시되고 경계 안에 있으며 서로 겹치지 않는지, 레이아웃 예외 없이 두 버튼 모두 탭 가능한지 확인한다. 자연스러운 줄바꿈은 허용한다. 기본 동작으로 문제가 재현되면 해당 다이얼로그 범위에서 최소 조정을 검토한다.
++- 일상·식사 각각의 단독·통합 경로에서 진행 중, 일시정지, 시간 만료(도착) 상태를 고정 시각으로 준비한다. 대표 로케일에서 `타이머 유지` 버튼(`false`), 시스템 뒤로 가기(`handlePopRoute`), 다이얼로그 외부 터치(두 경우 모두 `null`), 취소 확정(`true`)을 검증한다. 양쪽 `_cancelActiveTimer`의 `confirmed != true` 가드에 따라 유지 및 두 닫기 경로에서는 같은 세션 ID와 상태·카드가 유지되어야 한다. 확정 시에만 단독 저장소 또는 통합 세션 코디네이터에서 해당 세션이 제거되고 카드가 사라져야 한다. 로케일별 레이아웃과 상태별 동작은 기존 테스트에 각각 추가한다.
++
++### 추가 접근성 확인 및 변경 제약
++
++- `2.0x`는 카드와 다이얼로그의 추가 접근성 점검에 포함한다. `320dp` 대표 케이스에서 화면 스크롤 후 양쪽 카드 버튼과 두 다이얼로그 액션을 읽고 탭할 수 있는지 확인한다. 실기기 수동 확인에는 긴 스페인어·포르투갈어 문구, 통합 도착 상태의 타이머 열기 버튼, 실제 시각 높이와 터치 영역, 뒤로 가기와 외부 터치로 닫는 흐름을 포함한다.
++- 카드 보완을 먼저, 다이얼로그 보완을 두 번째로 적용한다. 전역 테마, `AppBouncyButton` 자체, 공용 위젯 구조, 타이머 상태 머신, DB, 릴리즈 버전 변경은 기존 비범위로 유지한다. 기존 단독·통합 경로와 세션 동작을 보존한다. 이 문서 갱신 단계에서는 소스와 테스트를 수정하지 않는다.
+diff --git a/integration_test/p6d_layout_test.dart b/integration_test/p6d_layout_test.dart
+index 6fe1f29..b26fdb7 100644
+--- a/integration_test/p6d_layout_test.dart
++++ b/integration_test/p6d_layout_test.dart
+@@ -645,11 +645,10 @@ void main() {
+                       );
+                     }
+                     client.emit(
+-                      sharedTestPurchase(
++                      IapPurchaseUpdate(
++                        productId: sharedTestProduct().id,
+                         status: IapPurchaseStatus.canceled,
+-                        needsAck: false,
+-                        purchaseId: id,
+-                        storeTransactionId: id,
++                        isBillingFlowCancellation: true,
+                       ),
+                     );
+                     for (
+@@ -663,8 +662,9 @@ void main() {
+                     }
+                     expect(
+                       owner.purchases.state.status,
+-                      isNot(VehiclePackPurchaseStatus.purchaseInProgress),
++                      VehiclePackPurchaseStatus.canceled,
+                     );
++                    expect(owner.purchases.hasUnresolvedPurchase, isFalse);
+                   }
+                   final after = (await database.loadSession()).active!;
+                   expect(after.key, before.key);
+diff --git a/ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme b/ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme
+index 8ff2716..9896778 100644
+--- a/ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme
++++ b/ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme
+@@ -70,7 +70,7 @@
+       </Testables>
+    </TestAction>
+    <LaunchAction
+-      buildConfiguration = "Debug"
++      buildConfiguration = "Profile"
+       selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
+       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
+       customLLDBInitFile = "$(SRCROOT)/Flutter/ephemeral/flutter_lldbinit"
+diff --git a/lib/services/iap_purchase_client.dart b/lib/services/iap_purchase_client.dart
+index 5ca519f..d53b81c 100644
+--- a/lib/services/iap_purchase_client.dart
++++ b/lib/services/iap_purchase_client.dart
+@@ -4,6 +4,8 @@ import 'package:in_app_purchase/in_app_purchase.dart';
+ import 'package:in_app_purchase_android/in_app_purchase_android.dart';
+ import 'package:in_app_purchase_android/billing_client_wrappers.dart';
+ import 'package:in_app_purchase_platform_interface/in_app_purchase_platform_interface.dart';
++import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart'
++    show SK2PurchaseDetails;
+ 
+ enum IapPurchaseStatus { pending, purchased, restored, error, canceled }
+ 
+@@ -63,6 +65,7 @@ class IapPurchaseUpdate {
+     this.storeTransactionId,
+     this.transactionDate,
+     this.pendingCompletePurchase = false,
++    this.isBillingFlowCancellation = false,
+     this.error,
+     this.sourcePurchaseDetails,
+   });
+@@ -75,6 +78,9 @@ class IapPurchaseUpdate {
+   final String? storeTransactionId;
+   final String? transactionDate;
+   final bool pendingCompletePurchase;
++
++  /// A store sheet cancellation with no underlying transaction to identify.
++  final bool isBillingFlowCancellation;
+   final IapPurchaseError? error;
+   final Object? sourcePurchaseDetails;
+ }
+@@ -229,6 +235,13 @@ class InAppPurchaseClient
+           : purchase.purchaseID,
+       transactionDate: purchase.transactionDate,
+       pendingCompletePurchase: purchase.pendingCompletePurchase,
++      isBillingFlowCancellation:
++          purchase.status == PurchaseStatus.canceled &&
++          (purchase.purchaseID ?? '').isEmpty &&
++          (purchase is SK2PurchaseDetails ||
++              (purchase.productID.isEmpty &&
++                  error?.source == kIAPSource &&
++                  error?.message == BillingResponse.userCanceled.toString())),
+       error: error,
+       sourcePurchaseDetails: purchase,
+     );
+diff --git a/lib/services/vehicle_pack_purchase_controller.dart b/lib/services/vehicle_pack_purchase_controller.dart
+index a2e9de6..b7cbaa1 100644
+--- a/lib/services/vehicle_pack_purchase_controller.dart
++++ b/lib/services/vehicle_pack_purchase_controller.dart
+@@ -29,6 +29,29 @@ const Object _unset = Object();
+ 
+ enum _PurchaseUpdateSource { stream, recovery, retry }
+ 
++class _BuyAttempt {
++  _BuyAttempt(this.startedAt);
++
++  final DateTime startedAt;
++  final Set<String> previousTransactions = {};
++  final Map<String, IapPurchaseUpdate> settledBeforeStreamPending = {};
++
++  bool canBindPending(
++    String key,
++    IapPurchaseUpdate purchase, {
++    required bool earlierQuery,
++  }) {
++    // Play supplies Unix milliseconds for its purchase time. Never attach a
++    // known older transaction or the result of a pre-launch inventory query.
++    final millis = int.tryParse(purchase.transactionDate ?? '');
++    if (earlierQuery ||
++        (millis != null && millis < startedAt.millisecondsSinceEpoch)) {
++      previousTransactions.add(key);
++    }
++    return !previousTransactions.contains(key);
++  }
++}
++
+ class VehiclePackPurchaseState {
+   const VehiclePackPurchaseState({
+     required this.entitlement,
+@@ -130,9 +153,10 @@ class VehiclePackPurchaseController extends ChangeNotifier {
+   final Map<String, IapPurchaseUpdate> _failedCompletions = {};
+   Timer? _retryTimer;
+   bool _disposed = false;
+-  bool _unresolvedPurchase = false;
+-  bool _purchaseStreamInterrupted = false;
++  bool _unkeyedStorePending = false;
++  bool _purchaseNeedsConfirmation = false;
+   final Set<String> _pendingPurchaseKeys = {};
++  _BuyAttempt? _buyAttempt;
+   final Set<String> _terminalPurchaseKeys = {};
+   final Set<String> _completedPurchaseKeys = {};
+   final Set<String> _acknowledgedPurchaseKeys = {};
+@@ -147,7 +171,9 @@ class VehiclePackPurchaseController extends ChangeNotifier {
+   bool get isRestoreRunning =>
+       _restoreOperation != null || _nativeRestoreOperation != null;
+   bool get _awaitingPurchase =>
+-      _unresolvedPurchase || _pendingPurchaseKeys.isNotEmpty;
++      _buyAttempt != null ||
++      _unkeyedStorePending ||
++      _pendingPurchaseKeys.isNotEmpty;
+   bool get hasUnresolvedPurchase =>
+       _awaitingPurchase ||
+       _failedCompletions.isNotEmpty ||
+@@ -157,14 +183,17 @@ class VehiclePackPurchaseController extends ChangeNotifier {
+     if (_disposed) return;
+     debugPrint('Purchase stream interrupted (${error.runtimeType})');
+     _restoreStreamInterrupted = _restoreResult != null;
+-    _purchaseStreamInterrupted = true;
++    _purchaseNeedsConfirmation = true;
+     if (_buyOperation == null) _showUnconfirmedPurchase();
+     _scheduleRetry();
+   }
+ 
+   void _showUnconfirmedPurchase() {
+     if (_awaitingPurchase &&
+-        _state.status == VehiclePackPurchaseStatus.purchaseInProgress) {
++        (_state.status == VehiclePackPurchaseStatus.purchaseInProgress ||
++            (_state.status == VehiclePackPurchaseStatus.pending &&
++                _pendingPurchaseKeys.isEmpty &&
++                _buyAttempt != null))) {
+       _setState(
+         _state.copyWith(
+           status: VehiclePackPurchaseStatus.purchaseUnconfirmed,
+@@ -235,12 +264,16 @@ class VehiclePackPurchaseController extends ChangeNotifier {
+       if (_disposed) return;
+       final client = _purchaseClient;
+       if (client is IapPurchaseRecoveryClient) {
++        final queryAttempt = _buyAttempt;
+         final purchases = await (client as IapPurchaseRecoveryClient)
+             .queryExistingPurchases();
+         if (_disposed) return;
+         await _queuePurchaseWork(
+-          () =>
+-              _handlePurchaseUpdates(purchases, _PurchaseUpdateSource.recovery),
++          () => _handlePurchaseUpdates(
++            purchases,
++            _PurchaseUpdateSource.recovery,
++            queryAttempt: queryAttempt,
++          ),
+         );
+       }
+     } catch (error) {
+@@ -387,8 +420,8 @@ class VehiclePackPurchaseController extends ChangeNotifier {
+       return false;
+     }
+ 
+-    _unresolvedPurchase = true;
+-    _purchaseStreamInterrupted = false;
++    _buyAttempt = _BuyAttempt(_now());
++    _purchaseNeedsConfirmation = false;
+     _setState(
+       _state.copyWith(
+         status: VehiclePackPurchaseStatus.purchaseInProgress,
+@@ -398,19 +431,20 @@ class VehiclePackPurchaseController extends ChangeNotifier {
+ 
+     try {
+       final didStart = await _purchaseClient.buyNonConsumable(productToBuy);
+-      if (!didStart &&
+-          _state.status == VehiclePackPurchaseStatus.purchaseInProgress) {
+-        _unresolvedPurchase = false;
+-        _setState(
+-          _state.copyWith(
+-            status: VehiclePackPurchaseStatus.error,
+-            error: _controllerError(
+-              'purchase_not_started',
+-              'The store did not start the purchase.',
++      if (!didStart && _buyAttempt != null) {
++        _buyAttempt = null;
++        if (_pendingPurchaseKeys.isEmpty && _failedCompletions.isEmpty) {
++          _setState(
++            _state.copyWith(
++              status: VehiclePackPurchaseStatus.error,
++              error: _controllerError(
++                'purchase_not_started',
++                'The store did not start the purchase.',
++              ),
+             ),
+-          ),
+-        );
+-      } else if (_purchaseStreamInterrupted) {
++          );
++        }
++      } else if (_purchaseNeedsConfirmation) {
+         _showUnconfirmedPurchase();
+       }
+       return didStart;
+@@ -497,11 +531,20 @@ class VehiclePackPurchaseController extends ChangeNotifier {
+ 
+   Future<void> _handlePurchaseUpdates(
+     List<IapPurchaseUpdate> purchases,
+-    _PurchaseUpdateSource source,
+-  ) async {
++    _PurchaseUpdateSource source, {
++    _BuyAttempt? queryAttempt,
++  }) async {
+     for (final purchase in purchases) {
+       if (_disposed) return;
+-      if (purchase.productId != VehicleUnlockCatalog.vehiclePackProductId) {
++      // Play's sheet cancellation has no product or transaction ID.
++      final cancelsLocalFlow =
++          source == _PurchaseUpdateSource.stream &&
++          _buyAttempt != null &&
++          purchase.isBillingFlowCancellation &&
++          (purchase.productId.isEmpty ||
++              purchase.productId == VehicleUnlockCatalog.vehiclePackProductId);
++      if (purchase.productId != VehicleUnlockCatalog.vehiclePackProductId &&
++          !cancelsLocalFlow) {
+         continue;
+       }
+ 
+@@ -509,13 +552,43 @@ class VehiclePackPurchaseController extends ChangeNotifier {
+         case IapPurchaseStatus.pending:
+           final transaction = _transactionKey(purchase);
+           if (transaction != null) {
+-            if (_terminalPurchaseKeys.contains(transaction)) continue;
++            final attempt = _buyAttempt;
++            final canBind =
++                attempt == null ||
++                attempt.canBindPending(
++                  transaction,
++                  purchase,
++                  earlierQuery:
++                      source == _PurchaseUpdateSource.recovery &&
++                      !identical(queryAttempt, attempt),
++                );
++            if (_terminalPurchaseKeys.contains(transaction)) {
++              // Recovery may observe pending before the stream delivers its events
++              // in reverse order. Bind only a pending seen in this buy attempt.
++              if (canBind &&
++                  source == _PurchaseUpdateSource.stream &&
++                  _buyAttempt != null) {
++                final settled = attempt?.settledBeforeStreamPending.remove(
++                  transaction,
++                );
++                if (settled != null) {
++                  _buyAttempt = null;
++                  if (_pendingPurchaseKeys.isEmpty &&
++                      _failedCompletions.isEmpty) {
++                    _showTerminalResult(settled);
++                  }
++                }
++              }
++              continue;
++            }
+             _pendingPurchaseKeys.add(transaction);
+-            if (source == _PurchaseUpdateSource.stream) {
+-              _unresolvedPurchase = false;
++            if (canBind && source == _PurchaseUpdateSource.stream) {
++              _buyAttempt = null;
++              _unkeyedStorePending = false;
+             }
+           } else {
+-            _unresolvedPurchase = true;
++            _unkeyedStorePending = true;
++            if (source == _PurchaseUpdateSource.stream) _buyAttempt = null;
+           }
+           if (_purchaseClient is IapPurchaseRecoveryClient) {
+             _scheduleRetry();
+@@ -549,44 +622,73 @@ class VehiclePackPurchaseController extends ChangeNotifier {
+           if (source == _PurchaseUpdateSource.recovery) continue;
+           final resolved =
+               source == _PurchaseUpdateSource.stream &&
+-              _resolveTransaction(purchase);
++              _resolveTransaction(purchase, cancelsLocalFlow: cancelsLocalFlow);
++          final wasRetrying = _failedCompletions.containsKey(
++            _purchaseKey(purchase),
++          );
+           final completed = await _completeTerminalPurchaseIfNeeded(purchase);
+           final recoveredFailure =
+-              source == _PurchaseUpdateSource.retry &&
++              wasRetrying &&
++              !_awaitingPurchase &&
+               _failedCompletions.isEmpty &&
+               _state.error?.code == 'purchase_completion_failed';
+           if (completed && (resolved || recoveredFailure)) {
+-            final canceled = purchase.status == IapPurchaseStatus.canceled;
+-            _setState(
+-              _state.copyWith(
+-                status: canceled
+-                    ? VehiclePackPurchaseStatus.canceled
+-                    : VehiclePackPurchaseStatus.error,
+-                error:
+-                    purchase.error ??
+-                    (canceled
+-                        ? null
+-                        : _controllerError(
+-                            'purchase_error',
+-                            'The purchase failed.',
+-                          )),
+-              ),
+-            );
++            _showTerminalResult(purchase);
++          } else if (completed && wasRetrying && !_disposed) {
++            // A product reload can replace the displayed error while the ack is
++            // outstanding. The purchase guard still changed on success.
++            notifyListeners();
+           }
+       }
+       if (source == _PurchaseUpdateSource.stream) _completeRestoreWait();
+     }
+   }
+ 
+-  bool _resolveTransaction(IapPurchaseUpdate purchase) {
++  void _showTerminalResult(IapPurchaseUpdate purchase) {
++    final canceled = purchase.status == IapPurchaseStatus.canceled;
++    _setState(
++      _state.copyWith(
++        status: canceled
++            ? VehiclePackPurchaseStatus.canceled
++            : VehiclePackPurchaseStatus.error,
++        error:
++            purchase.error ??
++            (canceled
++                ? null
++                : _controllerError('purchase_error', 'The purchase failed.')),
++      ),
++    );
++  }
++
++  bool _resolveTransaction(
++    IapPurchaseUpdate purchase, {
++    bool cancelsLocalFlow = false,
++  }) {
+     final transaction = _transactionKey(purchase);
++    final grantsPack =
++        purchase.status == IapPurchaseStatus.purchased ||
++        purchase.status == IapPurchaseStatus.restored;
+     if (transaction != null) {
+-      if (!_terminalPurchaseKeys.add(transaction)) return false;
+-      _pendingPurchaseKeys.remove(transaction);
++      if (!_terminalPurchaseKeys.add(transaction) && !grantsPack) return false;
++      final wasPending = _pendingPurchaseKeys.remove(transaction);
++      if (wasPending && _buyAttempt != null && !grantsPack) {
++        _buyAttempt?.settledBeforeStreamPending[transaction] = purchase;
++      }
++    }
++    if ((_buyAttempt != null || _unkeyedStorePending) &&
++        !grantsPack &&
++        !cancelsLocalFlow) {
++      // Settle this store transaction independently of the unidentified buy.
++      _purchaseNeedsConfirmation = true;
++      if (_buyOperation == null) _showUnconfirmedPurchase();
++      _scheduleRetry();
++      return false;
++    }
++    if (grantsPack || cancelsLocalFlow) {
++      _buyAttempt = null;
++      if (grantsPack) _unkeyedStorePending = false;
+     }
+-    if (_pendingPurchaseKeys.isNotEmpty) return false;
+-    _unresolvedPurchase = false;
+-    return true;
++    return !_awaitingPurchase;
+   }
+ 
+   Future<void> _deliverVehiclePack(
+diff --git a/lib/shared/audio/mixing_audio_player.dart b/lib/shared/audio/mixing_audio_player.dart
+index 90456df..d842d6e 100644
+--- a/lib/shared/audio/mixing_audio_player.dart
++++ b/lib/shared/audio/mixing_audio_player.dart
+@@ -54,7 +54,13 @@ class IosMixingAudioPlayer extends AudioPlayer {
+     if (request != _playbackRequest || state == PlayerState.disposed) return;
+     // Share activation IDs with BGM recovery so its stale cleanup cannot
+     // deactivate a session that a newer cue has just activated.
+-    await _monitor.reactivateAudioSession(_monitor.nextActivationId());
+-    if (request == _playbackRequest) await super.resume();
++    final activated = await _monitor.reactivateAudioSession(
++      _monitor.nextActivationId(),
++    );
++    if (request != _playbackRequest || state == PlayerState.disposed) return;
++    if (!activated) {
++      throw StateError('Could not activate the iOS audio session');
++    }
++    await super.resume();
+   }
+ }
+diff --git a/test/iap_purchase_client_test.dart b/test/iap_purchase_client_test.dart
+index eb7c044..da08466 100644
+--- a/test/iap_purchase_client_test.dart
++++ b/test/iap_purchase_client_test.dart
+@@ -4,9 +4,62 @@ import 'package:flutter_test/flutter_test.dart';
+ import 'package:in_app_purchase/in_app_purchase.dart';
+ import 'package:in_app_purchase_android/in_app_purchase_android.dart';
+ import 'package:in_app_purchase_android/billing_client_wrappers.dart';
++import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart'
++    show SK2PurchaseDetails;
+ import 'package:timey_rider/services/iap_purchase_client.dart';
+ 
+ void main() {
++  test(
++    'only transactionless store sheet cancellations identify the current flow',
++    () async {
++      final store = _Store();
++      final client = InAppPurchaseClient(inAppPurchase: store);
++      final data = PurchaseVerificationData(
++        localVerificationData: '',
++        serverVerificationData: '',
++        source: 'test',
++      );
++      final sheet =
++          PurchaseDetails(
++              productID: '',
++              purchaseID: '',
++              status: PurchaseStatus.canceled,
++              transactionDate: null,
++              verificationData: data,
++            )
++            ..error = IAPError(
++              source: kIAPSource,
++              code: kPurchaseErrorCode,
++              message: BillingResponse.userCanceled.toString(),
++            );
++      final events = client.purchaseStream.first;
++      store.updates.add([
++        sheet,
++        for (final id in [null, 'older-transaction'])
++          SK2PurchaseDetails(
++            productID: 'com.timeyrider.vehicle_pack',
++            purchaseID: id,
++            status: PurchaseStatus.canceled,
++            transactionDate: null,
++            verificationData: data,
++          ),
++        PurchaseDetails(
++          productID: 'vehicle_pack',
++          purchaseID: '',
++          status: PurchaseStatus.error,
++          transactionDate: null,
++          verificationData: data,
++        ),
++      ]);
++      expect((await events).map((e) => e.isBillingFlowCancellation), [
++        true,
++        true,
++        false,
++        false,
++      ]);
++      await store.updates.close();
++    },
++  );
+   test('Android acknowledgement rejects non-OK billing response', () async {
+     final platform = _AndroidPlatform()..response = BillingResponse.error;
+     final client = InAppPurchaseClient(
+@@ -239,6 +292,9 @@ class _AndroidAddition implements InAppPurchaseAndroidPlatformAddition {
+ }
+ 
+ class _Store implements InAppPurchase {
++  final updates = StreamController<List<PurchaseDetails>>.broadcast();
++  @override
++  Stream<List<PurchaseDetails>> get purchaseStream => updates.stream;
+   @override
+   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+ }
+diff --git a/test/shared/purchase_integrity_test.dart b/test/shared/purchase_integrity_test.dart
+index 93f4942..cda0bcf 100644
+--- a/test/shared/purchase_integrity_test.dart
++++ b/test/shared/purchase_integrity_test.dart
+@@ -38,7 +38,138 @@ class _HeldAckClient extends SharedTestPurchaseClient {
+   }
+ }
+ 
++class _HeldInventoryClient extends SharedTestPurchaseClient {
++  final queried = Completer<void>();
++  final inventory = Completer<List<IapPurchaseUpdate>>();
++  @override
++  Future<List<IapPurchaseUpdate>> queryExistingPurchases() {
++    queried.complete();
++    return inventory.future;
++  }
++}
++
+ void main() {
++  for (final terminal in [
++    IapPurchaseStatus.canceled,
++    IapPurchaseStatus.error,
++  ]) {
++    test(
++      'CD-08 unrelated ${terminal.name} before the first pending keeps the buy guarded',
++      () async {
++        final client = SharedTestPurchaseClient();
++        final controller = VehiclePackPurchaseController(
++          purchaseClient: client,
++          entitlementStore: _Store(),
++        );
++        addTearDown(() async {
++          controller.dispose();
++          await client.close();
++        });
++        final product = sharedTestProduct();
++        expect(await controller.buyVehiclePack(product: product), isTrue);
++        final old = sharedTestPurchase(
++          status: terminal,
++          storeTransactionId: 'old',
++          needsAck: true,
++        );
++        client.emit(old);
++        client.emit(old);
++        await pumpEventQueue();
++        await controller.pendingUpdates;
++        expect(client.completions, 1);
++        expect(
++          controller.state.status,
++          VehiclePackPurchaseStatus.purchaseUnconfirmed,
++        );
++        await controller.recoverPurchases();
++        expect(controller.hasUnresolvedPurchase, isTrue);
++        expect(await controller.buyVehiclePack(product: product), isFalse);
++        expect(client.buys, 1);
++        client.emit(sharedTestPurchase(storeTransactionId: 'current'));
++        await pumpEventQueue();
++        await controller.pendingUpdates;
++        expect(controller.state.vehiclePackUnlocked, isTrue);
++        expect(controller.hasUnresolvedPurchase, isFalse);
++      },
++    );
++  }
++
++  for (final ackFails in [false, true]) {
++    test(
++      'CD-08 an unrelated error cannot mask a native launch refusal (ack failure: $ackFails)',
++      () async {
++        final client = SharedTestPurchaseClient()
++          ..ackFailures = ackFails ? 1 : 0;
++        final launch = Completer<bool>();
++        client.buyAction = () => launch.future;
++        final controller = VehiclePackPurchaseController(
++          purchaseClient: client,
++          entitlementStore: _Store(),
++        );
++        addTearDown(() async {
++          controller.dispose();
++          await client.close();
++        });
++        final buying = controller.buyVehiclePack(product: sharedTestProduct());
++        client.emit(
++          sharedTestPurchase(
++            status: IapPurchaseStatus.error,
++            storeTransactionId: 'old',
++            needsAck: true,
++          ),
++        );
++        await pumpEventQueue();
++        expect(
++          controller.state.status,
++          ackFails
++              ? VehiclePackPurchaseStatus.error
++              : VehiclePackPurchaseStatus.purchaseInProgress,
++        );
++        launch.complete(false);
++        expect(await buying, isFalse);
++        expect(
++          controller.state.error?.code,
++          ackFails ? 'purchase_completion_failed' : 'purchase_not_started',
++        );
++        expect(controller.hasUnresolvedPurchase, ackFails);
++        await controller.recoverPurchases();
++        expect(client.completions, ackFails ? 2 : 1);
++        expect(controller.hasUnresolvedPurchase, isFalse);
++      },
++    );
++  }
++
++  test(
++    'CD-08 direct store sheet cancellation ends only a local unkeyed buy',
++    () async {
++      final client = SharedTestPurchaseClient();
++      final controller = VehiclePackPurchaseController(
++        purchaseClient: client,
++        entitlementStore: _Store(),
++      );
++      addTearDown(() async {
++        controller.dispose();
++        await client.close();
++      });
++      final product = sharedTestProduct();
++      for (final id in ['', product.id]) {
++        expect(await controller.buyVehiclePack(product: product), isTrue);
++        client.emit(
++          IapPurchaseUpdate(
++            productId: id,
++            status: IapPurchaseStatus.canceled,
++            isBillingFlowCancellation: true,
++          ),
++        );
++        await pumpEventQueue();
++        await controller.pendingUpdates;
++        expect(controller.state.status, VehiclePackPurchaseStatus.canceled);
++        expect(controller.hasUnresolvedPurchase, isFalse);
++      }
++      expect(client.buys, 2);
++    },
++  );
++
+   test(
+     'CD-08 stream error retains the buy guard until store evidence arrives',
+     () async {
+@@ -97,9 +228,14 @@ void main() {
+       await client.close();
+     });
+     await controller.buyVehiclePack(product: sharedTestProduct());
+-    client.emit(
+-      sharedTestPurchase(status: IapPurchaseStatus.pending, needsAck: false),
++    final pending = sharedTestPurchase(
++      status: IapPurchaseStatus.pending,
++      needsAck: false,
+     );
++    client.recovered = [pending];
++    await controller.recoverPurchases();
++    expect(controller.hasUnresolvedPurchase, isTrue);
++    client.emit(pending);
+     await pumpEventQueue();
+     await controller.pendingUpdates;
+     await controller.recoverPurchases();
+@@ -118,6 +254,107 @@ void main() {
+     expect(client.buys, 2);
+   });
+ 
++  for (final beforeLaunch in [true, false]) {
++    test(
++      'CD-08 historical inventory and late stream pending cannot release a new buy (pre-launch query: $beforeLaunch)',
++      () async {
++        final client = _HeldInventoryClient();
++        final controller = VehiclePackPurchaseController(
++          purchaseClient: client,
++          entitlementStore: _Store(),
++          now: () => DateTime.fromMillisecondsSinceEpoch(2000),
++        );
++        addTearDown(() async {
++          controller.dispose();
++          await client.close();
++        });
++        final product = sharedTestProduct();
++        if (!beforeLaunch) await controller.buyVehiclePack(product: product);
++        final recovery = controller.recoverPurchases();
++        await client.queried.future;
++        if (beforeLaunch) await controller.buyVehiclePack(product: product);
++        final old = IapPurchaseUpdate(
++          productId: product.id,
++          storeTransactionId: 'older',
++          status: IapPurchaseStatus.pending,
++          transactionDate: beforeLaunch ? null : '1000',
++        );
++        client.inventory.complete([old]);
++        await recovery;
++        client.emit(
++          sharedTestPurchase(
++            status: IapPurchaseStatus.canceled,
++            storeTransactionId: 'older',
++          ),
++        );
++        client.emit(old);
++        await pumpEventQueue();
++        await controller.pendingUpdates;
++        expect(controller.hasUnresolvedPurchase, isTrue);
++        expect(await controller.buyVehiclePack(product: product), isFalse);
++        expect(client.buys, 1);
++        client.emit(
++          IapPurchaseUpdate(
++            productId: product.id,
++            status: IapPurchaseStatus.canceled,
++            isBillingFlowCancellation: true,
++          ),
++        );
++        await pumpEventQueue();
++        await controller.pendingUpdates;
++        expect(controller.hasUnresolvedPurchase, isFalse);
++      },
++    );
++  }
++
++  test(
++    'CD-08 reconciles a recovered pending token when its stream pending arrives last',
++    () async {
++      final client = SharedTestPurchaseClient();
++      final controller = VehiclePackPurchaseController(
++        purchaseClient: client,
++        entitlementStore: _Store(),
++      );
++      addTearDown(() async {
++        controller.dispose();
++        await client.close();
++      });
++      final product = sharedTestProduct();
++      await controller.buyVehiclePack(product: product);
++      final pending = sharedTestPurchase(
++        status: IapPurchaseStatus.pending,
++        storeTransactionId: 'current',
++        needsAck: false,
++      );
++      client.recovered = [pending];
++      await controller.recoverPurchases();
++      client.emit(
++        sharedTestPurchase(
++          status: IapPurchaseStatus.canceled,
++          storeTransactionId: 'current',
++        ),
++      );
++      await pumpEventQueue();
++      await controller.pendingUpdates;
++      expect(
++        controller.state.status,
++        VehiclePackPurchaseStatus.purchaseUnconfirmed,
++      );
++      expect(await controller.buyVehiclePack(product: product), isFalse);
++      client.emit(pending);
++      await pumpEventQueue();
++      await controller.pendingUpdates;
++      expect(controller.state.status, VehiclePackPurchaseStatus.canceled);
++      expect(controller.hasUnresolvedPurchase, isFalse);
++      expect(client.completions, 1);
++      expect(await controller.buyVehiclePack(product: product), isTrue);
++      client.emit(pending);
++      await pumpEventQueue();
++      await controller.pendingUpdates;
++      expect(controller.hasUnresolvedPurchase, isTrue);
++    },
++  );
++
+   testWidgets(
+     'CD-08 an interrupted native buy stays locked and automatically recovers',
+     (tester) async {
+@@ -336,8 +573,39 @@ void main() {
+     },
+   );
+ 
++  for (final streamFirst in [true, false]) {
++    test(
++      'CD-08 terminal acknowledgement retries without unlocking or repeating success (stream first: $streamFirst)',
++      () async {
++        final client = SharedTestPurchaseClient()..ackFailures = 1;
++        final controller = VehiclePackPurchaseController(
++          purchaseClient: client,
++          entitlementStore: _Store(),
++        );
++        addTearDown(() async {
++          controller.dispose();
++          await client.close();
++        });
++        final canceled = sharedTestPurchase(status: IapPurchaseStatus.canceled);
++        client.emit(canceled);
++        await pumpEventQueue();
++        await controller.pendingUpdates;
++        expect(controller.state.error?.code, 'purchase_completion_failed');
++        expect(controller.hasUnresolvedPurchase, isTrue);
++        if (!streamFirst) await controller.recoverPurchases();
++        client.emit(canceled);
++        await pumpEventQueue();
++        await controller.pendingUpdates;
++        expect(client.completions, 2);
++        expect(controller.state.status, VehiclePackPurchaseStatus.canceled);
++        expect(controller.hasUnresolvedPurchase, isFalse);
++        expect(controller.state.vehiclePackUnlocked, isFalse);
++      },
++    );
++  }
++
+   test(
+-    'CD-08 terminal acknowledgement retries without unlocking or repeating success',
++    'CD-08 replay notifies an open sheet after product lookup replaced its ack error',
+     () async {
+       final client = SharedTestPurchaseClient()..ackFailures = 1;
+       final controller = VehiclePackPurchaseController(
+@@ -351,17 +619,20 @@ void main() {
+       final canceled = sharedTestPurchase(status: IapPurchaseStatus.canceled);
+       client.emit(canceled);
+       await pumpEventQueue();
+-      await controller.pendingUpdates;
+       expect(controller.state.error?.code, 'purchase_completion_failed');
++      await controller.loadVehiclePackProduct();
++      expect(controller.state.error, isNull);
+       expect(controller.hasUnresolvedPurchase, isTrue);
+-      await controller.recoverPurchases();
++      final observed = <bool>[];
++      controller.addListener(
++        () => observed.add(controller.hasUnresolvedPurchase),
++      );
+       client.emit(canceled);
+       await pumpEventQueue();
+       await controller.pendingUpdates;
++      expect(observed, contains(false));
++      expect(controller.state.product, isNotNull);
+       expect(client.completions, 2);
+-      expect(controller.state.status, VehiclePackPurchaseStatus.canceled);
+-      expect(controller.hasUnresolvedPurchase, isFalse);
+-      expect(controller.state.vehiclePackUnlocked, isFalse);
+     },
+   );
+ 
+diff --git a/test/timer_end_alarm_service_test.dart b/test/timer_end_alarm_service_test.dart
+index 54cddff..5858f9c 100644
+--- a/test/timer_end_alarm_service_test.dart
++++ b/test/timer_end_alarm_service_test.dart
+@@ -114,6 +114,29 @@ void main() {
+     expect(calls.where((call) => call.method == 'resume'), hasLength(1));
+   });
+ 
++  test('iOS activation failure reaches the caller and permits retry', () async {
++    final monitor = FakeAudioInterruptionMonitor(reactivationResult: false);
++    addTearDown(monitor.dispose);
++    final player = IosMixingAudioPlayer(monitor);
++    addTearDown(player.dispose);
++
++    await expectLater(
++      player.play(AssetSource('audio/timer_end.mp3')),
++      throwsStateError,
++    );
++    expect(calls.where((call) => call.method == 'resume'), isEmpty);
++    monitor.holdReactivations = true;
++    final stale = player.resume();
++    await player.stop();
++    monitor.pendingReactivations.single.completer.complete(false);
++    await stale;
++    expect(calls.where((call) => call.method == 'resume'), isEmpty);
++    monitor.holdReactivations = false;
++    monitor.reactivationResult = true;
++    await player.play(AssetSource('audio/timer_end.mp3'));
++    expect(calls.where((call) => call.method == 'resume'), hasLength(1));
++  });
++
+   test('Alarm uses loop/mediaPlayer once and stops before disposal', () async {
+     await service.startTimerEndAlarm();
+     await service.startTimerEndAlarm();

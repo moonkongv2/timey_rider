@@ -1,0 +1,31 @@
+import 'dart:io';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+
+void main() {
+  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  const channel = MethodChannel('com.timeyrider.app/audio_interruption');
+  testWidgets('native audio query and activation ordering', (tester) async {
+    for (final quiet in [false, true]) {
+      final state = await channel.invokeMapMethod<String, dynamic>(
+        'queryState', {'appAudioStopped': quiet},
+      );
+      expect(state?['isCallActive'], isA<bool>());
+      expect(state?['supportsSessionReactivation'], Platform.isIOS);
+      if (Platform.isAndroid && quiet) expect(state?['isOtherAudioKnown'], true);
+    }
+    if (Platform.isIOS) {
+      final id = DateTime.now().microsecondsSinceEpoch;
+      Future<bool?> call(String method, int? value) => channel.invokeMethod<bool>(
+        method, value == null ? null : {'activationId': value},
+      );
+      expect(await call('reactivateAudioSession', id), true);
+      for (final stale in [id - 1, id, null]) {
+        expect(await call('reactivateAudioSession', stale), false);
+      }
+      expect(await call('deactivateAudioSessionIfMatching', id - 1), false);
+      expect(await call('deactivateAudioSessionIfMatching', id), true);
+    }
+  });
+}

@@ -1,0 +1,85 @@
+00:00 +0: loading /private/tmp/tr-delta-1215/ios/integration_test/unified_database_test.dart
+Running Xcode build...                                          
+Xcode build done.                                           23.0s
+00:00 +0: /private/tmp/tr-delta-1215/ios/integration_test/unified_database_test.dart: native SQLite completion rollback, repeated callbacks, isolation and reopen
+P2 native VERIFIED ios: {journalMode: delete, synchronous: 2, integrityCheck: ok, sqliteVersion: 3.43.2}; native write rollback, completion100, mode isolation, reopen, linked delete
+00:00 +1: /private/tmp/tr-delta-1215/ios/integration_test/unified_database_test.dart: native real SQLITE_FULL rolls back all completion state
+P2 native VERIFIED ios: SQLITE_FULL rollback and reopen/retry
+00:00 +2: /private/tmp/tr-delta-1215/ios/integration_test/unified_database_test.dart: (tearDownAll)
+00:00 +2: loading /private/tmp/tr-delta-1215/ios/integration_test/mealtime_database_test.dart
+Running Xcode build...                                          
+Xcode build done.                                           19.0s
+00:27 +2: /private/tmp/tr-delta-1215/ios/integration_test/mealtime_database_test.dart: Meal policy completedBeforeArrival, original elapsed and automatic sticker
+00:27 +3: /private/tmp/tr-delta-1215/ios/integration_test/mealtime_database_test.dart: Meal policy completedAtArrival, original elapsed and automatic sticker
+00:27 +4: /private/tmp/tr-delta-1215/ios/integration_test/mealtime_database_test.dart: Meal policy completedAfterArrival, original elapsed and automatic sticker
+00:27 +5: /private/tmp/tr-delta-1215/ios/integration_test/mealtime_database_test.dart: Meal policy notCompleted, original elapsed and automatic sticker
+00:27 +6: /private/tmp/tr-delta-1215/ios/integration_test/mealtime_database_test.dart: 100 concurrent duplicate callbacks return one canonical result and reward
+00:28 +7: /private/tmp/tr-delta-1215/ios/integration_test/mealtime_database_test.dart: failure at completionProgress rolls back every write; retry once after reopening
+00:28 +8: /private/tmp/tr-delta-1215/ios/integration_test/mealtime_database_test.dart: failure at completionOutcome rolls back every write; retry once after reopening
+00:28 +9: /private/tmp/tr-delta-1215/ios/integration_test/mealtime_database_test.dart: failure at completionSession rolls back every write; retry once after reopening
+00:28 +10: /private/tmp/tr-delta-1215/ios/integration_test/mealtime_database_test.dart: two goals, atomic redemption, linked deletion preserves used goals and isolates Daily
+00:28 +11: /private/tmp/tr-delta-1215/ios/integration_test/mealtime_database_test.dart: history-only deletion retains sticker, later callback cannot recreate history
+00:28 +12: /private/tmp/tr-delta-1215/ios/integration_test/mealtime_database_test.dart: completion/deletion race ends deleted without resurrection or double subtraction
+00:28 +13: /private/tmp/tr-delta-1215/ios/integration_test/mealtime_database_test.dart: running/paused/arrived and 48h-old sessions reopen with same ownership and runtime settings
+00:28 +14: /private/tmp/tr-delta-1215/ios/integration_test/mealtime_database_test.dart: foreign mode and newer same-mode session cannot be overwritten or cleared
+00:28 +15: /private/tmp/tr-delta-1215/ios/integration_test/mealtime_database_test.dart: same raw ID in Daily and Meal has independent outcomes and reward links
+00:28 +16: /private/tmp/tr-delta-1215/ios/integration_test/mealtime_database_test.dart: settings and onboarding survive reopening with no shared/Daily writes
+00:28 +17: /private/tmp/tr-delta-1215/ios/integration_test/mealtime_database_test.dart: mismatched result is rejected; active intent stays available for correct retry
+00:28 +18: /private/tmp/tr-delta-1215/ios/integration_test/mealtime_database_test.dart: malformed new Meal payload is reported and never replaced with defaults
+00:28 +19: /private/tmp/tr-delta-1215/ios/integration_test/mealtime_database_test.dart: (tearDownAll)
+00:28 +19: loading /private/tmp/tr-delta-1215/ios/integration_test/global_session_test.dart
+Running Xcode build...                                          
+Xcode build done.                                           21.1s
+00:58 +19: /private/tmp/tr-delta-1215/ios/integration_test/global_session_test.dart: 20 concurrent starts admit one timer and no canceled losers
+00:58 +20: /private/tmp/tr-delta-1215/ios/integration_test/global_session_test.dart: intro reservation is durable, begins once at the actual start time
+00:58 +21: /private/tmp/tr-delta-1215/ios/integration_test/global_session_test.dart: intro start failure rolls back and retry starts the same identity
+00:58 +22: /private/tmp/tr-delta-1215/ios/integration_test/global_session_test.dart: AppMode.mealtime hidden clock/pause survives 48 hours and database reopening
+00:58 +23: /private/tmp/tr-delta-1215/ios/integration_test/global_session_test.dart: AppMode.daily hidden clock/pause survives 48 hours and database reopening
+00:58 +24: /private/tmp/tr-delta-1215/ios/integration_test/global_session_test.dart: hidden arrival raises one alarm, no reward or forced outcome; ack persists
+00:58 +25: /private/tmp/tr-delta-1215/ios/integration_test/global_session_test.dart: opening a running timer does not silence its future alarm; stale ack cannot silence another mode
+00:58 +26: /private/tmp/tr-delta-1215/ios/integration_test/global_session_test.dart: clock backwards clamps and large forward jump preserves distinct mode policies
+00:58 +27: /private/tmp/tr-delta-1215/ios/integration_test/global_session_test.dart: old view writes and old-mode clears cannot mutate a new session
+00:58 +28: /private/tmp/tr-delta-1215/ios/integration_test/global_session_test.dart: cancel+start atomic rollback at cancelOutcome and stale approval rejected
+00:58 +29: /private/tmp/tr-delta-1215/ios/integration_test/global_session_test.dart: cancel+start atomic rollback at replacement and stale approval rejected
+00:59 +30: /private/tmp/tr-delta-1215/ios/integration_test/global_session_test.dart: Daily sticker choice stays pending across restart, blocks cancel and new start
+00:59 +31: /private/tmp/tr-delta-1215/ios/integration_test/global_session_test.dart: Meal completion rollback at completionProgress, restart retries once, duplicate/delete race isolated
+00:59 +32: /private/tmp/tr-delta-1215/ios/integration_test/global_session_test.dart: Meal completion rollback at completionOutcome, restart retries once, duplicate/delete race isolated
+00:59 +33: /private/tmp/tr-delta-1215/ios/integration_test/global_session_test.dart: Meal completion rollback at completionSession, restart retries once, duplicate/delete race isolated
+00:59 +34: /private/tmp/tr-delta-1215/ios/integration_test/global_session_test.dart: Daily completion rollback at completionProgress, repeated choice and deletion race
+00:59 +35: /private/tmp/tr-delta-1215/ios/integration_test/global_session_test.dart: Daily completion rollback at completionOutcome, repeated choice and deletion race
+00:59 +36: /private/tmp/tr-delta-1215/ios/integration_test/global_session_test.dart: Daily completion rollback at completionSession, repeated choice and deletion race
+00:59 +37: /private/tmp/tr-delta-1215/ios/integration_test/global_session_test.dart: AppMode.mealtime persisted resume, stale revision and clock reversal during pause
+00:59 +38: /private/tmp/tr-delta-1215/ios/integration_test/global_session_test.dart: AppMode.daily persisted resume, stale revision and clock reversal during pause
+00:59 +39: /private/tmp/tr-delta-1215/ios/integration_test/global_session_test.dart: Meal incomplete keeps original no-sticker policy and acknowledged outcome frees slot
+00:59 +40: /private/tmp/tr-delta-1215/ios/integration_test/global_session_test.dart: Daily meal direct start and saved/recent presets are rejected
+00:59 +41: /private/tmp/tr-delta-1215/ios/integration_test/global_session_test.dart: (tearDownAll)
+00:59 +41: loading /private/tmp/tr-delta-1215/ios/integration_test/shared_profile_purchase_test.dart
+Running Xcode build...                                          
+Xcode build done.                                           43.4s
+01:52 +41: /private/tmp/tr-delta-1215/ios/integration_test/shared_profile_purchase_test.dart: one initialization and one store stream for both mode projections
+01:52 +42: /private/tmp/tr-delta-1215/ios/integration_test/shared_profile_purchase_test.dart: Meal onboarding cache changes only after saving and survives reopening
+01:52 +43: /private/tmp/tr-delta-1215/ios/integration_test/shared_profile_purchase_test.dart: stale mode drafts merge field changes without losing another name or vehicle edit
+01:52 +44: /private/tmp/tr-delta-1215/ios/integration_test/shared_profile_purchase_test.dart: mode settings plus profile rollback together at shared write; retry persists once
+01:52 +45: /private/tmp/tr-delta-1215/ios/integration_test/shared_profile_purchase_test.dart: flushed avatar uses relative metadata and resolves after database reopen and sandbox-root move
+01:52 +46: /private/tmp/tr-delta-1215/ios/integration_test/shared_profile_purchase_test.dart: missing or outside avatar cannot be committed; DB failure retains prior profile and new file for retry
+01:52 +47: /private/tmp/tr-delta-1215/ios/integration_test/shared_profile_purchase_test.dart: mealtime active and recoverable outcome retain avatar when shared profile changes
+01:52 +48: /private/tmp/tr-delta-1215/ios/integration_test/shared_profile_purchase_test.dart: daily active and recoverable outcome retain avatar when shared profile changes
+01:53 +49: /private/tmp/tr-delta-1215/ios/integration_test/shared_profile_purchase_test.dart: profile and purchase writes preserve each other and both reward wallets
+01:53 +50: /private/tmp/tr-delta-1215/ios/integration_test/shared_profile_purchase_test.dart: cache failure never unlocks or acknowledges; recovery delivers after retry
+01:53 +51: /private/tmp/tr-delta-1215/ios/integration_test/shared_profile_purchase_test.dart: ack failure keeps durable ownership; duplicate callback retries ack without re-delivery
+01:53 +52: /private/tmp/tr-delta-1215/ios/integration_test/shared_profile_purchase_test.dart: delivery before native ack is requested does not suppress a later required ack
+01:53 +53: /private/tmp/tr-delta-1215/ios/integration_test/shared_profile_purchase_test.dart: CD-08 offline reopen preserves ownership and accepts late store acknowledgement
+Unable to recover purchases: Bad state: offline query failed
+01:53 +54: /private/tmp/tr-delta-1215/ios/integration_test/shared_profile_purchase_test.dart: late restore events are awaited with one native request and remain valid after timeout
+01:53 +55: /private/tmp/tr-delta-1215/ios/integration_test/shared_profile_purchase_test.dart: restore error/empty query/stream error never revoke owned cache
+Purchase stream interrupted (StateError)
+Unable to recover purchases: Bad state: query unavailable
+01:53 +56: /private/tmp/tr-delta-1215/ios/integration_test/shared_profile_purchase_test.dart: product load/buy are single-flight; pending and pending-stream errors prevent repurchase
+Purchase stream interrupted (StateError)
+01:53 +57: /private/tmp/tr-delta-1215/ios/integration_test/shared_profile_purchase_test.dart: silent restore is unconfirmed and later success updates both projections
+01:53 +58: /private/tmp/tr-delta-1215/ios/integration_test/shared_profile_purchase_test.dart: Documents failure reports an initialization error without temp fallback or a second store listener
+01:53 +59: /private/tmp/tr-delta-1215/ios/integration_test/shared_profile_purchase_test.dart: avatar flush failure leaves profile untouched; missing saved files retain metadata and warn
+01:53 +60: /private/tmp/tr-delta-1215/ios/integration_test/shared_profile_purchase_test.dart: mealtime stale runtime draft cannot revert newer profile, avatar or settings
+01:53 +61: /private/tmp/tr-delta-1215/ios/integration_test/shared_profile_purchase_test.dart: daily stale runtime draft cannot revert newer profile, avatar or settings
+01:53 +62: /private/tmp/tr-delta-1215/ios/integration_test/shared_profile_purchase_test.dart: (tearDownAll)
+01:53 +62: All tests passed!

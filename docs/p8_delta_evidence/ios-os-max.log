@@ -1,0 +1,8 @@
+00:00 +0: loading /private/tmp/tr-delta-1215/ios/integration_test/p6d_layout_test.dart
+Running Xcode build...                                          
+Xcode build done.                                           15.4s
+00:00 +0: P6-d native layout, text scaling, session actions and timer probes
+P6D_OUTPUT /Users/moonkong/Library/Developer/CoreSimulator/Devices/5F805934-2814-40EF-B001-3A040071C81C/data/Containers/Data/Application/B4F88A0A-F245-40B9-8C50-C6212DCD8F58/Documents/p6d_visual
+P6D_RESULT 5 cases / 0 issues
+00:04 +1: (tearDownAll)
+00:04 +1: All tests passed!
