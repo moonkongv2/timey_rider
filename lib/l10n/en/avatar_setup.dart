@@ -63,17 +63,18 @@ class EnAvatarSetupTexts implements AvatarSetupTextSet {
   String get guidePopupMethodTitle => '📸 How to Prepare a Rider Image';
   String get guidePopupIntro =>
       "Turn your child's photo into a one-of-a-kind rider!\n\n"
-      "To make your rider, remove the background and body so only your child's face remains.";
+      'Use only your child’s head, including their whole face and hair. Leave out the body and background. For best results, center the head in a square image and use a transparent background so it blends in with the vehicle.';
   String get guidePopupMethod1Title =>
       '1. Create an image with AI tools like ChatGPT (recommended)';
   String get guidePopupMethod1Body =>
       'New to photo editing? That’s okay!\n\n'
-      'Use an AI service that edits images, such as ChatGPT or Gemini, to make an image of your child’s face.\n\n'
-      'In the next step, we’ll give you AI instructions (a prompt) to make an image that suits the rider you chose. Just copy and use the text we provide.\n\n'
-      '① Copy the AI instructions for your rider\n② Send your child’s photo and the copied text to the AI service\n③ Save the finished image';
+      'Try an AI service that edits images, like ChatGPT or Gemini. Timey Rider provides AI instructions (a prompt) for your chosen vehicle, so you don’t have to write your own.\n\n'
+      '① Select “Use custom rider” and pick a vehicle. Open the “AI instructions for your rider (example)” card and tap “Copy AI instructions”.\n'
+      '② Attach your child’s photo in the external AI service and paste the copied text to generate the image.\n'
+      '③ Save the finished image. Back in Timey Rider, import it with “Choose rider image” or “Choose again”. Check “Rider preview” and tap “Use this rider”.';
   String get guidePopupMethod2Title => '2. Make it yourself on your phone';
   String get guidePopupMethod2Body =>
-      "You can also make a rider without AI. Use your phone's photo editing and background removal tools to cut out just your child's face.";
+      'Use your phone’s photo editor to cut out your child’s head, keeping the whole face and hair, and remove the background. If possible, center the head in a square crop and save it with a transparent background.';
   String get guidePopupPrivacyTitle =>
       '🔒 Why doesn\'t the app process images automatically?';
   String get guidePopupPrivacyBody =>

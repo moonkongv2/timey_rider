@@ -17,7 +17,7 @@ void main() {
 
       await _pumpAvatarSetup(tester, customConfig);
       expect(find.text('1. ChatGPT 등 AI로 이미지 만들기 (추천)'), findsOneWidget);
-      expect(find.textContaining('① 라이더별 AI 요청 문구 복사하기'), findsOneWidget);
+      expect(find.textContaining('① ‘직접 만든 라이더 사용’'), findsOneWidget);
       expect(find.text('2. 스마트폰으로 직접 만들기'), findsOneWidget);
       _closeGuide(tester);
       await tester.pumpAndSettle();

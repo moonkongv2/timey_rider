@@ -48,7 +48,7 @@ void main() {
 
     expect(clipboardCall?.arguments, {'text': avatarPromptText(tester)});
     expect(
-      find.text('AI 요청 문구가 복사되었습니다. 외부 AI 서비스에 붙여넣어 사용해 주세요.'),
+      find.text('AI 요청 문구를 복사했어요. 외부 AI 서비스에 붙여넣어 주세요.'),
       findsOneWidget,
     );
   });
@@ -500,8 +500,13 @@ void main() {
     await scrollAvatarAdjustmentIntoView(tester);
     expect(avatarSliderValue(tester, 'avatarScaleSlider'), 1.2);
 
-    await scrollAvatarVehicleSelectionIntoView(tester);
-    await tapVisible(tester, vehicleChoiceFinder('fire_truck'));
+    final fireTruckChoice = vehicleChoiceFinder('fire_truck');
+    await tester.scrollUntilVisible(
+      fireTruckChoice,
+      -200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tapVisible(tester, fireTruckChoice);
     await tester.pump();
     await scrollAvatarAdjustmentIntoView(tester);
 

@@ -65,17 +65,18 @@ class EsAvatarSetupTexts implements AvatarSetupTextSet {
   String get guidePopupMethodTitle => '📸 Cómo preparar la imagen';
   String get guidePopupIntro =>
       '¡Crea un rider único con una foto de tu peque!\n\n'
-      'Para crear el rider, elimina el fondo y el cuerpo de la foto para que solo quede la cara de tu peque.';
+      'Usa solo la cabeza de tu peque, con la cara y el pelo completos, y quita el cuerpo y el fondo. Lo ideal es centrar la cabeza en una imagen cuadrada. Un fondo transparente hará que quede más natural en el vehículo.';
   String get guidePopupMethod1Title =>
       '1. Crea una imagen con una IA como ChatGPT (recomendado)';
   String get guidePopupMethod1Body =>
       '¡No hace falta tener experiencia editando fotos!\n\n'
-      'Usa un servicio de IA que edite imágenes, como ChatGPT o Gemini, para crear una imagen de la cara de tu peque.\n\n'
-      'En el siguiente paso te daremos las instrucciones para la IA (el prompt) para que puedas crear una imagen que encaje con el rider elegido. Solo tienes que copiarlas y usarlas.\n\n'
-      '① Copia las instrucciones para la IA de tu rider\n② Envía a la IA la foto de tu peque y el texto que has copiado\n③ Guarda la imagen final';
+      'Prueba un servicio de IA que edite imágenes, como ChatGPT o Gemini. Timey Rider te da las instrucciones para la IA (el prompt) según el vehículo que elijas. Así no tienes que escribirlas.\n\n'
+      '① Selecciona «Usar rider personalizado» y elige un vehículo. Abre la tarjeta «Instrucciones para la IA (ejemplo)» y toca «Copiar instrucciones para la IA».\n'
+      '② Adjunta la foto de tu peque en el servicio externo de IA y pega el texto copiado para generar la imagen.\n'
+      '③ Guarda la imagen y vuelve a Timey Rider. Impórtala con «Elegir imagen del rider» o «Elegir de nuevo». Revisa «Vista previa» y toca «Usar este rider».';
   String get guidePopupMethod2Title => '2. Hazlo tú con el móvil';
   String get guidePopupMethod2Body =>
-      'También puedes hacerlo sin IA. Usa las herramientas de edición de fotos y de eliminación de fondo del móvil para recortar solo la cara de tu peque.';
+      'Con el editor de fotos del móvil, recorta la cabeza de tu peque con la cara y el pelo completos y elimina el fondo. Si puedes, centra la cabeza en un recorte cuadrado y guarda la imagen con fondo transparente.';
   String get guidePopupPrivacyTitle =>
       '🔒 ¿Por qué la app no procesa la imagen automáticamente?';
   String get guidePopupPrivacyBody =>

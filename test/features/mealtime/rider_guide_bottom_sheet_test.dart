@@ -73,11 +73,36 @@ void main() {
         );
         final context = tester.element(sheet);
         final texts = AppTexts.of(context).avatarSetup;
-        final prepTitle = guide is RiderGuideBottomSheet
+        final mealtimeTexts = mealtime_texts.AppTexts.of(context).avatarSetup;
+        final isRegularGuide = guide is RiderGuideBottomSheet;
+        final prepTitle = isRegularGuide
             ? texts.guidePopupMethodTitle
-            : mealtime_texts.AppTexts.of(
-                context,
-              ).avatarSetup.guidePopupMethodTitle;
+            : mealtimeTexts.guidePopupMethodTitle;
+        final method1Body = isRegularGuide
+            ? texts.guidePopupMethod1Body
+            : mealtimeTexts.guidePopupMethod1Body;
+        final stepLabels = isRegularGuide
+            ? [
+                texts.customAvatarMode,
+                texts.promptCopyTitle,
+                texts.copyPromptButton,
+                texts.uploadButton,
+                texts.reuploadButton,
+                texts.compositePreviewTitle,
+                texts.confirmAvatarButton,
+              ]
+            : [
+                mealtimeTexts.customAvatarMode,
+                mealtimeTexts.promptCopyTitle,
+                mealtimeTexts.copyPromptButton,
+                mealtimeTexts.uploadButton,
+                mealtimeTexts.reuploadButton,
+                mealtimeTexts.compositePreviewTitle,
+                mealtimeTexts.confirmAvatarButton,
+              ];
+        for (final label in stepLabels) {
+          expect(method1Body, contains(label));
+        }
         final sample = find.byType(Image);
         expect(sample, findsOneWidget);
         expect(
@@ -88,8 +113,8 @@ void main() {
         final intro = find.text(texts.guidePopupIntro);
         final prep = find.text(prepTitle);
         final ai = find.text(entry.value);
-        final steps = find.text(texts.guidePopupMethod1Body);
-        expect(texts.guidePopupMethod1Body, contains('Gemini'));
+        final steps = find.text(method1Body);
+        expect(method1Body, contains('Gemini'));
         final phone = find.text(texts.guidePopupMethod2Title);
         final privacy = find.text(texts.guidePopupSafetyBody);
         expect(
@@ -110,10 +135,7 @@ void main() {
           tester.getTopLeft(phone).dy,
           lessThan(tester.getTopLeft(privacy).dy),
         );
-        expect(
-          texts.guidePopupMethod1Body,
-          contains(RegExp(r'①[^\n]+\n②[^\n]+\n③')),
-        );
+        expect(method1Body, contains(RegExp(r'①[^\n]+\n②[^\n]+\n③')));
         for (final paragraph in tester.renderObjectList<RenderParagraph>(
           find.descendant(of: sheet, matching: find.byType(RichText)),
         )) {

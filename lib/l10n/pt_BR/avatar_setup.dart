@@ -63,17 +63,18 @@ class PtBrAvatarSetupTexts implements AvatarSetupTextSet {
   String get guidePopupMethodTitle => '📸 Como preparar uma imagem de rider';
   String get guidePopupIntro =>
       'Crie um rider único com uma foto do seu filho!\n\n'
-      'Para criar o rider, remova o fundo e o corpo da foto, deixando apenas o rosto da criança.';
+      'Use só a cabeça da criança, com o rosto e o cabelo inteiros, e remova o corpo e o fundo. De preferência, centralize a cabeça em uma imagem quadrada. Com fundo transparente, ela fica mais natural no veículo.';
   String get guidePopupMethod1Title =>
       '1. Crie uma imagem com uma IA como o ChatGPT (recomendado)';
   String get guidePopupMethod1Body =>
       'Tudo bem se você não tem prática com edição de fotos!\n\n'
-      'Use um serviço de IA que edite imagens, como ChatGPT ou Gemini, para criar uma imagem do rosto da criança.\n\n'
-      'Na próxima etapa, vamos fornecer as instruções para a IA (o prompt) criar uma imagem que combine com o rider escolhido. É só copiar o texto e usar.\n\n'
-      '① Copie as instruções para a IA do seu rider\n② Envie a foto da criança e o texto copiado para a IA\n③ Salve a imagem pronta';
+      'Experimente um serviço de IA que edite imagens, como o ChatGPT ou o Gemini. O Timey Rider fornece as instruções para a IA (o prompt) de acordo com o veículo escolhido. Você não precisa escrever nada.\n\n'
+      '① Selecione “Usar rider personalizado” e escolha um veículo. Abra o cartão “Instruções para a IA (exemplo)” e toque em “Copiar instruções para a IA”.\n'
+      '② No serviço externo de IA, anexe a foto da criança e cole o texto copiado para gerar a imagem.\n'
+      '③ Salve a imagem e volte ao Timey Rider. Importe-a com “Escolher imagem do rider” ou “Escolher de novo”. Confira “Prévia do rider” e toque em “Usar este rider”.';
   String get guidePopupMethod2Title => '2. Faça você mesmo pelo celular';
   String get guidePopupMethod2Body =>
-      'Também dá para fazer sem IA. Use os recursos de edição de fotos e remoção de fundo do celular para recortar apenas o rosto da criança.';
+      'Use o editor de fotos do celular para recortar a cabeça da criança com o rosto e o cabelo inteiros e apagar o fundo. Se possível, centralize a cabeça em um recorte quadrado e salve a imagem com fundo transparente.';
   String get guidePopupPrivacyTitle =>
       '🔒 Por que o app não processa as imagens automaticamente?';
   String get guidePopupPrivacyBody =>
