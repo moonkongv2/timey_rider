@@ -13,7 +13,7 @@ class EsAvatarSetupTexts implements AvatarSetupTextSet {
   String get defaultImageMode => 'Usar imagen predeterminada';
   String get customAvatarMode => 'Usar rider personalizado';
   String get copyPromptMessage =>
-      'Prompt copiado. Pégalo en un servicio externo de IA para usarlo.';
+      'Instrucciones para la IA copiadas. Pégalas en el servicio de IA que uses.';
   String get avatarSaveFailureMessage =>
       'No se pudo guardar la imagen del rider.';
   String get avatarSavedMessage => 'Rider guardado.';
@@ -22,7 +22,7 @@ class EsAvatarSetupTexts implements AvatarSetupTextSet {
   String get missingAvatarWarning =>
       'No se encontró la imagen del rider, así que se muestra la predeterminada.';
   String get vehicleSelectionTitle => 'Vehículo para el rider';
-  String get vehicleSelectionSubtitle => 'Referencia del prompt';
+  String get vehicleSelectionSubtitle => 'Instrucciones para la IA';
   String get compositePreviewTitle => 'Vista previa';
   String get compositePreviewSubtitle => '¿Usar este aspecto en Timey Rider?';
   String get defaultPreviewTitle => 'Vista previa predeterminada';
@@ -37,15 +37,16 @@ class EsAvatarSetupTexts implements AvatarSetupTextSet {
   String get guideTitle => 'Guía de imagen del rider';
   String get guideIntro =>
       'La app no recorta la cara automáticamente. Prepara una imagen del rider con uno de estos métodos.';
-  String get promptCopyTitle => 'Prompt de imagen del rider (ejemplo)';
+  String get promptCopyTitle => 'Instrucciones para la IA (ejemplo)';
   String get promptHelperText =>
-      'Si usas un servicio de IA, copia y pega el prompt adaptado al vehículo elegido.';
+      'Copia las instrucciones para la IA adaptadas al vehículo que has elegido y pégalas en el servicio que uses.';
   String get promptGuideHint =>
-      'Copia el prompt de ejemplo y pégalo en un servicio de IA.';
-  String get promptExpandLabel => 'Abrir prompt';
-  String get promptCollapseLabel => 'Cerrar prompt';
-  String get promptToggleSemanticLabel => 'Abrir y cerrar prompt del rider';
-  String get copyPromptButton => 'Copiar prompt';
+      'Copia las instrucciones para la IA que aparecen abajo y pégalas en el servicio que uses.';
+  String get promptExpandLabel => 'Mostrar instrucciones para la IA';
+  String get promptCollapseLabel => 'Ocultar instrucciones para la IA';
+  String get promptToggleSemanticLabel =>
+      'Mostrar u ocultar las instrucciones para la IA';
+  String get copyPromptButton => 'Copiar instrucciones para la IA';
   String get uploadTitle => 'Importar imagen del rider';
   String get uploadInstructions =>
       'Elige una imagen cuadrada creada con una app de fotos o un servicio externo de IA.\n'
@@ -62,20 +63,25 @@ class EsAvatarSetupTexts implements AvatarSetupTextSet {
   String get guidePopupTitle => 'Guía para crear el rider';
   String get guideReplayTooltip => 'Ver guía de nuevo';
   String get guidePopupMethodTitle => '📸 Cómo preparar la imagen';
-  String get guidePopupMethodIntro =>
-      'La app no tiene recorte automático de cara. Prepara una imagen del rostro del peque que encaje en el vehículo, como en el ejemplo.';
-  String get guidePopupMethod1Title => '1. Usar la app de fotos del teléfono';
+  String get guidePopupIntro =>
+      '¡Crea un rider único con una foto de tu peque!\n\n'
+      'Para crear el rider, elimina el fondo y el cuerpo de la foto para que solo quede la cara de tu peque.';
+  String get guidePopupMethod1Title =>
+      '1. Crea una imagen con una IA como ChatGPT (recomendado)';
   String get guidePopupMethod1Body =>
-      'Usa la función de recortar sujeto o quitar fondo de Galaxy, iPhone u otra app de fotos para guardar solo la cara del peque en un formato cercano al cuadrado.';
-  String get guidePopupMethod2Title => '2. Usar un servicio de IA';
+      '¡No hace falta tener experiencia editando fotos!\n\n'
+      'Usa un servicio de IA que edite imágenes, como ChatGPT o Gemini, para crear una imagen de la cara de tu peque.\n\n'
+      'En el siguiente paso te daremos las instrucciones para la IA (el prompt) para que puedas crear una imagen que encaje con el rider elegido. Solo tienes que copiarlas y usarlas.\n\n'
+      '① Copia las instrucciones para la IA de tu rider\n② Envía a la IA la foto de tu peque y el texto que has copiado\n③ Guarda la imagen final';
+  String get guidePopupMethod2Title => '2. Hazlo tú con el móvil';
   String get guidePopupMethod2Body =>
-      'Elige una imagen cuadrada de rider creada con un servicio externo de IA.';
+      'También puedes hacerlo sin IA. Usa las herramientas de edición de fotos y de eliminación de fondo del móvil para recortar solo la cara de tu peque.';
   String get guidePopupPrivacyTitle =>
       '🔒 ¿Por qué la app no procesa la imagen automáticamente?';
   String get guidePopupPrivacyBody =>
       "La app importa la imagen del rider que prepares. No genera imágenes con IA ni envía fotos a nuestros servidores.";
   String get guidePopupSafetyTitle => "🛡️ Imágenes y privacidad";
   String get guidePopupSafetyBody =>
-      "Las imágenes elegidas se guardan en la app en tu dispositivo y no se suben a nuestros servidores. Las copias de seguridad dependen de los ajustes del dispositivo. Revisa la política de privacidad antes de proporcionar fotos a un servicio externo.";
+      "Las imágenes elegidas se guardan en la app en tu dispositivo y no se suben a nuestros servidores. Las copias de seguridad dependen de los ajustes del dispositivo. Antes de subir una foto a un servicio externo de IA, consulta su política de privacidad.";
   String get guidePopupConfirmButton => 'Confirmar';
 }

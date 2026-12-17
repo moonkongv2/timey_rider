@@ -13,14 +13,14 @@ class EnAvatarSetupTexts implements AvatarSetupTextSet {
   String get defaultImageMode => 'Use default image';
   String get customAvatarMode => 'Use custom rider';
   String get copyPromptMessage =>
-      'Prompt copied. Paste it into your external AI service.';
+      'AI instructions copied. Paste them into your AI service.';
   String get avatarSaveFailureMessage => 'Could not save the rider image.';
   String get avatarSavedMessage => 'Rider saved.';
   String get defaultImageSavedMessage => 'Switched to the default image.';
   String get missingAvatarWarning =>
       'Rider image not found. Showing the default image instead.';
   String get vehicleSelectionTitle => 'Vehicle for this rider';
-  String get vehicleSelectionSubtitle => 'Prompt reference';
+  String get vehicleSelectionSubtitle => 'AI instructions';
   String get compositePreviewTitle => 'Rider preview';
   String get compositePreviewSubtitle => 'Use this look for Timey Rider?';
   String get defaultPreviewTitle => 'Default image preview';
@@ -35,16 +35,16 @@ class EnAvatarSetupTexts implements AvatarSetupTextSet {
   String get guideTitle => 'Rider image guide';
   String get guideIntro =>
       'The app does not cut out faces itself. Prepare a rider image for the vehicle with one of the methods below.';
-  String get promptCopyTitle => 'Rider image prompt (example)';
+  String get promptCopyTitle => 'AI instructions for your rider (example)';
   String get promptHelperText =>
-      'When using an AI service, copy the vehicle-specific prompt below and paste it into the external AI service.';
+      'Copy the AI instructions for your chosen vehicle and paste them into your AI service.';
   String get promptGuideHint =>
-      'Copy the example prompt below and paste it into your AI service.';
-  String get promptExpandLabel => 'Open prompt';
-  String get promptCollapseLabel => 'Close prompt';
+      'Copy the AI instructions below and paste them into your AI service.';
+  String get promptExpandLabel => 'Show AI instructions';
+  String get promptCollapseLabel => 'Hide AI instructions';
   String get promptToggleSemanticLabel =>
-      'Open or close the rider image prompt';
-  String get copyPromptButton => 'Copy prompt';
+      'Show or hide the AI instructions for your rider';
+  String get copyPromptButton => 'Copy AI instructions';
   String get uploadTitle => 'Import rider image';
   String get uploadInstructions =>
       'Choose a square rider image made with a photo app or external AI service.\n'
@@ -61,20 +61,25 @@ class EnAvatarSetupTexts implements AvatarSetupTextSet {
   String get guidePopupTitle => "Create Your Child's Rider";
   String get guideReplayTooltip => 'View guide again';
   String get guidePopupMethodTitle => '📸 How to Prepare a Rider Image';
-  String get guidePopupMethodIntro =>
-      'The app does not have a built-in feature to cut out faces. Please prepare the image of your child\'s face to place in the vehicle yourself, as shown in the example above.';
-  String get guidePopupMethod1Title => '1. Use a Smartphone Photo App';
+  String get guidePopupIntro =>
+      "Turn your child's photo into a one-of-a-kind rider!\n\n"
+      "To make your rider, remove the background and body so only your child's face remains.";
+  String get guidePopupMethod1Title =>
+      '1. Create an image with AI tools like ChatGPT (recommended)';
   String get guidePopupMethod1Body =>
-      'Use the "Remove Background" or "Cutout" feature in your Galaxy or iPhone\'s default photo app to crop just your child\'s face and save it in a nearly square shape.';
-  String get guidePopupMethod2Title => '2. Use an AI Service';
+      'New to photo editing? That’s okay!\n\n'
+      'Use an AI service that edits images, such as ChatGPT or Gemini, to make an image of your child’s face.\n\n'
+      'In the next step, we’ll give you AI instructions (a prompt) to make an image that suits the rider you chose. Just copy and use the text we provide.\n\n'
+      '① Copy the AI instructions for your rider\n② Send your child’s photo and the copied text to the AI service\n③ Save the finished image';
+  String get guidePopupMethod2Title => '2. Make it yourself on your phone';
   String get guidePopupMethod2Body =>
-      '“Please choose a square rider image created using an external AI service.”';
+      "You can also make a rider without AI. Use your phone's photo editing and background removal tools to cut out just your child's face.";
   String get guidePopupPrivacyTitle =>
       '🔒 Why doesn\'t the app process images automatically?';
   String get guidePopupPrivacyBody =>
       "The app imports a rider image that you prepare. It does not generate AI images or send photos to our servers.";
   String get guidePopupSafetyTitle => "🛡️ Image storage and privacy";
   String get guidePopupSafetyBody =>
-      "Selected rider images are stored in the app on your device and are not uploaded to our servers. System backups depend on your device settings. Review the privacy policy before providing photos to an external service.";
+      "Selected rider images are stored in the app on your device and are not uploaded to our servers. System backups depend on your device settings. Before uploading a photo to an external AI service, check its privacy policy.";
   String get guidePopupConfirmButton => 'Confirm';
 }

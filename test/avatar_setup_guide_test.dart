@@ -7,7 +7,7 @@ import 'package:timey_rider/screens/avatar_setup_screen.dart';
 
 void main() {
   testWidgets(
-    'Custom avatar guide explains phone and AI methods before prompt',
+    'Custom avatar guide recommends AI first and keeps the prompt available',
     (tester) async {
       final customConfig = ActivityTimerConfig.defaults().copyWith(
         avatarMode: AvatarImageMode.custom,
@@ -16,30 +16,22 @@ void main() {
       );
 
       await _pumpAvatarSetup(tester, customConfig);
+      expect(find.text('1. ChatGPT 등 AI로 이미지 만들기 (추천)'), findsOneWidget);
+      expect(find.textContaining('① 라이더별 AI 요청 문구 복사하기'), findsOneWidget);
+      expect(find.text('2. 스마트폰으로 직접 만들기'), findsOneWidget);
       _closeGuide(tester);
       await tester.pumpAndSettle();
 
       await _scrollToText(tester, '라이더 이미지 만들기 가이드');
       expect(find.text('라이더 이미지 만들기 가이드'), findsOneWidget);
 
-      await _scrollToText(tester, '1. 스마트폰 기본 사진 앱 활용하기');
-
-      expect(find.text('1. 스마트폰 기본 사진 앱 활용하기'), findsOneWidget);
-      expect(find.textContaining('갤럭시나 아이폰의 기본 사진 앱'), findsOneWidget);
-      expect(find.text('2. AI 서비스 활용하기'), findsOneWidget);
-      expect(find.textContaining('외부 AI 서비스에서 만든 정사각형'), findsOneWidget);
-      expect(
-        find.text('아래 예시 프롬프트를 복사해 AI 서비스에 붙여넣어 활용해 보세요.'),
-        findsOneWidget,
-      );
+      expect(find.text('아래 AI 요청 문구를 복사해 AI 서비스에 붙여넣어 보세요.'), findsOneWidget);
 
       await _scrollToPromptCard(tester);
       expect(
         find.descendant(
           of: find.byKey(const ValueKey('avatarPromptToggle')),
-          matching: find.text(
-            'AI 서비스로 만들 때는 선택한 차량에 맞춘 아래 프롬프트를 복사해 붙여넣어 주세요.',
-          ),
+          matching: find.text('선택한 차량에 맞춘 아래 AI 요청 문구를 복사해 AI 서비스에 붙여넣어 주세요.'),
         ),
         findsOneWidget,
       );

@@ -242,8 +242,8 @@ void main() {
 
     await scrollAvatarPromptToggleIntoView(tester);
     expect(find.text('라이더 이미지 만들기 가이드'), findsOneWidget);
-    expect(find.text('라이더 이미지 프롬프트 (예시)'), findsOneWidget);
+    expect(find.text('라이더 이미지용 AI 요청 문구 (예시)'), findsOneWidget);
     expect(find.byKey(const ValueKey('avatarPromptText')), findsNothing);
-    expect(find.text('프롬프트 복사하기'), findsNothing);
+    expect(find.text('AI 요청 문구 복사'), findsNothing);
   });
 }

@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show MethodCall, SystemChannels;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:timey_rider/l10n/app_texts.dart';
@@ -27,7 +28,29 @@ void main() {
     expect(avatarPromptText(tester), contains('Timey Rider에 사용할 라이더 이미지'));
     expect(avatarPromptText(tester), contains('새로운 캐릭터처럼 바꾸지'));
     expect(avatarPromptText(tester), contains('배경은 반드시 투명 배경'));
-    expect(find.text('프롬프트 복사하기'), findsOneWidget);
+    expect(find.text('AI 요청 문구 복사'), findsOneWidget);
+
+    MethodCall? clipboardCall;
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'Clipboard.setData') clipboardCall = call;
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+
+    final copyButton = find.byKey(const ValueKey('avatarPromptCopyButton'));
+    await tester.ensureVisible(copyButton);
+    await tester.pumpAndSettle();
+    await tester.tap(copyButton);
+    await tester.pumpAndSettle();
+
+    expect(clipboardCall?.arguments, {'text': avatarPromptText(tester)});
+    expect(
+      find.text('AI 요청 문구가 복사되었습니다. 외부 AI 서비스에 붙여넣어 사용해 주세요.'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('English locale shows English avatar setup copy', (tester) async {
@@ -70,7 +93,7 @@ void main() {
     expect(find.byKey(const ValueKey('avatarPromptCopyButton')), findsNothing);
 
     await expandAvatarPrompt(tester);
-    expect(find.text('Copy prompt'), findsOneWidget);
+    expect(find.text('Copy AI instructions'), findsOneWidget);
   });
 
   testWidgets('Avatar setup fire truck prompt includes firefighter guidance', (

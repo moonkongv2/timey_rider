@@ -27,6 +27,8 @@ class RiderGuideBottomSheet extends StatelessWidget {
               ),
               textAlign: TextAlign.center,
             ),
+            const SizedBox(height: AppSpacing.lg),
+            Text(texts.guidePopupIntro, style: textTheme.bodyMedium),
             const SizedBox(height: AppSpacing.xxl),
             ClipRRect(
               borderRadius: AppRadius.card,
@@ -42,8 +44,6 @@ class RiderGuideBottomSheet extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            const SizedBox(height: AppSpacing.sm),
-            Text(texts.guidePopupMethodIntro, style: textTheme.bodyMedium),
             const SizedBox(height: AppSpacing.lg),
             Text(
               texts.guidePopupMethod1Title,

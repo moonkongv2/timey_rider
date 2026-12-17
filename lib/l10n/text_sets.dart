@@ -197,7 +197,7 @@ abstract interface class AvatarSetupTextSet {
   String get guidePopupTitle;
   String get guideReplayTooltip;
   String get guidePopupMethodTitle;
-  String get guidePopupMethodIntro;
+  String get guidePopupIntro;
   String get guidePopupMethod1Title;
   String get guidePopupMethod1Body;
   String get guidePopupMethod2Title;
