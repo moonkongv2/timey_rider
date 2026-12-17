@@ -804,15 +804,6 @@ class _AvatarAdjustmentCard extends StatelessWidget {
               onChanged: onScaleChanged,
             ),
             _AvatarAdjustmentSlider(
-              label: texts.horizontalPositionLabel,
-              value: avatarOffsetX,
-              min: -0.2,
-              max: 0.2,
-              divisions: 16,
-              keyValue: 'avatarOffsetXSlider',
-              onChanged: onOffsetXChanged,
-            ),
-            _AvatarAdjustmentSlider(
               label: texts.verticalPositionLabel,
               value: -avatarOffsetY,
               min: -0.2,
@@ -820,6 +811,15 @@ class _AvatarAdjustmentCard extends StatelessWidget {
               divisions: 16,
               keyValue: 'avatarOffsetYSlider',
               onChanged: (value) => onOffsetYChanged(-value),
+            ),
+            _AvatarAdjustmentSlider(
+              label: texts.horizontalPositionLabel,
+              value: avatarOffsetX,
+              min: -0.2,
+              max: 0.2,
+              divisions: 16,
+              keyValue: 'avatarOffsetXSlider',
+              onChanged: onOffsetXChanged,
             ),
             _AvatarAdjustmentSlider(
               label: texts.rotationLabel,
