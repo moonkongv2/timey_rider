@@ -165,7 +165,6 @@ abstract interface class AvatarSetupTextSet {
   String get defaultImageSavedMessage;
   String get missingAvatarWarning;
   String get vehicleSelectionTitle;
-  String get vehicleSelectionSubtitle;
   String get compositePreviewTitle;
   String get compositePreviewSubtitle;
   String get defaultPreviewTitle;

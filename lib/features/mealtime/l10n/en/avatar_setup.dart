@@ -20,7 +20,6 @@ class EnAvatarSetupTexts implements AvatarSetupTextSet {
   String get missingAvatarWarning =>
       'Rider image not found. Showing the default image instead.';
   String get vehicleSelectionTitle => 'Vehicle for this rider';
-  String get vehicleSelectionSubtitle => 'AI instructions';
   String get compositePreviewTitle => 'Rider preview';
   String get compositePreviewSubtitle => 'Use this look for Timey Rider?';
   String get defaultPreviewTitle => 'Default image preview';

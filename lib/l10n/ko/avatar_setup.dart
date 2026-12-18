@@ -17,7 +17,6 @@ class AvatarSetupTexts implements AvatarSetupTextSet {
   String get defaultImageSavedMessage => '기본 이미지로 변경했어요.';
   String get missingAvatarWarning => '라이더 이미지를 찾을 수 없어 기본 이미지로 보여드려요.';
   String get vehicleSelectionTitle => '라이더를 태울 차량';
-  String get vehicleSelectionSubtitle => 'AI 요청 문구';
   String get compositePreviewTitle => '합성 미리보기';
   String get compositePreviewSubtitle => '이 모습으로 Timey Rider를 탈까요?';
   String get defaultPreviewTitle => '기본 이미지 미리보기';

@@ -540,7 +540,6 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
               const SizedBox(height: AppSpacing.xl),
               VehicleSelectionCard(
                 title: texts.vehicleSelectionTitle,
-                subtitle: texts.vehicleSelectionSubtitle,
                 selectedVehicleId: _config.vehicleId,
                 onVehicleSelected: _handleVehicleSelected,
                 isVehicleLocked: _shouldApplyVehicleLocks
@@ -611,7 +610,6 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
               const SizedBox(height: AppSpacing.xl),
               VehicleSelectionCard(
                 title: texts.vehicleSelectionTitle,
-                subtitle: texts.vehicleSelectionSubtitle,
                 selectedVehicleId: _config.vehicleId,
                 onVehicleSelected: _handleVehicleSelected,
                 isVehicleLocked: _shouldApplyVehicleLocks

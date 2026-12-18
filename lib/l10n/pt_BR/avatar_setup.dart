@@ -20,7 +20,6 @@ class PtBrAvatarSetupTexts implements AvatarSetupTextSet {
   String get missingAvatarWarning =>
       'Imagem do rider não encontrada. A imagem padrão será exibida.';
   String get vehicleSelectionTitle => 'Veículo deste rider';
-  String get vehicleSelectionSubtitle => 'Instruções para a IA';
   String get compositePreviewTitle => 'Prévia do rider';
   String get compositePreviewSubtitle => 'Usar este visual no Timey Rider?';
   String get defaultPreviewTitle => 'Prévia da imagem padrão';

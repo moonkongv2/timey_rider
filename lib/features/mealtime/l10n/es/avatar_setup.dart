@@ -22,7 +22,6 @@ class EsAvatarSetupTexts implements AvatarSetupTextSet {
   String get missingAvatarWarning =>
       'No se encontró la imagen del rider, así que se muestra la predeterminada.';
   String get vehicleSelectionTitle => 'Vehículo para el rider';
-  String get vehicleSelectionSubtitle => 'Instrucciones para la IA';
   String get compositePreviewTitle => 'Vista previa';
   String get compositePreviewSubtitle => '¿Usar este aspecto en Timey Rider?';
   String get defaultPreviewTitle => 'Vista previa predeterminada';

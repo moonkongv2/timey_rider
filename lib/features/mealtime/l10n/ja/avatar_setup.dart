@@ -17,7 +17,6 @@ class JaAvatarSetupTexts implements AvatarSetupTextSet {
   String get defaultImageSavedMessage => '標準画像に切り替えました。';
   String get missingAvatarWarning => 'ライダー画像が見つからないため、標準画像を表示します。';
   String get vehicleSelectionTitle => 'ライダーを乗せるのりもの';
-  String get vehicleSelectionSubtitle => 'AIへの依頼文';
   String get compositePreviewTitle => '合成プレビュー';
   String get compositePreviewSubtitle => 'この見た目をTimey Riderで使いますか？';
   String get defaultPreviewTitle => '標準画像プレビュー';

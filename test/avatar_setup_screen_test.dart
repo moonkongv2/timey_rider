@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:timey_rider/l10n/app_texts.dart';
 import 'package:timey_rider/models/activity_timer_config.dart';
+import 'package:timey_rider/widgets/vehicle_selection_card.dart';
 
 import 'support/avatar_test_harness.dart';
 
@@ -130,7 +131,7 @@ void main() {
     expect(avatarPromptText(tester), contains('경찰'));
   });
 
-  testWidgets('Avatar setup vehicle selection updates prompt and config', (
+  testWidgets('Vehicle selection works without a capsule in both modes', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(390, 844);
@@ -145,12 +146,40 @@ void main() {
     );
     await dismissAvatarGuideIfVisible(tester);
 
+    final card = find.byType(VehicleSelectionCard);
+    void expectVehicleCard(String selectedVehicleId) {
+      expect(
+        tester.widget<VehicleSelectionCard>(card).selectedVehicleId,
+        selectedVehicleId,
+      );
+      expect(
+        find.descendant(of: card, matching: find.text('라이더를 태울 차량')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: card, matching: find.text('AI 요청 문구')),
+        findsNothing,
+      );
+    }
+
+    await tester.scrollUntilVisible(card, 200);
+    expectVehicleCard('motorcycle');
+    await tapVisible(tester, vehicleChoiceFinder('supercar'));
+    await tester.pump();
+    expect(changedConfig?.vehicleId, 'supercar');
+    expectVehicleCard('supercar');
+
+    await tester.scrollUntilVisible(
+      find.byType(SegmentedButton<AvatarImageMode>),
+      -200,
+    );
     await selectCustomAvatarMode(tester);
     await scrollAvatarVehicleSelectionIntoView(tester);
-    expect(find.text('라이더를 태울 차량'), findsOneWidget);
+    expectVehicleCard('supercar');
 
     await tapVisible(tester, vehicleChoiceFinder('fire_truck'));
     await tester.pump();
+    expectVehicleCard('fire_truck');
     await expandAvatarPrompt(tester);
 
     expect(changedConfig?.vehicleId, 'fire_truck');
