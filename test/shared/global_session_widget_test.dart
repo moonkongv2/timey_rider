@@ -40,6 +40,7 @@ import 'package:timey_rider/features/mealtime/screens/home_screen.dart' as meal;
 import 'package:timey_rider/services/local_activity_progress_service.dart';
 import 'package:timey_rider/services/local_settings_service.dart';
 import 'package:timey_rider/services/timer_audio_service.dart';
+import 'package:timey_rider/services/vehicle_pack_purchase_controller.dart';
 import 'package:timey_rider/shared/profile/shared_app_controller.dart';
 import 'package:timey_rider/shared/profile/shared_purchase_status.dart';
 import 'package:timey_rider/shared/session/session_texts.dart';
@@ -443,6 +444,24 @@ void main() {
     });
   });
 
+  Future<void> passRestoreGate(WidgetTester t) async {
+    final question = find.byWidgetPredicate(
+      (widget) =>
+          widget is Text &&
+          RegExp(r'^\d+ \+ \d+ = \?$').hasMatch(widget.data ?? ''),
+    );
+    final operands = RegExp(r'\d+').allMatches(t.widget<Text>(question).data!);
+    final answer = operands
+        .map((m) => int.parse(m.group(0)!))
+        .reduce((a, b) => a + b);
+    await t.enterText(
+      find.byKey(const ValueKey('parentGateAnswerField')),
+      '$answer',
+    );
+    await t.tap(find.byKey(const ValueKey('parentGateContinueButton')));
+    await drain(t);
+  }
+
   testWidgets('HR-03 Meal restore gives feedback next to the current view', (
     t,
   ) async {
@@ -457,23 +476,7 @@ void main() {
           client.emit(sharedTestPurchase(status: IapPurchaseStatus.restored));
       await t.tap(restore);
       await drain(t);
-      final question = find.byWidgetPredicate(
-        (widget) =>
-            widget is Text &&
-            RegExp(r'^\d+ \+ \d+ = \?$').hasMatch(widget.data ?? ''),
-      );
-      final operands = RegExp(
-        r'\d+',
-      ).allMatches(t.widget<Text>(question).data!);
-      final answer = operands
-          .map((m) => int.parse(m.group(0)!))
-          .reduce((a, b) => a + b);
-      await t.enterText(
-        find.byKey(const ValueKey('parentGateAnswerField')),
-        '$answer',
-      );
-      await t.tap(find.byKey(const ValueKey('parentGateContinueButton')));
-      await drain(t);
+      await passRestoreGate(t);
       expect(client.restores, 1);
       expect(
         find.descendant(
@@ -484,6 +487,73 @@ void main() {
       );
     });
   });
+
+  for (final mode in AppMode.values) {
+    testWidgets('IRV-01 ${mode.name} restore succeeds after a save retry', (
+      t,
+    ) async {
+      await auditWidget(t, () async {
+        await t.tap(find.byKey(const ValueKey('modeSettingsButton')));
+        await drain(t);
+        await t.tap(find.byKey(ValueKey('modeSettings_${mode.name}')));
+        await drain(t);
+        final restore = find.byKey(
+          ValueKey(
+            mode == AppMode.daily
+                ? 'restorePurchaseSettingsTile'
+                : 'settingsRestorePurchaseTile',
+          ),
+        );
+        await t.ensureVisible(restore);
+
+        final before = (await t.runAsync(db.shared.load))!;
+        db.onTransactionStage = (stage) {
+          if (stage == 'shared') throw StateError('injected save failure');
+        };
+        final native = Completer<void>();
+        client.restoreAction = () {
+          client.emit(
+            sharedTestPurchase(
+              status: IapPurchaseStatus.restored,
+              needsAck: false,
+            ),
+          );
+          return native.future;
+        };
+        await t.tap(restore);
+        await drain(t);
+        await passRestoreGate(t);
+        expect(client.restores, 1);
+        expect(app.purchases.state.error?.code, 'purchase_cache_failed');
+        expect(app.purchases.state.vehiclePackUnlocked, isFalse);
+        final failedSave = (await t.runAsync(db.shared.load))!;
+        expect(failedSave.revision, before.revision);
+
+        final result = app.purchases.restoreVehiclePack();
+        db.onTransactionStage = null;
+        await t.runAsync(app.purchases.recoverPurchases);
+        await drain(t);
+        expect(app.purchases.state.vehiclePackUnlocked, isTrue);
+        final saved = (await t.runAsync(db.shared.load))!;
+        expect(saved.revision, before.revision + 1);
+        expect(client.completions, 0);
+        expect(find.byType(SnackBar), findsNothing);
+
+        native.complete();
+        await drain(t);
+        final message = find.descendant(
+          of: find.byType(SnackBar),
+          matching: find.byType(Text),
+        );
+        expect(
+          (await result, t.widget<Text>(message).data),
+          (VehiclePackRestoreResult.restored, '차량팩 구매를 복원했어요.'),
+        );
+        expect(client.restores, 1);
+        expect(client.completions, 0);
+      });
+    });
+  }
 
   Future<SessionKey> completedResult(
     WidgetTester t,

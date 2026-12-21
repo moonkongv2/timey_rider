@@ -31,6 +31,12 @@ const Object _unset = Object();
 
 enum _PurchaseUpdateSource { stream, recovery, retry }
 
+class _RestoreAttempt {
+  final firstDelivery = Completer<void>();
+  VehiclePackRestoreResult result = VehiclePackRestoreResult.unconfirmed;
+  IapPurchaseUpdate? failedDelivery;
+}
+
 class _BuyAttempt {
   _BuyAttempt(this.startedAt);
 
@@ -140,7 +146,7 @@ class VehiclePackPurchaseController extends ChangeNotifier {
     DateTime Function()? now,
   }) : _now = now ?? DateTime.now {
     _purchaseSubscription = _purchaseClient.purchaseStream.listen((purchases) {
-      final restore = _restoreResult;
+      final restore = _restoreAttempt;
       if (restore != null) {
         _restoreSawEmptyBatch |= purchases.isEmpty;
         _restoreSawPackUpdate |= purchases.any(
@@ -172,7 +178,7 @@ class VehiclePackPurchaseController extends ChangeNotifier {
   Future<bool>? _buyOperation;
   Future<VehiclePackRestoreResult>? _restoreOperation;
   Future<void>? _nativeRestoreOperation;
-  Completer<VehiclePackRestoreResult>? _restoreResult;
+  _RestoreAttempt? _restoreAttempt;
   bool _restoreSawEmptyBatch = false;
   bool _restoreSawPackUpdate = false;
   bool _restoreStreamInterrupted = false;
@@ -214,7 +220,7 @@ class VehiclePackPurchaseController extends ChangeNotifier {
   void _handleStreamError(Object error) {
     if (_disposed) return;
     debugPrint('Purchase stream interrupted (${error.runtimeType})');
-    _restoreStreamInterrupted = _restoreResult != null;
+    _restoreStreamInterrupted = _restoreAttempt != null;
     _purchaseNeedsConfirmation = true;
     if (_buyOperation == null) _showUnconfirmedPurchase();
     _scheduleRetry();
@@ -507,14 +513,14 @@ class VehiclePackPurchaseController extends ChangeNotifier {
     return _restoreOperation = Future.microtask(_restoreVehiclePack)
         .whenComplete(() {
           _restoreOperation = null;
-          _restoreResult = null;
+          _restoreAttempt = null;
           if (!_disposed) notifyListeners();
         });
   }
 
   Future<VehiclePackRestoreResult> _restoreVehiclePack() async {
     if (_disposed) return VehiclePackRestoreResult.unconfirmed;
-    final result = _restoreResult = Completer<VehiclePackRestoreResult>();
+    final attempt = _restoreAttempt = _RestoreAttempt();
     _restoreSawEmptyBatch = false;
     _restoreSawPackUpdate = false;
     _restoreStreamInterrupted = false;
@@ -530,10 +536,11 @@ class VehiclePackPurchaseController extends ChangeNotifier {
             if (!_disposed && _restoreOperation == null) notifyListeners();
           });
       await invocation.timeout(restoreInvocationTimeout);
-      outcome = await result.future.timeout(
+      await attempt.firstDelivery.future.timeout(
         restoreEventTimeout,
-        onTimeout: () => VehiclePackRestoreResult.unconfirmed,
+        onTimeout: () {},
       );
+      outcome = attempt.result;
       if (outcome == VehiclePackRestoreResult.unconfirmed &&
           _restoreSawEmptyBatch &&
           !_restoreSawPackUpdate &&
@@ -578,7 +585,7 @@ class VehiclePackPurchaseController extends ChangeNotifier {
     List<IapPurchaseUpdate> purchases,
     _PurchaseUpdateSource source, {
     _BuyAttempt? queryAttempt,
-    Completer<VehiclePackRestoreResult>? restore,
+    _RestoreAttempt? restore,
   }) async {
     for (final purchase in purchases) {
       if (_disposed) return;
@@ -655,22 +662,39 @@ class VehiclePackPurchaseController extends ChangeNotifier {
           // A restore can arrive while delivery is waiting for storage.
           // Preserve the original store object that still requires finish.
           final previous = _failedDeliveries[key];
+          final hasStableTransaction =
+              _transactionKey(purchase) != null &&
+              (purchase.storeTransactionId ?? purchase.purchaseId) != '0';
           final delivery =
               !purchase.pendingCompletePurchase &&
                   previous != null &&
                   previous.pendingCompletePurchase &&
-                  _transactionKey(purchase) != null &&
-                  (purchase.storeTransactionId ?? purchase.purchaseId) != '0'
+                  hasStableTransaction
               ? previous
               : purchase;
+          final attempt = source == _PurchaseUpdateSource.stream
+              ? restore
+              : _restoreAttempt;
           final delivered = await _deliverVehiclePack(delivery, source);
-          // Only a restore event received during this invocation can resolve it.
-          if (restored && restore != null && !restore.isCompleted) {
-            restore.complete(
-              delivered
+          if (attempt != null && identical(attempt, _restoreAttempt)) {
+            final failedDelivery = attempt.failedDelivery;
+            // Only an event received for this restore can supply its first result.
+            if (restored &&
+                restore != null &&
+                !attempt.firstDelivery.isCompleted) {
+              attempt.result = delivered
                   ? VehiclePackRestoreResult.restored
-                  : VehiclePackRestoreResult.failed,
-            );
+                  : VehiclePackRestoreResult.failed;
+              attempt.failedDelivery = delivered ? null : delivery;
+              attempt.firstDelivery.complete();
+            } else if (delivered &&
+                failedDelivery != null &&
+                (identical(delivery, failedDelivery) ||
+                    (hasStableTransaction &&
+                        _purchaseKey(failedDelivery) == key))) {
+              attempt.result = VehiclePackRestoreResult.restored;
+              attempt.failedDelivery = null;
+            }
           }
           if (delivered) {
             await _completeIfNeeded(delivery, terminal: false);
@@ -875,8 +899,9 @@ class VehiclePackPurchaseController extends ChangeNotifier {
   }
 
   void _completeRestoreWait() {
-    if (!(_restoreResult?.isCompleted ?? true)) {
-      _restoreResult!.complete(VehiclePackRestoreResult.unconfirmed);
+    final firstDelivery = _restoreAttempt?.firstDelivery;
+    if (firstDelivery != null && !firstDelivery.isCompleted) {
+      firstDelivery.complete();
     }
   }
 

@@ -94,6 +94,135 @@ void main() {
       },
     );
 
+    test('IRV-01 persistent restore save failure remains a failure', () async {
+      store.failSave = true;
+      client.restoreAction = () async {
+        await send(
+          sharedTestPurchase(
+            status: IapPurchaseStatus.restored,
+            needsAck: false,
+          ),
+        );
+        await controller.recoverPurchases();
+      };
+      expect(
+        await controller.restoreVehiclePack(),
+        VehiclePackRestoreResult.failed,
+      );
+      expect(controller.state.error?.code, 'purchase_cache_failed');
+      expect(controller.state.vehiclePackUnlocked, isFalse);
+      expect(store.saves, 0);
+      expect(client.completions, 0);
+    });
+
+    for (final purchaseId in ['separate purchase', '0']) {
+      test(
+        'IRV-01 a separate purchase cannot recover a failed restore ($purchaseId)',
+        () async {
+          store.failSave = true;
+          client.restoreAction = () async {
+            await send(
+              sharedTestPurchase(
+                status: IapPurchaseStatus.restored,
+                needsAck: false,
+                purchaseId: purchaseId == '0' ? '0' : 'restore',
+              ),
+            );
+            store.failSave = false;
+            await send(sharedTestPurchase(purchaseId: purchaseId));
+          };
+          expect(
+            await controller.restoreVehiclePack(),
+            VehiclePackRestoreResult.failed,
+          );
+          expect(controller.state.vehiclePackUnlocked, isTrue);
+          expect(store.saves, 1);
+          expect(client.completions, 1);
+        },
+      );
+    }
+
+    test(
+      'IRV-01 a prior restore save retry cannot confirm a new restore',
+      () async {
+        store.failSave = true;
+        client.restoreAction = () => send(
+          sharedTestPurchase(
+            status: IapPurchaseStatus.restored,
+            needsAck: false,
+          ),
+        );
+        expect(
+          await controller.restoreVehiclePack(),
+          VehiclePackRestoreResult.failed,
+        );
+
+        store.failSave = false;
+        client.restoreAction = controller.recoverPurchases;
+        expect(
+          await controller.restoreVehiclePack(),
+          VehiclePackRestoreResult.unconfirmed,
+        );
+        expect(controller.state.vehiclePackUnlocked, isTrue);
+        expect(store.saves, 1);
+        expect(client.completions, 0);
+      },
+    );
+
+    test('IRV-01 a queued event still belongs to the prior restore', () async {
+      await send(sharedTestPurchase(purchaseId: 'already delivered'));
+      client.emit(sharedTestPurchase(purchaseId: 'finish held'));
+      await client.retryStarted.future.timeout(const Duration(seconds: 1));
+
+      client.restoreAction = () async {
+        client.emit(
+          sharedTestPurchase(
+            status: IapPurchaseStatus.restored,
+            needsAck: false,
+          ),
+        );
+        await pumpEventQueue();
+      };
+      expect(
+        await controller.restoreVehiclePack(),
+        VehiclePackRestoreResult.unconfirmed,
+      );
+      expect(store.saves, 2);
+
+      client.restoreAction = () async {
+        client.releaseAck.complete();
+        await controller.pendingUpdates;
+      };
+      expect(
+        await controller.restoreVehiclePack(),
+        VehiclePackRestoreResult.unconfirmed,
+      );
+      expect(store.saves, 3);
+      expect(client.completions, 2);
+    });
+
+    test('IRV-01 native restore failure wins after a save retry', () async {
+      store.failSave = true;
+      client.restoreAction = () async {
+        await send(
+          sharedTestPurchase(
+            status: IapPurchaseStatus.restored,
+            needsAck: false,
+          ),
+        );
+        store.failSave = false;
+        await controller.recoverPurchases();
+        throw StateError('native restore failed');
+      };
+      expect(
+        await controller.restoreVehiclePack(),
+        VehiclePackRestoreResult.failed,
+      );
+      expect(controller.state.vehiclePackUnlocked, isTrue);
+      expect(store.saves, 1);
+      expect(client.completions, 0);
+    });
+
     test(
       'restore confirms delivery while finish is held, then the queue drains once',
       () async {
