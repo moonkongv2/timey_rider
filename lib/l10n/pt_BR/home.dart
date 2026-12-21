@@ -54,7 +54,7 @@ class PtBrHomeTexts implements HomeTextSet {
   String get stickerSummaryLabel => 'Adesivos';
   String get noActivityHistory => 'Ainda não há histórico.';
   String get openStickerCollection => 'Ver coleção de adesivos';
-  String get avatarCtaSubtitle => 'Adicione o rosto da criança à corrida.';
+  String get avatarCtaSubtitle => 'Adicione o rosto da criança.';
   String get avatarCtaButton => 'Criar';
   String get avatarCtaEditButton => 'Editar';
   String get avatarCtaCreateSemantics => 'Criar imagem do rider';

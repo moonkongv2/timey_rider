@@ -38,7 +38,9 @@ class JaHomeTexts implements HomeTextSet {
   String get activeTimerStartNewButton => '新しく始める';
   String get activeTimerArrivedSubtitle => '食事時間が終わりました';
 
-  String heroMissionTitle(String childName) => '$childNameのもぐもぐミッション';
+  // Allow a break after の and keep the mission phrase together.
+  String heroMissionTitle(String childName) =>
+      '$childNameの\u200Bも\u2060ぐ\u2060も\u2060ぐ\u2060ミ\u2060ッ\u2060シ\u2060ョ\u2060ン';
   String recentCustomMinutes(int minutes) => '最近の$minutes分';
   String minuteLabel(int minutes) => '$minutes分';
   String activeTimerSubtitle(String remainingTime) => '残り時間 $remainingTime';
