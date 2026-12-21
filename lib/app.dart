@@ -229,11 +229,11 @@ class _TimeyRiderAppState extends State<TimeyRiderApp>
     final context = _navigatorKey.currentState?.overlay?.context;
     if (context == null || !shared.isReady) return;
     if (!await showParentGateSheet(context) || !context.mounted) return;
-    await shared.purchases.restoreVehiclePack();
+    final result = await shared.purchases.restoreVehiclePack();
     if (!context.mounted) return;
     final message = vehiclePackRestoreMessage(
       AppTexts.of(context).purchase,
-      shared.purchases.state,
+      result,
     );
     ScaffoldMessenger.of(
       context,

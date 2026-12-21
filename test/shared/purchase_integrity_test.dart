@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:timey_rider/services/iap_purchase_client.dart';
 import 'package:timey_rider/models/purchase_entitlement.dart';
@@ -9,6 +10,7 @@ import '../support/progress_preferences_store.dart';
 
 class _Store implements PurchaseEntitlementStore {
   bool failLoad = false;
+  bool failSave = false;
   int saves = 0;
   PurchaseEntitlement value = const PurchaseEntitlement.locked();
   @override
@@ -19,6 +21,7 @@ class _Store implements PurchaseEntitlementStore {
 
   @override
   Future<void> save(PurchaseEntitlement entitlement) async {
+    if (failSave) throw StateError('save failed');
     saves++;
     value = entitlement;
   }
@@ -49,6 +52,219 @@ class _HeldInventoryClient extends SharedTestPurchaseClient {
 }
 
 void main() {
+  group('independent delivery, completion and restore results', () {
+    late _HeldAckClient client;
+    late _Store store;
+    late VehiclePackPurchaseController controller;
+    setUp(() {
+      client = _HeldAckClient();
+      store = _Store();
+      controller = VehiclePackPurchaseController(
+        purchaseClient: client,
+        entitlementStore: store,
+        restoreEventTimeout: const Duration(milliseconds: 25),
+      );
+    });
+    tearDown(() async {
+      if (!client.releaseAck.isCompleted) client.releaseAck.complete();
+      controller.dispose();
+      await client.close();
+    });
+    Future<void> send(IapPurchaseUpdate update) async {
+      client.emit(update);
+      await pumpEventQueue();
+      await controller.pendingUpdates;
+    }
+
+    test(
+      'a purchase received during restore cannot confirm that restore',
+      () async {
+        client.restoreAction = () => send(sharedTestPurchase());
+        expect(
+          await controller.restoreVehiclePack(),
+          VehiclePackRestoreResult.unconfirmed,
+        );
+        expect(controller.state.ownership, VehiclePackOwnership.owned);
+        expect(
+          controller.state.status,
+          VehiclePackPurchaseStatus.restoreUnconfirmed,
+        );
+        expect(store.saves, 1);
+        expect(client.completions, 1);
+      },
+    );
+
+    test(
+      'restore confirms delivery while finish is held, then the queue drains once',
+      () async {
+        await send(sharedTestPurchase(purchaseId: 'already delivered'));
+        final event = sharedTestPurchase(status: IapPurchaseStatus.restored);
+        client.restoreAction = () async => client.emit(event);
+        final restoring = controller.restoreVehiclePack();
+        await client.retryStarted.future.timeout(const Duration(seconds: 1));
+        expect(await restoring, VehiclePackRestoreResult.restored);
+        expect(controller.state.completing, isTrue);
+        expect(controller.state.ownership, VehiclePackOwnership.owned);
+        final recovery = controller.recoverPurchases();
+        client.emit(event);
+        await pumpEventQueue();
+        expect(client.completions, 2);
+        client.releaseAck.complete();
+        await recovery;
+        await controller.pendingUpdates;
+        expect(controller.state.completing, isFalse);
+        expect(controller.state.status, VehiclePackPurchaseStatus.restored);
+        expect(client.completions, 2);
+        expect(store.saves, 2);
+      },
+    );
+
+    test(
+      'retry of an older restore does not replace a new restore failure',
+      () async {
+        client.ackFailures = 1;
+        client.restoreAction = () =>
+            send(sharedTestPurchase(status: IapPurchaseStatus.restored));
+        expect(
+          await controller.restoreVehiclePack(),
+          VehiclePackRestoreResult.restored,
+        );
+        expect(controller.state.completionError?.code, 'purchase_ack_failed');
+        client.restoreAction = () async => throw StateError('offline');
+        expect(
+          await controller.restoreVehiclePack(),
+          VehiclePackRestoreResult.failed,
+        );
+        expect(controller.state.error?.code, 'restore_failed');
+        client.releaseAck.complete();
+        await controller.recoverPurchases();
+        expect(controller.state.error?.code, 'restore_failed');
+        expect(controller.state.completionError, isNull);
+        expect(controller.state.ownership, VehiclePackOwnership.owned);
+        expect(store.saves, 1);
+        expect(client.completions, 2);
+      },
+    );
+
+    test('success for one key leaves the other key scheduled', () async {
+      client.ackFailures = 2;
+      final first = sharedTestPurchase(purchaseId: 'first');
+      await send(first);
+      await send(sharedTestPurchase(purchaseId: 'second'));
+      await send(first);
+      expect(controller.state.completionError?.code, 'purchase_ack_failed');
+      expect(controller.hasUnresolvedPurchase, isTrue);
+      await controller.recoverPurchases();
+      expect(controller.state.completionError, isNull);
+      expect(controller.hasUnresolvedPurchase, isFalse);
+      expect(store.saves, 2);
+      expect(client.completions, 4);
+    });
+
+    test(
+      'a restore during delivery retry does not lose the original finish',
+      () async {
+        store.failSave = true;
+        await send(sharedTestPurchase());
+        expect(store.saves, 0);
+        expect(client.completions, 0);
+        expect(controller.state.vehiclePackUnlocked, isFalse);
+        await send(sharedTestPurchase(status: IapPurchaseStatus.canceled));
+        expect(client.completions, 0);
+        store.failSave = false;
+        await send(
+          sharedTestPurchase(
+            status: IapPurchaseStatus.restored,
+            needsAck: false,
+          ),
+        );
+        await controller.recoverPurchases();
+        expect(store.saves, 1);
+        expect(client.completions, 1);
+        expect(controller.state.ownership, VehiclePackOwnership.owned);
+      },
+    );
+
+    for (final restoreFirst in [true, false]) {
+      test(
+        'restore without finish never suppresses a later required finish (restore first: $restoreFirst)',
+        () async {
+          final restored = sharedTestPurchase(
+            status: IapPurchaseStatus.restored,
+            needsAck: false,
+          );
+          if (restoreFirst) await send(restored);
+          expect(client.completions, 0);
+          client.ackFailures = 1;
+          await send(sharedTestPurchase());
+          await send(restored);
+          expect(client.completions, 1);
+          expect(controller.state.completionError?.code, 'purchase_ack_failed');
+          client.releaseAck.complete();
+          await controller.recoverPurchases();
+          await send(sharedTestPurchase());
+          expect(client.completions, 2);
+          expect(store.saves, 1);
+          expect(controller.state.completionError, isNull);
+        },
+      );
+    }
+
+    test(
+      'a closed cancellation can be retried without its cleanup replacing the next buy',
+      () async {
+        await controller.loadCachedEntitlement();
+        final product = sharedTestProduct();
+        expect(await controller.buyVehiclePack(product: product), isTrue);
+        await send(
+          sharedTestPurchase(
+            status: IapPurchaseStatus.pending,
+            needsAck: false,
+          ),
+        );
+        client.ackFailures = 1;
+        await send(sharedTestPurchase(status: IapPurchaseStatus.canceled));
+        expect(controller.state.status, VehiclePackPurchaseStatus.canceled);
+        expect(
+          controller.state.completionError?.code,
+          'purchase_completion_failed',
+        );
+        expect(controller.state.ownership, VehiclePackOwnership.notOwned);
+        expect(await controller.buyVehiclePack(product: product), isTrue);
+        client.releaseAck.complete();
+        await controller.recoverPurchases();
+        expect(
+          controller.state.status,
+          VehiclePackPurchaseStatus.purchaseInProgress,
+        );
+        expect(controller.state.completionError, isNull);
+        expect(controller.blocksNewPurchase, isTrue);
+        expect(client.buys, 2);
+        expect(store.saves, 0);
+      },
+    );
+
+    test(
+      'unknown StoreKit exception and empty query cannot release a purchase',
+      () async {
+        client.buyAction = () async => throw PlatformException(code: 'unknown');
+        await controller.loadCachedEntitlement();
+        final product = sharedTestProduct();
+        expect(await controller.buyVehiclePack(product: product), isFalse);
+        await controller.recoverPurchases();
+        expect(await controller.buyVehiclePack(product: product), isFalse);
+        expect(
+          controller.state.status,
+          VehiclePackPurchaseStatus.purchaseUnconfirmed,
+        );
+        expect(controller.state.ownership, VehiclePackOwnership.notOwned);
+        expect(client.buys, 1);
+        expect(store.saves, 0);
+        expect(client.completions, 0);
+      },
+    );
+  });
+
   for (final terminal in [
     IapPurchaseStatus.canceled,
     IapPurchaseStatus.error,
@@ -121,15 +337,14 @@ void main() {
         await pumpEventQueue();
         expect(
           controller.state.status,
-          ackFails
-              ? VehiclePackPurchaseStatus.error
-              : VehiclePackPurchaseStatus.purchaseInProgress,
+          VehiclePackPurchaseStatus.purchaseInProgress,
         );
         launch.complete(false);
         expect(await buying, isFalse);
+        expect(controller.state.error?.code, 'purchase_not_started');
         expect(
-          controller.state.error?.code,
-          ackFails ? 'purchase_completion_failed' : 'purchase_not_started',
+          controller.state.completionError?.code,
+          ackFails ? 'purchase_completion_failed' : null,
         );
         expect(controller.hasUnresolvedPurchase, ackFails);
         await controller.recoverPurchases();
@@ -167,6 +382,15 @@ void main() {
         expect(controller.hasUnresolvedPurchase, isFalse);
       }
       expect(client.buys, 2);
+      client.restoreAction = () async => client.emit(
+        sharedTestPurchase(status: IapPurchaseStatus.restored, needsAck: false),
+      );
+      expect(
+        await controller.restoreVehiclePack(),
+        VehiclePackRestoreResult.restored,
+      );
+      expect(client.restores, 1);
+      expect(client.completions, 0);
     },
   );
 
@@ -459,7 +683,7 @@ void main() {
     client.emit(sharedTestPurchase());
     await pumpEventQueue();
     await controller.pendingUpdates;
-    expect(controller.state.error?.code, 'purchase_ack_failed');
+    expect(controller.state.completionError?.code, 'purchase_ack_failed');
 
     final recovery = controller.recoverPurchases();
     await client.retryStarted.future;
@@ -476,7 +700,7 @@ void main() {
       await controller.pendingUpdates;
     }
     expect(client.completions, 2);
-    expect(duringAck, VehiclePackPurchaseStatus.error);
+    expect(duringAck, VehiclePackPurchaseStatus.purchased);
   });
 
   test(
@@ -552,7 +776,7 @@ void main() {
       client.emit(sharedTestPurchase(storeTransactionId: 'stable-token'));
       await pumpEventQueue();
       await controller.pendingUpdates;
-      expect(controller.state.error?.code, 'purchase_ack_failed');
+      expect(controller.state.completionError?.code, 'purchase_ack_failed');
       final restore = sharedTestPurchase(
         status: IapPurchaseStatus.restored,
         storeTransactionId: 'stable-token',
@@ -590,7 +814,10 @@ void main() {
         client.emit(canceled);
         await pumpEventQueue();
         await controller.pendingUpdates;
-        expect(controller.state.error?.code, 'purchase_completion_failed');
+        expect(
+          controller.state.completionError?.code,
+          'purchase_completion_failed',
+        );
         expect(controller.hasUnresolvedPurchase, isTrue);
         if (!streamFirst) await controller.recoverPurchases();
         client.emit(canceled);
@@ -605,7 +832,7 @@ void main() {
   }
 
   test(
-    'CD-08 replay notifies an open sheet after product lookup replaced its ack error',
+    'CD-08 replay clears only its own completion error after product lookup',
     () async {
       final client = SharedTestPurchaseClient()..ackFailures = 1;
       final controller = VehiclePackPurchaseController(
@@ -619,7 +846,10 @@ void main() {
       final canceled = sharedTestPurchase(status: IapPurchaseStatus.canceled);
       client.emit(canceled);
       await pumpEventQueue();
-      expect(controller.state.error?.code, 'purchase_completion_failed');
+      expect(
+        controller.state.completionError?.code,
+        'purchase_completion_failed',
+      );
       await controller.loadVehiclePackProduct();
       expect(controller.state.error, isNull);
       expect(controller.hasUnresolvedPurchase, isTrue);
@@ -631,6 +861,7 @@ void main() {
       await pumpEventQueue();
       await controller.pendingUpdates;
       expect(observed, contains(false));
+      expect(controller.state.completionError, isNull);
       expect(controller.state.product, isNotNull);
       expect(client.completions, 2);
     },

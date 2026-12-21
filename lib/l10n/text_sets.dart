@@ -43,6 +43,9 @@ abstract interface class PurchaseTextSet {
   String get vehiclePackRestoringMessage;
   String get vehiclePackRestoreUnconfirmedMessage;
   String get vehiclePackRestoreNotFoundMessage;
+  String get vehiclePackCompletionRetryMessage;
+  String get vehiclePackDeliveryRetryMessage;
+  String get vehiclePackRestoreFailedMessage;
   String get vehiclePackPurchasedMessage;
   String get vehiclePackRestoredMessage;
   String get vehiclePackCanceledMessage;

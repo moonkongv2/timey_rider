@@ -42,6 +42,12 @@ class EnPurchaseTexts implements PurchaseTextSet {
       'The store hasn’t confirmed this purchase yet.';
   String get vehiclePackRestoreUnconfirmedMessage =>
       'The store hasn’t confirmed the restore yet. Check again shortly.';
+  String get vehiclePackCompletionRetryMessage =>
+      'Your vehicle pack is ready to use. We’re retrying the final step with the store.';
+  String get vehiclePackDeliveryRetryMessage =>
+      'We’re trying to save your vehicle pack again. No need to buy it again.';
+  String get vehiclePackRestoreFailedMessage =>
+      'We couldn’t restore your purchase. Try restoring it again later.';
   String get vehiclePackPurchasedMessage => 'Vehicle pack unlocked.';
   String get vehiclePackRestoredMessage => 'Vehicle pack purchase restored.';
   String get vehiclePackCanceledMessage => 'Purchase canceled.';

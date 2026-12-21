@@ -116,7 +116,9 @@ void main() {
       client.emitPurchases([_purchase(status: IapPurchaseStatus.purchased)]);
       await pumpEventQueue();
       expect(controller.state.vehiclePackUnlocked, isTrue);
-      expect(controller.state.status, VehiclePackPurchaseStatus.error);
+      expect(controller.state.status, VehiclePackPurchaseStatus.purchased);
+      expect(controller.state.error, isNull);
+      expect(controller.state.completionError?.code, 'purchase_ack_failed');
       client.completionError = null;
       await controller.recoverPurchases();
       expect(controller.state.status, VehiclePackPurchaseStatus.purchased);

@@ -34,6 +34,11 @@ class JaPurchaseTexts implements PurchaseTextSet {
   String get vehiclePackPurchaseUnconfirmedMessage => 'この購入はストアでまだ確認できていません。';
   String get vehiclePackRestoreUnconfirmedMessage =>
       '復元結果はストアでまだ確認できていません。しばらくしてからもう一度ご確認ください。';
+  String get vehiclePackCompletionRetryMessage =>
+      'のりものパックは使えます。ストアでの手続きを再試行しています。';
+  String get vehiclePackDeliveryRetryMessage => 'のりものパックの保存を再試行しています。再購入は不要です。';
+  String get vehiclePackRestoreFailedMessage =>
+      '購入を復元できませんでした。しばらくしてからもう一度復元してください。';
   String get vehiclePackPurchasedMessage => 'のりものパックをアンロックしました。';
   String get vehiclePackRestoredMessage => 'のりものパック購入を復元しました。';
   String get vehiclePackCanceledMessage => '購入をキャンセルしました。';

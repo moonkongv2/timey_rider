@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/app_texts.dart';
 import '../../services/vehicle_pack_purchase_controller.dart';
+import '../../shared/profile/shared_purchase_status.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_radius.dart';
 import '../../theme/app_spacing.dart';
@@ -117,7 +118,7 @@ class _VehiclePackPurchaseSheetState extends State<VehiclePackPurchaseSheet> {
   bool get _canBuy {
     return !_isBusy &&
         !_purchaseState.vehiclePackUnlocked &&
-        !widget.controller.hasUnresolvedPurchase &&
+        !widget.controller.blocksNewPurchase &&
         !widget.controller.isRestoreRunning;
   }
 
@@ -129,35 +130,10 @@ class _VehiclePackPurchaseSheetState extends State<VehiclePackPurchaseSheet> {
 
   String _statusMessage(BuildContext context) {
     final texts = AppTexts.of(context).purchase;
-    if (_purchaseState.vehiclePackUnlocked) {
-      if (_purchaseState.error != null) {
-        return '${texts.vehiclePackPurchasedMessage}\n${texts.vehiclePackErrorMessage}';
-      }
-      return switch (_purchaseState.status) {
-        VehiclePackPurchaseStatus.restored => texts.vehiclePackRestoredMessage,
-        _ => texts.vehiclePackPurchasedMessage,
-      };
-    }
-
-    return switch (_purchaseState.status) {
-      VehiclePackPurchaseStatus.loadingProduct =>
-        texts.vehiclePackPurchaseLoadingMessage,
-      VehiclePackPurchaseStatus.productUnavailable =>
-        texts.vehiclePackPurchaseUnavailableMessage,
-      VehiclePackPurchaseStatus.purchaseInProgress =>
-        texts.vehiclePackPurchaseInProgressMessage,
-      VehiclePackPurchaseStatus.pending => texts.vehiclePackPendingMessage,
-      VehiclePackPurchaseStatus.purchaseUnconfirmed =>
-        texts.vehiclePackPurchaseUnconfirmedMessage,
-      VehiclePackPurchaseStatus.restoring => texts.vehiclePackRestoringMessage,
-      VehiclePackPurchaseStatus.restoreUnconfirmed =>
-        texts.vehiclePackRestoreUnconfirmedMessage,
-      VehiclePackPurchaseStatus.restoreNotFound =>
-        texts.vehiclePackRestoreNotFoundMessage,
-      VehiclePackPurchaseStatus.canceled => texts.vehiclePackCanceledMessage,
-      VehiclePackPurchaseStatus.error => texts.vehiclePackErrorMessage,
-      _ => texts.vehiclePackPurchaseSubtitle,
-    };
+    return vehiclePackOperationMessage(texts, _purchaseState) ??
+        (_purchaseState.vehiclePackUnlocked
+            ? texts.vehiclePackPurchasedMessage
+            : texts.vehiclePackPurchaseSubtitle);
   }
 
   @override

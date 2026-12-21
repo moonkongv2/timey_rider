@@ -42,6 +42,12 @@ class PtBrPurchaseTexts implements PurchaseTextSet {
       'A loja ainda não confirmou esta compra.';
   String get vehiclePackRestoreUnconfirmedMessage =>
       'A loja ainda não confirmou a restauração. Verifique novamente em instantes.';
+  String get vehiclePackCompletionRetryMessage =>
+      'Você já pode usar o pacote de veículos. Estamos tentando concluir a transação com a loja novamente.';
+  String get vehiclePackDeliveryRetryMessage =>
+      'Estamos tentando salvar o pacote de veículos de novo. Não é preciso comprar outra vez.';
+  String get vehiclePackRestoreFailedMessage =>
+      'Não foi possível restaurar a compra. Tente restaurá-la mais tarde.';
   String get vehiclePackPurchasedMessage => 'Pacote de veículos desbloqueado.';
   String get vehiclePackRestoredMessage => 'Compra do pacote restaurada.';
   String get vehiclePackCanceledMessage => 'Compra cancelada.';

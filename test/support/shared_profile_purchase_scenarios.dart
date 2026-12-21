@@ -399,13 +399,17 @@ void sharedProfilePurchaseScenarios(DatabaseFactory factory) {
       client.emit(sharedTestPurchase());
       await settle();
       expect(owner.purchases.state.ownership, VehiclePackOwnership.owned);
-      expect(owner.purchases.state.error!.code, 'purchase_ack_failed');
+      expect(
+        owner.purchases.state.completionError!.code,
+        'purchase_ack_failed',
+      );
       final revision = (await db.shared.load()).revision;
       client.emit(sharedTestPurchase());
       await settle();
       expect(client.completions, 2);
       expect((await db.shared.load()).revision, revision);
       expect(owner.purchases.state.error, isNull);
+      expect(owner.purchases.state.completionError, isNull);
     },
   );
   test(
@@ -425,7 +429,10 @@ void sharedProfilePurchaseScenarios(DatabaseFactory factory) {
       client.ackFailures = 1;
       client.emit(sharedTestPurchase());
       await settle();
-      expect(owner.purchases.state.error?.code, 'purchase_ack_failed');
+      expect(
+        owner.purchases.state.completionError?.code,
+        'purchase_ack_failed',
+      );
       final entitlement = (await db.shared.load()).payload['entitlement'];
       expect(entitlement, containsPair('vehiclePackUnlocked', true));
 

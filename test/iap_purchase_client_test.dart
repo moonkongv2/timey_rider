@@ -44,14 +44,22 @@ void main() {
             verificationData: data,
           ),
         PurchaseDetails(
-          productID: 'vehicle_pack',
-          purchaseID: '',
-          status: PurchaseStatus.error,
-          transactionDate: null,
-          verificationData: data,
-        ),
+            productID: 'vehicle_pack',
+            purchaseID: '',
+            status: PurchaseStatus.error,
+            transactionDate: null,
+            verificationData: data,
+          )
+          ..error = IAPError(
+            source: 'test',
+            code: 'unknown',
+            message: 'Network request canceled',
+          ),
       ]);
-      expect((await events).map((e) => e.isBillingFlowCancellation), [
+      final received = await events;
+      expect(received.last.status, IapPurchaseStatus.error);
+      expect(received[1].status, IapPurchaseStatus.canceled);
+      expect(received.map((e) => e.isBillingFlowCancellation), [
         true,
         true,
         false,

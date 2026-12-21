@@ -12,7 +12,7 @@ class SharedPurchaseStatus extends StatelessWidget {
   Widget build(BuildContext context) {
     final texts = AppTexts.of(context).purchase;
     final message =
-        vehiclePackOperationMessage(texts, state.status) ??
+        vehiclePackOperationMessage(texts, state) ??
         switch (state.ownership) {
           VehiclePackOwnership.loading =>
             texts.vehiclePackPurchaseLoadingMessage,
@@ -30,33 +30,51 @@ class SharedPurchaseStatus extends StatelessWidget {
 
 String? vehiclePackOperationMessage(
   PurchaseTextSet texts,
-  VehiclePackPurchaseStatus status,
-) => switch (status) {
-  VehiclePackPurchaseStatus.loadingProduct =>
-    texts.vehiclePackPurchaseLoadingMessage,
-  VehiclePackPurchaseStatus.restoring => texts.vehiclePackRestoringMessage,
-  VehiclePackPurchaseStatus.restored => texts.vehiclePackRestoredMessage,
-  VehiclePackPurchaseStatus.restoreUnconfirmed =>
-    texts.vehiclePackRestoreUnconfirmedMessage,
-  VehiclePackPurchaseStatus.pending => texts.vehiclePackPendingMessage,
-  VehiclePackPurchaseStatus.purchaseUnconfirmed =>
-    texts.vehiclePackPurchaseUnconfirmedMessage,
-  VehiclePackPurchaseStatus.purchaseInProgress =>
-    texts.vehiclePackPurchaseInProgressMessage,
-  VehiclePackPurchaseStatus.error => texts.vehiclePackErrorMessage,
-  VehiclePackPurchaseStatus.productUnavailable =>
-    texts.vehiclePackPurchaseUnavailableMessage,
-  VehiclePackPurchaseStatus.restoreNotFound =>
-    texts.vehiclePackRestoreNotFoundMessage,
-  VehiclePackPurchaseStatus.canceled => texts.vehiclePackCanceledMessage,
-  VehiclePackPurchaseStatus.idle || VehiclePackPurchaseStatus.purchased => null,
-};
+  VehiclePackPurchaseState state,
+) {
+  if (state.error?.code == 'restore_failed') {
+    return texts.vehiclePackRestoreFailedMessage;
+  }
+  if (state.error?.code == 'purchase_cache_failed') {
+    return texts.vehiclePackDeliveryRetryMessage;
+  }
+  if (state.vehiclePackUnlocked &&
+      state.completionError?.code == 'purchase_ack_failed' &&
+      state.status != VehiclePackPurchaseStatus.restoring &&
+      state.status != VehiclePackPurchaseStatus.restoreUnconfirmed) {
+    return texts.vehiclePackCompletionRetryMessage;
+  }
+  return switch (state.status) {
+    VehiclePackPurchaseStatus.loadingProduct =>
+      texts.vehiclePackPurchaseLoadingMessage,
+    VehiclePackPurchaseStatus.restoring => texts.vehiclePackRestoringMessage,
+    VehiclePackPurchaseStatus.restored => texts.vehiclePackRestoredMessage,
+    VehiclePackPurchaseStatus.restoreUnconfirmed =>
+      texts.vehiclePackRestoreUnconfirmedMessage,
+    VehiclePackPurchaseStatus.pending => texts.vehiclePackPendingMessage,
+    VehiclePackPurchaseStatus.purchaseUnconfirmed =>
+      texts.vehiclePackPurchaseUnconfirmedMessage,
+    VehiclePackPurchaseStatus.purchaseInProgress =>
+      texts.vehiclePackPurchaseInProgressMessage,
+    VehiclePackPurchaseStatus.error =>
+      state.vehiclePackUnlocked ? null : texts.vehiclePackErrorMessage,
+    VehiclePackPurchaseStatus.productUnavailable =>
+      texts.vehiclePackPurchaseUnavailableMessage,
+    VehiclePackPurchaseStatus.restoreNotFound =>
+      texts.vehiclePackRestoreNotFoundMessage,
+    VehiclePackPurchaseStatus.canceled => texts.vehiclePackCanceledMessage,
+    VehiclePackPurchaseStatus.idle ||
+    VehiclePackPurchaseStatus.purchased => null,
+  };
+}
 
 String vehiclePackRestoreMessage(
   PurchaseTextSet texts,
-  VehiclePackPurchaseState state,
-) =>
-    vehiclePackOperationMessage(texts, state.status) ??
-    (state.vehiclePackUnlocked
-        ? texts.vehiclePackPurchasedMessage
-        : texts.vehiclePackRestoringMessage);
+  VehiclePackRestoreResult result,
+) => switch (result) {
+  VehiclePackRestoreResult.restored => texts.vehiclePackRestoredMessage,
+  VehiclePackRestoreResult.notFound => texts.vehiclePackRestoreNotFoundMessage,
+  VehiclePackRestoreResult.unconfirmed =>
+    texts.vehiclePackRestoreUnconfirmedMessage,
+  VehiclePackRestoreResult.failed => texts.vehiclePackRestoreFailedMessage,
+};

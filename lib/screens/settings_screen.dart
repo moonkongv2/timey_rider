@@ -343,14 +343,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
       return;
     }
 
-    await purchaseController.restoreVehiclePack();
+    final result = await purchaseController.restoreVehiclePack();
     if (!mounted) {
       return;
     }
 
     final message = vehiclePackRestoreMessage(
       AppTexts.of(context).purchase,
-      purchaseController.state,
+      result,
     );
     ScaffoldMessenger.of(
       context,
@@ -558,7 +558,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     const SizedBox(height: 8),
                     if (vehiclePackOperationMessage(
                           texts.purchase,
-                          purchaseState.status,
+                          purchaseState,
                         ) !=
                         null)
                       SharedPurchaseStatus(

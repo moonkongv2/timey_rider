@@ -228,7 +228,7 @@ class InAppPurchaseClient
               purchase.billingClientPurchase.purchaseState ==
                   PurchaseStateWrapper.pending
           ? IapPurchaseStatus.pending
-          : _purchaseStatusFromStore(purchase.status, error),
+          : _purchaseStatusFromStore(purchase.status),
       purchaseId: purchase.purchaseID,
       storeTransactionId: purchase is GooglePlayPurchaseDetails
           ? purchase.billingClientPurchase.purchaseToken
@@ -247,19 +247,14 @@ class InAppPurchaseClient
     );
   }
 
-  IapPurchaseStatus _purchaseStatusFromStore(
-    PurchaseStatus status,
-    IapPurchaseError? error,
-  ) {
+  IapPurchaseStatus _purchaseStatusFromStore(PurchaseStatus status) {
     return switch (status) {
       PurchaseStatus.pending => IapPurchaseStatus.pending,
       PurchaseStatus.purchased => IapPurchaseStatus.purchased,
       PurchaseStatus.restored => IapPurchaseStatus.restored,
       PurchaseStatus.canceled => IapPurchaseStatus.canceled,
-      PurchaseStatus.error =>
-        _isCancellationError(error)
-            ? IapPurchaseStatus.canceled
-            : IapPurchaseStatus.error,
+      // Both pinned stores report user cancellation as a distinct status.
+      PurchaseStatus.error => IapPurchaseStatus.error,
     };
   }
 
@@ -273,14 +268,5 @@ class InAppPurchaseClient
       message: error.message,
       details: error.details,
     );
-  }
-
-  bool _isCancellationError(IapPurchaseError? error) {
-    if (error == null) {
-      return false;
-    }
-    final normalized = '${error.code} ${error.message} ${error.details}'
-        .toLowerCase();
-    return normalized.contains('cancel');
   }
 }

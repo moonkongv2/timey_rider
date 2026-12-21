@@ -13,6 +13,66 @@ import 'package:timey_rider/widgets/app/app_bouncy_button.dart';
 import 'package:timey_rider/widgets/purchase/vehicle_pack_purchase_sheet.dart';
 
 void main() {
+  testWidgets('committed pack stays usable across sheet reopen and ack retry', (
+    tester,
+  ) async {
+    final client = _FakeIapPurchaseClient()..failFirstCompletion = true;
+    final store = _FakePurchaseEntitlementStore();
+    final controller = VehiclePackPurchaseController(
+      purchaseClient: client,
+      entitlementStore: store,
+    );
+    addTearDown(controller.dispose);
+    await _pumpPurchaseSheetHost(tester, controller: controller);
+    Future<void> open() async {
+      await tester.tap(find.byKey(const ValueKey('openPurchaseSheetButton')));
+      await tester.pumpAndSettle();
+    }
+
+    await open();
+    await tester.tap(find.byKey(const ValueKey('vehiclePackPurchaseButton')));
+    await tester.pump();
+    const event = IapPurchaseUpdate(
+      productId: 'vehicle_pack',
+      status: IapPurchaseStatus.purchased,
+      purchaseId: 'T',
+      pendingCompletePurchase: true,
+    );
+    client.emitPurchase(event);
+    await tester.pumpAndSettle();
+    expect(store.saves, 1);
+    expect(client.completeCount, 1);
+    expect(controller.state.ownership, VehiclePackOwnership.owned);
+    expect(controller.state.status, VehiclePackPurchaseStatus.purchased);
+    void checkRetry() {
+      expect(find.textContaining('could not be completed'), findsNothing);
+      expect(find.textContaining('retrying'), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('vehiclePackPurchaseButton')),
+        findsNothing,
+      );
+    }
+
+    checkRetry();
+    await tester.tap(
+      find.byKey(const ValueKey('vehiclePackPurchaseDoneButton')),
+    );
+    await tester.pumpAndSettle();
+    await open();
+    checkRetry();
+    await tester.pump(const Duration(seconds: 30));
+    final resume = controller.recoverPurchases();
+    client.emitPurchase(event);
+    await tester.pump();
+    await resume;
+    await tester.pump(const Duration(seconds: 31));
+    expect(client.completeCount, 2);
+    expect(client.buyCount, 1);
+    expect(store.saves, 1);
+    expect(find.textContaining('retrying'), findsNothing);
+    expect(find.text('Vehicle pack unlocked.'), findsOneWidget);
+  });
+
   testWidgets('vehicle pack purchase sheet loads product and starts purchase', (
     tester,
   ) async {
@@ -258,6 +318,7 @@ Future<void> _pumpPurchaseSheetHost(
 }
 
 class _FakePurchaseEntitlementStore implements PurchaseEntitlementStore {
+  int saves = 0;
   PurchaseEntitlement? savedEntitlement;
 
   @override
@@ -267,6 +328,7 @@ class _FakePurchaseEntitlementStore implements PurchaseEntitlementStore {
 
   @override
   Future<void> save(PurchaseEntitlement entitlement) async {
+    saves++;
     savedEntitlement = entitlement;
   }
 }
@@ -294,6 +356,7 @@ class _FakeIapPurchaseClient implements IapPurchaseClient {
       StreamController<List<IapPurchaseUpdate>>.broadcast();
   var buyCount = 0;
   var restoreCount = 0;
+  bool failFirstCompletion = false;
   var completeCount = 0;
   var queryCount = 0;
 
@@ -311,6 +374,7 @@ class _FakeIapPurchaseClient implements IapPurchaseClient {
   @override
   Future<void> completePurchase(IapPurchaseUpdate purchase) async {
     completeCount += 1;
+    if (failFirstCompletion && completeCount == 1) throw StateError('offline');
   }
 
   @override
