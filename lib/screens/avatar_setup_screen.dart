@@ -1,11 +1,14 @@
 import 'dart:async';
+import '../app_mode.dart';
 import '../shared/profile/shared_app_scope.dart';
 import '../models/active_activity_timer_session.dart';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../app.dart' show effectiveConfigForPurchaseEntitlement;
 import '../catalogs/avatar_prompt_catalog.dart';
 import '../catalogs/vehicle_catalog.dart';
 import '../catalogs/vehicle_unlock_catalog.dart';
@@ -66,6 +69,7 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
     widget.config,
   ).rotationDegrees;
   bool _isUploadingAvatar = false;
+  bool _isSavingConfig = false;
 
   @override
   void initState() {
@@ -97,32 +101,22 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
       oldWidget.purchaseController?.removeListener(_handlePurchaseStateChanged);
       widget.purchaseController?.addListener(_handlePurchaseStateChanged);
     }
-    if (oldWidget.config != widget.config) {
-      _config = widget.config;
+    if (identical(oldWidget.config, widget.config)) return;
+
+    final shared = SharedAppScope.read(context);
+    final nextConfig = shared == null
+        ? widget.config
+        : effectiveConfigForPurchaseEntitlement(
+            config: ActiveActivityTimerSession.decodeConfig(
+              shared.modeConfig(AppMode.daily),
+            ),
+            entitlement: shared.purchases.state.entitlement,
+          );
+    // Decoding an equivalent profile must not discard this vehicle's draft.
+    if (!_hasSameSavedAvatar(_config, nextConfig)) {
+      _loadAvatarEdit(nextConfig, _avatarModeForConfig(nextConfig));
     }
-    final avatarConfigChanged =
-        oldWidget.config.vehicleId != widget.config.vehicleId ||
-        oldWidget.config.avatarMode != widget.config.avatarMode ||
-        oldWidget.config.customAvatarImagePath !=
-            widget.config.customAvatarImagePath ||
-        oldWidget.config.customAvatarVehicleId !=
-            widget.config.customAvatarVehicleId ||
-        oldWidget.config.customAvatarsByVehicle !=
-            widget.config.customAvatarsByVehicle ||
-        oldWidget.config.avatarScale != widget.config.avatarScale ||
-        oldWidget.config.avatarOffsetX != widget.config.avatarOffsetX ||
-        oldWidget.config.avatarOffsetY != widget.config.avatarOffsetY ||
-        oldWidget.config.avatarRotationDegrees !=
-            widget.config.avatarRotationDegrees;
-    if (avatarConfigChanged) {
-      final avatarConfig = _avatarConfigForVehicle(widget.config);
-      _avatarMode = _avatarModeForConfig(widget.config);
-      _pendingAvatarImagePath = null;
-      _avatarScale = avatarConfig.scale;
-      _avatarOffsetX = avatarConfig.offsetX;
-      _avatarOffsetY = avatarConfig.offsetY;
-      _avatarRotationDegrees = avatarConfig.rotationDegrees;
-    }
+    _config = nextConfig;
   }
 
   void _handlePurchaseStateChanged() => setState(() {});
@@ -133,13 +127,49 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
     super.dispose();
   }
 
-  Future<bool> _updateConfig(ActivityTimerConfig config) async {
+  bool _hasSameSavedAvatar(ActivityTimerConfig a, ActivityTimerConfig b) {
+    return a.vehicleId == b.vehicleId &&
+        _avatarModeForConfig(a) == _avatarModeForConfig(b) &&
+        mapEquals(
+          _avatarConfigForVehicle(a).toJson(),
+          _avatarConfigForVehicle(b).toJson(),
+        );
+  }
+
+  void _loadAvatarEdit(ActivityTimerConfig config, AvatarImageMode mode) {
+    final avatar = _avatarConfigForVehicle(config);
+    _avatarMode = mode;
+    _pendingAvatarImagePath = null;
+    _avatarScale = avatar.scale;
+    _avatarOffsetX = avatar.offsetX;
+    _avatarOffsetY = avatar.offsetY;
+    _avatarRotationDegrees = avatar.rotationDegrees;
+  }
+
+  Future<bool> _updateConfig(
+    ActivityTimerConfig config, {
+    bool keepCustomMode = false,
+  }) async {
+    if (_isSavingConfig || _isUploadingAvatar) return false;
+
     final shared = SharedAppScope.read(context);
     if (shared != null) {
+      _isSavingConfig = true;
       try {
+        final baseline = ActiveActivityTimerSession.encodeConfig(_config);
+        final legacyVehicleId = _config.customAvatarVehicleId?.trim();
+        if (!keepCustomMode &&
+            legacyVehicleId != null &&
+            !(shared.profile['customAvatarsByVehicle'] as Map).containsKey(
+              legacyVehicleId,
+            )) {
+          // Decoding inserts the legacy rider into the in-memory map. Treat
+          // that entry as new when replacing the legacy fields in SQLite.
+          (baseline['customAvatarsByVehicle'] as Map).remove(legacyVehicleId);
+        }
         await shared.saveProfile(
           ActiveActivityTimerSession.encodeConfig(config),
-          baseline: ActiveActivityTimerSession.encodeConfig(_config),
+          baseline: baseline,
         );
       } catch (_) {
         if (mounted) {
@@ -152,18 +182,19 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
           );
         }
         return false;
+      } finally {
+        _isSavingConfig = false;
       }
       if (!mounted) return false;
     }
     setState(() {
       _config = config;
-      _avatarMode = _avatarModeForConfig(config);
-      _pendingAvatarImagePath = null;
-      final avatar = _avatarConfigForVehicle(config);
-      _avatarScale = avatar.scale;
-      _avatarOffsetX = avatar.offsetX;
-      _avatarOffsetY = avatar.offsetY;
-      _avatarRotationDegrees = avatar.rotationDegrees;
+      _loadAvatarEdit(
+        config,
+        keepCustomMode && _avatarMode == AvatarImageMode.custom
+            ? AvatarImageMode.custom
+            : _avatarModeForConfig(config),
+      );
     });
     if (shared == null) widget.onConfigChanged(config);
     return true;
@@ -262,6 +293,9 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
   }
 
   Future<void> _pickAvatarImage() async {
+    if (_isSavingConfig || _isUploadingAvatar) return;
+
+    final vehicleId = _config.vehicleId;
     final imageService =
         widget.avatarImageService ??
         SharedAppScope.read(context)?.avatars ??
@@ -276,7 +310,7 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
       }
 
       final savedPath = await imageService.savePickedAvatarImage(pickedFile);
-      if (!mounted) {
+      if (!mounted || vehicleId != _config.vehicleId) {
         return;
       }
       setState(() {
@@ -312,21 +346,35 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
     });
   }
 
+  Map<String, VehicleAvatarConfig> _savedAvatarsByVehicle() {
+    final avatars = Map<String, VehicleAvatarConfig>.of(
+      _config.customAvatarsByVehicle,
+    );
+    final legacyVehicleId = _config.customAvatarVehicleId?.trim();
+    if (legacyVehicleId != null &&
+        _config.hasCustomAvatarForVehicle(legacyVehicleId)) {
+      avatars.putIfAbsent(
+        legacyVehicleId,
+        () => _config.customAvatarConfigForVehicle(legacyVehicleId)!,
+      );
+    }
+    return avatars;
+  }
+
   Future<void> _confirmCustomAvatar() async {
     final selectedPath = _selectedAvatarImagePath;
     if (selectedPath == null) {
       return;
     }
 
-    final nextAvatarsByVehicle =
-        Map<String, VehicleAvatarConfig>.from(_config.customAvatarsByVehicle)
-          ..[_config.vehicleId] = VehicleAvatarConfig(
-            imagePath: selectedPath,
-            scale: _avatarScale,
-            offsetX: _avatarOffsetX,
-            offsetY: _avatarOffsetY,
-            rotationDegrees: _avatarRotationDegrees,
-          );
+    final nextAvatarsByVehicle = _savedAvatarsByVehicle()
+      ..[_config.vehicleId] = VehicleAvatarConfig(
+        imagePath: selectedPath,
+        scale: _avatarScale,
+        offsetX: _avatarOffsetX,
+        offsetY: _avatarOffsetY,
+        rotationDegrees: _avatarRotationDegrees,
+      );
     if (!await _updateConfig(
       _config.copyWith(
         avatarMode: AvatarImageMode.custom,
@@ -350,9 +398,8 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
   }
 
   Future<void> _useDefaultAvatarImage() async {
-    final nextAvatarsByVehicle = Map<String, VehicleAvatarConfig>.from(
-      _config.customAvatarsByVehicle,
-    )..remove(_config.vehicleId);
+    final nextAvatarsByVehicle = _savedAvatarsByVehicle()
+      ..remove(_config.vehicleId);
     if (!await _updateConfig(
       _config.copyWith(
         avatarMode: nextAvatarsByVehicle.isEmpty
@@ -380,33 +427,14 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
   }
 
   void _handleVehicleSelected(String vehicleId) {
-    if (_isVehicleLocked(vehicleId)) {
-      return;
-    }
+    if (vehicleId == _config.vehicleId || _isVehicleLocked(vehicleId)) return;
 
-    final nextConfig = _config.copyWith(vehicleId: vehicleId);
-    if (SharedAppScope.read(context) != null) {
-      unawaited(_updateConfig(nextConfig));
-      return;
-    }
-    final nextAvatarConfig = _avatarConfigForVehicle(nextConfig);
-    final nextAvatarMode = _avatarMode == AvatarImageMode.custom
-        ? AvatarImageMode.custom
-        : _avatarModeForConfig(nextConfig);
-    setState(() {
-      _config = nextConfig;
-      _avatarMode = nextAvatarMode;
-      _pendingAvatarImagePath = null;
-      _avatarScale = nextAvatarConfig.scale;
-      _avatarOffsetX = nextAvatarConfig.offsetX;
-      _avatarOffsetY = nextAvatarConfig.offsetY;
-      _avatarRotationDegrees = nextAvatarConfig.rotationDegrees;
-    });
-    if (SharedAppScope.read(context) != null) {
-      unawaited(_updateConfig(nextConfig));
-    } else {
-      widget.onConfigChanged(nextConfig);
-    }
+    unawaited(
+      _updateConfig(
+        _config.copyWith(vehicleId: vehicleId),
+        keepCustomMode: true,
+      ),
+    );
   }
 
   Future<void> _handleLockedVehiclePressed(String vehicleId) async {
@@ -948,15 +976,19 @@ class _AvatarAdjustmentSlider extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: textTheme.bodyMedium?.copyWith(
-            color: AppColors.textStrong,
-            fontWeight: FontWeight.w800,
+        ExcludeSemantics(
+          child: Text(
+            label,
+            style: textTheme.bodyMedium?.copyWith(
+              color: AppColors.textStrong,
+              fontWeight: FontWeight.w800,
+            ),
           ),
         ),
         Slider(
           key: ValueKey(keyValue),
+          label: label,
+          showValueIndicator: ShowValueIndicator.never,
           value: value.clamp(min, max).toDouble(),
           min: min,
           max: max,
