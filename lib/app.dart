@@ -37,11 +37,12 @@ import 'widgets/purchase/vehicle_pack_purchase_sheet.dart';
 class TimeyRiderApp extends StatefulWidget {
   const TimeyRiderApp({
     super.key,
-    required this.settingsService,
-    required this.activityProgressService,
+    required LocalSettingsService this.settingsService,
+    required LocalActivityProgressService this.activityProgressService,
     required this.initialConfig,
     required this.initialHasSeenOnboarding,
-    this.activeSessionStore = const ActiveActivityTimerSessionStore(),
+    ActiveActivityTimerSessionStore this.activeSessionStore =
+        const ActiveActivityTimerSessionStore(),
     this.purchaseController,
     this.initialPurchaseEntitlement = const PurchaseEntitlement.locked(),
     this.disposePurchaseController = false,
@@ -49,13 +50,31 @@ class TimeyRiderApp extends StatefulWidget {
     this.enableUnificationPreview = AppFeatureFlags.unificationPreviewAvailable,
     this.previewService,
     this.sharedController,
-  });
+  }) : _production = false;
 
-  final LocalSettingsService settingsService;
-  final LocalActivityProgressService activityProgressService;
+  // The production shell owns its database, sessions and single store listener.
+  TimeyRiderApp.production()
+    : _production = true,
+      settingsService = null,
+      activityProgressService = null,
+      initialConfig = ActivityTimerConfig.defaults(),
+      initialHasSeenOnboarding = false,
+      activeSessionStore = null,
+      purchaseController = null,
+      initialPurchaseEntitlement = const PurchaseEntitlement.locked(),
+      disposePurchaseController = false,
+      showSplashOnStart = true,
+      enableUnificationPreview = false,
+      previewService = null,
+      sharedController = null,
+      super(key: const ValueKey('production'));
+
+  final bool _production;
+  final LocalSettingsService? settingsService;
+  final LocalActivityProgressService? activityProgressService;
   final ActivityTimerConfig initialConfig;
   final bool initialHasSeenOnboarding;
-  final ActiveActivityTimerSessionStore activeSessionStore;
+  final ActiveActivityTimerSessionStore? activeSessionStore;
   final VehiclePackPurchaseController? purchaseController;
   final PurchaseEntitlement initialPurchaseEntitlement;
   final bool disposePurchaseController;
@@ -83,17 +102,18 @@ class _TimeyRiderAppState extends State<TimeyRiderApp>
 
   bool get _usingUnificationPreview =>
       !kReleaseMode && widget.enableUnificationPreview;
-  bool get _usingSharedPreview =>
+  bool get _usingSharedShell =>
+      widget._production ||
       _usingUnificationPreview &&
-      (widget.sharedController != null ||
-          (widget.previewService == null &&
-              AppFeatureFlags.unificationPreviewAvailable));
+          (widget.sharedController != null ||
+              (widget.previewService == null &&
+                  AppFeatureFlags.unificationPreviewAvailable));
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    if (_usingSharedPreview) {
+    if (_usingSharedShell) {
       assert(
         widget.purchaseController == null,
         'The unified root owns the only purchase controller.',
@@ -111,7 +131,7 @@ class _TimeyRiderAppState extends State<TimeyRiderApp>
       );
       unawaited(_sharedController!.initialize().catchError((Object _) {}));
     }
-    _purchaseController = _usingUnificationPreview
+    _purchaseController = _usingSharedShell || _usingUnificationPreview
         ? null
         : widget.purchaseController;
     _purchaseController?.addListener(_handlePurchaseStateChanged);
@@ -121,7 +141,8 @@ class _TimeyRiderAppState extends State<TimeyRiderApp>
   @override
   void didUpdateWidget(covariant TimeyRiderApp oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (!_usingUnificationPreview &&
+    if (!_usingSharedShell &&
+        !_usingUnificationPreview &&
         oldWidget.purchaseController != widget.purchaseController) {
       oldWidget.purchaseController?.removeListener(_handlePurchaseStateChanged);
       _purchaseController = widget.purchaseController;
@@ -168,7 +189,7 @@ class _TimeyRiderAppState extends State<TimeyRiderApp>
   Future<void> _saveConfig(ActivityTimerConfig config) async {
     final configForSaving = _configForSaving(config);
     setState(() => _config = configForSaving);
-    await widget.settingsService.saveConfig(configForSaving);
+    await widget.settingsService!.saveConfig(configForSaving);
   }
 
   void _finishSplash() {
@@ -181,7 +202,7 @@ class _TimeyRiderAppState extends State<TimeyRiderApp>
   bool get _hasChildName => _config.childName.trim().isNotEmpty;
 
   Future<void> _finishOnboarding() async {
-    await widget.settingsService.saveHasSeenOnboarding(true);
+    await widget.settingsService!.saveHasSeenOnboarding(true);
     if (mounted && !_hasSeenOnboarding) {
       setState(() => _hasSeenOnboarding = true);
     }
@@ -189,7 +210,7 @@ class _TimeyRiderAppState extends State<TimeyRiderApp>
 
   Future<void> _saveChildName(String name) async {
     final config = _configForSaving(_config.copyWith(childName: name.trim()));
-    await widget.settingsService.saveConfig(config);
+    await widget.settingsService!.saveConfig(config);
     if (mounted) setState(() => _config = config);
   }
 
@@ -242,7 +263,6 @@ class _TimeyRiderAppState extends State<TimeyRiderApp>
 
   @override
   Widget build(BuildContext context) {
-    final effectiveConfig = _effectiveConfig;
     return MaterialApp(
       navigatorKey: _navigatorKey,
       builder: _sharedController == null
@@ -292,17 +312,17 @@ class _TimeyRiderAppState extends State<TimeyRiderApp>
       theme: AppTheme.light(),
       home: _showSplash
           ? SplashScreen(onFinished: _finishSplash)
+          : _usingSharedShell
+          ? const UnifiedModeShell()
           : _usingUnificationPreview
-          ? _usingSharedPreview
-                ? const UnifiedModeShell()
-                : UnificationPreview(service: widget.previewService)
+          ? UnificationPreview(service: widget.previewService)
           : !_hasSeenOnboarding
           ? OnboardingScreen(onFinished: _finishOnboarding)
           : _hasChildName
           ? HomeScreen(
-              config: effectiveConfig,
-              activityProgressService: widget.activityProgressService,
-              activeSessionStore: widget.activeSessionStore,
+              config: _effectiveConfig,
+              activityProgressService: widget.activityProgressService!,
+              activeSessionStore: widget.activeSessionStore!,
               purchaseController: widget.purchaseController,
               purchaseState: _purchaseState,
               onConfigChanged: _saveConfig,

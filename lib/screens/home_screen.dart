@@ -8,7 +8,6 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter/services.dart';
 
@@ -788,7 +787,7 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
                 AppSpacing.xxl,
               ),
               children: [
-                if (widget.onSwitchMode != null && !kReleaseMode)
+                if (unified)
                   ModeHomeHeader(
                     mode: AppMode.daily,
                     heading: _config.childName.trim().isEmpty

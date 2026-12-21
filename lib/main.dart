@@ -15,6 +15,27 @@ import 'services/local_settings_service.dart';
 import 'services/orientation_service.dart';
 import 'services/vehicle_pack_purchase_controller.dart';
 
+/// Resolve the unified entry before creating any Daily-only services.
+TimeyRiderApp? unifiedAppForLaunch({
+  required bool release,
+  required TargetPlatform platform,
+  required bool previewRequested,
+}) {
+  if (release) {
+    return platform == TargetPlatform.android || platform == TargetPlatform.iOS
+        ? TimeyRiderApp.production()
+        : null;
+  }
+  if (!previewRequested) return null;
+  return TimeyRiderApp(
+    settingsService: LocalSettingsService(),
+    activityProgressService: LocalActivityProgressService(),
+    initialConfig: ActivityTimerConfig.defaults(),
+    initialHasSeenOnboarding: false,
+    enableUnificationPreview: true,
+  );
+}
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   unawaited(const SystemOrientationService().lockPortrait());
@@ -30,15 +51,16 @@ Future<void> main() async {
     }
   }
 
-  if (AppFeatureFlags.unificationPreviewAvailable) {
-    runApp(
-      TimeyRiderApp(
-        settingsService: LocalSettingsService(),
-        activityProgressService: LocalActivityProgressService(),
-        initialConfig: ActivityTimerConfig.defaults(),
-        initialHasSeenOnboarding: false,
-      ),
-    );
+  // CD-02 keeps the default release entry closed until cutover approval.
+  final unified = kReleaseMode
+      ? null
+      : unifiedAppForLaunch(
+          release: kReleaseMode,
+          platform: defaultTargetPlatform,
+          previewRequested: AppFeatureFlags.unificationPreviewRequested,
+        );
+  if (unified != null) {
+    runApp(unified);
     return;
   }
 
