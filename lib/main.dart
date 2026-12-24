@@ -51,8 +51,7 @@ Future<void> main() async {
     }
   }
 
-  // CD-02 keeps the default release entry closed until cutover approval.
-  final unified = kReleaseMode
+  final unified = kIsWeb && kReleaseMode
       ? null
       : unifiedAppForLaunch(
           release: kReleaseMode,
