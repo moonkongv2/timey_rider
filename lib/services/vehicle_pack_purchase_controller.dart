@@ -28,6 +28,9 @@ enum VehiclePackOwnership { loading, owned, notOwned, error }
 enum VehiclePackRestoreResult { restored, notFound, unconfirmed, failed }
 
 const Object _unset = Object();
+const bool _sandboxIapDiagnostics = bool.fromEnvironment(
+  'IAP_SANDBOX_DIAGNOSTICS',
+);
 
 enum _PurchaseUpdateSource { stream, recovery, retry }
 
@@ -578,6 +581,9 @@ class VehiclePackPurchaseController extends ChangeNotifier {
         ),
       );
     }
+    if (_sandboxIapDiagnostics) {
+      debugPrintSynchronously('TimeyIAP restore result=${outcome.name}');
+    }
     return outcome;
   }
 
@@ -601,6 +607,12 @@ class VehiclePackPurchaseController extends ChangeNotifier {
         continue;
       }
 
+      if (_sandboxIapDiagnostics) {
+        debugPrintSynchronously(
+          'TimeyIAP update status=${purchase.status.name} source=${source.name} '
+          'needsCompletion=${purchase.pendingCompletePurchase}',
+        );
+      }
       switch (purchase.status) {
         case IapPurchaseStatus.pending:
           final transaction = _transactionKey(purchase);
@@ -786,7 +798,15 @@ class VehiclePackPurchaseController extends ChangeNotifier {
               : PurchaseEntitlementSource.storePurchase,
         );
         await _entitlementStore.save(entitlement);
+        if (_sandboxIapDiagnostics) {
+          debugPrintSynchronously(
+            'TimeyIAP entitlement saved source=${entitlement.source.name}',
+          );
+        }
       } catch (error) {
+        if (_sandboxIapDiagnostics) {
+          debugPrintSynchronously('TimeyIAP entitlement save failed');
+        }
         _failedDeliveries[key] = purchase;
         _scheduleRetry();
         _setState(
@@ -838,9 +858,19 @@ class VehiclePackPurchaseController extends ChangeNotifier {
     _setState(_state.copyWith(completing: true));
     try {
       await _purchaseClient.completePurchase(purchase);
+      if (_sandboxIapDiagnostics) {
+        debugPrintSynchronously(
+          'TimeyIAP completion succeeded status=${purchase.status.name}',
+        );
+      }
       _acknowledgedPurchaseKeys.add(key);
       _failedCompletions.remove(key);
     } catch (error) {
+      if (_sandboxIapDiagnostics) {
+        debugPrintSynchronously(
+          'TimeyIAP completion failed status=${purchase.status.name}',
+        );
+      }
       _failedCompletions[key] = (
         update: purchase,
         error: _controllerError(
