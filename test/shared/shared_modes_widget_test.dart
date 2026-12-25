@@ -691,13 +691,15 @@ void main() {
             await tester.pump();
           }
 
+          // The shared mode harness uses a 1000 × 1800 logical viewport.
+          // Select the editor preview among the smaller vehicle previews.
           Finder preview(String path) => find.byWidgetPredicate((widget) {
             return widget is AvatarCompositePreview &&
-                    widget.size == 220 &&
+                    widget.size == 320 &&
                     widget.vehicle.id == 'supercar' &&
                     widget.customAvatarImagePath == path ||
                 widget is meal.AvatarCompositePreview &&
-                    widget.size == 220 &&
+                    widget.size == 320 &&
                     widget.vehicle.id == 'supercar' &&
                     widget.customAvatarImagePath == path;
           });

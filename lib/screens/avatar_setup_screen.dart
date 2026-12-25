@@ -23,6 +23,8 @@ import '../theme/app_colors.dart';
 import '../theme/app_radius.dart';
 import '../theme/app_shadows.dart';
 import '../theme/app_spacing.dart';
+import '../widgets/avatar/avatar_setup_layout.dart';
+import '../widgets/avatar/selected_rider_image_card.dart';
 import '../widgets/avatar/avatar_composite_preview.dart';
 import '../widgets/avatar/rider_guide_bottom_sheet.dart';
 import '../widgets/purchase/parent_gate_sheet.dart';
@@ -499,6 +501,7 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
         _avatarMode == AvatarImageMode.custom &&
         previewAvatarImagePath != null &&
         !hasPreviewAvatarImage;
+    final layout = AvatarSetupLayout.of(context);
     final shouldShowCompositePreview =
         _avatarMode == AvatarImageMode.custom && hasPreviewAvatarImage;
 
@@ -520,12 +523,7 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
       ),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.xl,
-            AppSpacing.md,
-            AppSpacing.xl,
-            AppSpacing.xxl,
-          ),
+          padding: layout.padding,
           children: [
             Text(
               texts.intro,
@@ -588,14 +586,26 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
                 onCopyPressed: () => _copyPrompt(prompt),
               ),
               const SizedBox(height: AppSpacing.md),
-              _AvatarUploadCard(
-                imagePath: hasPreviewAvatarImage
-                    ? previewAvatarImagePath
-                    : null,
-                isUploading: _isUploadingAvatar,
-                onUploadPressed: _pickAvatarImage,
-                onGuidePressed: _showRiderGuide,
-              ),
+              if (layout.isExpanded && hasPreviewAvatarImage)
+                SelectedRiderImageCard(
+                  imagePath: previewAvatarImagePath,
+                  imageLabel: texts.selectedImageFallback,
+                  actionLabel: _isUploadingAvatar
+                      ? texts.uploadingButton
+                      : texts.reuploadButton,
+                  guideLabel: texts.guidePopupTitle,
+                  onChooseAgain: _isUploadingAvatar ? null : _pickAvatarImage,
+                  onShowGuide: _showRiderGuide,
+                )
+              else
+                _AvatarUploadCard(
+                  imagePath: hasPreviewAvatarImage
+                      ? previewAvatarImagePath
+                      : null,
+                  isUploading: _isUploadingAvatar,
+                  onUploadPressed: _pickAvatarImage,
+                  onGuidePressed: _showRiderGuide,
+                ),
               const SizedBox(height: AppSpacing.md),
               if (shouldShowMissingAvatarWarning) ...[
                 _AvatarWarningCard(message: texts.missingAvatarWarning),
@@ -605,6 +615,7 @@ class _AvatarSetupScreenState extends State<AvatarSetupScreen> {
                 _AvatarCompositePreviewCard(
                   vehicle: vehicle,
                   avatar: currentEditingAvatar,
+                  size: layout.previewSize,
                 ),
                 const SizedBox(height: AppSpacing.md),
                 _AvatarAdjustmentCard(
@@ -666,10 +677,12 @@ class _AvatarCompositePreviewCard extends StatelessWidget {
   const _AvatarCompositePreviewCard({
     required this.vehicle,
     required this.avatar,
+    required this.size,
   });
 
   final VehicleDefinition vehicle;
   final VehicleAvatarPresentation avatar;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
@@ -716,7 +729,7 @@ class _AvatarCompositePreviewCard extends StatelessWidget {
               child: AvatarCompositePreview(
                 vehicle: vehicle,
                 avatar: avatar,
-                size: 220,
+                size: size,
               ),
             ),
           ],
